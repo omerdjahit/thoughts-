@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #101019;
+  --color-ink-raised: #17172a;
+  --color-ink-line: #2a2a44;
+  --color-lavender: #a78bfa;
+  --color-lavender-deep: #7c3aed;
+  --color-muted: #a1a1c2;
+  --color-faint: #6b6b8f;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--color-ink);
+  color: #fff;
+  font-family: var(--font-sans);
+}
+
+/* Soft ambient glow behind every screen, echoing the map artwork. */
+.ambient {
+  background:
+    radial-gradient(60% 50% at 15% 10%, rgb(124 58 237 / 0.18), transparent 70%),
+    radial-gradient(50% 45% at 90% 85%, rgb(167 139 250 / 0.12), transparent 70%),
+    var(--color-ink);
+}
+
+/* Bubble-inspired card: a soft luminous edge, not hard neon. */
+.thought-bubble {
+  position: relative;
+  border-radius: 2rem;
+  background:
+    radial-gradient(120% 90% at 30% 20%, rgb(255 255 255 / 0.05), transparent 60%),
+    linear-gradient(160deg, color-mix(in oklab, var(--topic) 22%, #14142a), #121224 70%);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--topic) 55%, transparent),
+    0 0 28px -4px color-mix(in oklab, var(--topic) 55%, transparent),
+    inset 0 0 36px -10px color-mix(in oklab, var(--topic) 60%, transparent);
+}
+
+.safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lavender);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
