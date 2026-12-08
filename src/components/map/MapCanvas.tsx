@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { SEED } from "@/lib/content";
+import { SEED, voteTotals } from "@/lib/content";
 import { useContent } from "@/store/content";
 import { useUi, type MapMode } from "@/store/ui";
 import { buildGraph } from "./engine/graph";
@@ -16,6 +16,7 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
   const engine = useRef<MapEngine | null>(null);
   const [ready, setReady] = useState(false);
   const shownMode = useRef<MapMode | null>(null);
+  const shownFollows = useRef<Record<string, true> | null>(null);
   const pendingFocus = useRef<string | null>(null);
 
   const contributions = useContent((s) => s.contributions);
@@ -34,10 +35,32 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
     (async () => {
       const { MapEngine } = await import("./engine/MapEngine");
       if (cancelled || !host.current) return;
-      instance = new MapEngine(host.current, {
-        onSelect: (id) => useUi.getState().setSelectedId(id),
-        onInteract: () => useUi.getState().setMapHintSeen(),
-      });
+      // Bubble text must use the real app font, which next/font registers under a generated name.
+      await document.fonts.ready;
+      if (cancelled || !host.current) return;
+      const sans = getComputedStyle(document.body).fontFamily;
+      const probe = document.createElement("span");
+      probe.style.fontFamily = "var(--font-serif)";
+      document.body.appendChild(probe);
+      const serif = getComputedStyle(probe).fontFamily || "Georgia, serif";
+      probe.remove();
+      // A newly picked font may not be downloaded yet: wait for it before drawing text.
+      await Promise.all([document.fonts.load(`600 20px ${sans}`), document.fonts.load(`400 20px ${serif}`)]).catch(() => {});
+      if (cancelled || !host.current) return;
+      instance = new MapEngine(
+        host.current,
+        {
+          onSelect: (id) => useUi.getState().setSelectedId(id),
+          onInteract: () => useUi.getState().setMapHintSeen(),
+        },
+        {
+          fonts: { sans, serif },
+          votes: (id) => {
+            const s = useContent.getState();
+            return voteTotals(s.contributions.find((c) => c.id === id), s.myVotes[id]);
+          },
+        },
+      );
       engine.current = instance;
       await instance.init();
       if (cancelled) return;
@@ -61,22 +84,42 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
     const prev = shownMode.current;
     let camera = ui.cameras[mode] ?? null;
     if (prev && prev !== mode) ui.setCamera(prev, e.getCamera());
-    if (prev === mode) camera = e.getCamera(); // same map, new data (e.g. a follow): stay put
-    e.setGraph(graph, camera);
+    if (prev === mode && shownFollows.current === followed) {
+      // Same map, new thoughts or replies: add them in place without redrawing everything.
+      e.mergeGraph(graph);
+    } else {
+      if (prev === mode) camera = e.getCamera(); // same map, new follows: stay put
+      e.setGraph(graph, camera);
+    }
     shownMode.current = mode;
+    shownFollows.current = followed;
     if (pendingFocus.current && e.has(pendingFocus.current)) {
       const id = pendingFocus.current;
       pendingFocus.current = null;
       requestAnimationFrame(() => e.focus(id));
     }
-  }, [graph, mode, ready]);
+  }, [graph, mode, followed, ready]);
+
+  // Votes resize bubbles live, without rebuilding the map.
+  useEffect(() => {
+    if (!ready) return;
+    return useContent.subscribe((s, prev) => {
+      if (s.myVotes !== prev.myVotes) engine.current?.refreshSizes();
+    });
+  }, [ready]);
+
+  // Reset-zoom button.
+  const resetToken = useUi((s) => s.resetToken);
+  useEffect(() => {
+    if (ready && resetToken) engine.current?.resetView();
+  }, [resetToken, ready]);
 
   // Keep the engine's selection in step with the conversation panel.
   useEffect(() => {
     const e = engine.current;
     if (!ready || !e) return;
-    const mobile = window.innerWidth < 768;
-    e.setInsets(panelOpen && !mobile ? 420 : 0, panelOpen && mobile ? window.innerHeight * 0.44 : 0);
+    const inset = (e.constructor as typeof MapEngine).panelInsets(panelOpen);
+    e.setInsets(inset.right, inset.bottom);
     e.select(selectedId);
   }, [selectedId, panelOpen, ready]);
 

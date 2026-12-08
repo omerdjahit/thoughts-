@@ -25,6 +25,9 @@ Next.js (App Router) + TypeScript + Tailwind v4, Zustand for client state. Deplo
 Map: PixiJS v8 (WebGL), in `src/components/map/engine/` (pure TS, no React):
 - `graph.ts` builds the World Map / Your Map graph from the store; `layout.ts` is a deterministic organic layout;
   `textures.ts` draws the bubble textures; `MapEngine.ts` owns camera, gestures, semantic zoom, effects and reply bloom.
+- Topics at depth 2+ (and their thoughts) are `deep` in `graph.ts`: not laid out up front, revealed on tap by `expandTopic`.
+  `settle()` nudges neighbours aside so nothing overlaps. Use `mergeGraph` for new content and `setGraph` only for mode/follow changes.
+- Type colours live in `src/lib/type-style.ts` (shared with For You). Fonts: `--font-sans` (Plus Jakarta Sans), `--font-serif` (Fraunces) for thought text.
 - `MapCanvas.tsx` mounts it and syncs with the stores; `ThoughtPanel.tsx` is the conversation panel.
 - Keep the list views (`components/explore/*List.tsx`) as the accessible alternative.
 
