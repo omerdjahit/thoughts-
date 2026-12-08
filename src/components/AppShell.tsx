@@ -7,6 +7,7 @@ import { BottomTabs, TopTabs } from "./nav";
 import { SearchOverlay } from "./SearchOverlay";
 import { AccountSheet, NoticeToast } from "./AccountSheet";
 import { BackendSync } from "./BackendSync";
+import { DemoDirector } from "./demo/DemoDirector";
 import { useContent } from "@/store/content";
 import { useAccount } from "@/store/account";
 import { useUi } from "@/store/ui";
@@ -57,6 +58,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <AccountSheet />
       <NoticeToast />
       <BackendSync />
+      <DemoDirector />
     </div>
   );
 }

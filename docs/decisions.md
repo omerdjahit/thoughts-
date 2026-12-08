@@ -54,5 +54,9 @@ Agreed with Omer on 8 Dec 2026. Every build thread follows these. The spec (.doc
 - Topics and the Thoughts Team seed stay in code; the database holds people's thoughts, replies, votes, saves and follows. Individual votes are private; only totals are public.
 - Demo vote counts can be switched off with `NEXT_PUBLIC_DEMO_VOTES=off`.
 
+## Thinking profile and investor demo (8 Dec 2026)
+- **Thinking profile:** a private card at the top of Activity (also linked from the account sheet). Built only from your own votes, saves, replies and thoughts: territories you lean into, agree vs disagree split, thought types, subtopics you return to, and a small constellation of your interests. Never shown to anyone else.
+- **Investor demo:** `/demo` (or "Watch the 60-second demo" in the account sheet) plays a ~60-second guided tour that drives the real app: map pull-back, drill-down to Sport › … › Arsenal, a conversation blooming, crowd votes growing and shrinking a bubble, For You with a quick-fire card, and a labelled sample profile. Nothing it does is saved; Exit or Escape stops it and puts everything back.
+
 ## Still open (decide after the prototype)
 Monetisation, ranking weights, character limits, links/images in posts, topic creation by users.

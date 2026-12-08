@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { LoaderCircle, X } from "lucide-react";
+import { LoaderCircle, PlayCircle, Sparkles, X } from "lucide-react";
+import Link from "next/link";
+import { useDemo } from "@/store/demo";
 import { useAccount } from "@/store/account";
 import { useNotice } from "@/store/notice";
 import { checkDisplayName, sendPasswordReset, setNewPassword, signIn, signOut, signUp } from "@/lib/auth";
@@ -55,7 +57,34 @@ export function AccountSheet() {
           <X size={18} />
         </button>
         <SheetBody />
+        <SheetExtras />
       </div>
+    </div>
+  );
+}
+
+/** Always on hand in the account sheet: your private profile and the one-click demo. */
+function SheetExtras() {
+  const close = useAccount((s) => s.closeSheet);
+  const startDemo = useDemo((s) => s.start);
+  const item = "flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm text-muted transition-colors hover:bg-white/5 hover:text-white";
+  return (
+    <div className="mt-6 border-t border-ink-line/70 pt-3">
+      <Link href="/activity#profile" onClick={close} className={item}>
+        <Sparkles size={17} className="text-lavender" aria-hidden />
+        Your thinking profile
+      </Link>
+      <button
+        type="button"
+        onClick={() => {
+          close();
+          startDemo();
+        }}
+        className={`${item} w-full text-left`}
+      >
+        <PlayCircle size={17} className="text-lavender" aria-hidden />
+        Watch the 60-second demo
+      </button>
     </div>
   );
 }
