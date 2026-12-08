@@ -7,6 +7,7 @@ import { Logo } from "./Logo";
 import { BottomTabs, TopTabs } from "./nav";
 import { SearchOverlay } from "./SearchOverlay";
 import { AccountSheet, NoticeToast } from "./AccountSheet";
+import { ThoughtSheets } from "./ThoughtSheets";
 import { BackendSync } from "./BackendSync";
 import { DemoDirector } from "./demo/DemoDirector";
 import { Onboarding } from "./onboarding/Onboarding";
@@ -80,6 +81,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <BottomTabs />
       <SearchOverlay />
       <AccountSheet />
+      <ThoughtSheets />
       <NoticeToast />
       <BackendSync />
       <DemoDirector />

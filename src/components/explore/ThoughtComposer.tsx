@@ -2,12 +2,14 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, Plus, Search, Sparkles, X } from "lucide-react";
-import { SEED, rootOf } from "@/lib/content";
+import { SEED, rootOf, topicsById } from "@/lib/content";
 import { sound } from "@/lib/sound";
 import { suggestTopics, topicIdsFor } from "@/lib/suggest-topics";
 import { topicStyle } from "@/lib/topic-style";
-import { TYPE_LABEL, type ContributionType, type Topic } from "@/lib/types";
+import { TYPE_LABEL, type Contribution, type ContributionType, type Topic } from "@/lib/types";
 import { useContent } from "@/store/content";
+import { draftFor, saveDraft } from "@/store/social";
+import { QuoteEmbed } from "../QuoteEmbed";
 
 const TYPES: ContributionType[] = ["question", "perspective", "idea"];
 const PLACEHOLDER: Record<ContributionType, string> = {
@@ -21,12 +23,29 @@ const MAX = 280;
  * Share a thought in three steps: write it, connect it to topics, publish it
  * into the living map. Lives on Explore as a utility, not a fourth tab.
  */
-export function ThoughtComposer({ onClose, onPublished }: { onClose: () => void; onPublished: (id: string) => void }) {
+export function ThoughtComposer({
+  onClose,
+  onPublished,
+  quote,
+}: {
+  onClose: () => void;
+  onPublished: (id: string) => void;
+  /** quoting another thought: it shows under the text box and is linked from the new thought */
+  quote?: Contribution;
+}) {
   const addThought = useContent((s) => s.addThought);
+  const draftKey = quote ? `quote:${quote.id}` : "compose";
   const [step, setStep] = useState<1 | 2 | 3>(1);
-  const [type, setType] = useState<ContributionType>("question");
-  const [body, setBody] = useState("");
-  const [chosen, setChosen] = useState<Topic[]>([]);
+  const [type, setType] = useState<ContributionType>(quote ? "perspective" : "question");
+  const [body, setBodyRaw] = useState(() => draftFor(draftKey));
+  const setBody = (text: string) => {
+    setBodyRaw(text);
+    saveDraft(draftKey, text);
+  };
+  // A quote starts in the same topics as the thought it quotes.
+  const [chosen, setChosen] = useState<Topic[]>(() =>
+    quote ? [topicsById.get(quote.topicIds.find((id) => !id.startsWith("bubble:")) ?? "")].filter((t): t is Topic => !!t) : [],
+  );
   const [query, setQuery] = useState("");
   const [publishedId, setPublishedId] = useState<string | null>(null);
   const textarea = useRef<HTMLTextAreaElement>(null);
@@ -57,8 +76,9 @@ export function ThoughtComposer({ onClose, onPublished }: { onClose: () => void;
 
   const publish = () => {
     if (!chosen.length) return;
-    const id = addThought({ type, body, topicIds: topicIdsFor(chosen) });
-    if (!id) return; // needs an account first: the sign-in sheet is open, the draft stays
+    const id = addThought({ type, body, topicIds: topicIdsFor(chosen), quoteId: quote?.id });
+    if (!id) return; // needs an account first, or a posting filter said no: the draft stays
+    saveDraft(draftKey, "");
     setPublishedId(id);
     setStep(3);
     sound.unlock();
@@ -83,7 +103,7 @@ export function ThoughtComposer({ onClose, onPublished }: { onClose: () => void;
       >
         <div className="flex items-center justify-between">
           <p className="text-lg font-bold">
-            {step === 1 ? "Share a thought" : step === 2 ? "Connect topics" : "Your thought is live"}
+            {step === 1 ? (quote ? "Quote this thought" : "Share a thought") : step === 2 ? "Connect topics" : "Your thought is live"}
           </p>
           <button type="button" onClick={onClose} aria-label="Close" className="rounded-full p-1.5 text-muted hover:bg-white/8 hover:text-white">
             <X size={18} />
@@ -117,6 +137,7 @@ export function ThoughtComposer({ onClose, onPublished }: { onClose: () => void;
               rows={4}
               className="mt-4 w-full resize-none rounded-2xl border border-ink-line bg-ink/60 p-4 text-lg leading-snug outline-none placeholder:text-faint focus:border-lavender"
             />
+            {quote && <QuoteEmbed id={quote.id} className="mt-3" />}
             <div className="mt-2 flex items-center justify-between text-xs text-faint">
               <span>
                 {suggestions.length > 0 && (
