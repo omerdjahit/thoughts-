@@ -68,3 +68,10 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}

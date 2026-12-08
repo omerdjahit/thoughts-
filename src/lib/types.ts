@@ -30,6 +30,8 @@ export interface Contribution {
   isSeed?: boolean;
   authorName?: string;
   createdAt?: string;
+  /** For a reply to a perspective/idea: whether the author agrees (1) or disagrees (-1). Unset for seed replies and replies to questions. */
+  stance?: VoteValue;
 }
 
 export type VoteValue = 1 | -1;
