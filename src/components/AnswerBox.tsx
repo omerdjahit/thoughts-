@@ -34,7 +34,7 @@ export function AnswerBox({ thought, onSent, disabled }: { thought: Contribution
       aria-pressed={side === v}
       onClick={() => setSide(v)}
       className={`flex flex-1 items-center justify-center gap-1.5 rounded-full py-1.5 text-sm font-semibold transition-colors ${
-        side === v ? `${on} text-white` : "text-muted hover:text-white"
+        side === v ? on : "text-muted hover:text-white"
       }`}
     >
       <Icon size={15} aria-hidden /> {label}
@@ -47,8 +47,8 @@ export function AnswerBox({ thought, onSent, disabled }: { thought: Contribution
         <LogoMark className="text-xl sm:text-2xl" />
         {voteable && (
           <div role="group" aria-label="Your side" className="flex w-44 rounded-full border border-white/10 bg-black/30 p-0.5">
-            {sideBtn(1, "Agree", ThumbsUp, "bg-emerald-500/90")}
-            {sideBtn(-1, "Disagree", ThumbsDown, "bg-rose-500/90")}
+            {sideBtn(1, "Agree", ThumbsUp, "bg-agree/20 text-agree")}
+            {sideBtn(-1, "Disagree", ThumbsDown, "bg-disagree/20 text-disagree")}
           </div>
         )}
       </div>

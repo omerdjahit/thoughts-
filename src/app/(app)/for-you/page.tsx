@@ -144,11 +144,11 @@ export default function ForYouPage() {
   return (
     <div className="relative flex h-full flex-col overflow-hidden">
       <div className="pointer-events-none absolute inset-0 hidden md:block" aria-hidden>
-        <span className="orb -top-10 left-[6%] size-72" style={{ "--orb": "#7c3aed" } as React.CSSProperties} />
-        <span className="orb top-[38%] right-[4%] size-96 [animation-delay:-5s]" style={{ "--orb": "#22d3ee" } as React.CSSProperties} />
-        <span className="orb bottom-[-4rem] left-[18%] size-56 [animation-delay:-9s]" style={{ "--orb": "#f472b6" } as React.CSSProperties} />
-        <span className="orb top-[18%] left-[42%] size-32 [animation-delay:-3s]" style={{ "--orb": "#a78bfa" } as React.CSSProperties} />
-        <span className="orb right-[22%] bottom-[8%] size-40 [animation-delay:-7s]" style={{ "--orb": "#34d399" } as React.CSSProperties} />
+        <span className="orb -top-10 left-[6%] size-72" style={{ "--orb": "#8b7fd0" } as React.CSSProperties} />
+        <span className="orb top-[38%] right-[4%] size-96 [animation-delay:-5s]" style={{ "--orb": "#7f9bc4" } as React.CSSProperties} />
+        <span className="orb bottom-[-4rem] left-[18%] size-56 [animation-delay:-9s]" style={{ "--orb": "#a98fb0" } as React.CSSProperties} />
+        <span className="orb top-[18%] left-[42%] size-32 [animation-delay:-3s]" style={{ "--orb": "#b8a9e3" } as React.CSSProperties} />
+        <span className="orb right-[22%] bottom-[8%] size-40 [animation-delay:-7s]" style={{ "--orb": "#8fb3a3" } as React.CSSProperties} />
       </div>
       <div className="relative flex justify-center px-4 pb-2">
         <div role="tablist" aria-label="Feed" className="flex w-full max-w-sm rounded-full border border-ink-line p-1">
@@ -160,7 +160,7 @@ export default function ForYouPage() {
               aria-selected={tab === t}
               onClick={() => setTab(t)}
               className={`flex-1 rounded-full py-1.5 text-sm ${
-                tab === t ? "bg-lavender-deep text-white" : "text-muted hover:text-white"
+                tab === t ? "bg-white/10 text-white" : "text-muted hover:text-white"
               }`}
             >
               {t === "for-you" ? "For You" : "Following"}
