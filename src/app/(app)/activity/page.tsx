@@ -6,31 +6,69 @@ import { topicStyle } from "@/lib/topic-style";
 import { useContent } from "@/store/content";
 import { FollowButton } from "@/components/FollowButton";
 import { ThoughtMeta } from "@/components/ThoughtMeta";
+import { ThreadCard, useThreadActivity } from "@/components/activity/ThreadCard";
 
 /**
- * Activity: replies, agreements and mentions on your thoughts (once accounts and
- * publishing exist), plus your interests and saved thoughts.
+ * Activity: what is happening on your thoughts, the conversations you have joined,
+ * plus your interests and saved thoughts. Built from the local content store for now;
+ * with accounts and a shared database it will also show other people's replies live.
  */
 export default function ActivityPage() {
   const contributions = useContent((s) => s.contributions);
   const saved = useContent((s) => s.saved);
   const savedThoughts = contributions.filter((c) => saved[c.id]);
+  const { yours, joined, repliesFromOthers, myVotes } = useThreadActivity();
+  const empty = yours.length === 0 && joined.length === 0;
 
   return (
-    <div className="no-scrollbar h-full overflow-y-auto px-5 pb-12 md:px-8">
+    <div className="no-scrollbar h-full overflow-y-auto px-5 pt-3 pb-12 md:px-8">
       <div className="mx-auto max-w-2xl space-y-10">
         <section aria-labelledby="activity-title">
           <h1 id="activity-title" className="text-2xl font-bold">
             Activity
           </h1>
-          <div className="mt-4 flex items-center gap-4 rounded-2xl border border-ink-line bg-white/3 p-5">
-            <Bell className="shrink-0 text-lavender" aria-hidden />
-            <p className="text-muted">
-              Nothing here yet. When people reply to or agree with your thoughts, you&apos;ll see it here and can jump
-              straight to that conversation.
-            </p>
-          </div>
+          {empty && (
+            <div className="mt-4 flex items-center gap-4 rounded-2xl border border-ink-line bg-white/3 p-5">
+              <Bell className="shrink-0 text-lavender" aria-hidden />
+              <p className="text-muted">
+                Nothing here yet. Post a thought, reply to one, or tap Agree or Disagree, and the conversation will
+                show up here with its latest replies.
+              </p>
+            </div>
+          )}
         </section>
+
+        {yours.length > 0 && (
+          <section aria-labelledby="yours-title">
+            <h2 id="yours-title" className="text-lg font-bold">
+              On your thoughts
+            </h2>
+            <div className="mt-3 space-y-3">
+              {yours.map((t) => (
+                <ThreadCard key={t.id} thought={t} mine={myVotes[t.id]} replies={repliesFromOthers(t.id)} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {joined.length > 0 && (
+          <section aria-labelledby="joined-title">
+            <h2 id="joined-title" className="text-lg font-bold">
+              Conversations you joined
+            </h2>
+            <div className="mt-3 space-y-3">
+              {joined.map(({ thought, yourReply }) => (
+                <ThreadCard
+                  key={thought.id}
+                  thought={thought}
+                  mine={myVotes[thought.id]}
+                  replies={repliesFromOthers(thought.id)}
+                  yourReply={yourReply}
+                />
+              ))}
+            </div>
+          </section>
+        )}
 
         <section aria-labelledby="interests-title">
           <h2 id="interests-title" className="text-lg font-bold">
