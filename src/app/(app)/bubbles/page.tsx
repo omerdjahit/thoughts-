@@ -102,7 +102,7 @@ function CreateBubble({ onCancel }: { onCancel: () => void }) {
         <input className={input} value={name} onChange={(e) => setName(e.target.value)} maxLength={40} placeholder="e.g. Hackney Run Club" autoFocus required />
       </label>
       <label className="block">
-        <span className="mb-1 block text-xs text-faint">What's it about? (optional)</span>
+        <span className="mb-1 block text-xs text-faint">What&rsquo;s it about? (optional)</span>
         <input
           className={input}
           value={description}
