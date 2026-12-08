@@ -1,5 +1,6 @@
 "use client";
 
+import { RefreshCw } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { primaryTopic, rootOf } from "@/lib/content";
 import { TYPE_TONE } from "@/lib/type-style";
@@ -27,10 +28,11 @@ function useFeed(tab: "for-you" | "following") {
     // Read the clock after mount so the page can still be prerendered.
     setDaily(dailyIdFor(Date.now())); // eslint-disable-line react-hooks/set-state-in-effect
   }, []);
+  const shuffle = useFeedState((s) => s.shuffle);
   return useMemo(() => {
     const isFollowed = (c: Contribution) => c.topicIds.some((t) => followed[t] || followed[rootOf(t)?.id ?? ""]);
-    return buildFeed(contributions, isFollowed, tab, dailyToday);
-  }, [contributions, followed, tab, dailyToday]);
+    return buildFeed(contributions, isFollowed, tab, dailyToday, shuffle);
+  }, [contributions, followed, tab, dailyToday, shuffle]);
 }
 
 function FeedCard({ thought }: { thought: Contribution }) {
@@ -106,6 +108,17 @@ export default function ForYouPage() {
   const answered = useFeedState((s) => s.answeredIds);
   const hydrated = useFeedState((s) => s.hydrated);
   const resetFeed = useFeedState((s) => s.reset);
+  const refreshFeed = useFeedState((s) => s.refresh);
+  const [spin, setSpin] = useState(false);
+  const [pull, setPull] = useState(0);
+  const pullStart = useRef<number | null>(null);
+  const refresh = () => {
+    setSpin(true);
+    setTimeout(() => setSpin(false), 700);
+    refreshFeed();
+    setFeedIndex(0);
+    if (scroller.current) scroller.current.scrollTop = 0;
+  };
   useEffect(() => {
     void useFeedState.persist.rehydrate();
   }, []);
@@ -120,6 +133,20 @@ export default function ForYouPage() {
     // only on mount / tab change / once the feed has loaded
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tab, hydrated]);
+
+  // Pull down from the top to refresh (phones).
+  const onTouchStart = (e: React.TouchEvent) => {
+    pullStart.current = scroller.current && scroller.current.scrollTop <= 0 ? e.touches[0].clientY : null;
+  };
+  const onTouchMove = (e: React.TouchEvent) => {
+    if (pullStart.current === null) return;
+    setPull(Math.max(0, Math.min(90, e.touches[0].clientY - pullStart.current)));
+  };
+  const onTouchEnd = () => {
+    if (pull >= 70) refresh();
+    pullStart.current = null;
+    setPull(0);
+  };
 
   const onScroll = () => {
     const el = scroller.current;
@@ -137,7 +164,7 @@ export default function ForYouPage() {
         <span className="orb top-[18%] left-[42%] size-32 [animation-delay:-3s]" style={{ "--orb": "var(--orb-4)" } as React.CSSProperties} />
         <span className="orb right-[22%] bottom-[8%] size-40 [animation-delay:-7s]" style={{ "--orb": "var(--orb-5)" } as React.CSSProperties} />
       </div>
-      <div className="relative flex justify-center px-4 pb-2">
+      <div className="relative flex items-center justify-center gap-2 px-4 pb-2">
         <div role="tablist" aria-label="Feed" className="flex w-full max-w-sm rounded-full border border-ink-line p-1">
           {(["for-you", "following"] as const).map((t) => (
             <button
@@ -154,7 +181,21 @@ export default function ForYouPage() {
             </button>
           ))}
         </div>
+        <button
+          type="button"
+          onClick={refresh}
+          aria-label="Refresh feed"
+          title="Fresh set of cards"
+          className="flex size-10 shrink-0 items-center justify-center rounded-full border border-ink-line text-muted hover:bg-white/5 hover:text-white"
+        >
+          <RefreshCw size={16} aria-hidden className={spin ? "animate-spin" : ""} />
+        </button>
       </div>
+      {pull > 0 && (
+        <p className="relative text-center text-xs text-faint" style={{ height: pull / 3 }}>
+          {pull >= 70 ? "Release to refresh" : "Pull to refresh"}
+        </p>
+      )}
       <UndoToast />
       {!hydrated ? null : feed.length === 0 ? (
         <div className="relative mx-auto mt-16 max-w-xs text-center text-muted">
@@ -173,6 +214,9 @@ export default function ForYouPage() {
         <div
           ref={scroller}
           onScroll={onScroll}
+          onTouchStart={onTouchStart}
+          onTouchMove={onTouchMove}
+          onTouchEnd={onTouchEnd}
           className="no-scrollbar relative min-h-0 flex-1 snap-y snap-mandatory overflow-y-auto"
           aria-label="Thought feed. Scroll for the next thought."
         >

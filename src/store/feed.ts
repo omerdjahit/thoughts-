@@ -15,6 +15,9 @@ interface FeedState {
   /** the most recent swipe, so "Bring back" can undo it (not persisted) */
   lastSwipe: { key: string; thoughtId: string; value: 1 | -1; prev: 1 | -1 | undefined; at: number } | null;
   setLastSwipe: (s: FeedState["lastSwipe"]) => void;
+  /** refresh counter: each bump reshuffles the feed (not persisted) */
+  shuffle: number;
+  refresh: () => void;
   reset: () => void;
 }
 
@@ -32,6 +35,8 @@ export const useFeedState = create<FeedState>()(
         }),
       lastSwipe: null,
       setLastSwipe: (lastSwipe) => set({ lastSwipe }),
+      shuffle: 0,
+      refresh: () => set((s) => ({ shuffle: s.shuffle + 1 })),
       reset: () => set({ answeredIds: {} }),
     }),
     {
