@@ -3,6 +3,7 @@
 import { rootTopics, subtopicsOf } from "@/lib/content";
 import { topicStyle } from "@/lib/topic-style";
 import { useContent } from "@/store/content";
+import { coveredBy, touches } from "@/lib/follows";
 import { ThoughtActions } from "../ThoughtActions";
 import { TYPE_LABEL } from "@/lib/types";
 
@@ -13,7 +14,7 @@ import { TYPE_LABEL } from "@/lib/types";
 export function YourList() {
   const followed = useContent((s) => s.followedTopics);
   const contributions = useContent((s) => s.contributions);
-  const followedRoots = rootTopics.filter((t) => followed[t.id]);
+  const followedRoots = rootTopics.filter((t) => touches(followed, t.id));
   const personal = followedRoots.length > 0;
   const roots = personal ? followedRoots : rootTopics;
 
@@ -34,7 +35,13 @@ export function YourList() {
         const cards = subs
           .flatMap((s) =>
             contributions
-              .filter((c) => !c.parentId && c.topicIds.includes(s.id) && !seen.has(c.id))
+              .filter(
+                (c) =>
+                  !c.parentId &&
+                  c.topicIds.includes(s.id) &&
+                  !seen.has(c.id) &&
+                  (!personal || c.topicIds.some((id) => coveredBy(followed, id))),
+              )
               .slice(0, personal ? 2 : 1)
               .map((c) => (seen.add(c.id), { s, c })),
           )

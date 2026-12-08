@@ -287,3 +287,46 @@ body {
     animation: none;
   }
 }
+
+/* Onboarding: screens fade up, the "added to the map" bubble blooms out. */
+.onboard-screen > div {
+  animation: tour-fade 0.45s ease-out both;
+}
+.onboard-card {
+  animation: sheet-up 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.ob-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ob-pop 0.5s 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.ob-line {
+  stroke-dasharray: 100;
+  animation: ob-line 0.45s ease-out both;
+}
+@keyframes ob-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes ob-line {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .onboard-screen > div,
+  .onboard-card,
+  .ob-pop,
+  .ob-line {
+    animation: none;
+  }
+}

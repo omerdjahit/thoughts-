@@ -59,5 +59,14 @@ Agreed with Omer on 8 Dec 2026. Every build thread follows these. The spec (.doc
 - **Thinking profile:** a private card at the top of Activity (also linked from the account sheet). Built only from your own votes, saves, replies and thoughts: territories you lean into, agree vs disagree split, thought types, subtopics you return to, and a small constellation of your interests. Never shown to anyone else.
 - **Investor demo:** `/demo` (or "Watch the 60-second demo" in the account sheet) plays a ~60-second guided tour that drives the real app: map pull-back, drill-down to Sport › … › Arsenal, a conversation blooming, crowd votes growing and shrinking a bubble, For You with a quick-fire card, and a labelled sample profile. Nothing it does is saved; Exit or Escape stops it and puts everything back.
 
+## First visit and following (8 Dec 2026, Omer)
+- New visitors see the demo first. Its sixth step shows that you can follow whole topics or just subtopics.
+- After the demo: "Now make it yours" invites them to create an account. "Not now" asks "Are you sure?", saying they'll miss the thinking profile and a custom map. "Yes, just browse" lets them in without one.
+- After signing up: five warm-up cards (For You style, mixing questions, a perspective and an idea) teach answering. Each answer shows "Added to the map" with where it landed.
+- Then topic choice: "Follow all" for a territory, or open it and pick subtopics at any depth. Or "Let us figure it out": one card per territory with "Not interested" and "Skip". Answering one card in a territory follows that branch, answering two or more follows the whole territory, and "Not interested" rules a territory out. They see the result and can adjust it.
+- Following works at any level. Following a topic covers everything inside it, and unfollowing one subtopic of a followed topic keeps the rest followed. Your Map shows only the followed branches, plus the path to them.
+- Without the shared database, "Create account" makes a profile on the device (display name and 18+). Follows and saves move into a real account on first sign-in once Supabase is connected.
+- `/welcome` replays the journey. It lives in `components/onboarding/Onboarding.tsx`, `store/onboarding.ts` and `lib/onboarding.ts`.
+
 ## Still open (decide after the prototype)
 Monetisation, ranking weights, character limits, links/images in posts, topic creation by users.

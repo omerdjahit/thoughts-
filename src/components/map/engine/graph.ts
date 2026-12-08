@@ -61,7 +61,15 @@ export function buildGraph({ mode, topics, topicLinks, contributions, followed }
   };
 
   const roots = topics.filter((t) => !t.parentId);
-  const followedRoots = roots.filter((r) => followed[r.id]);
+  const kidsOf = new Map<string, string[]>();
+  for (const t of topics) if (t.parentId) kidsOf.set(t.parentId, [...(kidsOf.get(t.parentId) ?? []), t.id]);
+  // A followed topic covers everything inside it. Its ancestors are shown as the path to it.
+  const covered = (id: string): boolean => {
+    for (let t = topicById.get(id); t; t = t.parentId ? topicById.get(t.parentId) : undefined) if (followed[t.id]) return true;
+    return false;
+  };
+  const leadsToFollow = (id: string): boolean => !!followed[id] || (kidsOf.get(id) ?? []).some(leadsToFollow);
+  const followedRoots = roots.filter((r) => leadsToFollow(r.id));
   const personal = mode === "yours" && followedRoots.length > 0;
   // Your Map with no follows: a diverse starter map, a couple of branches from every territory.
   const sampler = mode === "yours" && !personal;
@@ -103,7 +111,12 @@ export function buildGraph({ mode, topics, topicLinks, contributions, followed }
   while (frontier.length) {
     const next: string[] = [];
     for (const pid of frontier) {
-      let subs = topics.filter((t) => t.parentId === pid && (mode === "world" || hasContent(t.id)));
+      let subs = topics.filter(
+        (t) =>
+          t.parentId === pid &&
+          (mode === "world" || hasContent(t.id)) &&
+          (!personal || covered(t.id) || leadsToFollow(t.id)),
+      );
       if (sampler && pid === rootOf(pid).id) subs = subs.slice(0, 2);
       for (const s of subs) {
         add({ id: s.id, kind: "topic", label: s.name, parentId: pid, rootTopicId: rootOf(s.id).id, depth: depthOf(s.id) });
@@ -117,6 +130,8 @@ export function buildGraph({ mode, topics, topicLinks, contributions, followed }
   for (const c of rootThoughts) {
     const topicId = c.topicIds.find((id) => nodes.has(id));
     if (!topicId || !rootSet.has(rootOf(topicId).id)) continue;
+    // On Your Map, a topic that is only the path to a followed subtopic doesn't bring its own thoughts.
+    if (personal && !covered(topicId)) continue;
     if (sampler && (nodes.get(topicId)!.children.filter((id) => nodes.get(id)?.kind === "thought").length ?? 0) >= 1)
       continue;
     add({
