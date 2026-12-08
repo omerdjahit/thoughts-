@@ -17,6 +17,10 @@ Agreed with Omer on 8 Dec 2026. Every build thread follows these. The spec (.doc
 - **Bubble size:** perspectives, ideas and replies grow with net agreement and overall engagement, within caps (about 0.8x to 1.4x), so disagreement shrinks a bubble but never hides it.
 - **Map zoom:** you can't zoom out beyond the point where the whole map fits on screen, and you can't drag off into empty space. A reset button returns to the full overview.
 - **Sound:** soft synthesised sounds (no audio files) for tapping, blooming replies, flying and roaming the map, with a mute toggle remembered on the device.
+- **Round 3 look (8 Dec 2026):** subtle shadows and slowly morphing, organic bubble shapes. Each thought type has its own tone, shared with For You via `src/lib/type-style.ts`: Question sky blue #38BDF8 (dark glassy bubble, double ring, faint "?"), Perspective lavender #A78BFA, Idea amber #FBBF24 (warm bright core). Replies that agree are mint #6EE7B7 and those that disagree are rose #FDA4AF.
+- **Fonts:** Plus Jakarta Sans for the interface and topic names; Fraunces (serif) for the thoughts themselves, on the map and in the conversation panel.
+- **Drill-down topics:** the map first shows big topics and their first level of subtopics. Deeper levels (e.g. Sport > Football > Leagues > Premier League > Clubs > Arsenal) are hidden and bloom out when you tap a topic, showing "+N" when there is more inside. Tapping again folds them away. Depth is unlimited.
+- **No overlaps:** when a branch or conversation opens, nearby bubbles glide aside to make room, then drift back when it closes. New thoughts and replies are added in place without redrawing the map.
 - **Content types (final):** Question, Perspective, Idea.
   - Question: Discuss, Save, Explore. No agree/disagree on the question itself; replies to it can be voted on.
   - Perspective (replaces "opinion"/"statement"/"theory" wording): Agree, Disagree, Discuss, Save, Explore.

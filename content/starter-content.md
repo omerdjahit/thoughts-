@@ -758,6 +758,342 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P: Secure job. I like sleeping at night.
   - P: Tried both. Small business is harder and more fun.
 
+## Sport
+**Football / Leagues**
+- Q: Which league is the best to watch week in, week out?
+  - P: Premier League. Any team can beat anyone and it's chaos.
+  - P: Bundesliga. Cheap tickets, standing terraces, proper atmosphere.
+  - P: Serie A is underrated now. The tactics are fascinating.
+
+**Football / Leagues / Premier League**
+- P: The Premier League is the best league in the world because of the money, not the football.
+  - P[+]: Half the La Liga teams couldn't afford a Championship side's wage bill.
+  - P[-]: The money brought the best coaches. The football genuinely got better.
+- Q: Should the Premier League bring back winter breaks properly?
+  - P: Players are exhausted by March. Yes.
+  - P: Boxing Day football is sacred. Don't touch it.
+
+**Football / Leagues / Premier League / Clubs**
+- Q: How did you pick your club, and do you regret it?
+  - P: My dad. And yes, every single season.
+  - P: Picked them when I was six because I liked the kit colour. Twenty years of pain.
+  - P: Local team. You don't choose, you're born into it.
+
+**Football / Leagues / Premier League / Clubs / Arsenal**
+- Q: Is this finally the era Arsenal win the league again?
+  - P: I've said "this is our year" for 20 years. I'm saying it again.
+  - P: The squad is good enough. The mentality is the question.
+  - P: As a Spurs fan, please no.
+- P: The Emirates has never had the atmosphere of Highbury.
+  - P[+]: Highbury felt like a church. The Emirates feels like an airport.
+  - P[-]: It's got so much louder in the last few seasons. Go to a night game.
+
+**Football / Leagues / Premier League / Clubs / Liverpool**
+- P: Anfield on a European night is the best atmosphere in world football.
+  - P[+]: Went once for a Champions League game. Hair on my arms stood up for 90 minutes.
+  - P[-]: Dortmund's Yellow Wall would like a word.
+- Q: Can any manager follow a legend and succeed?
+  - P: It's the hardest job in football. The next guy is always compared.
+  - P: Yes, if they don't try to copy the last one.
+
+**Football / Leagues / Premier League / Clubs / Manchester United**
+- Q: What went wrong at United after Fergie?
+  - P: Every manager had a different plan and the club bought players for all of them.
+  - P: They forgot that culture matters more than signings.
+  - P: Too many people running it who don't understand football.
+- P: Old Trafford needs rebuilding, not patching up.
+  - P[+]: Leaking roof in 2024. Says everything.
+  - P[-]: History matters. Fix it, don't bulldoze it.
+
+**Football / Leagues / Premier League / Clubs / Manchester City**
+- Q: Do City's trophies feel different because of how the club is owned?
+  - P: For neutrals, yes. For their fans, a trophy is a trophy.
+  - P: The football is beautiful. The ownership question is fair. Both can be true.
+
+**Football / Leagues / Premier League / Clubs / Chelsea**
+- P: Buying 30 players in two years is not a strategy.
+  - P[+]: Nobody even knows the starting eleven anymore.
+  - P[-]: Young squad, long contracts. Give it time and it might look genius.
+
+**Football / Leagues / Premier League / Clubs / Tottenham**
+- Q: Is a cup final worth more than a top four finish?
+  - P: To fans, a trophy every time. Ask anyone at Wembley that day.
+  - P: Top four pays the bills. The board knows it.
+
+**Football / Leagues / Premier League / Clubs / Newcastle**
+- P: Newcastle fans deserve success more than anyone. Loyal through everything.
+  - P[+]: Sold out St James' in the Championship. Unreal support.
+  - P[-]: Every club's fans think they're the most loyal.
+
+**Football / Leagues / La Liga**
+- Q: Is El Clásico still the biggest game in the world?
+  - P: Not since Messi and Ronaldo left. It's just a great game now, not an event.
+  - P: Ask anyone in Spain. It's still everything.
+
+**Football / Leagues / La Liga / Clubs / Real Madrid**
+- P: Real Madrid don't play the Champions League, they own it.
+  - P[+]: They lose for 85 minutes and still win. It's spooky.
+  - P[-]: Luck plus money. Nothing mystical about it.
+
+**Football / Leagues / La Liga / Clubs / Barcelona**
+- Q: Can Barcelona's academy save them again?
+  - P: La Masia keeps producing. That's their way out of debt.
+  - P: Kids can't fix a billion euros of debt.
+
+**Football / Leagues / Champions League**
+- Q: Is the new Champions League format better or just longer?
+  - P: More games, less meaning. Group stages were already boring.
+  - P: I like it. More big teams playing each other earlier.
+
+**Football / International / England**
+- Q: Will England ever win a major tournament again?
+  - P: The squad is the best it's been in decades. It's now or never.
+  - P: Not until we stop panicking in penalty shootouts.
+  - P: The women's team already did. Let's give them more credit.
+- P: International football is more emotional than club football, even if it's worse football.
+  - P[+]: The whole country watching together. Nothing else does that.
+  - P[-]: International breaks are the most boring weeks of the season.
+
+**Basketball / NBA**
+- Q: Is the NBA better now with everyone shooting threes?
+  - P: More exciting, less variety. Every team plays the same way.
+  - P: The skill level is insane. Centres shoot threes now.
+- P: Basketball is the best sport for highlights and the worst for full games.
+  - P[+]: The last two minutes take half an hour.
+  - P[-]: Playoff games are the most intense full games in any sport.
+
+**Tennis**
+- Q: Who's the greatest tennis player of all time?
+  - P: Djokovic by the numbers. Federer by the feeling.
+  - P: Serena. Nobody dominated like she did.
+  - P: Nadal at Roland Garros is the most dominant thing in sport.
+
+**Boxing**
+- Q: Is boxing too dangerous to be a sport?
+  - P: Grown adults can choose their risks. That's freedom.
+  - P: We know what it does to brains now. That changes things.
+  - P: My boxing gym kept me out of trouble as a teenager. Wouldn't be here without it.
+
+## Music
+**Genres**
+- Q: Do genres even matter anymore?
+  - P: Playlists killed genres. Everyone listens to everything now.
+  - P: They matter for finding your people. Scenes are built on genres.
+
+**Genres / Hip-hop**
+- P: Hip-hop is the most important music genre of the last 50 years.
+  - P[+]: It changed fashion, language, politics, business. Nothing else comes close.
+  - P[-]: Rock did that first. Hip-hop just did it again.
+- Q: Are lyrics or the beat more important in rap?
+  - P: Lyrics. A great verse on a basic beat still hits.
+  - P: The beat. Nobody's rewinding bad production for the bars.
+
+**Genres / Hip-hop / UK rap**
+- P: UK rap finally sounds like itself instead of copying America.
+  - P[+]: The accents, the slang, the references. It's ours now.
+  - P[-]: Drill still borrows a lot from Chicago.
+    - P[+]: It started there, but UK drill went somewhere completely different.
+
+**Genres / Hip-hop / UK rap / Grime**
+- Q: Is grime coming back?
+  - P: It never left, it just went underground again.
+  - P: Every few years someone says it's back. It's always been here for the real fans.
+- P: Grime was the most British music ever made.
+  - P[+]: Recorded in bedrooms in East London on pirate radio. Can't get more British.
+  - P[-]: Britpop would like a word.
+
+**Genres / Pop**
+- P: Pop music is harder to make well than people think.
+  - P[+]: Try writing a chorus that 50 million people remember. It's genius.
+  - P[-]: Most of it is written by the same five people in Sweden.
+- Q: Is it embarrassing to love mainstream pop?
+  - P: Not even slightly. Liking popular things is fine.
+  - P: Only if you pretend you don't.
+
+**Genres / Rock**
+- Q: Is rock music dead?
+  - P: Dead in the charts, alive in every pub on a Friday night.
+  - P: Rock isn't dead, it's just not young anymore.
+
+**Genres / Rock / Indie**
+- P: The 2000s indie sleaze era was the last great guitar music moment.
+  - P[+]: Every band had skinny jeans and one great album.
+  - P[-]: Rose-tinted glasses. Half those bands were awful.
+
+**Genres / Electronic / House**
+- Q: Why does house music make everyone happy?
+  - P: Four beats to the floor is basically a heartbeat. It's primal.
+  - P: It was made for people who weren't welcome anywhere else. Joy is the whole point.
+
+**Genres / Afrobeats**
+- P: Afrobeats is the most exciting global sound right now.
+  - P[+]: Every party I've been to this year has been Afrobeats by midnight.
+  - P[+]: It's crossed over without losing what makes it special.
+  - P[-]: Amapiano is the more exciting sound, honestly.
+
+**Genres / Classical**
+- Q: Why don't more young people listen to classical music?
+  - P: They do, they just call it film scores and video game music.
+  - P: It's sold as posh and stuffy. The music itself is wild.
+
+## Technology
+**AI / Tools**
+- Q: Which AI tool has actually changed your day-to-day?
+  - P: Using it to draft emails. Saves me an hour a day.
+  - P: Coding help. I'm twice as fast and half as stressed.
+  - P: None. I've tried them and I still do it myself.
+
+**AI / Tools / Chatbots**
+- P: Talking to a chatbot about your problems is better than talking to no one.
+  - P[+]: At 3am there's nobody else awake. It helped me calm down.
+  - P[-]: It's not a person. It can't actually care about you.
+    - P[+]: Neither can a diary, and journaling helps people too.
+
+**AI / Jobs**
+- Q: Will AI take your job?
+  - P: It'll take the boring parts. I'm hoping that's a good thing.
+  - P: My whole team was "restructured" after AI tools came in. So yes.
+  - P: Plumbers are safe for a while. Maybe I chose the right trade.
+
+**Gadgets / Smartphones**
+- Q: Would you go back to a basic phone?
+  - P: Tried a flip phone for a month. Best month I've had in years.
+  - P: Can't. Banking, maps, work, everything needs a smartphone now.
+- P: Phones peaked around 2016. Everything since is just better cameras.
+  - P[+]: My phone does the same things as five years ago, just costs twice as much.
+  - P[-]: Battery life and screens are massively better. Underrated changes.
+
+## Food
+**Cuisines**
+- Q: Which country has the best food in the world?
+  - P: Italy. Simple ingredients, treated perfectly.
+  - P: Japan. The care that goes into everything is unreal.
+  - P: Mexico. Real Mexican food changed my life.
+
+**Cuisines / Italian / Pizza**
+- P: Pineapple on pizza is completely fine and people need to relax.
+  - P[+]: Sweet and salty works on everything else. Why not pizza.
+  - P[-]: As an Italian, I'm physically pained by this thought.
+  - P[+]: It was invented in Canada, which tells you everything. It's delicious though.
+- Q: Neapolitan or New York style?
+  - P: Neapolitan. Soft, blistered, perfect.
+  - P: New York. You can fold it and walk. That's practical genius.
+
+**Cuisines / Indian / Curry**
+- P: Britain's favourite curry being mostly invented in Britain is the most British thing ever.
+  - P[+]: Chicken tikka masala. Born in Glasgow. Iconic.
+  - P[-]: Real Indian home cooking is a whole different thing and deserves more love.
+
+**Cuisines / British / Sunday roast**
+- Q: What makes the perfect Sunday roast?
+  - P: Crispy roast potatoes. Everything else is negotiable.
+  - P: Yorkshire puddings with everything. Even with chicken. Fight me.
+  - P: Who you're eating with.
+
+**Drinks / Coffee**
+- Q: Has coffee culture gone too far?
+  - P: £5 for a flat white is mad but I'll keep paying it.
+  - P: My coffee order has eight words in it. I'm part of the problem.
+  - P: Good coffee is worth paying for. Bad expensive coffee isn't.
+
+**Drinks / Tea**
+- P: Milk in first is a crime.
+  - P[+]: Tea, then milk. This is not up for debate.
+  - P[-]: In a pot, milk first is traditional. Read your history.
+
+## Science
+**Space / Planets / Mars**
+- Q: Would people on Mars still feel like humans from Earth after a few generations?
+  - P: They'd become Martians. Different gravity, different culture, different people.
+  - P: Humans carry their stories with them. They'd always feel connected.
+
+**Space / Black holes**
+- P: Black holes are the scariest and most beautiful things in the universe.
+  - P[+]: Time stops at the edge. That's poetry and physics at the same time.
+  - P[-]: Scary, sure. Beautiful? They eat stars.
+
+**Biology / Animals / Dogs**
+- Q: Do dogs actually love us or just love that we feed them?
+  - P: My dog brings me his favourite toy when I'm sad. That's love.
+  - P: Studies show their brains react to our smell like it's family. I'll take it.
+  - P: Cats are the ones who just love the food.
+
+## Culture
+**Film**
+- Q: Are films getting worse or are we just watching worse films?
+  - P: The big films are worse. The small films are better than ever.
+  - P: Everything is a sequel now. That says a lot.
+
+**Film / Horror**
+- P: Horror is the most creative film genre right now.
+  - P[+]: Small budgets force big ideas.
+  - P[-]: For every great one there are ten jump-scare factories.
+
+**TV / Reality TV**
+- Q: Is reality TV a guilty pleasure or a mirror of society?
+  - P: Both. That's what makes it so watchable.
+  - P: It's just people. Watching people is the oldest entertainment there is.
+
+**Books / Fiction**
+- P: Reading fiction makes you a kinder person.
+  - P[+]: Spending 300 pages inside someone else's head changes you.
+  - P[-]: Plenty of well-read people are absolutely awful.
+
+## Philosophy
+**Schools / Stoicism**
+- P: Stoicism is the most practical philosophy for modern life.
+  - P[+]: "You control your reaction, not events." Got me through a horrible year.
+  - P[-]: It's been turned into a self-help brand for men who don't want to talk about feelings.
+    - P[+]: The real Stoics talked about feelings constantly. People just skip those bits.
+
+**Schools / Existentialism**
+- Q: If life has no built-in meaning, is that freeing or terrifying?
+  - P: Freeing. Nobody gets to tell me what my life is for.
+  - P: Terrifying at 3am, freeing by breakfast.
+
+## Money & Work
+**Money / Investing**
+- Q: Should everyone invest, even small amounts?
+  - P: £20 a month from 20 years old adds up more than people think.
+  - P: Pay off debts first. Investing with a credit card balance is backwards.
+
+**Money / Investing / Crypto**
+- P: Crypto is mostly gambling with extra steps.
+  - P[+]: Watched friends lose their savings on coins named after dogs.
+  - P[-]: The technology is real. The hype is the problem.
+- Q: Would you trust a currency no government controls?
+  - P: Governments print money whenever they like. So maybe more.
+  - P: No. Someone needs to be accountable when it goes wrong.
+
+**Money / Investing / Property**
+- Q: Is buying a home still a realistic dream for young people?
+  - P: In London? Not without help from parents.
+  - P: It took me 9 years of saving. It's possible but brutal.
+  - P: Renting forever isn't failure. It's just different.
+
+## Life
+**Places / Cities / London**
+- P: London is the best city in the world if you can afford it, and the worst if you can't.
+  - P[+]: Free museums, every cuisine, every kind of person. But my rent is half my salary.
+  - P[-]: It's grey and expensive. Manchester is better value and more fun.
+
+**Places / Travel**
+- Q: Is travelling alone the best way to find yourself?
+  - P: Did it at 23. Came back a completely different person.
+  - P: You don't find yourself by moving. You bring yourself with you.
+  - P: Travelling alone taught me I actually like my own company.
+
+## Relationships
+**Love / Marriage**
+- Q: Is marriage still relevant?
+  - P: It's a promise in front of everyone you love. That still matters.
+  - P: Lots of couples are committed without it. A paper doesn't make it real.
+
+**Love / Marriage / Weddings**
+- P: Weddings have become a performance for Instagram instead of a celebration.
+  - P[+]: £30k for one day and they spent it posing.
+  - P[-]: The best weddings I've been to were small and nobody posted anything. Those still exist.
+
 ---
 
 ## Cross-topic bridges (for Your Map links)
@@ -773,3 +1109,5 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
 - Psychology · Emotions · Loneliness ↔ Technology · Social media
 - Music · Emotion ↔ Psychology · Happiness
 - Food · Habits ↔ Relationships · Family
+- Sport · Football · International · England ↔ Culture · Identity
+- Money & Work · Money · Investing · Property ↔ Life · Places · Cities · London

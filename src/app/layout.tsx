@@ -1,12 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit } from "next/font/google";
+import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-// Outfit: geometric and rounded, matching the "thoughts?" wordmark.
-const brandFont = Outfit({
+// Plus Jakarta Sans for the interface: clean, modern and soft.
+const brandFont = Plus_Jakarta_Sans({
   variable: "--font-brand",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "800"],
+});
+
+// Fraunces for the thoughts themselves: a warm, literary serif that makes ideas read like ideas.
+const serifFont = Fraunces({
+  variable: "--font-thought",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
@@ -23,7 +31,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${brandFont.variable} h-full antialiased`}>
+    <html lang="en" className={`${brandFont.variable} ${serifFont.variable} h-full antialiased`}>
       <body className="h-full">{children}</body>
     </html>
   );

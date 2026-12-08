@@ -16,6 +16,7 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
   const engine = useRef<MapEngine | null>(null);
   const [ready, setReady] = useState(false);
   const shownMode = useRef<MapMode | null>(null);
+  const shownFollows = useRef<Record<string, true> | null>(null);
   const pendingFocus = useRef<string | null>(null);
 
   const contributions = useContent((s) => s.contributions);
@@ -37,7 +38,12 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
       // Bubble text must use the real app font, which next/font registers under a generated name.
       await document.fonts.ready;
       if (cancelled || !host.current) return;
-      const font = getComputedStyle(document.body).fontFamily;
+      const sans = getComputedStyle(document.body).fontFamily;
+      const probe = document.createElement("span");
+      probe.style.fontFamily = "var(--font-serif)";
+      document.body.appendChild(probe);
+      const serif = getComputedStyle(probe).fontFamily || "Georgia, serif";
+      probe.remove();
       instance = new MapEngine(
         host.current,
         {
@@ -45,7 +51,7 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
           onInteract: () => useUi.getState().setMapHintSeen(),
         },
         {
-          font,
+          fonts: { sans, serif },
           votes: (id) => {
             const s = useContent.getState();
             return voteTotals(s.contributions.find((c) => c.id === id), s.myVotes[id]);
@@ -75,15 +81,21 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
     const prev = shownMode.current;
     let camera = ui.cameras[mode] ?? null;
     if (prev && prev !== mode) ui.setCamera(prev, e.getCamera());
-    if (prev === mode) camera = e.getCamera(); // same map, new data (e.g. a follow): stay put
-    e.setGraph(graph, camera);
+    if (prev === mode && shownFollows.current === followed) {
+      // Same map, new thoughts or replies: add them in place without redrawing everything.
+      e.mergeGraph(graph);
+    } else {
+      if (prev === mode) camera = e.getCamera(); // same map, new follows: stay put
+      e.setGraph(graph, camera);
+    }
     shownMode.current = mode;
+    shownFollows.current = followed;
     if (pendingFocus.current && e.has(pendingFocus.current)) {
       const id = pendingFocus.current;
       pendingFocus.current = null;
       requestAnimationFrame(() => e.focus(id));
     }
-  }, [graph, mode, ready]);
+  }, [graph, mode, followed, ready]);
 
   // Votes resize bubbles live, without rebuilding the map.
   useEffect(() => {

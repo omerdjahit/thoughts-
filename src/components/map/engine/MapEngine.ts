@@ -1,12 +1,13 @@
 import { Application, Circle, Container, Graphics, Sprite, Text, type FederatedPointerEvent } from "pixi.js";
 import { sound } from "@/lib/sound";
 import { topicStyle } from "@/lib/topic-style";
+import { TYPE_TONE } from "@/lib/type-style";
 import { TYPE_LABEL, canVote } from "@/lib/types";
 import type { MapGraph, MapNode } from "./graph";
-import { conversationRoot } from "./graph";
+import { ancestors, conversationRoot, hiddenChildren } from "./graph";
 import { bloomPositions, layoutGraph, type Point } from "./layout";
 import { clamp, easeInOutCubic, easeOutBack, hash, lerp, rng, smoothstep } from "./rng";
-import { BubbleTextures, TEX_RADIUS } from "./textures";
+import { BubbleTextures, TEX_RADIUS, type BubbleStyle } from "./textures";
 
 export interface Camera {
   /** world point at the centre of the screen */
@@ -16,8 +17,8 @@ export interface Camera {
 }
 
 export interface EngineOptions {
-  /** CSS font-family of the app font (next/font gives it a generated name) */
-  font: string;
+  /** CSS font-families (next/font registers them under generated names) */
+  fonts: { sans: string; serif: string };
   /** agree/disagree totals for a contribution, used to size bubbles */
   votes: (id: string) => { agree: number; disagree: number };
 }
@@ -35,25 +36,31 @@ interface NodeView {
   bubble: Sprite;
   label: Text;
   eyebrow?: Text;
+  badge?: Text;
   r: number;
+  /** resting position */
   base: Point;
-  /** current animated position (base + float) */
+  /** current animated position */
   p: Point;
+  /** label font size in world units, for legibility-based fading */
+  font: number;
+  /** vote-driven size multiplier (animated towards sizeTarget) */
+  size: number;
+  sizeTarget: number;
+  /** where this bubble lives when nothing nearby is open; base is where it is right now */
+  home: Point;
   phase: number;
   freq: number;
   hover: number;
   hoverTarget: number;
   /** semantic-zoom visibility 0..1 */
   alpha: number;
-  /** label font size in world units, for legibility-based fading */
-  font: number;
-  /** vote-driven size multiplier (animated towards sizeTarget) */
-  size: number;
-  sizeTarget: number;
-  /** 0..1 pop-in for replies */
+  /** 0..1 presence for nodes that appear on demand (deep topics, replies) */
   bloom: number;
   bloomTarget: number;
   bloomDelay: number;
+  /** created on demand; animates out from its parent */
+  dynamic: boolean;
 }
 
 interface Ripple {
@@ -66,13 +73,15 @@ interface Ripple {
 
 const ABS_MIN_SCALE = 0.04;
 const MAX_SCALE = 3;
+const AGREE = "#6EE7B7";
+const DISAGREE = "#FDA4AF";
 
 const hexNum = (hex: string) => parseInt(hex.slice(1), 16);
 
 /**
  * The Explore map: a Pixi (WebGL) scene with a continuous camera, semantic zoom,
- * floating organic bubbles, curved living connectors and blooming conversations.
- * Pure TypeScript; React only mounts it and listens to callbacks.
+ * calm floating bubbles, curved living connectors, topics that open level by level,
+ * and conversations that bloom out of a thought. Pure TypeScript; React mounts it.
  */
 export class MapEngine {
   private app = new Application();
@@ -85,11 +94,13 @@ export class MapEngine {
   private edgesG = new Graphics();
   private pulsesG = new Graphics();
   private nodesLayer = new Container();
-  private repliesLayer = new Container();
+  private dynamicLayer = new Container();
   private fxG = new Graphics();
   private views = new Map<string, NodeView>();
   private graph: MapGraph | null = null;
+  private pendingCamera: Camera | null = null;
   private cam: Camera = { x: 0, y: 0, scale: 0.5 };
+  private lastCam: Camera = { x: 0, y: 0, scale: 1 };
   private velocity = { x: 0, y: 0 };
   private fly: { from: Camera; to: Camera; start: number; dur: number } | null = null;
   private pointers = new Map<number, { x: number; y: number }>();
@@ -100,15 +111,16 @@ export class MapEngine {
   private ripples: Ripple[] = [];
   private selected: string | null = null;
   private openConversation: string | null = null;
+  /** topics whose deeper branches are open */
+  private expanded = new Set<string>();
   private insets = { right: 0, bottom: 0 };
   private reduceMotion = false;
   private time = 0;
-  private lastZoomChange = 0;
-  private textResScale = 0;
+  private lastCameraChange = 0;
+  private textRes = 0;
   private interacted = false;
-  /** world-space box around all laid-out bubbles; the camera stays inside it */
+  /** world-space box around everything showing; the camera stays inside it */
   private bounds = { minX: -1000, maxX: 1000, minY: -1000, maxY: 1000 };
-  private lastCam: Camera = { x: 0, y: 0, scale: 1 };
 
   constructor(
     private host: HTMLElement,
@@ -136,7 +148,7 @@ export class MapEngine {
     this.host.appendChild(canvas);
 
     this.app.stage.addChild(this.atmosphere, this.dust, this.world);
-    this.world.addChild(this.edgesG, this.pulsesG, this.nodesLayer, this.repliesLayer, this.fxG);
+    this.world.addChild(this.edgesG, this.pulsesG, this.nodesLayer, this.dynamicLayer, this.fxG);
     this.buildAtmosphere();
 
     // Tapping empty space closes an open conversation.
@@ -151,7 +163,6 @@ export class MapEngine {
     window.addEventListener("pointerup", this.onPointerUp);
     window.addEventListener("pointercancel", this.onPointerUp);
     canvas.addEventListener("wheel", this.onWheel, { passive: false });
-    // Safari trackpad pinch
     canvas.addEventListener("gesturestart", this.prevent as EventListener);
 
     this.app.ticker.add((t) => this.update(t.deltaMS));
@@ -175,10 +186,34 @@ export class MapEngine {
 
   // ---------------------------------------------------------------- public API
 
+  /** Replace the whole graph (map mode or follows changed). */
   setGraph(graph: MapGraph, camera: Camera | null) {
     this.graph = graph;
     this.pendingCamera = camera;
+    this.expanded.clear();
     if (this.ready) this.rebuild();
+  }
+
+  /**
+   * Same map, new content (someone posted a thought or reply): add just the new bubbles
+   * where they belong, without redrawing anything else.
+   */
+  mergeGraph(graph: MapGraph) {
+    const old = this.graph;
+    this.graph = graph;
+    if (!this.ready || !old) return;
+    for (const n of graph.nodes.values()) {
+      if (old.nodes.has(n.id) || this.views.has(n.id)) continue;
+      const parentShowing = n.parentId ? this.isShowing(n.parentId) : false;
+      if (n.kind === "reply") {
+        if (this.openConversation && conversationRoot(graph, n.id) === this.openConversation) {
+          // Re-bloom the conversation; existing replies glide to their new spots, the new one pops in.
+          this.openBranch(this.openConversation, true);
+        }
+      } else if (!n.deep || (n.parentId && this.expanded.has(n.parentId))) {
+        if (parentShowing) this.revealNodes(n.parentId!, [n], false);
+      }
+    }
   }
 
   /** Votes changed: bubbles smoothly grow or shrink to match. */
@@ -192,10 +227,6 @@ export class MapEngine {
     const b = this.bounds;
     this.flyTo({ x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2 }, this.minScale(), 800);
   }
-  private pendingCamera: Camera | null = null;
-
-  /** Sound and other effects need a user gesture first. */
-  private unlockAudio = () => sound.unlock();
 
   getCamera(): Camera {
     return { ...(this.fly ? this.fly.to : this.cam) };
@@ -205,7 +236,6 @@ export class MapEngine {
   setInsets(right: number, bottom: number) {
     if (right === this.insets.right && bottom === this.insets.bottom) return;
     this.insets = { right, bottom };
-    // Re-centre the open thought in the part of the screen that is still visible.
     const v = this.selected ? this.views.get(this.selected) : undefined;
     if (v) {
       const s = this.targetScale();
@@ -217,16 +247,25 @@ export class MapEngine {
     return !!this.graph?.nodes.has(id);
   }
 
-  /** Fly to a node (deep link / search). Thoughts and replies open their conversation. */
+  /** Fly to any node (deep link / search), opening the branches above it first. */
   focus(id: string) {
-    const v = this.views.get(id);
-    const n = this.graph?.nodes.get(id);
-    if (!n) return;
+    const g = this.graph;
+    const n = g?.nodes.get(id);
+    if (!g || !n) return;
+    for (const a of ancestors(g, n.kind === "reply" ? conversationRoot(g, id) : id)) {
+      const an = g.nodes.get(a)!;
+      if ((an.kind === "topic" || an.kind === "root") && hiddenChildren(g, a).length && !this.expanded.has(a)) {
+        this.expandTopic(a, false);
+      }
+    }
     if (n.kind === "thought" || n.kind === "reply") {
       this.select(id);
       return;
     }
-    if (v) this.focusTopic(v);
+    const v = this.views.get(id);
+    if (!v) return;
+    if (hiddenChildren(g, id).length && !this.expanded.has(id)) this.expandTopic(id);
+    else this.focusTopic(v);
   }
 
   /** Select a thought/reply (opens its conversation) or clear the selection. */
@@ -236,10 +275,10 @@ export class MapEngine {
     this.selected = id;
     const convo = id && g ? conversationRoot(g, id) : null;
     if (convo !== this.openConversation) {
-      if (this.openConversation) this.collapse(this.openConversation);
+      if (this.openConversation) this.hideBelow(this.openConversation, true);
       this.openConversation = convo;
       if (convo) {
-        const n = this.bloom(convo);
+        const n = this.openBranch(convo, false);
         if (n) sound.chime(n, this.reduceMotion ? 0 : 0.14, 0.07);
       }
     }
@@ -247,98 +286,170 @@ export class MapEngine {
       const v = this.views.get(id);
       if (v) {
         this.addRipple(v);
-        // A comfortable reading zoom with room for the replies to bloom around it.
-        const s = this.host.clientWidth < 700 ? 0.8 : 0.95;
+        // A comfortable reading zoom with room for the replies around it.
+        const s = this.host.clientWidth < 700 ? 0.75 : 0.9;
         this.flyTo(this.centerFor(v.base, s), s, 650);
       }
     }
     this.cb.onSelect(id);
   }
 
+  /** Keyboard access: arrows pan, +/- zoom, 0 resets, Escape closes. */
+  key(e: KeyboardEvent) {
+    sound.unlock();
+    const step = 90 / this.cam.scale;
+    const center = { x: this.app.screen.width / 2, y: this.app.screen.height / 2 };
+    const map: Record<string, () => void> = {
+      ArrowLeft: () => this.flyTo({ x: this.cam.x - step, y: this.cam.y }, this.cam.scale, 200),
+      ArrowRight: () => this.flyTo({ x: this.cam.x + step, y: this.cam.y }, this.cam.scale, 200),
+      ArrowUp: () => this.flyTo({ x: this.cam.x, y: this.cam.y - step }, this.cam.scale, 200),
+      ArrowDown: () => this.flyTo({ x: this.cam.x, y: this.cam.y + step }, this.cam.scale, 200),
+      "+": () => this.zoomAt(center, 1.25),
+      "=": () => this.zoomAt(center, 1.25),
+      "-": () => this.zoomAt(center, 0.8),
+      "0": () => this.resetView(),
+      Escape: () => this.select(null),
+    };
+    const fn = map[e.key];
+    if (fn) {
+      e.preventDefault();
+      fn();
+    }
+  }
+
   // ---------------------------------------------------------------- scene building
 
   private buildAtmosphere() {
-    // Big slow blurred colour fields, like the artwork's background bubbles.
     const colors = ["#7C3AED", "#A78BFA", "#2DD4BF", "#F472B6", "#60A5FA", "#FBBF24"];
     const rand = rng(42);
     for (let i = 0; i < 14; i++) {
       const s = new Sprite(this.textures.glow(colors[i % colors.length]));
       s.anchor.set(0.5);
-      s.alpha = 0.08 + rand() * 0.08;
+      s.alpha = 0.07 + rand() * 0.07;
       s.scale.set(6 + rand() * 6);
-      s.position.set((rand() - 0.5) * 4000, (rand() - 0.5) * 3000);
       (s as Sprite & { seed: number }).seed = rand() * 100;
       this.atmosphere.addChild(s);
     }
-    // Fine dust drifting at a different depth for parallax.
-    for (let i = 0; i < 240; i++) {
+    for (let i = 0; i < 220; i++) {
       const s = new Sprite(this.textures.glow("#C4B5FD"));
       s.anchor.set(0.5);
       s.scale.set(0.03 + rand() * 0.05);
       s.alpha = 0.15 + rand() * 0.4;
-      s.position.set(rand() * 3000, rand() * 3000);
       (s as Sprite & { seed: number }).seed = rand() * 100;
       this.dust.addChild(s);
     }
   }
 
-  private makeView(n: MapNode): NodeView {
-    const style = topicStyle(n.rootTopicId);
+  private styleFor(n: MapNode): { style: BubbleStyle; rim: string; eyebrow?: { text: string; color: string } } {
+    const topic = topicStyle(n.rootTopicId);
+    if (n.kind === "root" || n.kind === "topic") return { style: "topic", rim: topic.color };
+    const c = n.contribution!;
+    if (n.kind === "reply" && c.stance) {
+      const agree = c.stance === 1;
+      return { style: "reply", rim: agree ? AGREE : DISAGREE, eyebrow: { text: agree ? "AGREES" : "DISAGREES", color: agree ? AGREE : DISAGREE } };
+    }
+    const tone = TYPE_TONE[c.type];
+    const style: BubbleStyle = n.kind === "reply" ? (c.type === "question" ? "question" : "reply") : c.type;
+    return { style, rim: tone, eyebrow: { text: TYPE_LABEL[c.type].toUpperCase(), color: tone } };
+  }
+
+  private makeView(n: MapNode, dynamic: boolean): NodeView {
+    const topic = topicStyle(n.rootTopicId);
     const isTopic = n.kind === "root" || n.kind === "topic";
     const seed = hash(n.id);
     const c = new Container();
-
+    const look = this.styleFor(n);
     const worldMode = this.graph?.mode === "world";
-    const fontSize = n.kind === "root" ? (worldMode ? 70 : 46) : n.kind === "topic" ? (n.depth > 1 ? 24 : 28) : n.kind === "thought" ? 19 : 16;
-    const wrap = n.kind === "thought" ? 210 : n.kind === "reply" ? 180 : 400;
     const res = Math.min(window.devicePixelRatio || 1, 2);
-    const text = isTopic ? n.label : clip(n.label, 150);
+
+    const fontSize =
+      n.kind === "root" ? (worldMode ? 68 : 46) : n.kind === "topic" ? (n.depth > 1 ? 24 : 28) : n.kind === "thought" ? 20 : 17;
+    const wrap = n.kind === "thought" ? 220 : n.kind === "reply" ? 190 : 400;
     const label = new Text({
-      text,
+      text: isTopic ? n.label : clip(n.label, 150),
       resolution: res,
       style: {
-        fontFamily: this.opts.font,
+        fontFamily: isTopic ? this.opts.fonts.sans : this.opts.fonts.serif,
         fontSize,
-        fontWeight: isTopic ? "800" : "600",
+        fontWeight: isTopic ? "600" : "400",
         fill: 0xffffff,
         align: "center",
         wordWrap: true,
         wordWrapWidth: wrap,
-        lineHeight: Math.round(fontSize * 1.22),
-        dropShadow: isTopic ? { color: 0x000000, alpha: 0.35, blur: 6, distance: 0, angle: 0 } : undefined,
+        lineHeight: Math.round(fontSize * (isTopic ? 1.15 : 1.28)),
+        letterSpacing: isTopic ? 0.3 : 0,
       },
     });
     label.anchor.set(0.5);
 
     let eyebrow: Text | undefined;
-    if (!isTopic && n.contribution) {
+    if (look.eyebrow) {
       eyebrow = new Text({
-        text: TYPE_LABEL[n.contribution.type].toUpperCase(),
+        text: look.eyebrow.text,
         resolution: res,
-        style: { fontFamily: this.opts.font, fontSize: n.kind === "reply" ? 10 : 11, fontWeight: "700", fill: hexNum(style.color), letterSpacing: 1.5 },
+        style: { fontFamily: this.opts.fonts.sans, fontSize: n.kind === "reply" ? 10 : 11, fontWeight: "600", fill: hexNum(look.eyebrow.color), letterSpacing: 2 },
       });
       eyebrow.anchor.set(0.5);
     }
 
-    // Bubble size follows its content, so long thoughts get room and topics read as territories.
-    const textR = Math.hypot(label.width / 2, (label.height + (eyebrow ? 22 : 0)) / 2);
-    const r =
-      n.kind === "root" ? Math.max(worldMode ? 240 : 175, textR + 36) : n.kind === "topic" ? Math.max(n.depth > 1 ? 82 : 96, textR + 26) : Math.max(n.kind === "reply" ? 78 : 92, textR + 20);
-    if (eyebrow) {
-      label.y = 10;
-      eyebrow.y = -label.height / 2 - 4;
+    // Topics with deeper branches show how many are waiting inside.
+    let badge: Text | undefined;
+    const g = this.graph;
+    const hidden = g && isTopic ? hiddenChildren(g, n.id).length : 0;
+    if (hidden) {
+      badge = new Text({
+        text: `+${hidden}`,
+        resolution: res,
+        style: { fontFamily: this.opts.fonts.sans, fontSize: n.kind === "root" ? 22 : 15, fontWeight: "600", fill: 0xffffff, letterSpacing: 1 },
+      });
+      badge.anchor.set(0.5);
+      badge.alpha = 0.75;
     }
 
-    const bubble = new Sprite(this.textures.get(isTopic ? "topic" : "thought", style.color, style.deep, seed));
+    // Bubble size follows its content, so long thoughts get room and topics read as territories.
+    const textH = label.height + (eyebrow ? 24 : 0) + (badge ? 22 : 0);
+    const textR = Math.hypot(label.width / 2, textH / 2);
+    const r =
+      n.kind === "root"
+        ? Math.max(worldMode ? 230 : 170, textR + 40)
+        : n.kind === "topic"
+          ? Math.max(n.depth > 1 ? 84 : 98, textR + 28)
+          : Math.max(n.kind === "reply" ? 82 : 96, textR + 22);
+    if (eyebrow) {
+      label.y = 11;
+      eyebrow.y = label.y - label.height / 2 - 14;
+    }
+    if (badge) {
+      label.y = -10;
+      badge.y = label.height / 2 + 4;
+    }
+
+    const bubble = new Sprite(this.textures.get(look.style, look.rim, topic.color, topic.deep, seed));
     bubble.anchor.set(0.5);
     bubble.scale.set(r / TEX_RADIUS);
-    // Bubble texture includes glow padding, so only the blob itself is clickable.
-    c.addChild(bubble, label);
+    c.addChild(bubble);
+    // A faint "?" behind questions: the brand mark, and a cue that this one is asking.
+    if (look.style === "question") {
+      const q = new Text({
+        text: "?",
+        resolution: res,
+        style: { fontFamily: this.opts.fonts.serif, fontSize: r * 1.5, fill: hexNum(TYPE_TONE.question) },
+      });
+      q.anchor.set(0.5);
+      q.alpha = 0.07;
+      q.y = r * 0.05;
+      c.addChild(q);
+    }
+    c.addChild(label);
     if (eyebrow) c.addChild(eyebrow);
+    if (badge) c.addChild(badge);
     c.eventMode = "static";
     c.cursor = "pointer";
     c.hitArea = new Circle(0, 0, r);
-    c.on("pointerover", () => (view.hoverTarget = 1));
+    // Hover is for mouse only; on touch it would stick and make bubbles jump.
+    c.on("pointerover", (e: FederatedPointerEvent) => {
+      if (e.pointerType === "mouse") view.hoverTarget = 1;
+    });
     c.on("pointerout", () => (view.hoverTarget = 0));
     c.on("pointertap", () => !this.dragged && this.onNodeTap(view));
 
@@ -349,8 +460,10 @@ export class MapEngine {
       bubble,
       label,
       eyebrow,
+      badge,
       r,
       base: { x: 0, y: 0 },
+      home: { x: 0, y: 0 },
       p: { x: 0, y: 0 },
       font: fontSize,
       size: 1,
@@ -359,10 +472,11 @@ export class MapEngine {
       freq: 0.7 + rand() * 0.6,
       hover: 0,
       hoverTarget: 0,
-      alpha: n.kind === "reply" ? 0 : 1,
-      bloom: n.kind === "reply" ? 0 : 1,
-      bloomTarget: n.kind === "reply" ? 0 : 1,
+      alpha: dynamic ? 1 : 1,
+      bloom: dynamic ? 0 : 1,
+      bloomTarget: dynamic ? 0 : 1,
       bloomDelay: 0,
+      dynamic,
     };
     view.size = view.sizeTarget = this.sizeFor(n);
     return view;
@@ -379,24 +493,23 @@ export class MapEngine {
     const { agree, disagree } = this.opts.votes(c.id);
     const net = agree - disagree;
     const total = agree + disagree;
-    return clamp(1 + 0.3 * Math.tanh(net / 25) + 0.1 * Math.tanh(total / 60), 0.78, 1.4);
+    return clamp(1 + 0.28 * Math.tanh(net / 25) + 0.08 * Math.tanh(total / 60), 0.8, 1.36);
   }
 
   private rebuild() {
     const g = this.graph!;
     for (const v of this.views.values()) v.c.destroy({ children: true });
     this.views.clear();
-    // Keep an open conversation open when the data changes (e.g. you just replied).
     const keep = this.selected && g.nodes.has(this.selected) ? this.selected : null;
     if (this.selected && !keep) this.cb.onSelect(null);
     this.selected = null;
     this.openConversation = null;
 
-    // Draw big things underneath small things. Replies are created when their conversation opens.
+    // Big things underneath small things.
     const order = { root: 0, topic: 1, thought: 2, reply: 3 } as const;
-    const sorted = [...g.nodes.values()].filter((n) => n.kind !== "reply").sort((a, b) => order[a.kind] - order[b.kind]);
-    for (const n of sorted) {
-      const v = this.makeView(n);
+    const base = g.layoutIds.map((id) => g.nodes.get(id)!).sort((a, b) => order[a.kind] - order[b.kind]);
+    for (const n of base) {
+      const v = this.makeView(n, false);
       this.views.set(n.id, v);
       this.nodesLayer.addChild(v.c);
     }
@@ -406,28 +519,30 @@ export class MapEngine {
     for (const [id, p] of pos) {
       const v = this.views.get(id)!;
       v.base = { ...p };
+      v.home = { ...p };
       v.p = { ...p };
     }
-    const all = [...this.views.values()];
-    const pad = 60;
-    this.bounds = {
-      minX: Math.min(...all.map((v) => v.base.x - v.r * v.size)) - pad,
-      maxX: Math.max(...all.map((v) => v.base.x + v.r * v.size)) + pad,
-      minY: Math.min(...all.map((v) => v.base.y - v.r * v.size)) - pad,
-      maxY: Math.max(...all.map((v) => v.base.y + v.r * v.size)) + pad,
-    };
+    this.recomputeBounds();
 
     this.fly = null;
     this.velocity = { x: 0, y: 0 };
     this.cam = this.pendingCamera ?? this.initialCamera();
     this.cam.scale = Math.max(this.cam.scale, this.minScale());
     this.pendingCamera = null;
-    if (keep) {
-      this.selected = keep;
-      this.openConversation = conversationRoot(g, keep);
-      this.bloom(this.openConversation, true);
-    }
-    this.textResScale = 0;
+    if (keep) this.focus(keep);
+    this.textRes = 0;
+  }
+
+  private recomputeBounds() {
+    const all = [...this.views.values()].filter((v) => v.bloomTarget > 0);
+    if (!all.length) return;
+    const pad = 80;
+    this.bounds = {
+      minX: Math.min(...all.map((v) => v.base.x - v.r * v.sizeTarget)) - pad,
+      maxX: Math.max(...all.map((v) => v.base.x + v.r * v.sizeTarget)) + pad,
+      minY: Math.min(...all.map((v) => v.base.y - v.r * v.sizeTarget)) - pad,
+      maxY: Math.max(...all.map((v) => v.base.y + v.r * v.sizeTarget)) + pad,
+    };
   }
 
   private initialCamera(): Camera {
@@ -435,22 +550,204 @@ export class MapEngine {
     const w = this.host.clientWidth || 1200;
     const h = this.host.clientHeight || 800;
     const mobile = w < 700;
-    const roots = [...this.views.values()].filter((v) => v.node.kind === "root");
+    const b = this.bounds;
     if (g.mode === "world") {
-      // The whole world, a touch closer than the absolute limit so it fills the screen.
-      const b = this.bounds;
-      return { x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2, scale: this.minScale() * 1.12 };
+      return { x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2, scale: this.minScale() * 1.1 };
     }
     // Your Map opens on the first interest cluster, with real thoughts readable straight away.
-    const first = roots[0];
+    const first = [...this.views.values()].find((v) => v.node.kind === "root");
     if (!first) return { x: 0, y: 0, scale: 0.6 };
-    const cluster = [...this.views.values()].filter(
-      (v) => v.node.kind !== "reply" && v.node.rootTopicId === first.node.rootTopicId,
-    );
-    const b = bounds(cluster.map((v) => ({ x: v.base.x, y: v.base.y, r: v.r })));
-    const fit = Math.min(w / (b.maxX - b.minX), h / (b.maxY - b.minY)) * 1.05;
-    const scale = clamp(fit, mobile ? 0.42 : 0.4, 0.8);
-    return { x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2, scale };
+    const cluster = [...this.views.values()].filter((v) => v.node.rootTopicId === first.node.rootTopicId);
+    const cb = bounds(cluster.map((v) => ({ x: v.base.x, y: v.base.y, r: v.r })));
+    const fit = Math.min(w / (cb.maxX - cb.minX), h / (cb.maxY - cb.minY)) * 1.05;
+    const scale = clamp(fit, mobile ? 0.4 : 0.38, 0.8);
+    return { x: (cb.minX + cb.maxX) / 2, y: (cb.minY + cb.maxY) / 2, scale };
+  }
+
+  // ---------------------------------------------------------------- branches (topics and conversations)
+
+  private isShowing(id: string) {
+    const v = this.views.get(id);
+    return !!v && v.bloomTarget > 0;
+  }
+
+  private ensureView(n: MapNode): NodeView {
+    let v = this.views.get(n.id);
+    if (!v) {
+      v = this.makeView(n, true);
+      v.c.visible = false;
+      this.views.set(n.id, v);
+      (n.kind === "reply" ? this.dynamicLayer : this.nodesLayer).addChild(v.c);
+    }
+    return v;
+  }
+
+  /** Open a topic's next level: its deeper subtopics and their thoughts bloom out. */
+  private expandTopic(id: string, fly = true) {
+    const g = this.graph!;
+    const kids = hiddenChildren(g, id);
+    if (!kids.length) return 0;
+    this.expanded.add(id);
+    this.revealNodes(id, kids, false);
+    const v = this.views.get(id)!;
+    this.setBadge(v, `−`);
+    if (fly) this.flyToBranch(v, kids.map((k) => this.views.get(k.id)!));
+    return kids.length;
+  }
+
+  private collapseTopic(id: string) {
+    this.expanded.delete(id);
+    this.hideBelow(id, false);
+    const v = this.views.get(id)!;
+    this.setBadge(v, `+${hiddenChildren(this.graph!, id).length}`);
+  }
+
+  private setBadge(v: NodeView, text: string) {
+    if (v.badge) v.badge.text = text;
+  }
+
+  /** Open a thought's whole conversation (all reply levels). Returns how many replies. */
+  private openBranch(rootId: string, keepExisting: boolean): number {
+    const g = this.graph!;
+    const v = this.views.get(rootId);
+    if (!v) return 0;
+    const stack = [...g.nodes.get(rootId)!.children];
+    while (stack.length) {
+      const n = g.nodes.get(stack.shift()!)!;
+      if (n.kind !== "reply") continue;
+      this.ensureView(n);
+      stack.push(...n.children);
+    }
+    const parent = v.node.parentId ? this.views.get(v.node.parentId) : undefined;
+    const radius = new Map([...this.views].map(([id, x]) => [id, x.r * x.sizeTarget]));
+    const pos = bloomPositions(g, rootId, v.base, parent?.base ?? { x: v.base.x - 1, y: v.base.y }, radius);
+    const ids = [...pos.keys()];
+    let i = 0;
+    for (const id of ids) {
+      const rv = this.views.get(id)!;
+      const wasOpen = rv.bloomTarget > 0 && rv.bloom > 0.5;
+      rv.base = { ...pos.get(id)! };
+      rv.home = { ...pos.get(id)! };
+      rv.bloomTarget = 1;
+      rv.c.visible = true;
+      if (keepExisting && wasOpen) continue; // glides to its new spot
+      rv.p = { ...v.p };
+      rv.bloom = 0;
+      rv.bloomDelay = this.time + (this.reduceMotion ? 0 : 120 + i++ * 70);
+    }
+    this.settle(new Set([rootId]), new Set(ids));
+    return ids.length;
+  }
+
+  /** Show some children of a parent, fanned outward and pushed clear of everything else. */
+  private revealNodes(parentId: string, kids: MapNode[], instant: boolean) {
+    const parent = this.views.get(parentId);
+    if (!parent) return;
+    const grand = parent.node.parentId ? this.views.get(parent.node.parentId) : undefined;
+    const away = grand ? Math.atan2(parent.base.y - grand.base.y, parent.base.x - grand.base.x) : rng(hash(parentId))() * Math.PI * 2;
+    const views = kids.map((k) => this.ensureView(k));
+    const n = views.length;
+    const span = Math.min(Math.PI * 1.4, 0.8 * Math.max(1, n));
+    const pos = new Map<string, Point>();
+    views.forEach((kv, i) => {
+      const a = n > 1 ? away - span / 2 + (span / (n - 1)) * i : away;
+      const stagger = kv.node.kind === "thought" && i % 2 ? kv.r * 0.6 : 0;
+      const d = parent.r + kv.r * kv.sizeTarget + 90 + stagger;
+      pos.set(kv.node.id, { x: parent.base.x + Math.cos(a) * d, y: parent.base.y + Math.sin(a) * d });
+    });
+    let i = 0;
+    for (const kv of views) {
+      kv.base = { ...pos.get(kv.node.id)! };
+      kv.home = { ...pos.get(kv.node.id)! };
+      kv.bloomTarget = 1;
+      kv.c.visible = true;
+      kv.p = { ...parent.p };
+      kv.bloom = instant ? 1 : 0;
+      kv.bloomDelay = this.time + (this.reduceMotion || instant ? 0 : 80 + i++ * 60);
+    }
+    if (!instant && n) sound.chime(Math.min(n, 6), 0.08, 0.06);
+    this.settle(new Set([parentId]), new Set(views.map((v) => v.node.id)));
+  }
+
+  /**
+   * Make room: everything showing is relaxed until nothing overlaps. Newly opened bubbles
+   * stay close to their parent and the neighbours step aside (gliding, not jumping); every
+   * bubble is pulled gently towards its home, so neighbours drift back once a branch closes.
+   */
+  private settle(pinned: Set<string>, fresh: Set<string>) {
+    const vs = [...this.views.values()].filter((v) => v.bloomTarget > 0);
+    const n = vs.length;
+    const P = vs.map((v) => ({ x: v.base.x, y: v.base.y }));
+    const H = vs.map((v) => v.home);
+    const R = vs.map((v) => v.r * v.sizeTarget);
+    const W = vs.map((v) => (pinned.has(v.node.id) ? 0 : fresh.has(v.node.id) ? 0.35 : 1));
+    const F = vs.map((v) => fresh.has(v.node.id));
+    const PAD = 34;
+    for (let iter = 0; iter < 260; iter++) {
+      const pull = iter < 170 ? 0.05 : 0;
+      if (pull) {
+        for (let i = 0; i < n; i++) {
+          if (!W[i]) continue;
+          P[i].x += (H[i].x - P[i].x) * pull;
+          P[i].y += (H[i].y - P[i].y) * pull;
+        }
+      }
+      let clash = false;
+      for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+          const wt = W[i] + W[j];
+          if (!wt) continue;
+          const dx = P[j].x - P[i].x;
+          const dy = P[j].y - P[i].y;
+          const min = R[i] + R[j] + (F[i] && F[j] ? PAD * 0.75 : PAD);
+          if (Math.abs(dx) >= min || Math.abs(dy) >= min) continue;
+          const d2 = dx * dx + dy * dy;
+          if (d2 >= min * min) continue;
+          clash = true;
+          const d = Math.sqrt(d2) || 0.01;
+          const push = (min - d) * 0.6;
+          const ux = d2 ? dx / d : Math.cos(i + j);
+          const uy = d2 ? dy / d : Math.sin(i + j);
+          P[i].x -= ux * push * (W[i] / wt);
+          P[i].y -= uy * push * (W[i] / wt);
+          P[j].x += ux * push * (W[j] / wt);
+          P[j].y += uy * push * (W[j] / wt);
+        }
+      }
+      if (!clash && !pull) break;
+    }
+    vs.forEach((v, i) => (v.base = P[i]));
+    this.recomputeBounds();
+  }
+
+  /** Hide every on-demand bubble below a node (replies, or deeper topics and their thoughts). */
+  private hideBelow(id: string, repliesOnly: boolean) {
+    const g = this.graph!;
+    const stack = [...(g.nodes.get(id)?.children ?? [])];
+    while (stack.length) {
+      const cid = stack.pop()!;
+      const n = g.nodes.get(cid);
+      if (!n || !n.deep) continue;
+      if (repliesOnly && n.kind !== "reply") continue;
+      const v = this.views.get(cid);
+      if (v && v.bloomTarget > 0) {
+        v.bloomTarget = 0;
+        v.bloomDelay = this.time;
+      }
+      if (n.kind !== "reply" && this.expanded.has(cid)) {
+        this.expanded.delete(cid);
+        if (v) this.setBadge(v, `+${hiddenChildren(g, cid).length}`);
+      }
+      if (this.openConversation === cid) {
+        this.openConversation = null;
+        if (this.selected) {
+          this.selected = null;
+          this.cb.onSelect(null);
+        }
+      }
+      stack.push(...n.children);
+    }
+    this.settle(new Set(), new Set());
   }
 
   // ---------------------------------------------------------------- interactions
@@ -460,84 +757,37 @@ export class MapEngine {
     sound.pop(k === "root" ? 0 : k === "topic" ? 1 : k === "thought" ? 2 : 3);
     if (k === "thought" || k === "reply") {
       this.select(v.node.id);
-    } else {
-      this.select(null);
-      this.focusTopic(v);
+      return;
     }
+    this.select(null);
+    const g = this.graph!;
+    const hasHidden = hiddenChildren(g, v.node.id).length > 0;
+    this.addRipple(v);
+    if (hasHidden && !this.expanded.has(v.node.id)) this.expandTopic(v.node.id);
+    else if (hasHidden) this.collapseTopic(v.node.id);
+    else this.focusTopic(v);
   }
 
-  /** Zoom so a topic and its branches fill the view; children fade in on the way. */
+  /** Zoom so a topic and its showing branches fill the view. */
   private focusTopic(v: NodeView) {
-    this.addRipple(v);
-    const kids = v.node.children
-      .map((id) => this.views.get(id)!)
-      .filter((c) => c && c.node.kind !== "reply");
+    const kids = v.node.children.map((id) => this.views.get(id)!).filter((c) => c && c.bloomTarget > 0 && c.node.kind !== "reply");
+    this.flyToBranch(v, kids);
+  }
+
+  private flyToBranch(v: NodeView, kids: NodeView[]) {
     const pts = [v, ...kids].map((x) => ({ x: x.base.x, y: x.base.y, r: x.r }));
     const b = bounds(pts);
     const w = this.host.clientWidth;
     const h = this.host.clientHeight;
-    const fit = Math.min(w / (b.maxX - b.minX + 120), h / (b.maxY - b.minY + 120));
-    const minForKids = this.graph?.mode === "world" ? (v.node.kind === "root" ? 0.42 : 0.7) : 0.55;
-    const scale = clamp(Math.max(fit, minForKids), this.minScale(), 1.6);
+    const fit = Math.min(w / (b.maxX - b.minX + 160), h / (b.maxY - b.minY + 160));
+    const scale = clamp(fit, Math.max(this.minScale(), 0.3), 0.8);
     this.flyTo({ x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2 }, scale, 750);
-  }
-
-  /** Open a conversation: its replies pop out from the thought. Returns how many. */
-  private bloom(rootId: string, instant = false): number {
-    const g = this.graph!;
-    const v = this.views.get(rootId);
-    if (!v) return 0;
-    // Create reply bubbles on first open.
-    const stack = [...g.nodes.get(rootId)!.children];
-    while (stack.length) {
-      const id = stack.shift()!;
-      const n = g.nodes.get(id)!;
-      if (n.kind !== "reply") continue;
-      if (!this.views.has(id)) {
-        const rv = this.makeView(n);
-        rv.c.visible = false;
-        this.views.set(id, rv);
-        this.repliesLayer.addChild(rv.c);
-      }
-      stack.push(...n.children);
-    }
-    const parent = v.node.parentId ? this.views.get(v.node.parentId) : undefined;
-    const radius = new Map([...this.views].map(([id, x]) => [id, x.r * x.sizeTarget]));
-    const pos = bloomPositions(g, rootId, v.base, parent?.base ?? { x: v.base.x - 1, y: v.base.y }, radius);
-    let i = 0;
-    for (const [id, p] of pos) {
-      const rv = this.views.get(id)!;
-      const wasOpen = rv.bloom > 0.5;
-      rv.base = p;
-      rv.c.visible = true;
-      rv.bloomTarget = 1;
-      if (instant && wasOpen) continue;
-      if (!instant || !wasOpen) {
-        rv.p = { ...v.p };
-        rv.bloom = instant ? rv.bloom : 0;
-        rv.bloomDelay = this.time + (this.reduceMotion || instant ? 0 : 120 + i++ * 70);
-      }
-    }
-    return pos.size;
-  }
-
-  private collapse(rootId: string) {
-    const g = this.graph!;
-    const stack = [...(g.nodes.get(rootId)?.children ?? [])];
-    while (stack.length) {
-      const id = stack.pop()!;
-      const n = g.nodes.get(id);
-      if (n?.kind !== "reply") continue;
-      const rv = this.views.get(id)!;
-      rv.bloomTarget = 0;
-      rv.bloomDelay = this.time;
-      stack.push(...n.children);
-    }
   }
 
   private addRipple(v: NodeView) {
     if (this.reduceMotion) return;
-    this.ripples.push({ x: v.p.x, y: v.p.y, r: v.r, color: hexNum(topicStyle(v.node.rootTopicId).color), start: this.time });
+    const color = v.node.contribution ? TYPE_TONE[v.node.contribution.type] : topicStyle(v.node.rootTopicId).color;
+    this.ripples.push({ x: v.p.x, y: v.p.y, r: v.r * v.size, color: hexNum(color), start: this.time });
   }
 
   private targetScale() {
@@ -596,15 +846,16 @@ export class MapEngine {
   private prevent = (e: Event) => e.preventDefault();
 
   private onPointerDown = (e: PointerEvent) => {
-    this.unlockAudio();
+    sound.unlock();
     this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    this.fly = null;
-    this.velocity = { x: 0, y: 0 };
     if (this.pointers.size === 1) {
       this.dragged = false;
       this.downAt = { x: e.clientX, y: e.clientY };
+      // Grabbing the map stops momentum, but a tap shouldn't cancel a fly that's already going.
+      this.velocity = { x: 0, y: 0 };
     } else if (this.pointers.size === 2) {
       this.dragged = true; // a pinch is never a tap
+      this.fly = null;
       this.pinch = this.pinchState();
     }
   };
@@ -619,15 +870,15 @@ export class MapEngine {
     if (this.pointers.size === 1) {
       const dx = cur.x - prev.x;
       const dy = cur.y - prev.y;
-      if (!this.dragged && Math.hypot(cur.x - this.downAt.x, cur.y - this.downAt.y) > 6) {
+      if (!this.dragged && Math.hypot(cur.x - this.downAt.x, cur.y - this.downAt.y) > 8) {
         this.dragged = true;
+        this.fly = null;
         this.markInteract();
       }
       if (!this.dragged) return;
       this.cam.x -= dx / this.cam.scale;
       this.cam.y -= dy / this.cam.scale;
       const dt = Math.max(1, now - this.lastMove);
-      // Smoothed velocity (screen px per ms) for momentum on release.
       this.velocity.x = lerp(this.velocity.x, dx / dt, 0.4);
       this.velocity.y = lerp(this.velocity.y, dy / dt, 0.4);
       this.lastMove = now;
@@ -645,13 +896,12 @@ export class MapEngine {
     if (!this.pointers.delete(e.pointerId)) return;
     if (this.pointers.size < 2) this.pinch = null;
     if (this.pointers.size === 1) {
-      // Continue as a drag with the remaining finger without a jump.
       const [p] = [...this.pointers.values()];
       this.downAt = p;
       this.velocity = { x: 0, y: 0 };
     }
-    if (this.pointers.size === 0) {
-      if (performance.now() - this.lastMove > 80 || this.reduceMotion) this.velocity = { x: 0, y: 0 };
+    if (this.pointers.size === 0 && (performance.now() - this.lastMove > 80 || this.reduceMotion || !this.dragged)) {
+      this.velocity = { x: 0, y: 0 };
     }
   };
 
@@ -663,7 +913,6 @@ export class MapEngine {
     const rect = this.app.canvas.getBoundingClientRect();
     const pt = { x: e.clientX - rect.left, y: e.clientY - rect.top };
     const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
-    // Trackpad pinch arrives as ctrl+wheel with small deltas; mouse wheels jump more.
     const k = e.ctrlKey ? 0.012 : 0.0022;
     this.zoomAt(pt, Math.exp(-dy * k));
   };
@@ -685,36 +934,12 @@ export class MapEngine {
     this.cam.scale = clamp(this.cam.scale * factor, this.minScale(), MAX_SCALE);
     this.cam.x = before.x - (screen.x - w / 2) / this.cam.scale;
     this.cam.y = before.y - (screen.y - h / 2) / this.cam.scale;
-    this.lastZoomChange = this.time;
   }
 
   private toWorld(s: Point): Point {
     const w = this.app.screen.width;
     const h = this.app.screen.height;
     return { x: this.cam.x + (s.x - w / 2) / this.cam.scale, y: this.cam.y + (s.y - h / 2) / this.cam.scale };
-  }
-
-  /** Keyboard access: arrows pan, +/- zoom, Escape closes. */
-  key(e: KeyboardEvent) {
-    this.unlockAudio();
-    const step = 90 / this.cam.scale;
-    const center = { x: this.app.screen.width / 2, y: this.app.screen.height / 2 };
-    const map: Record<string, () => void> = {
-      ArrowLeft: () => this.flyTo({ x: this.cam.x - step, y: this.cam.y }, this.cam.scale, 200),
-      ArrowRight: () => this.flyTo({ x: this.cam.x + step, y: this.cam.y }, this.cam.scale, 200),
-      ArrowUp: () => this.flyTo({ x: this.cam.x, y: this.cam.y - step }, this.cam.scale, 200),
-      ArrowDown: () => this.flyTo({ x: this.cam.x, y: this.cam.y + step }, this.cam.scale, 200),
-      "+": () => this.zoomAt(center, 1.25),
-      "=": () => this.zoomAt(center, 1.25),
-      "-": () => this.zoomAt(center, 0.8),
-      "0": () => this.resetView(),
-      Escape: () => this.select(null),
-    };
-    const fn = map[e.key];
-    if (fn) {
-      e.preventDefault();
-      fn();
-    }
   }
 
   // ---------------------------------------------------------------- frame loop
@@ -726,16 +951,13 @@ export class MapEngine {
     const w = this.app.screen.width;
     const h = this.app.screen.height;
 
-    // Camera: fly animation, else momentum.
     if (this.fly) {
       const k = clamp((t - this.fly.start) / this.fly.dur, 0, 1);
       const e = easeInOutCubic(k);
       const { from, to } = this.fly;
-      // Interpolate zoom in log space so it feels even.
       this.cam.scale = Math.exp(lerp(Math.log(from.scale), Math.log(to.scale), e));
       this.cam.x = lerp(from.x, to.x, e);
       this.cam.y = lerp(from.y, to.y, e);
-      this.lastZoomChange = t;
       if (k >= 1) this.fly = null;
     } else if (this.pointers.size === 0 && (Math.abs(this.velocity.x) > 0.005 || Math.abs(this.velocity.y) > 0.005)) {
       this.cam.x -= (this.velocity.x * dt) / this.cam.scale;
@@ -744,17 +966,18 @@ export class MapEngine {
       this.velocity.x *= decay;
       this.velocity.y *= decay;
     }
-
     if (!this.fly) {
+      this.cam.scale = Math.max(this.cam.scale, this.minScale());
       const c = this.clampCamera(this.cam);
       if (c.x !== this.cam.x) this.velocity.x = 0;
       if (c.y !== this.cam.y) this.velocity.y = 0;
       this.cam = c;
     }
-    // Roaming sound follows how fast the view is moving (pan and zoom).
+
     const moved =
       Math.hypot(this.cam.x - this.lastCam.x, this.cam.y - this.lastCam.y) * this.cam.scale +
       Math.abs(Math.log(this.cam.scale / this.lastCam.scale)) * 600;
+    if (moved > 0.05) this.lastCameraChange = t;
     sound.roam(moved / dt);
     this.lastCam = { ...this.cam };
 
@@ -762,21 +985,19 @@ export class MapEngine {
     this.world.scale.set(s);
     this.world.position.set(w / 2 - this.cam.x * s, h / 2 - this.cam.y * s);
 
-    // Parallax background layers.
     for (const child of this.atmosphere.children) {
       const sp = child as Sprite & { seed: number };
       const drift = this.reduceMotion ? 0 : Math.sin(t * 0.00005 + sp.seed) * 120;
       sp.x = ((sp.seed * 997) % 4000) - 2000 - this.cam.x * 0.08 + drift + w / 2;
-      sp.y = ((sp.seed * 613) % 3000) - 1500 - this.cam.y * 0.08 + w * 0 + h / 2;
+      sp.y = ((sp.seed * 613) % 3000) - 1500 - this.cam.y * 0.08 + h / 2;
     }
     for (const child of this.dust.children) {
       const sp = child as Sprite & { seed: number };
       const drift = this.reduceMotion ? 0 : t * 0.004 * (0.5 + (sp.seed % 1));
-      sp.x = mod((sp.seed * 7919) % 3000 - this.cam.x * 0.25 * Math.min(1, s * 2) + drift, w + 40) - 20;
-      sp.y = mod((sp.seed * 104729) % 3000 - this.cam.y * 0.25 * Math.min(1, s * 2) - drift * 0.4, h + 40) - 20;
+      sp.x = mod(((sp.seed * 7919) % 3000) - this.cam.x * 0.25 * Math.min(1, s * 2) + drift, w + 40) - 20;
+      sp.y = mod(((sp.seed * 104729) % 3000) - this.cam.y * 0.25 * Math.min(1, s * 2) - drift * 0.4, h + 40) - 20;
     }
 
-    // Visible world rectangle (+ margin) for culling.
     const margin = 260 / s;
     const view = {
       minX: this.cam.x - w / 2 / s - margin,
@@ -785,39 +1006,28 @@ export class MapEngine {
       maxY: this.cam.y + h / 2 / s + margin,
     };
 
-    const settled = this.time - this.lastZoomChange > 180 && this.pointers.size < 2;
+    // Text is re-rendered for sharpness only once the camera has fully settled.
+    const settled = !this.fly && this.pointers.size === 0 && t - this.lastCameraChange > 300;
     if (settled) {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      this.textResScale = clamp(Math.ceil(dpr * s * 1.15 * 2) / 2, 0.5, 4);
+      const want = clamp(Math.ceil(dpr * s * 1.15 * 2) / 2, 0.5, 4);
+      if (!this.textRes || want / this.textRes > 1.4 || this.textRes / want > 1.8) this.textRes = want;
     }
-    let resBudget = 14;
+    let resBudget = 10;
+
     const spot = this.openConversation;
-    const floatAmp = this.reduceMotion ? 0 : 1;
+    const motion = this.reduceMotion ? 0 : 1;
+    // Float is capped in screen pixels so zoomed-in bubbles drift gently instead of wobbling.
+    const floatCap = 2.5 / s;
 
     for (const v of this.views.values()) {
       const n = v.node;
-      // Semantic zoom: broad topics first, details as you get closer.
-      let target = 1;
-      // Semantic zoom: everything is present even fully zoomed out (so the map never looks
-      // empty); detail bubbles start softer and brighten as you get closer, and text only
-      // appears once it is legible.
-      if (n.kind === "topic") target = 0.75 + 0.25 * smoothstep(0.1, 0.25, s);
-      if (n.kind === "thought") target = 0.55 + 0.45 * smoothstep(0.15, 0.35, s);
-      if (n.kind === "reply") target = 1;
-      // Spotlight the open conversation; dim the rest.
-      if (spot) {
-        const inConvo = n.id === spot || (n.kind === "reply" && this.graph && conversationRoot(this.graph, n.id) === spot);
-        if (!inConvo) target *= n.kind === "root" ? 0.55 : 0.28;
-      }
-      v.alpha = lerp(v.alpha, target, 1 - Math.pow(0.82, dt / 16.7));
-      v.hover = lerp(v.hover, v.hoverTarget, 1 - Math.pow(0.75, dt / 16.7));
-      v.size = lerp(v.size, v.sizeTarget, 1 - Math.pow(0.88, dt / 16.7));
 
-      // Reply bloom.
-      if (n.kind === "reply") {
+      // Appear / disappear for on-demand bubbles.
+      if (v.dynamic) {
         if (t >= v.bloomDelay) {
-          const speed = dt / 380;
-          v.bloom = v.bloomTarget > v.bloom ? Math.min(1, v.bloom + speed) : Math.max(0, v.bloom - speed * 1.6);
+          const speed = dt / 420;
+          v.bloom = v.bloomTarget > v.bloom ? Math.min(1, v.bloom + speed) : Math.max(0, v.bloom - speed * 1.8);
         }
         if (v.bloom <= 0 && v.bloomTarget === 0) {
           v.c.visible = false;
@@ -825,47 +1035,75 @@ export class MapEngine {
         }
       }
 
-      // Gentle float, each bubble on its own rhythm.
-      const amp = (n.kind === "root" ? 9 : n.kind === "topic" ? 7 : 6) * floatAmp;
-      const fx = Math.sin(t * 0.00055 * v.freq + v.phase) * amp;
-      const fy = Math.cos(t * 0.00047 * v.freq + v.phase * 1.7) * amp * 1.2;
-      if (n.kind === "reply" && n.parentId) {
-        const parent = this.views.get(n.parentId)!;
-        const e = easeOutBack(v.bloom);
-        v.p.x = lerp(parent.p.x, v.base.x + fx, e);
-        v.p.y = lerp(parent.p.y, v.base.y + fy, e);
+      // Semantic zoom: everything is present even zoomed out; detail brightens as you get closer.
+      let target = 1;
+      if (n.kind === "topic") target = 0.75 + 0.25 * smoothstep(0.1, 0.25, s);
+      if (n.kind === "thought") target = 0.55 + 0.45 * smoothstep(0.15, 0.35, s);
+      const inConvo = !!spot && (n.id === spot || (n.kind === "reply" && conversationRoot(this.graph!, n.id) === spot));
+      if (spot && !inConvo) target *= n.kind === "root" ? 0.55 : 0.3;
+      v.alpha = lerp(v.alpha, target, 1 - Math.pow(0.82, dt / 16.7));
+      v.hover = lerp(v.hover, v.hoverTarget, 1 - Math.pow(0.8, dt / 16.7));
+      v.size = lerp(v.size, v.sizeTarget, 1 - Math.pow(0.88, dt / 16.7));
+
+      // Calm float; the open conversation holds still so it's easy to read.
+      const calm = inConvo || n.id === this.selected ? 0.2 : 1;
+      const amp = Math.min(n.kind === "root" ? 7 : 5, floatCap) * motion * calm;
+      const fx = Math.sin(t * 0.00045 * v.freq + v.phase) * amp;
+      const fy = Math.cos(t * 0.00038 * v.freq + v.phase * 1.7) * amp;
+      const tx = v.base.x + fx;
+      const ty = v.base.y + fy;
+      if (v.dynamic && n.parentId) {
+        const parent = this.views.get(n.parentId);
+        const from = parent ? parent.p : v.p;
+        if (v.bloom < 1) {
+          const e = v.bloomTarget > 0 ? easeOutBack(v.bloom) : v.bloom;
+          v.p.x = lerp(from.x, tx, e);
+          v.p.y = lerp(from.y, ty, e);
+        } else {
+          // Glide (not jump) when a branch re-arranges.
+          v.p.x = lerp(v.p.x, tx, 1 - Math.pow(0.85, dt / 16.7));
+          v.p.y = lerp(v.p.y, ty, 1 - Math.pow(0.85, dt / 16.7));
+        }
       } else {
-        v.p.x = v.base.x + fx;
-        v.p.y = v.base.y + fy;
+        // Base bubbles glide when a neighbour makes room.
+        v.p.x = lerp(v.p.x, tx, 1 - Math.pow(0.88, dt / 16.7));
+        v.p.y = lerp(v.p.y, ty, 1 - Math.pow(0.88, dt / 16.7));
       }
 
-      const onScreen =
-        v.p.x + v.r > view.minX && v.p.x - v.r < view.maxX && v.p.y + v.r > view.minY && v.p.y - v.r < view.maxY;
+      const R = v.r * v.size;
+      const onScreen = v.p.x + R > view.minX && v.p.x - R < view.minX + (view.maxX - view.minX) && v.p.y + R > view.minY && v.p.y - R < view.maxY;
       const visible = onScreen && v.alpha > 0.02;
       v.c.visible = visible;
       if (!visible) continue;
 
-      const breathe = 1 + Math.sin(t * 0.0012 * v.freq + v.phase) * 0.012 * floatAmp;
-      const pop = n.kind === "reply" ? easeOutBack(v.bloom) : 0.85 + 0.15 * v.alpha;
-      const sel = n.id === this.selected ? 0.06 : 0;
+      const pop = v.dynamic ? (v.bloomTarget > 0 ? easeOutBack(v.bloom) : v.bloom) : 1;
+      const sel = n.id === this.selected ? 0.04 : 0;
       v.c.position.set(v.p.x, v.p.y);
-      v.c.scale.set(breathe * pop * v.size * (1 + 0.07 * v.hover + sel));
-      v.c.alpha = v.alpha * (n.kind === "reply" ? Math.min(1, v.bloom * 1.5) : 1);
-      v.c.eventMode = v.alpha > 0.5 ? "static" : "none";
-      // Text appears once it is big enough on screen to read, so tiny text never clutters.
+      v.c.scale.set(pop * v.size * (1 + 0.05 * v.hover + sel));
+      v.c.alpha = v.alpha * (v.dynamic ? Math.min(1, v.bloom * 1.5) : 1);
+      v.c.eventMode = v.c.alpha > 0.4 ? "static" : "none";
+
+      // Free-flowing shape: the bubble (not its text) slowly turns and stretches.
+      const m = motion * (n.id === this.selected ? 0.3 : 1);
+      v.bubble.rotation = Math.sin(t * 0.00021 * v.freq + v.phase) * 0.09 * m;
+      const stretch = Math.sin(t * 0.00033 * v.freq + v.phase * 2.3) * 0.025 * m;
+      const base = v.r / TEX_RADIUS;
+      v.bubble.scale.set(base * (1 + stretch), base * (1 - stretch));
+
       const legible = n.kind === "root" ? 1 : smoothstep(6.5, 9.5, v.font * s);
       v.label.alpha = smoothstep(0.35, 0.8, v.alpha) * legible;
+      if (v.eyebrow) v.eyebrow.alpha = v.label.alpha;
+      if (v.badge) v.badge.alpha = 0.75 * smoothstep(0.35, 0.8, v.alpha) * (n.kind === "root" ? 1 : legible);
       // Territory names stay readable at any zoom, like region names on a map.
       if (n.kind === "root") {
         const k = Math.max(1, 15 / (v.font * s * v.c.scale.x));
         v.label.scale.set(k);
+        if (v.badge) v.badge.scale.set(k);
       }
-      if (v.eyebrow) v.eyebrow.alpha = v.label.alpha;
 
-      // Re-render text at a resolution matching the zoom once it settles (a few per frame).
-      if (settled && resBudget > 0 && v.label.resolution !== this.textResScale) {
-        v.label.resolution = this.textResScale;
-        if (v.eyebrow) v.eyebrow.resolution = this.textResScale;
+      if (settled && resBudget > 0 && v.label.resolution !== this.textRes) {
+        v.label.resolution = this.textRes;
+        if (v.eyebrow) v.eyebrow.resolution = this.textRes;
         resBudget--;
       }
     }
@@ -884,10 +1122,9 @@ export class MapEngine {
     for (const e of this.graph.edges) {
       const a = this.views.get(e.from);
       const b = this.views.get(e.to);
-      if (!a || !b) continue;
-      if (b.node.kind === "reply" && b.bloom <= 0) continue;
-      const alpha = Math.min(a.c.visible ? a.alpha : 0, b.c.visible ? b.alpha : 0) * (b.node.kind === "reply" ? b.bloom : 1);
-      if (alpha < 0.02 && !(a.c.visible || b.c.visible)) continue;
+      if (!a || !b || !a.c.visible || !b.c.visible) continue;
+      const vis = Math.min(a.c.alpha, b.c.alpha);
+      if (vis < 0.03) continue;
       const minX = Math.min(a.p.x, b.p.x);
       const maxX = Math.max(a.p.x, b.p.x);
       const minY = Math.min(a.p.y, b.p.y);
@@ -897,41 +1134,41 @@ export class MapEngine {
       const dx = b.p.x - a.p.x;
       const dy = b.p.y - a.p.y;
       const len = Math.hypot(dx, dy) || 1;
-      // Start/end at bubble edges, curve sideways for an organic, hand-drawn feel.
       const ux = dx / len;
       const uy = dy / len;
-      const sx = a.p.x + ux * a.r * a.size * 0.92;
-      const sy = a.p.y + uy * a.r * a.size * 0.92;
-      const ex = b.p.x - ux * b.r * b.size * 0.92;
-      const ey = b.p.y - uy * b.r * b.size * 0.92;
-      const bend = (hash(e.from + e.to) % 2 ? 1 : -1) * len * (e.kind === "bridge" ? 0.22 : 0.12);
+      const ra = a.r * a.c.scale.x * 0.95;
+      const rb = b.r * b.c.scale.x * 0.95;
+      if (len < ra + rb) continue;
+      const sx = a.p.x + ux * ra;
+      const sy = a.p.y + uy * ra;
+      const ex = b.p.x - ux * rb;
+      const ey = b.p.y - uy * rb;
+      const bend = (hash(e.from + e.to) % 2 ? 1 : -1) * len * (e.kind === "bridge" ? 0.22 : 0.14);
       const cx = (sx + ex) / 2 - uy * bend;
       const cy = (sy + ey) / 2 + ux * bend;
-      const color = hexNum(topicStyle(b.node.rootTopicId).color);
-      const vis = Math.min(a.alpha, b.alpha);
+      const stance = b.node.contribution?.stance;
+      const colorHex = stance === 1 ? AGREE : stance === -1 ? DISAGREE : topicStyle(b.node.rootTopicId).color;
+      const color = hexNum(colorHex);
 
       if (e.kind === "bridge") {
-        // Cross-topic links: faint lavender, dotted.
-        if (vis < 0.05) continue;
         for (let i = 1; i < 24; i++) {
           const p = quad(sx, sy, cx, cy, ex, ey, i / 24);
-          g.circle(p.x, p.y, 3.2);
+          g.circle(p.x, p.y, 2.6);
         }
-        g.fill({ color: 0xc4b5fd, alpha: 0.35 * vis });
+        g.fill({ color: 0xc4b5fd, alpha: 0.28 * vis });
         continue;
       }
 
-      const width = a.node.kind === "root" ? 7 : a.node.kind === "topic" ? 5 : 3.5;
-      g.moveTo(sx, sy).quadraticCurveTo(cx, cy, ex, ey).stroke({ width: width * 2.6, color, alpha: 0.12 * vis, cap: "round" });
-      g.moveTo(sx, sy).quadraticCurveTo(cx, cy, ex, ey).stroke({ width, color, alpha: 0.7 * vis, cap: "round" });
+      const width = a.node.kind === "root" ? 5 : a.node.kind === "topic" ? 3.5 : 2.5;
+      g.moveTo(sx, sy).quadraticCurveTo(cx, cy, ex, ey).stroke({ width: width * 2.4, color, alpha: 0.08 * vis, cap: "round" });
+      g.moveTo(sx, sy).quadraticCurveTo(cx, cy, ex, ey).stroke({ width, color, alpha: 0.55 * vis, cap: "round" });
 
-      // A soft pulse of light travelling outward along each connection.
       if (!this.reduceMotion && vis > 0.3) {
-        const phase = ((t * 0.00022 + (hash(e.to) % 1000) / 1000) % 1 + 1) % 1;
+        const phase = (((t * 0.0002 + (hash(e.to) % 1000) / 1000) % 1) + 1) % 1;
         const p = quad(sx, sy, cx, cy, ex, ey, phase);
         const fade = Math.sin(phase * Math.PI);
-        pg.circle(p.x, p.y, width * 2.2).fill({ color: 0xffffff, alpha: 0.18 * fade * vis });
-        pg.circle(p.x, p.y, width * 1.1).fill({ color, alpha: 0.9 * fade * vis });
+        pg.circle(p.x, p.y, width * 2).fill({ color: 0xffffff, alpha: 0.14 * fade * vis });
+        pg.circle(p.x, p.y, width).fill({ color, alpha: 0.8 * fade * vis });
       }
     }
   }
@@ -944,16 +1181,16 @@ export class MapEngine {
     for (const r of this.ripples) {
       const k = (t - r.start) / 900;
       const e = 1 - Math.pow(1 - k, 3);
-      g.circle(r.x, r.y, r.r * (1 + e * 0.9)).stroke({ width: 6 * (1 - k) + 1, color: r.color, alpha: 0.55 * (1 - k) });
+      g.circle(r.x, r.y, r.r * (1 + e * 0.7)).stroke({ width: 3 * (1 - k) + 0.5, color: r.color, alpha: 0.45 * (1 - k) });
     }
-    // Selection halo.
     if (this.selected) {
       const v = this.views.get(this.selected);
       if (v && v.c.visible) {
-        const pulse = this.reduceMotion ? 0 : Math.sin(t * 0.004) * 4;
-        const color = hexNum(topicStyle(v.node.rootTopicId).color);
-        g.circle(v.p.x, v.p.y, v.r * v.c.scale.x + 16 + pulse).stroke({ width: 3, color, alpha: 0.75 });
-        g.circle(v.p.x, v.p.y, v.r * v.c.scale.x + 30 + pulse * 1.5).stroke({ width: 2, color, alpha: 0.25 });
+        const pulse = this.reduceMotion ? 0 : Math.sin(t * 0.003) * 3;
+        const color = hexNum(v.node.contribution ? TYPE_TONE[v.node.contribution.type] : topicStyle(v.node.rootTopicId).color);
+        const R = v.r * v.c.scale.x;
+        g.circle(v.p.x, v.p.y, R + 14 + pulse).stroke({ width: 2, color, alpha: 0.6 });
+        g.circle(v.p.x, v.p.y, R + 26 + pulse * 1.4).stroke({ width: 1.2, color, alpha: 0.2 });
       }
     }
   }

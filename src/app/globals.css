@@ -9,6 +9,7 @@
   --color-muted: #a1a1c2;
   --color-faint: #6b6b8f;
   --font-sans: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-thought), ui-serif, Georgia, serif;
 }
 
 :root {

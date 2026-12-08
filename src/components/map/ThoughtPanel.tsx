@@ -72,7 +72,7 @@ function ReplyTree({
                 {c.stance === 1 && <span className="text-emerald-300/80"> · agrees</span>}
                 {c.stance === -1 && <span className="text-rose-300/80"> · disagrees</span>}
               </span>
-              <p className="mt-0.5 leading-snug">{c.body}</p>
+              <p className="mt-0.5 font-serif text-[15px] leading-snug">{c.body}</p>
             </button>
             <div className="mt-2 -ml-2">
               <Votes c={c} size="sm" />
@@ -219,7 +219,7 @@ export function ThoughtPanel({ selectedId, onClose, onPick }: { selectedId: stri
         <button
           type="button"
           onClick={() => onPick(root.id)}
-          className="mt-2 block text-left text-xl leading-snug font-bold"
+          className="mt-2 block text-left font-serif text-[22px] leading-snug font-medium"
         >
           {root.body}
         </button>

@@ -369,6 +369,356 @@
       "id": "money-and-work--business",
       "name": "Business",
       "parentId": "money-and-work"
+    },
+    {
+      "id": "sport--football--leagues",
+      "name": "Leagues",
+      "parentId": "sport--football"
+    },
+    {
+      "id": "sport--football--leagues--premier-league",
+      "name": "Premier League",
+      "parentId": "sport--football--leagues"
+    },
+    {
+      "id": "sport--football--leagues--premier-league--clubs",
+      "name": "Clubs",
+      "parentId": "sport--football--leagues--premier-league"
+    },
+    {
+      "id": "sport--football--leagues--premier-league--clubs--arsenal",
+      "name": "Arsenal",
+      "parentId": "sport--football--leagues--premier-league--clubs"
+    },
+    {
+      "id": "sport--football--leagues--premier-league--clubs--liverpool",
+      "name": "Liverpool",
+      "parentId": "sport--football--leagues--premier-league--clubs"
+    },
+    {
+      "id": "sport--football--leagues--premier-league--clubs--manchester-united",
+      "name": "Manchester United",
+      "parentId": "sport--football--leagues--premier-league--clubs"
+    },
+    {
+      "id": "sport--football--leagues--premier-league--clubs--manchester-city",
+      "name": "Manchester City",
+      "parentId": "sport--football--leagues--premier-league--clubs"
+    },
+    {
+      "id": "sport--football--leagues--premier-league--clubs--chelsea",
+      "name": "Chelsea",
+      "parentId": "sport--football--leagues--premier-league--clubs"
+    },
+    {
+      "id": "sport--football--leagues--premier-league--clubs--tottenham",
+      "name": "Tottenham",
+      "parentId": "sport--football--leagues--premier-league--clubs"
+    },
+    {
+      "id": "sport--football--leagues--premier-league--clubs--newcastle",
+      "name": "Newcastle",
+      "parentId": "sport--football--leagues--premier-league--clubs"
+    },
+    {
+      "id": "sport--football--leagues--la-liga",
+      "name": "La Liga",
+      "parentId": "sport--football--leagues"
+    },
+    {
+      "id": "sport--football--leagues--la-liga--clubs",
+      "name": "Clubs",
+      "parentId": "sport--football--leagues--la-liga"
+    },
+    {
+      "id": "sport--football--leagues--la-liga--clubs--real-madrid",
+      "name": "Real Madrid",
+      "parentId": "sport--football--leagues--la-liga--clubs"
+    },
+    {
+      "id": "sport--football--leagues--la-liga--clubs--barcelona",
+      "name": "Barcelona",
+      "parentId": "sport--football--leagues--la-liga--clubs"
+    },
+    {
+      "id": "sport--football--leagues--champions-league",
+      "name": "Champions League",
+      "parentId": "sport--football--leagues"
+    },
+    {
+      "id": "sport--football--international",
+      "name": "International",
+      "parentId": "sport--football"
+    },
+    {
+      "id": "sport--football--international--england",
+      "name": "England",
+      "parentId": "sport--football--international"
+    },
+    {
+      "id": "sport--basketball",
+      "name": "Basketball",
+      "parentId": "sport"
+    },
+    {
+      "id": "sport--basketball--nba",
+      "name": "NBA",
+      "parentId": "sport--basketball"
+    },
+    {
+      "id": "sport--tennis",
+      "name": "Tennis",
+      "parentId": "sport"
+    },
+    {
+      "id": "sport--boxing",
+      "name": "Boxing",
+      "parentId": "sport"
+    },
+    {
+      "id": "music--genres",
+      "name": "Genres",
+      "parentId": "music"
+    },
+    {
+      "id": "music--genres--hip-hop",
+      "name": "Hip-hop",
+      "parentId": "music--genres"
+    },
+    {
+      "id": "music--genres--hip-hop--uk-rap",
+      "name": "UK rap",
+      "parentId": "music--genres--hip-hop"
+    },
+    {
+      "id": "music--genres--hip-hop--uk-rap--grime",
+      "name": "Grime",
+      "parentId": "music--genres--hip-hop--uk-rap"
+    },
+    {
+      "id": "music--genres--pop",
+      "name": "Pop",
+      "parentId": "music--genres"
+    },
+    {
+      "id": "music--genres--rock",
+      "name": "Rock",
+      "parentId": "music--genres"
+    },
+    {
+      "id": "music--genres--rock--indie",
+      "name": "Indie",
+      "parentId": "music--genres--rock"
+    },
+    {
+      "id": "music--genres--electronic",
+      "name": "Electronic",
+      "parentId": "music--genres"
+    },
+    {
+      "id": "music--genres--electronic--house",
+      "name": "House",
+      "parentId": "music--genres--electronic"
+    },
+    {
+      "id": "music--genres--afrobeats",
+      "name": "Afrobeats",
+      "parentId": "music--genres"
+    },
+    {
+      "id": "music--genres--classical",
+      "name": "Classical",
+      "parentId": "music--genres"
+    },
+    {
+      "id": "technology--ai--tools",
+      "name": "Tools",
+      "parentId": "technology--ai"
+    },
+    {
+      "id": "technology--ai--tools--chatbots",
+      "name": "Chatbots",
+      "parentId": "technology--ai--tools"
+    },
+    {
+      "id": "technology--ai--jobs",
+      "name": "Jobs",
+      "parentId": "technology--ai"
+    },
+    {
+      "id": "technology--gadgets",
+      "name": "Gadgets",
+      "parentId": "technology"
+    },
+    {
+      "id": "technology--gadgets--smartphones",
+      "name": "Smartphones",
+      "parentId": "technology--gadgets"
+    },
+    {
+      "id": "food--cuisines",
+      "name": "Cuisines",
+      "parentId": "food"
+    },
+    {
+      "id": "food--cuisines--italian",
+      "name": "Italian",
+      "parentId": "food--cuisines"
+    },
+    {
+      "id": "food--cuisines--italian--pizza",
+      "name": "Pizza",
+      "parentId": "food--cuisines--italian"
+    },
+    {
+      "id": "food--cuisines--indian",
+      "name": "Indian",
+      "parentId": "food--cuisines"
+    },
+    {
+      "id": "food--cuisines--indian--curry",
+      "name": "Curry",
+      "parentId": "food--cuisines--indian"
+    },
+    {
+      "id": "food--cuisines--british",
+      "name": "British",
+      "parentId": "food--cuisines"
+    },
+    {
+      "id": "food--cuisines--british--sunday-roast",
+      "name": "Sunday roast",
+      "parentId": "food--cuisines--british"
+    },
+    {
+      "id": "food--drinks",
+      "name": "Drinks",
+      "parentId": "food"
+    },
+    {
+      "id": "food--drinks--coffee",
+      "name": "Coffee",
+      "parentId": "food--drinks"
+    },
+    {
+      "id": "food--drinks--tea",
+      "name": "Tea",
+      "parentId": "food--drinks"
+    },
+    {
+      "id": "science--space--planets",
+      "name": "Planets",
+      "parentId": "science--space"
+    },
+    {
+      "id": "science--space--planets--mars",
+      "name": "Mars",
+      "parentId": "science--space--planets"
+    },
+    {
+      "id": "science--space--black-holes",
+      "name": "Black holes",
+      "parentId": "science--space"
+    },
+    {
+      "id": "science--biology--animals",
+      "name": "Animals",
+      "parentId": "science--biology"
+    },
+    {
+      "id": "science--biology--animals--dogs",
+      "name": "Dogs",
+      "parentId": "science--biology--animals"
+    },
+    {
+      "id": "culture--film",
+      "name": "Film",
+      "parentId": "culture"
+    },
+    {
+      "id": "culture--film--horror",
+      "name": "Horror",
+      "parentId": "culture--film"
+    },
+    {
+      "id": "culture--tv",
+      "name": "TV",
+      "parentId": "culture"
+    },
+    {
+      "id": "culture--tv--reality-tv",
+      "name": "Reality TV",
+      "parentId": "culture--tv"
+    },
+    {
+      "id": "culture--books",
+      "name": "Books",
+      "parentId": "culture"
+    },
+    {
+      "id": "culture--books--fiction",
+      "name": "Fiction",
+      "parentId": "culture--books"
+    },
+    {
+      "id": "philosophy--schools",
+      "name": "Schools",
+      "parentId": "philosophy"
+    },
+    {
+      "id": "philosophy--schools--stoicism",
+      "name": "Stoicism",
+      "parentId": "philosophy--schools"
+    },
+    {
+      "id": "philosophy--schools--existentialism",
+      "name": "Existentialism",
+      "parentId": "philosophy--schools"
+    },
+    {
+      "id": "money-and-work--money--investing",
+      "name": "Investing",
+      "parentId": "money-and-work--money"
+    },
+    {
+      "id": "money-and-work--money--investing--crypto",
+      "name": "Crypto",
+      "parentId": "money-and-work--money--investing"
+    },
+    {
+      "id": "money-and-work--money--investing--property",
+      "name": "Property",
+      "parentId": "money-and-work--money--investing"
+    },
+    {
+      "id": "life--places",
+      "name": "Places",
+      "parentId": "life"
+    },
+    {
+      "id": "life--places--cities",
+      "name": "Cities",
+      "parentId": "life--places"
+    },
+    {
+      "id": "life--places--cities--london",
+      "name": "London",
+      "parentId": "life--places--cities"
+    },
+    {
+      "id": "life--places--travel",
+      "name": "Travel",
+      "parentId": "life--places"
+    },
+    {
+      "id": "relationships--love--marriage",
+      "name": "Marriage",
+      "parentId": "relationships--love"
+    },
+    {
+      "id": "relationships--love--marriage--weddings",
+      "name": "Weddings",
+      "parentId": "relationships--love--marriage"
     }
   ],
   "topicLinks": [
@@ -430,6 +780,16 @@
     {
       "source": "food--habits",
       "target": "relationships--family",
+      "relation": "related"
+    },
+    {
+      "source": "sport--football--international--england",
+      "target": "culture--identity",
+      "relation": "related"
+    },
+    {
+      "source": "money-and-work--money--investing--property",
+      "target": "life--places--cities--london",
       "relation": "related"
     }
   ],
@@ -10798,6 +11158,4019 @@
       "seedVotes": {
         "agree": 78,
         "disagree": 7
+      }
+    },
+    {
+      "id": "t620",
+      "type": "question",
+      "body": "Which league is the best to watch week in, week out?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t621",
+      "type": "perspective",
+      "body": "Premier League. Any team can beat anyone and it's chaos.",
+      "parentId": "t620",
+      "rootId": "t620",
+      "topicIds": [
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 7
+      }
+    },
+    {
+      "id": "t622",
+      "type": "perspective",
+      "body": "Bundesliga. Cheap tickets, standing terraces, proper atmosphere.",
+      "parentId": "t620",
+      "rootId": "t620",
+      "topicIds": [
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 15,
+        "disagree": 7
+      }
+    },
+    {
+      "id": "t623",
+      "type": "perspective",
+      "body": "Serie A is underrated now. The tactics are fascinating.",
+      "parentId": "t620",
+      "rootId": "t620",
+      "topicIds": [
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 78,
+        "disagree": 11
+      }
+    },
+    {
+      "id": "t624",
+      "type": "perspective",
+      "body": "The Premier League is the best league in the world because of the money, not the football.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 40,
+        "disagree": 71
+      }
+    },
+    {
+      "id": "t625",
+      "type": "perspective",
+      "body": "Half the La Liga teams couldn't afford a Championship side's wage bill.",
+      "parentId": "t624",
+      "rootId": "t624",
+      "topicIds": [
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t626",
+      "type": "perspective",
+      "body": "The money brought the best coaches. The football genuinely got better.",
+      "parentId": "t624",
+      "rootId": "t624",
+      "topicIds": [
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 18,
+        "disagree": 9
+      }
+    },
+    {
+      "id": "t627",
+      "type": "question",
+      "body": "Should the Premier League bring back winter breaks properly?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t628",
+      "type": "perspective",
+      "body": "Players are exhausted by March. Yes.",
+      "parentId": "t627",
+      "rootId": "t627",
+      "topicIds": [
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 42,
+        "disagree": 87
+      }
+    },
+    {
+      "id": "t629",
+      "type": "perspective",
+      "body": "Boxing Day football is sacred. Don't touch it.",
+      "parentId": "t627",
+      "rootId": "t627",
+      "topicIds": [
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 5,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t630",
+      "type": "question",
+      "body": "How did you pick your club, and do you regret it?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t631",
+      "type": "perspective",
+      "body": "My dad. And yes, every single season.",
+      "parentId": "t630",
+      "rootId": "t630",
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 56,
+        "disagree": 4
+      }
+    },
+    {
+      "id": "t632",
+      "type": "perspective",
+      "body": "Picked them when I was six because I liked the kit colour. Twenty years of pain.",
+      "parentId": "t630",
+      "rootId": "t630",
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 78,
+        "disagree": 17
+      }
+    },
+    {
+      "id": "t633",
+      "type": "perspective",
+      "body": "Local team. You don't choose, you're born into it.",
+      "parentId": "t630",
+      "rootId": "t630",
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 10
+      }
+    },
+    {
+      "id": "t634",
+      "type": "question",
+      "body": "Is this finally the era Arsenal win the league again?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--arsenal",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t635",
+      "type": "perspective",
+      "body": "I've said \"this is our year\" for 20 years. I'm saying it again.",
+      "parentId": "t634",
+      "rootId": "t634",
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--arsenal",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 21,
+        "disagree": 9
+      }
+    },
+    {
+      "id": "t636",
+      "type": "perspective",
+      "body": "The squad is good enough. The mentality is the question.",
+      "parentId": "t634",
+      "rootId": "t634",
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--arsenal",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 37,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t637",
+      "type": "perspective",
+      "body": "As a Spurs fan, please no.",
+      "parentId": "t634",
+      "rootId": "t634",
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--arsenal",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 12,
+        "disagree": 8
+      }
+    },
+    {
+      "id": "t638",
+      "type": "perspective",
+      "body": "The Emirates has never had the atmosphere of Highbury.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--arsenal",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t639",
+      "type": "perspective",
+      "body": "Highbury felt like a church. The Emirates feels like an airport.",
+      "parentId": "t638",
+      "rootId": "t638",
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--arsenal",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 11,
+        "disagree": 28
+      }
+    },
+    {
+      "id": "t640",
+      "type": "perspective",
+      "body": "It's got so much louder in the last few seasons. Go to a night game.",
+      "parentId": "t638",
+      "rootId": "t638",
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--arsenal",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 6,
+        "disagree": 12
+      }
+    },
+    {
+      "id": "t641",
+      "type": "perspective",
+      "body": "Anfield on a European night is the best atmosphere in world football.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--liverpool",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 106,
+        "disagree": 32
+      }
+    },
+    {
+      "id": "t642",
+      "type": "perspective",
+      "body": "Went once for a Champions League game. Hair on my arms stood up for 90 minutes.",
+      "parentId": "t641",
+      "rootId": "t641",
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--liverpool",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 9,
+        "disagree": 11
+      }
+    },
+    {
+      "id": "t643",
+      "type": "perspective",
+      "body": "Dortmund's Yellow Wall would like a word.",
+      "parentId": "t641",
+      "rootId": "t641",
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--liverpool",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t644",
+      "type": "question",
+      "body": "Can any manager follow a legend and succeed?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--liverpool",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t645",
+      "type": "perspective",
+      "body": "It's the hardest job in football. The next guy is always compared.",
+      "parentId": "t644",
+      "rootId": "t644",
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--liverpool",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 0
+      }
+    },
+    {
+      "id": "t646",
+      "type": "perspective",
+      "body": "Yes, if they don't try to copy the last one.",
+      "parentId": "t644",
+      "rootId": "t644",
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--liverpool",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 34,
+        "disagree": 69
+      }
+    },
+    {
+      "id": "t647",
+      "type": "question",
+      "body": "What went wrong at United after Fergie?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--manchester-united",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t648",
+      "type": "perspective",
+      "body": "Every manager had a different plan and the club bought players for all of them.",
+      "parentId": "t647",
+      "rootId": "t647",
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--manchester-united",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 97,
+        "disagree": 6
+      }
+    },
+    {
+      "id": "t649",
+      "type": "perspective",
+      "body": "They forgot that culture matters more than signings.",
+      "parentId": "t647",
+      "rootId": "t647",
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--manchester-united",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 0
+      }
+    },
+    {
+      "id": "t650",
+      "type": "perspective",
+      "body": "Too many people running it who don't understand football.",
+      "parentId": "t647",
+      "rootId": "t647",
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--manchester-united",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 7,
+        "disagree": 13
+      }
+    },
+    {
+      "id": "t651",
+      "type": "perspective",
+      "body": "Old Trafford needs rebuilding, not patching up.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--manchester-united",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 73,
+        "disagree": 57
+      }
+    },
+    {
+      "id": "t652",
+      "type": "perspective",
+      "body": "Leaking roof in 2024. Says everything.",
+      "parentId": "t651",
+      "rootId": "t651",
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--manchester-united",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 26,
+        "disagree": 7
+      }
+    },
+    {
+      "id": "t653",
+      "type": "perspective",
+      "body": "History matters. Fix it, don't bulldoze it.",
+      "parentId": "t651",
+      "rootId": "t651",
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--manchester-united",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 35,
+        "disagree": 26
+      }
+    },
+    {
+      "id": "t654",
+      "type": "question",
+      "body": "Do City's trophies feel different because of how the club is owned?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--manchester-city",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t655",
+      "type": "perspective",
+      "body": "For neutrals, yes. For their fans, a trophy is a trophy.",
+      "parentId": "t654",
+      "rootId": "t654",
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--manchester-city",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t656",
+      "type": "perspective",
+      "body": "The football is beautiful. The ownership question is fair. Both can be true.",
+      "parentId": "t654",
+      "rootId": "t654",
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--manchester-city",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t657",
+      "type": "perspective",
+      "body": "Buying 30 players in two years is not a strategy.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--chelsea",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 54,
+        "disagree": 63
+      }
+    },
+    {
+      "id": "t658",
+      "type": "perspective",
+      "body": "Nobody even knows the starting eleven anymore.",
+      "parentId": "t657",
+      "rootId": "t657",
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--chelsea",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 51,
+        "disagree": 63
+      }
+    },
+    {
+      "id": "t659",
+      "type": "perspective",
+      "body": "Young squad, long contracts. Give it time and it might look genius.",
+      "parentId": "t657",
+      "rootId": "t657",
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--chelsea",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 0,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t660",
+      "type": "question",
+      "body": "Is a cup final worth more than a top four finish?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--tottenham",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t661",
+      "type": "perspective",
+      "body": "To fans, a trophy every time. Ask anyone at Wembley that day.",
+      "parentId": "t660",
+      "rootId": "t660",
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--tottenham",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t662",
+      "type": "perspective",
+      "body": "Top four pays the bills. The board knows it.",
+      "parentId": "t660",
+      "rootId": "t660",
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--tottenham",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 56,
+        "disagree": 20
+      }
+    },
+    {
+      "id": "t663",
+      "type": "perspective",
+      "body": "Newcastle fans deserve success more than anyone. Loyal through everything.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--newcastle",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 8,
+        "disagree": 35
+      }
+    },
+    {
+      "id": "t664",
+      "type": "perspective",
+      "body": "Sold out St James' in the Championship. Unreal support.",
+      "parentId": "t663",
+      "rootId": "t663",
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--newcastle",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 8,
+        "disagree": 7
+      }
+    },
+    {
+      "id": "t665",
+      "type": "perspective",
+      "body": "Every club's fans think they're the most loyal.",
+      "parentId": "t663",
+      "rootId": "t663",
+      "topicIds": [
+        "sport--football--leagues--premier-league--clubs--newcastle",
+        "sport--football--leagues--premier-league--clubs",
+        "sport--football--leagues--premier-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t666",
+      "type": "question",
+      "body": "Is El Clásico still the biggest game in the world?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--football--leagues--la-liga",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t667",
+      "type": "perspective",
+      "body": "Not since Messi and Ronaldo left. It's just a great game now, not an event.",
+      "parentId": "t666",
+      "rootId": "t666",
+      "topicIds": [
+        "sport--football--leagues--la-liga",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 33,
+        "disagree": 20
+      }
+    },
+    {
+      "id": "t668",
+      "type": "perspective",
+      "body": "Ask anyone in Spain. It's still everything.",
+      "parentId": "t666",
+      "rootId": "t666",
+      "topicIds": [
+        "sport--football--leagues--la-liga",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 5,
+        "disagree": 7
+      }
+    },
+    {
+      "id": "t669",
+      "type": "perspective",
+      "body": "Real Madrid don't play the Champions League, they own it.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--football--leagues--la-liga--clubs--real-madrid",
+        "sport--football--leagues--la-liga--clubs",
+        "sport--football--leagues--la-liga",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 13,
+        "disagree": 5
+      }
+    },
+    {
+      "id": "t670",
+      "type": "perspective",
+      "body": "They lose for 85 minutes and still win. It's spooky.",
+      "parentId": "t669",
+      "rootId": "t669",
+      "topicIds": [
+        "sport--football--leagues--la-liga--clubs--real-madrid",
+        "sport--football--leagues--la-liga--clubs",
+        "sport--football--leagues--la-liga",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 8,
+        "disagree": 14
+      }
+    },
+    {
+      "id": "t671",
+      "type": "perspective",
+      "body": "Luck plus money. Nothing mystical about it.",
+      "parentId": "t669",
+      "rootId": "t669",
+      "topicIds": [
+        "sport--football--leagues--la-liga--clubs--real-madrid",
+        "sport--football--leagues--la-liga--clubs",
+        "sport--football--leagues--la-liga",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 4
+      }
+    },
+    {
+      "id": "t672",
+      "type": "question",
+      "body": "Can Barcelona's academy save them again?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--football--leagues--la-liga--clubs--barcelona",
+        "sport--football--leagues--la-liga--clubs",
+        "sport--football--leagues--la-liga",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t673",
+      "type": "perspective",
+      "body": "La Masia keeps producing. That's their way out of debt.",
+      "parentId": "t672",
+      "rootId": "t672",
+      "topicIds": [
+        "sport--football--leagues--la-liga--clubs--barcelona",
+        "sport--football--leagues--la-liga--clubs",
+        "sport--football--leagues--la-liga",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 12,
+        "disagree": 20
+      }
+    },
+    {
+      "id": "t674",
+      "type": "perspective",
+      "body": "Kids can't fix a billion euros of debt.",
+      "parentId": "t672",
+      "rootId": "t672",
+      "topicIds": [
+        "sport--football--leagues--la-liga--clubs--barcelona",
+        "sport--football--leagues--la-liga--clubs",
+        "sport--football--leagues--la-liga",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t675",
+      "type": "question",
+      "body": "Is the new Champions League format better or just longer?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--football--leagues--champions-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t676",
+      "type": "perspective",
+      "body": "More games, less meaning. Group stages were already boring.",
+      "parentId": "t675",
+      "rootId": "t675",
+      "topicIds": [
+        "sport--football--leagues--champions-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 61,
+        "disagree": 18
+      }
+    },
+    {
+      "id": "t677",
+      "type": "perspective",
+      "body": "I like it. More big teams playing each other earlier.",
+      "parentId": "t675",
+      "rootId": "t675",
+      "topicIds": [
+        "sport--football--leagues--champions-league",
+        "sport--football--leagues",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 22,
+        "disagree": 21
+      }
+    },
+    {
+      "id": "t678",
+      "type": "question",
+      "body": "Will England ever win a major tournament again?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--football--international--england",
+        "sport--football--international",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t679",
+      "type": "perspective",
+      "body": "The squad is the best it's been in decades. It's now or never.",
+      "parentId": "t678",
+      "rootId": "t678",
+      "topicIds": [
+        "sport--football--international--england",
+        "sport--football--international",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 4,
+        "disagree": 7
+      }
+    },
+    {
+      "id": "t680",
+      "type": "perspective",
+      "body": "Not until we stop panicking in penalty shootouts.",
+      "parentId": "t678",
+      "rootId": "t678",
+      "topicIds": [
+        "sport--football--international--england",
+        "sport--football--international",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 13,
+        "disagree": 68
+      }
+    },
+    {
+      "id": "t681",
+      "type": "perspective",
+      "body": "The women's team already did. Let's give them more credit.",
+      "parentId": "t678",
+      "rootId": "t678",
+      "topicIds": [
+        "sport--football--international--england",
+        "sport--football--international",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 54,
+        "disagree": 10
+      }
+    },
+    {
+      "id": "t682",
+      "type": "perspective",
+      "body": "International football is more emotional than club football, even if it's worse football.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--football--international--england",
+        "sport--football--international",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 11,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t683",
+      "type": "perspective",
+      "body": "The whole country watching together. Nothing else does that.",
+      "parentId": "t682",
+      "rootId": "t682",
+      "topicIds": [
+        "sport--football--international--england",
+        "sport--football--international",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 28,
+        "disagree": 14
+      }
+    },
+    {
+      "id": "t684",
+      "type": "perspective",
+      "body": "International breaks are the most boring weeks of the season.",
+      "parentId": "t682",
+      "rootId": "t682",
+      "topicIds": [
+        "sport--football--international--england",
+        "sport--football--international",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 14,
+        "disagree": 31
+      }
+    },
+    {
+      "id": "t685",
+      "type": "question",
+      "body": "Is the NBA better now with everyone shooting threes?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--basketball--nba",
+        "sport--basketball",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t686",
+      "type": "perspective",
+      "body": "More exciting, less variety. Every team plays the same way.",
+      "parentId": "t685",
+      "rootId": "t685",
+      "topicIds": [
+        "sport--basketball--nba",
+        "sport--basketball",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 14,
+        "disagree": 5
+      }
+    },
+    {
+      "id": "t687",
+      "type": "perspective",
+      "body": "The skill level is insane. Centres shoot threes now.",
+      "parentId": "t685",
+      "rootId": "t685",
+      "topicIds": [
+        "sport--basketball--nba",
+        "sport--basketball",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 49,
+        "disagree": 23
+      }
+    },
+    {
+      "id": "t688",
+      "type": "perspective",
+      "body": "Basketball is the best sport for highlights and the worst for full games.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--basketball--nba",
+        "sport--basketball",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t689",
+      "type": "perspective",
+      "body": "The last two minutes take half an hour.",
+      "parentId": "t688",
+      "rootId": "t688",
+      "topicIds": [
+        "sport--basketball--nba",
+        "sport--basketball",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t690",
+      "type": "perspective",
+      "body": "Playoff games are the most intense full games in any sport.",
+      "parentId": "t688",
+      "rootId": "t688",
+      "topicIds": [
+        "sport--basketball--nba",
+        "sport--basketball",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 83,
+        "disagree": 12
+      }
+    },
+    {
+      "id": "t691",
+      "type": "question",
+      "body": "Who's the greatest tennis player of all time?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--tennis",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t692",
+      "type": "perspective",
+      "body": "Djokovic by the numbers. Federer by the feeling.",
+      "parentId": "t691",
+      "rootId": "t691",
+      "topicIds": [
+        "sport--tennis",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 9,
+        "disagree": 33
+      }
+    },
+    {
+      "id": "t693",
+      "type": "perspective",
+      "body": "Serena. Nobody dominated like she did.",
+      "parentId": "t691",
+      "rootId": "t691",
+      "topicIds": [
+        "sport--tennis",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 12,
+        "disagree": 10
+      }
+    },
+    {
+      "id": "t694",
+      "type": "perspective",
+      "body": "Nadal at Roland Garros is the most dominant thing in sport.",
+      "parentId": "t691",
+      "rootId": "t691",
+      "topicIds": [
+        "sport--tennis",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 66,
+        "disagree": 10
+      }
+    },
+    {
+      "id": "t695",
+      "type": "question",
+      "body": "Is boxing too dangerous to be a sport?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--boxing",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t696",
+      "type": "perspective",
+      "body": "Grown adults can choose their risks. That's freedom.",
+      "parentId": "t695",
+      "rootId": "t695",
+      "topicIds": [
+        "sport--boxing",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 59,
+        "disagree": 6
+      }
+    },
+    {
+      "id": "t697",
+      "type": "perspective",
+      "body": "We know what it does to brains now. That changes things.",
+      "parentId": "t695",
+      "rootId": "t695",
+      "topicIds": [
+        "sport--boxing",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t698",
+      "type": "perspective",
+      "body": "My boxing gym kept me out of trouble as a teenager. Wouldn't be here without it.",
+      "parentId": "t695",
+      "rootId": "t695",
+      "topicIds": [
+        "sport--boxing",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 55,
+        "disagree": 26
+      }
+    },
+    {
+      "id": "t699",
+      "type": "question",
+      "body": "Do genres even matter anymore?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t700",
+      "type": "perspective",
+      "body": "Playlists killed genres. Everyone listens to everything now.",
+      "parentId": "t699",
+      "rootId": "t699",
+      "topicIds": [
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 4,
+        "disagree": 13
+      }
+    },
+    {
+      "id": "t701",
+      "type": "perspective",
+      "body": "They matter for finding your people. Scenes are built on genres.",
+      "parentId": "t699",
+      "rootId": "t699",
+      "topicIds": [
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 47,
+        "disagree": 53
+      }
+    },
+    {
+      "id": "t702",
+      "type": "perspective",
+      "body": "Hip-hop is the most important music genre of the last 50 years.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "music--genres--hip-hop",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 50,
+        "disagree": 12
+      }
+    },
+    {
+      "id": "t703",
+      "type": "perspective",
+      "body": "It changed fashion, language, politics, business. Nothing else comes close.",
+      "parentId": "t702",
+      "rootId": "t702",
+      "topicIds": [
+        "music--genres--hip-hop",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 64,
+        "disagree": 10
+      }
+    },
+    {
+      "id": "t704",
+      "type": "perspective",
+      "body": "Rock did that first. Hip-hop just did it again.",
+      "parentId": "t702",
+      "rootId": "t702",
+      "topicIds": [
+        "music--genres--hip-hop",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 89,
+        "disagree": 32
+      }
+    },
+    {
+      "id": "t705",
+      "type": "question",
+      "body": "Are lyrics or the beat more important in rap?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "music--genres--hip-hop",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t706",
+      "type": "perspective",
+      "body": "Lyrics. A great verse on a basic beat still hits.",
+      "parentId": "t705",
+      "rootId": "t705",
+      "topicIds": [
+        "music--genres--hip-hop",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 7,
+        "disagree": 31
+      }
+    },
+    {
+      "id": "t707",
+      "type": "perspective",
+      "body": "The beat. Nobody's rewinding bad production for the bars.",
+      "parentId": "t705",
+      "rootId": "t705",
+      "topicIds": [
+        "music--genres--hip-hop",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 36,
+        "disagree": 5
+      }
+    },
+    {
+      "id": "t708",
+      "type": "perspective",
+      "body": "UK rap finally sounds like itself instead of copying America.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "music--genres--hip-hop--uk-rap",
+        "music--genres--hip-hop",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 6,
+        "disagree": 10
+      }
+    },
+    {
+      "id": "t709",
+      "type": "perspective",
+      "body": "The accents, the slang, the references. It's ours now.",
+      "parentId": "t708",
+      "rootId": "t708",
+      "topicIds": [
+        "music--genres--hip-hop--uk-rap",
+        "music--genres--hip-hop",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t710",
+      "type": "perspective",
+      "body": "Drill still borrows a lot from Chicago.",
+      "parentId": "t708",
+      "rootId": "t708",
+      "topicIds": [
+        "music--genres--hip-hop--uk-rap",
+        "music--genres--hip-hop",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 24,
+        "disagree": 5
+      }
+    },
+    {
+      "id": "t711",
+      "type": "perspective",
+      "body": "It started there, but UK drill went somewhere completely different.",
+      "parentId": "t710",
+      "rootId": "t708",
+      "topicIds": [
+        "music--genres--hip-hop--uk-rap",
+        "music--genres--hip-hop",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 15,
+        "disagree": 9
+      }
+    },
+    {
+      "id": "t712",
+      "type": "question",
+      "body": "Is grime coming back?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "music--genres--hip-hop--uk-rap--grime",
+        "music--genres--hip-hop--uk-rap",
+        "music--genres--hip-hop",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t713",
+      "type": "perspective",
+      "body": "It never left, it just went underground again.",
+      "parentId": "t712",
+      "rootId": "t712",
+      "topicIds": [
+        "music--genres--hip-hop--uk-rap--grime",
+        "music--genres--hip-hop--uk-rap",
+        "music--genres--hip-hop",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 6
+      }
+    },
+    {
+      "id": "t714",
+      "type": "perspective",
+      "body": "Every few years someone says it's back. It's always been here for the real fans.",
+      "parentId": "t712",
+      "rootId": "t712",
+      "topicIds": [
+        "music--genres--hip-hop--uk-rap--grime",
+        "music--genres--hip-hop--uk-rap",
+        "music--genres--hip-hop",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 19,
+        "disagree": 17
+      }
+    },
+    {
+      "id": "t715",
+      "type": "perspective",
+      "body": "Grime was the most British music ever made.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "music--genres--hip-hop--uk-rap--grime",
+        "music--genres--hip-hop--uk-rap",
+        "music--genres--hip-hop",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t716",
+      "type": "perspective",
+      "body": "Recorded in bedrooms in East London on pirate radio. Can't get more British.",
+      "parentId": "t715",
+      "rootId": "t715",
+      "topicIds": [
+        "music--genres--hip-hop--uk-rap--grime",
+        "music--genres--hip-hop--uk-rap",
+        "music--genres--hip-hop",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 18,
+        "disagree": 91
+      }
+    },
+    {
+      "id": "t717",
+      "type": "perspective",
+      "body": "Britpop would like a word.",
+      "parentId": "t715",
+      "rootId": "t715",
+      "topicIds": [
+        "music--genres--hip-hop--uk-rap--grime",
+        "music--genres--hip-hop--uk-rap",
+        "music--genres--hip-hop",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 21,
+        "disagree": 82
+      }
+    },
+    {
+      "id": "t718",
+      "type": "perspective",
+      "body": "Pop music is harder to make well than people think.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "music--genres--pop",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 37,
+        "disagree": 67
+      }
+    },
+    {
+      "id": "t719",
+      "type": "perspective",
+      "body": "Try writing a chorus that 50 million people remember. It's genius.",
+      "parentId": "t718",
+      "rootId": "t718",
+      "topicIds": [
+        "music--genres--pop",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t720",
+      "type": "perspective",
+      "body": "Most of it is written by the same five people in Sweden.",
+      "parentId": "t718",
+      "rootId": "t718",
+      "topicIds": [
+        "music--genres--pop",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 6,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t721",
+      "type": "question",
+      "body": "Is it embarrassing to love mainstream pop?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "music--genres--pop",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t722",
+      "type": "perspective",
+      "body": "Not even slightly. Liking popular things is fine.",
+      "parentId": "t721",
+      "rootId": "t721",
+      "topicIds": [
+        "music--genres--pop",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 10,
+        "disagree": 22
+      }
+    },
+    {
+      "id": "t723",
+      "type": "perspective",
+      "body": "Only if you pretend you don't.",
+      "parentId": "t721",
+      "rootId": "t721",
+      "topicIds": [
+        "music--genres--pop",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 6,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t724",
+      "type": "question",
+      "body": "Is rock music dead?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "music--genres--rock",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t725",
+      "type": "perspective",
+      "body": "Dead in the charts, alive in every pub on a Friday night.",
+      "parentId": "t724",
+      "rootId": "t724",
+      "topicIds": [
+        "music--genres--rock",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 10,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t726",
+      "type": "perspective",
+      "body": "Rock isn't dead, it's just not young anymore.",
+      "parentId": "t724",
+      "rootId": "t724",
+      "topicIds": [
+        "music--genres--rock",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 22,
+        "disagree": 82
+      }
+    },
+    {
+      "id": "t727",
+      "type": "perspective",
+      "body": "The 2000s indie sleaze era was the last great guitar music moment.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "music--genres--rock--indie",
+        "music--genres--rock",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t728",
+      "type": "perspective",
+      "body": "Every band had skinny jeans and one great album.",
+      "parentId": "t727",
+      "rootId": "t727",
+      "topicIds": [
+        "music--genres--rock--indie",
+        "music--genres--rock",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 39,
+        "disagree": 31
+      }
+    },
+    {
+      "id": "t729",
+      "type": "perspective",
+      "body": "Rose-tinted glasses. Half those bands were awful.",
+      "parentId": "t727",
+      "rootId": "t727",
+      "topicIds": [
+        "music--genres--rock--indie",
+        "music--genres--rock",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 74,
+        "disagree": 32
+      }
+    },
+    {
+      "id": "t730",
+      "type": "question",
+      "body": "Why does house music make everyone happy?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "music--genres--electronic--house",
+        "music--genres--electronic",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t731",
+      "type": "perspective",
+      "body": "Four beats to the floor is basically a heartbeat. It's primal.",
+      "parentId": "t730",
+      "rootId": "t730",
+      "topicIds": [
+        "music--genres--electronic--house",
+        "music--genres--electronic",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 39,
+        "disagree": 12
+      }
+    },
+    {
+      "id": "t732",
+      "type": "perspective",
+      "body": "It was made for people who weren't welcome anywhere else. Joy is the whole point.",
+      "parentId": "t730",
+      "rootId": "t730",
+      "topicIds": [
+        "music--genres--electronic--house",
+        "music--genres--electronic",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t733",
+      "type": "perspective",
+      "body": "Afrobeats is the most exciting global sound right now.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "music--genres--afrobeats",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 57,
+        "disagree": 12
+      }
+    },
+    {
+      "id": "t734",
+      "type": "perspective",
+      "body": "Every party I've been to this year has been Afrobeats by midnight.",
+      "parentId": "t733",
+      "rootId": "t733",
+      "topicIds": [
+        "music--genres--afrobeats",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t735",
+      "type": "perspective",
+      "body": "It's crossed over without losing what makes it special.",
+      "parentId": "t733",
+      "rootId": "t733",
+      "topicIds": [
+        "music--genres--afrobeats",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 48,
+        "disagree": 36
+      }
+    },
+    {
+      "id": "t736",
+      "type": "perspective",
+      "body": "Amapiano is the more exciting sound, honestly.",
+      "parentId": "t733",
+      "rootId": "t733",
+      "topicIds": [
+        "music--genres--afrobeats",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 30,
+        "disagree": 37
+      }
+    },
+    {
+      "id": "t737",
+      "type": "question",
+      "body": "Why don't more young people listen to classical music?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "music--genres--classical",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t738",
+      "type": "perspective",
+      "body": "They do, they just call it film scores and video game music.",
+      "parentId": "t737",
+      "rootId": "t737",
+      "topicIds": [
+        "music--genres--classical",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 61,
+        "disagree": 61
+      }
+    },
+    {
+      "id": "t739",
+      "type": "perspective",
+      "body": "It's sold as posh and stuffy. The music itself is wild.",
+      "parentId": "t737",
+      "rootId": "t737",
+      "topicIds": [
+        "music--genres--classical",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 104,
+        "disagree": 17
+      }
+    },
+    {
+      "id": "t740",
+      "type": "question",
+      "body": "Which AI tool has actually changed your day-to-day?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "technology--ai--tools",
+        "technology--ai",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t741",
+      "type": "perspective",
+      "body": "Using it to draft emails. Saves me an hour a day.",
+      "parentId": "t740",
+      "rootId": "t740",
+      "topicIds": [
+        "technology--ai--tools",
+        "technology--ai",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 4
+      }
+    },
+    {
+      "id": "t742",
+      "type": "perspective",
+      "body": "Coding help. I'm twice as fast and half as stressed.",
+      "parentId": "t740",
+      "rootId": "t740",
+      "topicIds": [
+        "technology--ai--tools",
+        "technology--ai",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 4,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t743",
+      "type": "perspective",
+      "body": "None. I've tried them and I still do it myself.",
+      "parentId": "t740",
+      "rootId": "t740",
+      "topicIds": [
+        "technology--ai--tools",
+        "technology--ai",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 8,
+        "disagree": 6
+      }
+    },
+    {
+      "id": "t744",
+      "type": "perspective",
+      "body": "Talking to a chatbot about your problems is better than talking to no one.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "technology--ai--tools--chatbots",
+        "technology--ai--tools",
+        "technology--ai",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 11,
+        "disagree": 8
+      }
+    },
+    {
+      "id": "t745",
+      "type": "perspective",
+      "body": "At 3am there's nobody else awake. It helped me calm down.",
+      "parentId": "t744",
+      "rootId": "t744",
+      "topicIds": [
+        "technology--ai--tools--chatbots",
+        "technology--ai--tools",
+        "technology--ai",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 16,
+        "disagree": 70
+      }
+    },
+    {
+      "id": "t746",
+      "type": "perspective",
+      "body": "It's not a person. It can't actually care about you.",
+      "parentId": "t744",
+      "rootId": "t744",
+      "topicIds": [
+        "technology--ai--tools--chatbots",
+        "technology--ai--tools",
+        "technology--ai",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 4
+      }
+    },
+    {
+      "id": "t747",
+      "type": "perspective",
+      "body": "Neither can a diary, and journaling helps people too.",
+      "parentId": "t746",
+      "rootId": "t744",
+      "topicIds": [
+        "technology--ai--tools--chatbots",
+        "technology--ai--tools",
+        "technology--ai",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 21,
+        "disagree": 41
+      }
+    },
+    {
+      "id": "t748",
+      "type": "question",
+      "body": "Will AI take your job?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "technology--ai--jobs",
+        "technology--ai",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t749",
+      "type": "perspective",
+      "body": "It'll take the boring parts. I'm hoping that's a good thing.",
+      "parentId": "t748",
+      "rootId": "t748",
+      "topicIds": [
+        "technology--ai--jobs",
+        "technology--ai",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 56,
+        "disagree": 41
+      }
+    },
+    {
+      "id": "t750",
+      "type": "perspective",
+      "body": "My whole team was \"restructured\" after AI tools came in. So yes.",
+      "parentId": "t748",
+      "rootId": "t748",
+      "topicIds": [
+        "technology--ai--jobs",
+        "technology--ai",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 62,
+        "disagree": 13
+      }
+    },
+    {
+      "id": "t751",
+      "type": "perspective",
+      "body": "Plumbers are safe for a while. Maybe I chose the right trade.",
+      "parentId": "t748",
+      "rootId": "t748",
+      "topicIds": [
+        "technology--ai--jobs",
+        "technology--ai",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 0
+      }
+    },
+    {
+      "id": "t752",
+      "type": "question",
+      "body": "Would you go back to a basic phone?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "technology--gadgets--smartphones",
+        "technology--gadgets",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t753",
+      "type": "perspective",
+      "body": "Tried a flip phone for a month. Best month I've had in years.",
+      "parentId": "t752",
+      "rootId": "t752",
+      "topicIds": [
+        "technology--gadgets--smartphones",
+        "technology--gadgets",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 11,
+        "disagree": 10
+      }
+    },
+    {
+      "id": "t754",
+      "type": "perspective",
+      "body": "Can't. Banking, maps, work, everything needs a smartphone now.",
+      "parentId": "t752",
+      "rootId": "t752",
+      "topicIds": [
+        "technology--gadgets--smartphones",
+        "technology--gadgets",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 68,
+        "disagree": 7
+      }
+    },
+    {
+      "id": "t755",
+      "type": "perspective",
+      "body": "Phones peaked around 2016. Everything since is just better cameras.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "technology--gadgets--smartphones",
+        "technology--gadgets",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 75,
+        "disagree": 13
+      }
+    },
+    {
+      "id": "t756",
+      "type": "perspective",
+      "body": "My phone does the same things as five years ago, just costs twice as much.",
+      "parentId": "t755",
+      "rootId": "t755",
+      "topicIds": [
+        "technology--gadgets--smartphones",
+        "technology--gadgets",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 13
+      }
+    },
+    {
+      "id": "t757",
+      "type": "perspective",
+      "body": "Battery life and screens are massively better. Underrated changes.",
+      "parentId": "t755",
+      "rootId": "t755",
+      "topicIds": [
+        "technology--gadgets--smartphones",
+        "technology--gadgets",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 17,
+        "disagree": 23
+      }
+    },
+    {
+      "id": "t758",
+      "type": "question",
+      "body": "Which country has the best food in the world?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "food--cuisines",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t759",
+      "type": "perspective",
+      "body": "Italy. Simple ingredients, treated perfectly.",
+      "parentId": "t758",
+      "rootId": "t758",
+      "topicIds": [
+        "food--cuisines",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 51,
+        "disagree": 36
+      }
+    },
+    {
+      "id": "t760",
+      "type": "perspective",
+      "body": "Japan. The care that goes into everything is unreal.",
+      "parentId": "t758",
+      "rootId": "t758",
+      "topicIds": [
+        "food--cuisines",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 10,
+        "disagree": 17
+      }
+    },
+    {
+      "id": "t761",
+      "type": "perspective",
+      "body": "Mexico. Real Mexican food changed my life.",
+      "parentId": "t758",
+      "rootId": "t758",
+      "topicIds": [
+        "food--cuisines",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 7,
+        "disagree": 5
+      }
+    },
+    {
+      "id": "t762",
+      "type": "perspective",
+      "body": "Pineapple on pizza is completely fine and people need to relax.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "food--cuisines--italian--pizza",
+        "food--cuisines--italian",
+        "food--cuisines",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 35,
+        "disagree": 21
+      }
+    },
+    {
+      "id": "t763",
+      "type": "perspective",
+      "body": "Sweet and salty works on everything else. Why not pizza.",
+      "parentId": "t762",
+      "rootId": "t762",
+      "topicIds": [
+        "food--cuisines--italian--pizza",
+        "food--cuisines--italian",
+        "food--cuisines",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 27,
+        "disagree": 17
+      }
+    },
+    {
+      "id": "t764",
+      "type": "perspective",
+      "body": "As an Italian, I'm physically pained by this thought.",
+      "parentId": "t762",
+      "rootId": "t762",
+      "topicIds": [
+        "food--cuisines--italian--pizza",
+        "food--cuisines--italian",
+        "food--cuisines",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 52,
+        "disagree": 71
+      }
+    },
+    {
+      "id": "t765",
+      "type": "perspective",
+      "body": "It was invented in Canada, which tells you everything. It's delicious though.",
+      "parentId": "t762",
+      "rootId": "t762",
+      "topicIds": [
+        "food--cuisines--italian--pizza",
+        "food--cuisines--italian",
+        "food--cuisines",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 108,
+        "disagree": 32
+      }
+    },
+    {
+      "id": "t766",
+      "type": "question",
+      "body": "Neapolitan or New York style?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "food--cuisines--italian--pizza",
+        "food--cuisines--italian",
+        "food--cuisines",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t767",
+      "type": "perspective",
+      "body": "Neapolitan. Soft, blistered, perfect.",
+      "parentId": "t766",
+      "rootId": "t766",
+      "topicIds": [
+        "food--cuisines--italian--pizza",
+        "food--cuisines--italian",
+        "food--cuisines",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 12,
+        "disagree": 6
+      }
+    },
+    {
+      "id": "t768",
+      "type": "perspective",
+      "body": "New York. You can fold it and walk. That's practical genius.",
+      "parentId": "t766",
+      "rootId": "t766",
+      "topicIds": [
+        "food--cuisines--italian--pizza",
+        "food--cuisines--italian",
+        "food--cuisines",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 7,
+        "disagree": 14
+      }
+    },
+    {
+      "id": "t769",
+      "type": "perspective",
+      "body": "Britain's favourite curry being mostly invented in Britain is the most British thing ever.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "food--cuisines--indian--curry",
+        "food--cuisines--indian",
+        "food--cuisines",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 10
+      }
+    },
+    {
+      "id": "t770",
+      "type": "perspective",
+      "body": "Chicken tikka masala. Born in Glasgow. Iconic.",
+      "parentId": "t769",
+      "rootId": "t769",
+      "topicIds": [
+        "food--cuisines--indian--curry",
+        "food--cuisines--indian",
+        "food--cuisines",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t771",
+      "type": "perspective",
+      "body": "Real Indian home cooking is a whole different thing and deserves more love.",
+      "parentId": "t769",
+      "rootId": "t769",
+      "topicIds": [
+        "food--cuisines--indian--curry",
+        "food--cuisines--indian",
+        "food--cuisines",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t772",
+      "type": "question",
+      "body": "What makes the perfect Sunday roast?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "food--cuisines--british--sunday-roast",
+        "food--cuisines--british",
+        "food--cuisines",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t773",
+      "type": "perspective",
+      "body": "Crispy roast potatoes. Everything else is negotiable.",
+      "parentId": "t772",
+      "rootId": "t772",
+      "topicIds": [
+        "food--cuisines--british--sunday-roast",
+        "food--cuisines--british",
+        "food--cuisines",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t774",
+      "type": "perspective",
+      "body": "Yorkshire puddings with everything. Even with chicken. Fight me.",
+      "parentId": "t772",
+      "rootId": "t772",
+      "topicIds": [
+        "food--cuisines--british--sunday-roast",
+        "food--cuisines--british",
+        "food--cuisines",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t775",
+      "type": "perspective",
+      "body": "Who you're eating with.",
+      "parentId": "t772",
+      "rootId": "t772",
+      "topicIds": [
+        "food--cuisines--british--sunday-roast",
+        "food--cuisines--british",
+        "food--cuisines",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 67,
+        "disagree": 45
+      }
+    },
+    {
+      "id": "t776",
+      "type": "question",
+      "body": "Has coffee culture gone too far?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "food--drinks--coffee",
+        "food--drinks",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t777",
+      "type": "perspective",
+      "body": "£5 for a flat white is mad but I'll keep paying it.",
+      "parentId": "t776",
+      "rootId": "t776",
+      "topicIds": [
+        "food--drinks--coffee",
+        "food--drinks",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 54,
+        "disagree": 52
+      }
+    },
+    {
+      "id": "t778",
+      "type": "perspective",
+      "body": "My coffee order has eight words in it. I'm part of the problem.",
+      "parentId": "t776",
+      "rootId": "t776",
+      "topicIds": [
+        "food--drinks--coffee",
+        "food--drinks",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 39,
+        "disagree": 57
+      }
+    },
+    {
+      "id": "t779",
+      "type": "perspective",
+      "body": "Good coffee is worth paying for. Bad expensive coffee isn't.",
+      "parentId": "t776",
+      "rootId": "t776",
+      "topicIds": [
+        "food--drinks--coffee",
+        "food--drinks",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 18,
+        "disagree": 47
+      }
+    },
+    {
+      "id": "t780",
+      "type": "perspective",
+      "body": "Milk in first is a crime.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "food--drinks--tea",
+        "food--drinks",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t781",
+      "type": "perspective",
+      "body": "Tea, then milk. This is not up for debate.",
+      "parentId": "t780",
+      "rootId": "t780",
+      "topicIds": [
+        "food--drinks--tea",
+        "food--drinks",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t782",
+      "type": "perspective",
+      "body": "In a pot, milk first is traditional. Read your history.",
+      "parentId": "t780",
+      "rootId": "t780",
+      "topicIds": [
+        "food--drinks--tea",
+        "food--drinks",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 0
+      }
+    },
+    {
+      "id": "t783",
+      "type": "question",
+      "body": "Would people on Mars still feel like humans from Earth after a few generations?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "science--space--planets--mars",
+        "science--space--planets",
+        "science--space",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t784",
+      "type": "perspective",
+      "body": "They'd become Martians. Different gravity, different culture, different people.",
+      "parentId": "t783",
+      "rootId": "t783",
+      "topicIds": [
+        "science--space--planets--mars",
+        "science--space--planets",
+        "science--space",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 0
+      }
+    },
+    {
+      "id": "t785",
+      "type": "perspective",
+      "body": "Humans carry their stories with them. They'd always feel connected.",
+      "parentId": "t783",
+      "rootId": "t783",
+      "topicIds": [
+        "science--space--planets--mars",
+        "science--space--planets",
+        "science--space",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 112,
+        "disagree": 19
+      }
+    },
+    {
+      "id": "t786",
+      "type": "perspective",
+      "body": "Black holes are the scariest and most beautiful things in the universe.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "science--space--black-holes",
+        "science--space",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 42,
+        "disagree": 30
+      }
+    },
+    {
+      "id": "t787",
+      "type": "perspective",
+      "body": "Time stops at the edge. That's poetry and physics at the same time.",
+      "parentId": "t786",
+      "rootId": "t786",
+      "topicIds": [
+        "science--space--black-holes",
+        "science--space",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t788",
+      "type": "perspective",
+      "body": "Scary, sure. Beautiful? They eat stars.",
+      "parentId": "t786",
+      "rootId": "t786",
+      "topicIds": [
+        "science--space--black-holes",
+        "science--space",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t789",
+      "type": "question",
+      "body": "Do dogs actually love us or just love that we feed them?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "science--biology--animals--dogs",
+        "science--biology--animals",
+        "science--biology",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t790",
+      "type": "perspective",
+      "body": "My dog brings me his favourite toy when I'm sad. That's love.",
+      "parentId": "t789",
+      "rootId": "t789",
+      "topicIds": [
+        "science--biology--animals--dogs",
+        "science--biology--animals",
+        "science--biology",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 48,
+        "disagree": 38
+      }
+    },
+    {
+      "id": "t791",
+      "type": "perspective",
+      "body": "Studies show their brains react to our smell like it's family. I'll take it.",
+      "parentId": "t789",
+      "rootId": "t789",
+      "topicIds": [
+        "science--biology--animals--dogs",
+        "science--biology--animals",
+        "science--biology",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 50,
+        "disagree": 20
+      }
+    },
+    {
+      "id": "t792",
+      "type": "perspective",
+      "body": "Cats are the ones who just love the food.",
+      "parentId": "t789",
+      "rootId": "t789",
+      "topicIds": [
+        "science--biology--animals--dogs",
+        "science--biology--animals",
+        "science--biology",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 25,
+        "disagree": 13
+      }
+    },
+    {
+      "id": "t793",
+      "type": "question",
+      "body": "Are films getting worse or are we just watching worse films?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "culture--film",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t794",
+      "type": "perspective",
+      "body": "The big films are worse. The small films are better than ever.",
+      "parentId": "t793",
+      "rootId": "t793",
+      "topicIds": [
+        "culture--film",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 33,
+        "disagree": 19
+      }
+    },
+    {
+      "id": "t795",
+      "type": "perspective",
+      "body": "Everything is a sequel now. That says a lot.",
+      "parentId": "t793",
+      "rootId": "t793",
+      "topicIds": [
+        "culture--film",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 13,
+        "disagree": 11
+      }
+    },
+    {
+      "id": "t796",
+      "type": "perspective",
+      "body": "Horror is the most creative film genre right now.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "culture--film--horror",
+        "culture--film",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 5
+      }
+    },
+    {
+      "id": "t797",
+      "type": "perspective",
+      "body": "Small budgets force big ideas.",
+      "parentId": "t796",
+      "rootId": "t796",
+      "topicIds": [
+        "culture--film--horror",
+        "culture--film",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 120,
+        "disagree": 11
+      }
+    },
+    {
+      "id": "t798",
+      "type": "perspective",
+      "body": "For every great one there are ten jump-scare factories.",
+      "parentId": "t796",
+      "rootId": "t796",
+      "topicIds": [
+        "culture--film--horror",
+        "culture--film",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 10,
+        "disagree": 39
+      }
+    },
+    {
+      "id": "t799",
+      "type": "question",
+      "body": "Is reality TV a guilty pleasure or a mirror of society?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "culture--tv--reality-tv",
+        "culture--tv",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t800",
+      "type": "perspective",
+      "body": "Both. That's what makes it so watchable.",
+      "parentId": "t799",
+      "rootId": "t799",
+      "topicIds": [
+        "culture--tv--reality-tv",
+        "culture--tv",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 35,
+        "disagree": 31
+      }
+    },
+    {
+      "id": "t801",
+      "type": "perspective",
+      "body": "It's just people. Watching people is the oldest entertainment there is.",
+      "parentId": "t799",
+      "rootId": "t799",
+      "topicIds": [
+        "culture--tv--reality-tv",
+        "culture--tv",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 27,
+        "disagree": 7
+      }
+    },
+    {
+      "id": "t802",
+      "type": "perspective",
+      "body": "Reading fiction makes you a kinder person.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "culture--books--fiction",
+        "culture--books",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t803",
+      "type": "perspective",
+      "body": "Spending 300 pages inside someone else's head changes you.",
+      "parentId": "t802",
+      "rootId": "t802",
+      "topicIds": [
+        "culture--books--fiction",
+        "culture--books",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t804",
+      "type": "perspective",
+      "body": "Plenty of well-read people are absolutely awful.",
+      "parentId": "t802",
+      "rootId": "t802",
+      "topicIds": [
+        "culture--books--fiction",
+        "culture--books",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 4,
+        "disagree": 5
+      }
+    },
+    {
+      "id": "t805",
+      "type": "perspective",
+      "body": "Stoicism is the most practical philosophy for modern life.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "philosophy--schools--stoicism",
+        "philosophy--schools",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 94,
+        "disagree": 44
+      }
+    },
+    {
+      "id": "t806",
+      "type": "perspective",
+      "body": "\"You control your reaction, not events.\" Got me through a horrible year.",
+      "parentId": "t805",
+      "rootId": "t805",
+      "topicIds": [
+        "philosophy--schools--stoicism",
+        "philosophy--schools",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t807",
+      "type": "perspective",
+      "body": "It's been turned into a self-help brand for men who don't want to talk about feelings.",
+      "parentId": "t805",
+      "rootId": "t805",
+      "topicIds": [
+        "philosophy--schools--stoicism",
+        "philosophy--schools",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 18,
+        "disagree": 66
+      }
+    },
+    {
+      "id": "t808",
+      "type": "perspective",
+      "body": "The real Stoics talked about feelings constantly. People just skip those bits.",
+      "parentId": "t807",
+      "rootId": "t805",
+      "topicIds": [
+        "philosophy--schools--stoicism",
+        "philosophy--schools",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 80,
+        "disagree": 19
+      }
+    },
+    {
+      "id": "t809",
+      "type": "question",
+      "body": "If life has no built-in meaning, is that freeing or terrifying?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "philosophy--schools--existentialism",
+        "philosophy--schools",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t810",
+      "type": "perspective",
+      "body": "Freeing. Nobody gets to tell me what my life is for.",
+      "parentId": "t809",
+      "rootId": "t809",
+      "topicIds": [
+        "philosophy--schools--existentialism",
+        "philosophy--schools",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t811",
+      "type": "perspective",
+      "body": "Terrifying at 3am, freeing by breakfast.",
+      "parentId": "t809",
+      "rootId": "t809",
+      "topicIds": [
+        "philosophy--schools--existentialism",
+        "philosophy--schools",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 6
+      }
+    },
+    {
+      "id": "t812",
+      "type": "question",
+      "body": "Should everyone invest, even small amounts?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "money-and-work--money--investing",
+        "money-and-work--money",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t813",
+      "type": "perspective",
+      "body": "£20 a month from 20 years old adds up more than people think.",
+      "parentId": "t812",
+      "rootId": "t812",
+      "topicIds": [
+        "money-and-work--money--investing",
+        "money-and-work--money",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 4
+      }
+    },
+    {
+      "id": "t814",
+      "type": "perspective",
+      "body": "Pay off debts first. Investing with a credit card balance is backwards.",
+      "parentId": "t812",
+      "rootId": "t812",
+      "topicIds": [
+        "money-and-work--money--investing",
+        "money-and-work--money",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t815",
+      "type": "perspective",
+      "body": "Crypto is mostly gambling with extra steps.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "money-and-work--money--investing--crypto",
+        "money-and-work--money--investing",
+        "money-and-work--money",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t816",
+      "type": "perspective",
+      "body": "Watched friends lose their savings on coins named after dogs.",
+      "parentId": "t815",
+      "rootId": "t815",
+      "topicIds": [
+        "money-and-work--money--investing--crypto",
+        "money-and-work--money--investing",
+        "money-and-work--money",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 30,
+        "disagree": 107
+      }
+    },
+    {
+      "id": "t817",
+      "type": "perspective",
+      "body": "The technology is real. The hype is the problem.",
+      "parentId": "t815",
+      "rootId": "t815",
+      "topicIds": [
+        "money-and-work--money--investing--crypto",
+        "money-and-work--money--investing",
+        "money-and-work--money",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 50,
+        "disagree": 81
+      }
+    },
+    {
+      "id": "t818",
+      "type": "question",
+      "body": "Would you trust a currency no government controls?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "money-and-work--money--investing--crypto",
+        "money-and-work--money--investing",
+        "money-and-work--money",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t819",
+      "type": "perspective",
+      "body": "Governments print money whenever they like. So maybe more.",
+      "parentId": "t818",
+      "rootId": "t818",
+      "topicIds": [
+        "money-and-work--money--investing--crypto",
+        "money-and-work--money--investing",
+        "money-and-work--money",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 48,
+        "disagree": 5
+      }
+    },
+    {
+      "id": "t820",
+      "type": "perspective",
+      "body": "No. Someone needs to be accountable when it goes wrong.",
+      "parentId": "t818",
+      "rootId": "t818",
+      "topicIds": [
+        "money-and-work--money--investing--crypto",
+        "money-and-work--money--investing",
+        "money-and-work--money",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t821",
+      "type": "question",
+      "body": "Is buying a home still a realistic dream for young people?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "money-and-work--money--investing--property",
+        "money-and-work--money--investing",
+        "money-and-work--money",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t822",
+      "type": "perspective",
+      "body": "In London? Not without help from parents.",
+      "parentId": "t821",
+      "rootId": "t821",
+      "topicIds": [
+        "money-and-work--money--investing--property",
+        "money-and-work--money--investing",
+        "money-and-work--money",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 16,
+        "disagree": 19
+      }
+    },
+    {
+      "id": "t823",
+      "type": "perspective",
+      "body": "It took me 9 years of saving. It's possible but brutal.",
+      "parentId": "t821",
+      "rootId": "t821",
+      "topicIds": [
+        "money-and-work--money--investing--property",
+        "money-and-work--money--investing",
+        "money-and-work--money",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 10
+      }
+    },
+    {
+      "id": "t824",
+      "type": "perspective",
+      "body": "Renting forever isn't failure. It's just different.",
+      "parentId": "t821",
+      "rootId": "t821",
+      "topicIds": [
+        "money-and-work--money--investing--property",
+        "money-and-work--money--investing",
+        "money-and-work--money",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 38,
+        "disagree": 24
+      }
+    },
+    {
+      "id": "t825",
+      "type": "perspective",
+      "body": "London is the best city in the world if you can afford it, and the worst if you can't.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "life--places--cities--london",
+        "life--places--cities",
+        "life--places",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 33,
+        "disagree": 52
+      }
+    },
+    {
+      "id": "t826",
+      "type": "perspective",
+      "body": "Free museums, every cuisine, every kind of person. But my rent is half my salary.",
+      "parentId": "t825",
+      "rootId": "t825",
+      "topicIds": [
+        "life--places--cities--london",
+        "life--places--cities",
+        "life--places",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 28,
+        "disagree": 56
+      }
+    },
+    {
+      "id": "t827",
+      "type": "perspective",
+      "body": "It's grey and expensive. Manchester is better value and more fun.",
+      "parentId": "t825",
+      "rootId": "t825",
+      "topicIds": [
+        "life--places--cities--london",
+        "life--places--cities",
+        "life--places",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 25,
+        "disagree": 29
+      }
+    },
+    {
+      "id": "t828",
+      "type": "question",
+      "body": "Is travelling alone the best way to find yourself?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "life--places--travel",
+        "life--places",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t829",
+      "type": "perspective",
+      "body": "Did it at 23. Came back a completely different person.",
+      "parentId": "t828",
+      "rootId": "t828",
+      "topicIds": [
+        "life--places--travel",
+        "life--places",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 24,
+        "disagree": 7
+      }
+    },
+    {
+      "id": "t830",
+      "type": "perspective",
+      "body": "You don't find yourself by moving. You bring yourself with you.",
+      "parentId": "t828",
+      "rootId": "t828",
+      "topicIds": [
+        "life--places--travel",
+        "life--places",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t831",
+      "type": "perspective",
+      "body": "Travelling alone taught me I actually like my own company.",
+      "parentId": "t828",
+      "rootId": "t828",
+      "topicIds": [
+        "life--places--travel",
+        "life--places",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t832",
+      "type": "question",
+      "body": "Is marriage still relevant?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "relationships--love--marriage",
+        "relationships--love",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t833",
+      "type": "perspective",
+      "body": "It's a promise in front of everyone you love. That still matters.",
+      "parentId": "t832",
+      "rootId": "t832",
+      "topicIds": [
+        "relationships--love--marriage",
+        "relationships--love",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 11,
+        "disagree": 15
+      }
+    },
+    {
+      "id": "t834",
+      "type": "perspective",
+      "body": "Lots of couples are committed without it. A paper doesn't make it real.",
+      "parentId": "t832",
+      "rootId": "t832",
+      "topicIds": [
+        "relationships--love--marriage",
+        "relationships--love",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 64,
+        "disagree": 46
+      }
+    },
+    {
+      "id": "t835",
+      "type": "perspective",
+      "body": "Weddings have become a performance for Instagram instead of a celebration.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "relationships--love--marriage--weddings",
+        "relationships--love--marriage",
+        "relationships--love",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 30,
+        "disagree": 9
+      }
+    },
+    {
+      "id": "t836",
+      "type": "perspective",
+      "body": "£30k for one day and they spent it posing.",
+      "parentId": "t835",
+      "rootId": "t835",
+      "topicIds": [
+        "relationships--love--marriage--weddings",
+        "relationships--love--marriage",
+        "relationships--love",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 33,
+        "disagree": 95
+      }
+    },
+    {
+      "id": "t837",
+      "type": "perspective",
+      "body": "The best weddings I've been to were small and nobody posted anything. Those still exist.",
+      "parentId": "t835",
+      "rootId": "t835",
+      "topicIds": [
+        "relationships--love--marriage--weddings",
+        "relationships--love--marriage",
+        "relationships--love",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 9,
+        "disagree": 4
       }
     }
   ]

@@ -60,7 +60,7 @@ export function YourList() {
                     <p className="text-[11px] font-semibold tracking-[0.12em] text-muted uppercase">
                       {s.name} / {TYPE_LABEL[c.type]}
                     </p>
-                    <p className="mt-2 text-lg leading-snug font-semibold">{c.body}</p>
+                    <p className="mt-2 font-serif text-lg leading-snug font-medium">{c.body}</p>
                   </div>
                   <ThoughtActions thought={c} compact />
                 </article>
