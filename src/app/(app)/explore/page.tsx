@@ -6,6 +6,7 @@ import { Breadcrumbs } from "@/components/explore/Breadcrumbs";
 import { IntroTour, useTourDone } from "@/components/explore/IntroTour";
 import { LevelList } from "@/components/explore/LevelList";
 import { BubbleMenu, HiddenButton, HiddenToast } from "@/components/explore/MapShape";
+import { FocusBar } from "@/components/explore/FocusBar";
 import { MapToggle } from "@/components/explore/MapToggle";
 import { ThoughtComposer } from "@/components/explore/ThoughtComposer";
 import { WorldList } from "@/components/explore/WorldList";
@@ -38,6 +39,8 @@ export default function ExplorePage() {
   const trail = useUi((s) => s.trail);
   const setTrail = useUi((s) => s.setTrail);
   const jumpTo = useUi((s) => s.jumpTo);
+  const focus = useUi((s) => s.focus);
+  const setFocus = useUi((s) => s.setFocus);
   // Map and list show the same level: switching to the map flies to where the list was.
   const toggleList = () => {
     if (listView && trail) jumpTo(trail);
@@ -69,7 +72,7 @@ export default function ExplorePage() {
       ) : (
         <>
           <MapCanvas mode={mode} panelOpen={!!selectedId} />
-          <BubbleMenu />
+          <BubbleMenu onFocus={setFocus} />
         </>
       )}
       <HiddenToast />
@@ -83,7 +86,7 @@ export default function ExplorePage() {
           <div className="pointer-events-auto w-full max-w-sm">
             <MapToggle />
           </div>
-          {listView ? <Breadcrumbs onJump={setTrail} overviewHint={false} /> : <Breadcrumbs />}
+          {listView ? <Breadcrumbs onJump={setTrail} overviewHint={false} /> : focus ? <FocusBar /> : <Breadcrumbs />}
         </div>
       </div>
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment } from "react";
-import { ArrowLeft, ChevronRight, Hand } from "lucide-react";
+import { ArrowLeft, ChevronRight, Focus, Hand } from "lucide-react";
 import { topicsById } from "@/lib/content";
 import { topicStyle } from "@/lib/topic-style";
 import { useUi } from "@/store/ui";
@@ -17,6 +17,7 @@ export function Breadcrumbs({
   const trail = useUi((s) => s.trail);
   const mapJump = useUi((s) => s.jumpTo);
   const jumpTo = onJump ?? mapJump;
+  const setFocus = useUi((s) => s.setFocus);
   if (!trail || !topicsById.has(trail)) {
     if (!overviewHint) return null;
     return (
@@ -76,6 +77,17 @@ export function Breadcrumbs({
           );
         })}
       </nav>
+      {!onJump && (
+        <button
+          type="button"
+          onClick={() => setFocus(trail)}
+          aria-label={`Focus on ${chain[chain.length - 1].name}`}
+          title="Focus: hide everything else"
+          className="flex shrink-0 items-center rounded-full border border-ink-line bg-ink/80 p-2 text-white/85 backdrop-blur transition-colors hover:bg-white/10"
+        >
+          <Focus size={16} aria-hidden />
+        </button>
+      )}
     </div>
   );
 }

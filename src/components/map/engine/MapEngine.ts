@@ -141,6 +141,10 @@ export class MapEngine {
   private fxG = new Graphics();
   private views = new Map<string, NodeView>();
   private edgeViews = new Map<string, EdgeView>();
+  /** Focus mode: only this topic and everything inside it stays on the map */
+  private focusId: string | null = null;
+  private focusSet: Set<string> | null = null;
+  private calm = 0;
   /** 0 = full effects; 1 and 2 trade sparkle for smoothness on slower devices */
   private quality = 0;
   private perf = { frames: 0, slow: 0, since: 0 };
@@ -254,6 +258,10 @@ export class MapEngine {
     if (this.ready) this.rebuild();
     // Same map reshaped (follows, hidden, favourites): stay at the same level if it's still there.
     if (keepTrail) this.setTrail(trail && graph.nodes.has(trail) ? trail : null);
+    if (this.focusId) {
+      if (!graph.nodes.has(this.focusId)) this.focusId = null;
+      this.focusSet = this.focusId ? this.subtree(this.focusId) : null;
+    }
   }
 
   /**
@@ -295,6 +303,7 @@ export class MapEngine {
   mergeGraph(graph: MapGraph) {
     const old = this.graph;
     this.graph = graph;
+    if (this.focusId) this.focusSet = graph.nodes.has(this.focusId) ? this.subtree(this.focusId) : null;
     if (!this.ready || !old) return;
     for (const n of graph.nodes.values()) {
       if (old.nodes.has(n.id) || this.views.has(n.id)) continue;
@@ -309,6 +318,39 @@ export class MapEngine {
         if (parentShowing) this.revealNodes(n.parentId!, [n], false);
       }
     }
+  }
+
+  /**
+   * Focus mode: a calm space for one topic. Everything outside it fades away and stops
+   * responding, the background quietens, and the topic opens up. null leaves focus.
+   */
+  setFocus(id: string | null) {
+    const g = this.graph;
+    if (!g) return;
+    if (id && !g.nodes.has(id)) id = null;
+    if (id === this.focusId) return;
+    this.focusId = id;
+    this.focusSet = id ? this.subtree(id) : null;
+    if (!id) return;
+    this.select(null);
+    this.revealPath(id);
+    if (hiddenChildren(g, id).length && !this.expanded.has(id)) this.expandTopic(id, false);
+    if (extraChildren(g, id).length) this.openMore(id, false);
+    const v = this.views.get(id);
+    if (v) this.focusTopic(v);
+  }
+
+  private subtree(id: string): Set<string> {
+    const g = this.graph!;
+    const out = new Set<string>();
+    const stack = [id];
+    while (stack.length) {
+      const cur = stack.pop()!;
+      if (out.has(cur)) continue;
+      out.add(cur);
+      stack.push(...(g.nodes.get(cur)?.children ?? []));
+    }
+    return out;
   }
 
   /** Activity changed: hot zones brighten or cool down smoothly. */
@@ -1297,6 +1339,10 @@ export class MapEngine {
     this.world.scale.set(s);
     this.world.position.set(w / 2 - this.cam.x * s, h / 2 - this.cam.y * s);
 
+    // Focus mode quietens the background.
+    this.calm = lerp(this.calm, this.focusId ? 1 : 0, 1 - Math.pow(0.95, dt / 16.7));
+    this.atmosphere.alpha = 1 - 0.65 * this.calm;
+    this.dust.alpha = 1 - 0.8 * this.calm;
     for (const child of this.atmosphere.children) {
       const sp = child as Sprite & { seed: number };
       const drift = this.reduceMotion ? 0 : Math.sin(t * 0.00005 + sp.seed) * 120;
@@ -1363,6 +1409,7 @@ export class MapEngine {
       if (n.kind === "thought") target = 0.55 + 0.45 * smoothstep(0.15, 0.35, s);
       const inConvo = !!spot && (n.id === spot || (n.kind === "reply" && conversationRoot(this.graph!, n.id) === spot));
       if (spot && !inConvo) target *= n.kind === "root" ? 0.55 : 0.3;
+      if (this.focusSet && !this.focusSet.has(n.id)) target = 0;
       v.alpha = lerp(v.alpha, target, 1 - Math.pow(0.82, dt / 16.7));
       // Hover only counts while the map is at rest, so bubbles sliding under a still
       // cursor (during a fly or drag) don't pulse.
@@ -1409,6 +1456,7 @@ export class MapEngine {
       v.c.scale.set(pop * v.size * (1 + 0.02 * v.hover));
       v.c.alpha = v.alpha * (v.dynamic ? Math.min(1, v.bloom * 1.5) : 1);
       v.c.eventMode = v.c.alpha > 0.4 ? "static" : "none";
+      if (this.focusSet && !this.focusSet.has(n.id)) v.c.eventMode = "none";
 
       // Free-flowing shape: the bubble (not its text) slowly turns and stretches.
       const m = motion * (1 - this.stillness);
@@ -1476,7 +1524,7 @@ export class MapEngine {
     // How far an end may drift before its curve is rebuilt: under a pixel on screen,
     // and hidden anyway because connectors start just inside each bubble.
     const tol = Math.max(0.6, 0.8 / s);
-    const pulses = !this.reduceMotion && this.quality < 2;
+    const pulses = !this.reduceMotion && this.quality < 2 && !this.focusId;
     for (const e of this.graph.edges) {
       const id = `${e.from}>${e.to}`;
       let ev = this.edgeViews.get(id);

@@ -146,6 +146,12 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
     engine.current?.refreshHeat();
   }, [contributions, myVotes, otherVotes, ready]);
 
+  // Focus mode: one calm topic at a time.
+  const focus = useUi((s) => s.focus);
+  useEffect(() => {
+    if (ready) engine.current?.setFocus(focus);
+  }, [focus, ready, graph]);
+
   // Reset-zoom button.
   const resetToken = useUi((s) => s.resetToken);
   useEffect(() => {

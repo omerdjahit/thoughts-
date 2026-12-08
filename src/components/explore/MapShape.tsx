@@ -87,6 +87,7 @@ export function BubbleMenu({ onFocus }: { onFocus?: (topicId: string) => void })
           className={item}
           onClick={() => {
             if (useUi.getState().selectedId === menu.id) useUi.getState().setSelectedId(null);
+            if (useUi.getState().focus === menu.id) useUi.getState().setFocus(null);
             hide(menu.id);
             done();
           }}
@@ -177,7 +178,10 @@ function HiddenSheet({ onClose }: { onClose: () => void }) {
     if (!ids.length) onClose();
   }, [ids.length, onClose]);
   return (
-    <div className="pointer-events-auto fixed inset-0 z-50 flex items-end justify-center bg-black/50 md:items-center" onClick={onClose}>
+    <div
+      className="pointer-events-auto fixed inset-0 z-50 flex items-end justify-center bg-black/50 md:items-center"
+      onClick={onClose}
+    >
       <div
         role="dialog"
         aria-label="Hidden bubbles"
@@ -186,7 +190,12 @@ function HiddenSheet({ onClose }: { onClose: () => void }) {
       >
         <div className="mb-2 flex items-center justify-between">
           <h2 className="text-lg font-semibold">Hidden from your maps</h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="rounded-full p-1.5 text-muted hover:bg-white/8">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="rounded-full p-1.5 text-muted hover:bg-white/8"
+          >
             <X size={18} />
           </button>
         </div>

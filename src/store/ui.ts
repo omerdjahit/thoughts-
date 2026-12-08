@@ -43,6 +43,9 @@ interface UiState {
   /** "take me there": the map flies to this topic, thought or reply (search, links) */
   goTo: { id: string; n: number } | null;
   showOnMap: (id: string) => void;
+  /** Focus mode: the one topic the map is showing, null when off */
+  focus: string | null;
+  setFocus: (id: string | null) => void;
   setMapMode: (m: MapMode) => void;
   setFeedIndex: (i: number) => void;
   setFeedTab: (t: "for-you" | "following") => void;
@@ -62,7 +65,7 @@ export const useUi = create<UiState>()((set) => ({
   setTrail: (trail) => set({ trail }),
   jump: { id: null, n: 0 },
   jumpTo: (id) => set((s) => ({ jump: { id, n: s.jump.n + 1 }, selectedId: null })),
-  resetMap: () => set((s) => ({ resetToken: s.resetToken + 1, selectedId: null })),
+  resetMap: () => set((s) => ({ resetToken: s.resetToken + 1, selectedId: null, focus: null })),
   setCamera: (m, c) => set((s) => ({ cameras: { ...s.cameras, [m]: c } })),
   setSelectedId: (selectedId) => set({ selectedId }),
   setListView: (listView) => set({ listView }),
@@ -70,10 +73,12 @@ export const useUi = create<UiState>()((set) => ({
   feedIndex: 0,
   feedTab: "for-you",
   searchOpen: false,
-  setMapMode: (mapMode) => set({ mapMode, selectedId: null, trail: null }),
+  setMapMode: (mapMode) => set({ mapMode, selectedId: null, trail: null, focus: null }),
   setFeedIndex: (feedIndex) => set({ feedIndex }),
   setFeedTab: (feedTab) => set({ feedTab, feedIndex: 0 }),
   setSearchOpen: (searchOpen) => set({ searchOpen }),
   goTo: null,
+  focus: null,
+  setFocus: (focus) => set({ focus, selectedId: null }),
   showOnMap: (id) => set((s) => ({ goTo: { id, n: (s.goTo?.n ?? 0) + 1 }, listView: false, selectedId: null })),
 }));
