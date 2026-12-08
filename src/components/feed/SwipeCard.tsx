@@ -3,17 +3,23 @@
 import { useEffect, useRef, useState } from "react";
 import { ThumbsDown, ThumbsUp } from "lucide-react";
 import { primaryTopic, rootOf } from "@/lib/content";
+import { sound } from "@/lib/sound";
 import { TYPE_TONE } from "@/lib/type-style";
 import { TYPE_LABEL, type Contribution } from "@/lib/types";
 import { useContent } from "@/store/content";
 import { useFeedState } from "@/store/feed";
 import { TakeMeButton } from "./TakeMeButton";
 
-const THRESHOLD = 90;
+const DRAG_COMMIT = 24; // sideways drag beyond this decides the side, whatever half you pressed
+const WHEEL_COMMIT = 90;
+
+type Side = 1 | -1;
 
 /**
- * A quick-fire argument from the map: swipe right to agree, left to disagree
- * (or use the buttons or the arrow keys). A fast alternative to writing a reply.
+ * A quick-fire argument from the map, as a card you can push. Press down and it tilts
+ * toward the side you're on: left half to disagree, right half to agree. Let go to
+ * vote. Dragging sideways works too (it decides the side), as do the arrow keys, the
+ * buttons and a two-finger trackpad swipe. A "Bring back" button follows every vote.
  */
 export function SwipeCard({
   itemKey,
@@ -26,34 +32,88 @@ export function SwipeCard({
 }) {
   const vote = useContent((s) => s.vote);
   const markAnswered = useFeedState((s) => s.markAnswered);
-  const [dx, setDx] = useState(0);
-  const [dragging, setDragging] = useState(false);
-  const [gone, setGone] = useState<1 | -1 | 0>(0);
-  const start = useRef<{ x: number; id: number } | null>(null);
+  const setLastSwipe = useFeedState((s) => s.setLastSwipe);
+
   const card = useRef<HTMLElement>(null);
+  const press = useRef<{ x: number; y: number; id: number } | null>(null);
+  const leaveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const wheelTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const commitRef = useRef<(v: 1 | -1) => void>(() => {});
+  const commitRef = useRef<(v: Side) => void>(() => {});
+
+  // nx, ny: where the pointer is on the card, -1..1 from its centre.
+  const [pose, setPose] = useState({ nx: 0, ny: 0, dx: 0, pressed: false, hover: false });
+  const [gone, setGone] = useState<Side | 0>(0);
 
   const topic = primaryTopic(target);
   const root = topic ? rootOf(topic.id) : undefined;
   const tone = TYPE_TONE[target.type];
 
-  const commit = (v: 1 | -1) => {
-    // Swiping the way you already voted keeps that vote (the store toggles on repeat taps).
-    if (useContent.getState().myVotes[target.id] !== v && !vote(target.id, v)) {
-      setDx(0); // not signed in: the sign-in sheet opens, the card springs back
+  /** Which way a release would vote right now. */
+  const intent = (p = pose): Side => (Math.abs(p.dx) > DRAG_COMMIT ? (p.dx > 0 ? 1 : -1) : p.nx >= 0 ? 1 : -1);
+
+  const commit = (v: Side) => {
+    if (gone) return;
+    const prev = useContent.getState().myVotes[target.id];
+    // Voting the way you already voted keeps that vote (the store toggles on repeat taps).
+    if (prev !== v && !vote(target.id, v)) {
+      setPose({ nx: 0, ny: 0, dx: 0, pressed: false, hover: false }); // sign-in sheet opened; spring back
       return;
     }
+    sound.vote(v === 1);
+    navigator.vibrate?.(14);
+    setLastSwipe({ key: itemKey, thoughtId: target.id, value: v, prev, at: Date.now() });
     setGone(v);
-    setTimeout(() => markAnswered(itemKey), 380);
+    leaveTimer.current = setTimeout(() => markAnswered(itemKey), 420);
   };
-
   useEffect(() => {
     commitRef.current = commit;
   });
+  useEffect(() => () => clearTimeout(leaveTimer.current), []);
 
-  // Laptop trackpads: a two-finger sideways swipe arrives as horizontal wheel events.
-  // Follow it like a drag, and stop the browser treating it as "go back a page".
+  const locate = (e: React.PointerEvent) => {
+    const r = card.current!.getBoundingClientRect();
+    return {
+      nx: Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1)),
+      ny: Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1)),
+    };
+  };
+
+  const onDown = (e: React.PointerEvent) => {
+    if (gone || (e.pointerType === "mouse" && e.button !== 0)) return;
+    press.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      /* some browsers refuse capture for synthetic pointers; the card still works */
+    }
+    sound.unlock();
+    sound.pop(3);
+    navigator.vibrate?.(8);
+    setPose({ ...locate(e), dx: 0, pressed: true, hover: true });
+  };
+  const onMove = (e: React.PointerEvent) => {
+    if (gone) return;
+    if (!press.current) {
+      if (e.pointerType === "mouse") setPose((p) => ({ ...p, ...locate(e), hover: true }));
+      return;
+    }
+    setPose({ ...locate(e), dx: e.clientX - press.current.x, pressed: true, hover: true });
+  };
+  const release = (cancelled: boolean) => {
+    const start = press.current;
+    press.current = null;
+    if (!start) return;
+    const p = pose;
+    // A mostly-vertical move is the page scrolling, not a vote.
+    const scrolled = Math.abs(p.dx) < 10 && cancelled;
+    if (cancelled && scrolled) {
+      setPose({ nx: 0, ny: 0, dx: 0, pressed: false, hover: false });
+      return;
+    }
+    commit(intent(p));
+  };
+
+  // Two-finger sideways swipe on a laptop trackpad arrives as horizontal wheel events.
   useEffect(() => {
     const el = card.current;
     if (!el) return;
@@ -61,21 +121,18 @@ export function SwipeCard({
     let done = false;
     const onWheel = (e: WheelEvent) => {
       if (done || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-      e.preventDefault();
+      e.preventDefault(); // also stops the browser's back-a-page swipe
       acc -= e.deltaX;
-      setDragging(true);
-      setDx(acc);
+      setPose((p) => ({ ...p, dx: acc, pressed: true, hover: true }));
       clearTimeout(wheelTimer.current);
-      if (Math.abs(acc) > THRESHOLD) {
+      if (Math.abs(acc) > WHEEL_COMMIT) {
         done = true;
-        setDragging(false);
         commitRef.current(acc > 0 ? 1 : -1);
         return;
       }
       wheelTimer.current = setTimeout(() => {
         acc = 0;
-        setDragging(false);
-        setDx(0);
+        setPose({ nx: 0, ny: 0, dx: 0, pressed: false, hover: false });
       }, 140);
     };
     el.addEventListener("wheel", onWheel, { passive: false });
@@ -85,7 +142,7 @@ export function SwipeCard({
     };
   }, []);
 
-  // Arrow keys work whenever this card is the one on screen (no need to focus it first).
+  // Arrow keys work whenever this card is the one on screen.
   const [active, setActive] = useState(false);
   useEffect(() => {
     const el = card.current;
@@ -106,81 +163,109 @@ export function SwipeCard({
     return () => window.removeEventListener("keydown", onKey);
   }, [active]);
 
-  const onDown = (e: React.PointerEvent) => {
-    if (gone) return;
-    start.current = { x: e.clientX, id: e.pointerId };
-    if (e.pointerType === "mouse") e.currentTarget.setPointerCapture(e.pointerId);
-  };
-  const onMove = (e: React.PointerEvent) => {
-    if (!start.current || gone) return;
-    const d = e.clientX - start.current.x;
-    if (Math.abs(d) > 6) setDragging(true);
-    setDx(d);
-  };
-  const onUp = () => {
-    if (!start.current) return;
-    start.current = null;
-    setDragging(false);
-    if (Math.abs(dx) > THRESHOLD) commit(dx > 0 ? 1 : -1);
-    else setDx(0);
-  };
-
-  const x = gone ? gone * 700 : dx;
-  const p = Math.min(Math.abs(dx) / THRESHOLD, 1);
+  const side = pose.pressed ? intent() : 0;
+  const strength = pose.pressed ? Math.min(1, 0.35 + Math.abs(pose.dx) / 120) : 0;
+  const tiltY = (pose.pressed ? 11 : 4) * pose.nx;
+  const tiltX = (pose.pressed ? -7 : -3) * pose.ny;
+  const x = gone ? gone * 760 : pose.dx;
+  const transform = gone
+    ? `translateX(${x}px) rotateZ(${x / 24}deg) rotateY(${gone * 25}deg)`
+    : `translateX(${pose.dx * 0.9}px) rotateZ(${pose.dx / 40}deg) rotateY(${tiltY}deg) rotateX(${tiltX}deg) scale(${pose.pressed ? 0.965 : pose.hover ? 1.012 : 1})`;
+  const settle = pose.pressed ? "transform 0.08s linear" : "transform 0.45s cubic-bezier(0.2, 1.3, 0.3, 1)";
 
   return (
     <div className="flex h-full snap-start snap-always overflow-y-auto px-4 py-3 sm:px-8">
       <div className="m-auto flex w-full max-w-md flex-col items-center gap-5 lg:max-w-2xl">
-        <article
-          ref={card}
-          tabIndex={0}
-          aria-label="Swipe right to agree, left to disagree. Or press the arrow keys."
-          onPointerDown={onDown}
-          onPointerMove={onMove}
-          onPointerUp={onUp}
-          onPointerCancel={onUp}
-          data-state="live"
-          className="feed-card relative w-full cursor-grab touch-pan-y overscroll-x-contain select-none p-6 active:cursor-grabbing sm:p-8 lg:p-10"
-          style={{
-            "--tone": tone,
-            transform: `translateX(${x}px) rotate(${x / 22}deg)`,
-            opacity: gone ? 0 : 1,
-            transition: dragging ? "none" : "transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.38s ease",
-          } as React.CSSProperties}
-        >
-          <span
-            aria-hidden
-            className="pointer-events-none absolute -top-3 left-6 rounded-full border border-agree/60 bg-ink px-3 py-1 text-xs font-semibold tracking-wider text-agree uppercase"
-            style={{ opacity: dx > 0 ? p : 0 }}
+        <div className="w-full" style={{ perspective: "1100px" }}>
+          <article
+            ref={card}
+            tabIndex={0}
+            aria-label="Press the left half to disagree, the right half to agree. Or swipe, or press the arrow keys."
+            onPointerDown={onDown}
+            onPointerMove={onMove}
+            onPointerUp={() => release(false)}
+            onPointerCancel={() => release(true)}
+            onPointerLeave={() => !press.current && setPose({ nx: 0, ny: 0, dx: 0, pressed: false, hover: false })}
+            data-state="live"
+            className="feed-card relative w-full cursor-pointer touch-pan-y overscroll-x-contain select-none overflow-hidden p-6 sm:p-8 lg:p-10"
+            style={{
+              "--tone": tone,
+              transform,
+              transformStyle: "preserve-3d",
+              opacity: gone ? 0 : 1,
+              transition: gone ? "transform 0.42s cubic-bezier(0.4, 0, 0.6, 1), opacity 0.42s ease" : `${settle}, opacity 0.2s ease`,
+              boxShadow: pose.pressed
+                ? "0 6px 20px -12px rgb(0 0 0 / 0.8)"
+                : pose.hover
+                  ? "0 40px 70px -34px rgb(0 0 0 / 0.75)"
+                  : undefined,
+            } as React.CSSProperties}
           >
-            Agree
-          </span>
-          <span
-            aria-hidden
-            className="pointer-events-none absolute -top-3 right-6 rounded-full border border-disagree/60 bg-ink px-3 py-1 text-xs font-semibold tracking-wider text-disagree uppercase"
-            style={{ opacity: dx < 0 ? p : 0 }}
-          >
-            Disagree
-          </span>
-
-          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold tracking-[0.14em] uppercase">
-            <span className="flex items-center gap-1.5" style={{ color: tone }}>
-              <span className="size-1.5 rounded-full" style={{ background: tone }} aria-hidden />
-              {TYPE_LABEL[target.type]}
+            {/* Which side you're on: the half glows in its colour as you press. */}
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-y-0 left-0 w-1/2"
+              style={{
+                background: "linear-gradient(90deg, color-mix(in oklab, var(--color-disagree) 34%, transparent), transparent)",
+                opacity: side === -1 ? strength : 0,
+                transition: "opacity 0.15s ease",
+              }}
+            />
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-y-0 right-0 w-1/2"
+              style={{
+                background: "linear-gradient(270deg, color-mix(in oklab, var(--color-agree) 34%, transparent), transparent)",
+                opacity: side === 1 ? strength : 0,
+                transition: "opacity 0.15s ease",
+              }}
+            />
+            {/* A soft sheen that follows the pointer, so the card feels curved. */}
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background: `radial-gradient(60% 70% at ${(pose.nx + 1) * 50}% ${(pose.ny + 1) * 50}%, rgb(255 255 255 / ${pose.pressed ? 0.1 : 0.06}), transparent 70%)`,
+                opacity: pose.hover ? 1 : 0,
+                transition: "opacity 0.25s ease",
+              }}
+            />
+            <span
+              aria-hidden
+              className="pointer-events-none absolute top-4 left-5 rounded-full border border-disagree/60 bg-ink px-3 py-1 text-xs font-semibold tracking-wider text-disagree uppercase"
+              style={{ opacity: side === -1 ? strength : 0, transform: "translateZ(30px)", transition: "opacity 0.15s ease" }}
+            >
+              Disagree
             </span>
-            <span className="text-faint">{root?.name}</span>
-          </p>
-          {parent && (
-            <p className="mt-4 line-clamp-2 border-l-2 border-white/15 pl-3 text-sm leading-snug text-muted">
-              <span className="text-faint">Replying to: </span>
-              {parent.body}
-            </p>
-          )}
-          <p className="mt-4 text-xl leading-snug font-semibold sm:text-2xl lg:text-3xl">{target.body}</p>
-          <p className="mt-4 text-xs text-faint">{target.authorName ?? "Anonymous"}</p>
-        </article>
+            <span
+              aria-hidden
+              className="pointer-events-none absolute top-4 right-5 rounded-full border border-agree/60 bg-ink px-3 py-1 text-xs font-semibold tracking-wider text-agree uppercase"
+              style={{ opacity: side === 1 ? strength : 0, transform: "translateZ(30px)", transition: "opacity 0.15s ease" }}
+            >
+              Agree
+            </span>
 
-        <div className="flex items-center gap-6">
+            <div className="relative">
+              <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold tracking-[0.14em] uppercase">
+                <span className="flex items-center gap-1.5" style={{ color: tone }}>
+                  <span className="size-1.5 rounded-full" style={{ background: tone }} aria-hidden />
+                  {TYPE_LABEL[target.type]}
+                </span>
+                <span className="text-faint">{root?.name}</span>
+              </p>
+              {parent && (
+                <p className="mt-4 line-clamp-2 border-l-2 border-white/15 pl-3 text-sm leading-snug text-muted">
+                  <span className="text-faint">Replying to: </span>
+                  {parent.body}
+                </p>
+              )}
+              <p className="mt-4 text-xl leading-snug font-semibold sm:text-2xl lg:text-3xl">{target.body}</p>
+              <p className="mt-4 text-xs text-faint">{target.authorName ?? "Anonymous"}</p>
+            </div>
+          </article>
+        </div>
+
+        <div className="flex items-center gap-5">
           <button
             type="button"
             onClick={() => commit(-1)}
@@ -189,7 +274,7 @@ export function SwipeCard({
           >
             <ThumbsDown size={22} aria-hidden />
           </button>
-          <p className="text-center text-xs text-faint">Swipe, drag, or use ← →</p>
+          <p className="max-w-40 text-center text-xs leading-snug text-faint">Press the left or right half, or swipe</p>
           <button
             type="button"
             onClick={() => commit(1)}

@@ -11,6 +11,10 @@ interface FeedState {
   answeredIds: Record<string, true>;
   hydrated: boolean;
   markAnswered: (id: string) => void;
+  unmark: (id: string) => void;
+  /** the most recent swipe, so "Bring back" can undo it (not persisted) */
+  lastSwipe: { key: string; thoughtId: string; value: 1 | -1; prev: 1 | -1 | undefined; at: number } | null;
+  setLastSwipe: (s: FeedState["lastSwipe"]) => void;
   reset: () => void;
 }
 
@@ -20,6 +24,14 @@ export const useFeedState = create<FeedState>()(
       answeredIds: {},
       hydrated: false,
       markAnswered: (id) => set((s) => ({ answeredIds: { ...s.answeredIds, [id]: true } })),
+      unmark: (id) =>
+        set((s) => {
+          const answeredIds = { ...s.answeredIds };
+          delete answeredIds[id];
+          return { answeredIds };
+        }),
+      lastSwipe: null,
+      setLastSwipe: (lastSwipe) => set({ lastSwipe }),
       reset: () => set({ answeredIds: {} }),
     }),
     {

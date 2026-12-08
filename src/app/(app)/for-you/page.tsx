@@ -13,6 +13,7 @@ import { ThoughtActions } from "@/components/ThoughtActions";
 import { buildFeed } from "@/lib/feed-items";
 import { ChainCard } from "@/components/feed/ChainCard";
 import { SwipeCard } from "@/components/feed/SwipeCard";
+import { UndoToast } from "@/components/feed/UndoToast";
 import { TakeMeButton } from "@/components/feed/TakeMeButton";
 import type { Contribution } from "@/lib/types";
 
@@ -147,6 +148,7 @@ export default function ForYouPage() {
           ))}
         </div>
       </div>
+      <UndoToast />
       {!hydrated ? null : feed.length === 0 ? (
         <div className="relative mx-auto mt-16 max-w-xs text-center text-muted">
           <p>
