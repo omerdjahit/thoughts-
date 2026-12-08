@@ -68,12 +68,40 @@ interface NodeView {
   bloomDelay: number;
   /** created on demand; animates out from its parent */
   dynamic: boolean;
+  /** current float offset (p = resting glide position + float); edges ignore it */
+  fx: number;
+  fy: number;
   /** hot-zone glow behind the bubble (animated towards heatTarget) */
   heat: number;
   heatTarget: number;
   halo?: Sprite;
   /** sparks drifting off the busiest bubbles */
   embers?: Sprite[];
+}
+
+/**
+ * One connector, kept as its own Graphics so its curve is only rebuilt when an end
+ * actually moves (a branch opening, a bubble gliding aside). Fading it in or out is
+ * just an alpha change. Rebuilding every connector every frame was the main cause of lag.
+ */
+interface EdgeView {
+  g: Graphics;
+  pulse: Sprite | null;
+  /** what the curve was last built from */
+  ax: number;
+  ay: number;
+  bx: number;
+  by: number;
+  ra: number;
+  rb: number;
+  /** the built curve, for placing the travelling pulse */
+  sx: number;
+  sy: number;
+  cx: number;
+  cy: number;
+  ex: number;
+  ey: number;
+  width: number;
 }
 
 interface Ripple {
@@ -102,14 +130,18 @@ export class MapEngine {
   private world = new Container();
   private atmosphere = new Container();
   private dust = new Container();
-  private edgesG = new Graphics();
-  private pulsesG = new Graphics();
+  private edgesG = new Container();
+  private pulsesG = new Container();
   /** hot-zone glows, under every bubble so they never tint a neighbour's text */
   private heatLayer = new Container();
   private nodesLayer = new Container();
   private dynamicLayer = new Container();
   private fxG = new Graphics();
   private views = new Map<string, NodeView>();
+  private edgeViews = new Map<string, EdgeView>();
+  /** 0 = full effects; 1 and 2 trade sparkle for smoothness on slower devices */
+  private quality = 0;
+  private perf = { frames: 0, slow: 0, since: 0 };
   private graph: MapGraph | null = null;
   private pendingCamera: Camera | null = null;
   private cam: Camera = { x: 0, y: 0, scale: 0.5 };
@@ -179,6 +211,9 @@ export class MapEngine {
     canvas.addEventListener("wheel", this.onWheel, { passive: false });
     canvas.addEventListener("gesturestart", this.prevent as EventListener);
 
+    // Start lighter on modest phones; the frame-rate watch takes it from there.
+    const nav = navigator as Navigator & { deviceMemory?: number };
+    if ((nav.deviceMemory && nav.deviceMemory <= 4) || (navigator.hardwareConcurrency || 8) <= 4) this.setQuality(1);
     this.app.ticker.add((t) => this.update(t.deltaMS));
     this.ready = true;
     if (this.graph) this.rebuild();
@@ -544,6 +579,8 @@ export class MapEngine {
       dynamic,
       heat: 0,
       heatTarget: 0,
+      fx: 0,
+      fy: 0,
     };
     view.size = view.sizeTarget = this.sizeFor(n);
     this.applyHeat(view, true);
@@ -600,6 +637,11 @@ export class MapEngine {
 
   private rebuild() {
     const g = this.graph!;
+    for (const ev of this.edgeViews.values()) {
+      ev.g.destroy();
+      ev.pulse?.destroy();
+    }
+    this.edgeViews.clear();
     for (const v of this.views.values()) {
       v.c.destroy({ children: true });
       v.halo?.destroy();
@@ -1064,6 +1106,7 @@ export class MapEngine {
   // ---------------------------------------------------------------- frame loop
 
   private update(dtMs: number) {
+    this.watchFrameRate(dtMs);
     const dt = Math.min(dtMs, 50);
     this.time += dt;
     const t = this.time;
@@ -1129,10 +1172,11 @@ export class MapEngine {
     const settled = !this.fly && this.pointers.size === 0 && t - this.lastCameraChange > 300;
     if (settled) {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const want = clamp(Math.ceil(dpr * s * 1.15 * 2) / 2, 0.5, 4);
+      const want = clamp(Math.ceil(dpr * s * 1.15 * 2) / 2, 0.5, this.quality ? 2 : 3);
       if (!this.textRes || want / this.textRes > 1.4 || this.textRes / want > 1.8) this.textRes = want;
     }
-    let resBudget = 10;
+    // Re-rendering text is costly; spread it over frames so stopping a zoom never stutters.
+    let resBudget = this.quality ? 2 : 4;
 
     const spot = this.openConversation;
     const motion = this.reduceMotion ? 0 : 1;
@@ -1181,6 +1225,8 @@ export class MapEngine {
       const fy = Math.cos(t * 0.00038 * v.freq + v.phase * 1.7) * amp;
       const tx = v.base.x + fx;
       const ty = v.base.y + fy;
+      v.fx = fx;
+      v.fy = fy;
       if (v.dynamic && n.parentId) {
         const parent = this.views.get(n.parentId);
         const from = parent ? parent.p : v.p;
@@ -1244,7 +1290,7 @@ export class MapEngine {
         v.halo.scale.set(v.c.scale.x * spread * ((v.r * (1.45 + 0.35 * v.heat)) / 64) * (1 + 0.04 * (breath - 0.82) * motion));
         v.halo.visible = v.halo.alpha > 0.01;
       }
-      if (v.embers) {
+      if (v.embers && this.quality === 0) {
         // Each spark rises from the rim, drifts outward and fades, then starts again.
         const R = v.r * v.c.scale.x;
         const strength = smoothstep(0.55, 0.9, v.heat) * v.c.alpha;
@@ -1261,7 +1307,7 @@ export class MapEngine {
         });
       }
 
-      if (settled && resBudget > 0 && v.label.resolution !== this.textRes) {
+      if (settled && resBudget > 0 && v.label.alpha > 0.05 && v.label.resolution !== this.textRes) {
         v.label.resolution = this.textRes;
         if (v.eyebrow) v.eyebrow.resolution = this.textRes;
         resBudget--;
@@ -1273,65 +1319,148 @@ export class MapEngine {
   }
 
   private drawEdges(view: { minX: number; maxX: number; minY: number; maxY: number }) {
-    const g = this.edgesG;
-    const lineK = activeTheme().map.edgeLine;
-    const pg = this.pulsesG;
-    g.clear();
-    pg.clear();
     if (!this.graph) return;
+    const lineK = activeTheme().map.edgeLine;
     const t = this.time;
+    const s = this.cam.scale;
+    // How far an end may drift before its curve is rebuilt: under a pixel on screen,
+    // and hidden anyway because connectors start just inside each bubble.
+    const tol = Math.max(0.6, 0.8 / s);
+    const pulses = !this.reduceMotion && this.quality < 2;
     for (const e of this.graph.edges) {
+      const id = `${e.from}>${e.to}`;
+      let ev = this.edgeViews.get(id);
       const a = this.views.get(e.from);
       const b = this.views.get(e.to);
-      if (!a || !b || !a.c.visible || !b.c.visible) continue;
-      const vis = Math.min(a.c.alpha, b.c.alpha);
-      if (vis < 0.03) continue;
-      const minX = Math.min(a.p.x, b.p.x);
-      const maxX = Math.max(a.p.x, b.p.x);
-      const minY = Math.min(a.p.y, b.p.y);
-      const maxY = Math.max(a.p.y, b.p.y);
-      if (maxX < view.minX || minX > view.maxX || maxY < view.minY || minY > view.maxY) continue;
-
-      const dx = b.p.x - a.p.x;
-      const dy = b.p.y - a.p.y;
-      const len = Math.hypot(dx, dy) || 1;
-      const ux = dx / len;
-      const uy = dy / len;
-      const ra = a.r * a.c.scale.x * 0.95;
-      const rb = b.r * b.c.scale.x * 0.95;
-      if (len < ra + rb) continue;
-      const sx = a.p.x + ux * ra;
-      const sy = a.p.y + uy * ra;
-      const ex = b.p.x - ux * rb;
-      const ey = b.p.y - uy * rb;
-      const bend = (hash(e.from + e.to) % 2 ? 1 : -1) * len * (e.kind === "bridge" ? 0.22 : 0.14);
-      const cx = (sx + ex) / 2 - uy * bend;
-      const cy = (sy + ey) / 2 + ux * bend;
+      const vis = a && b ? Math.min(this.presence(a), this.presence(b)) : 0;
+      if (!a || !b || vis < 0.03) {
+        if (ev) {
+          ev.g.visible = false;
+          if (ev.pulse) ev.pulse.visible = false;
+        }
+        continue;
+      }
+      const ax = a.p.x - a.fx;
+      const ay = a.p.y - a.fy;
+      const bx = b.p.x - b.fx;
+      const by = b.p.y - b.fy;
+      const off =
+        Math.max(ax, bx) < view.minX || Math.min(ax, bx) > view.maxX || Math.max(ay, by) < view.minY || Math.min(ay, by) > view.maxY;
+      if (off) {
+        if (ev) {
+          ev.g.visible = false;
+          if (ev.pulse) ev.pulse.visible = false;
+        }
+        continue;
+      }
+      const ra = a.r * a.size * this.pop(a) * 0.9;
+      const rb = b.r * b.size * this.pop(b) * 0.9;
       const stance = b.node.contribution?.stance;
       const colorHex = stance === 1 ? STANCE_TONE.agree : stance === -1 ? STANCE_TONE.disagree : topicStyle(b.node.rootTopicId).color;
       const color = hexNum(colorHex);
-
-      if (e.kind === "bridge") {
-        for (let i = 1; i < 24; i++) {
-          const p = quad(sx, sy, cx, cy, ex, ey, i / 24);
-          g.circle(p.x, p.y, 2.6);
+      if (!ev) {
+        const g = new Graphics();
+        this.edgesG.addChild(g);
+        ev = { g, pulse: null, ax: NaN, ay: 0, bx: 0, by: 0, ra: 0, rb: 0, sx: 0, sy: 0, cx: 0, cy: 0, ex: 0, ey: 0, width: 0 };
+        this.edgeViews.set(id, ev);
+      }
+      const moved =
+        !(Math.abs(ev.ax - ax) < tol && Math.abs(ev.ay - ay) < tol && Math.abs(ev.bx - bx) < tol && Math.abs(ev.by - by) < tol) ||
+        Math.abs(ev.ra - ra) > tol ||
+        Math.abs(ev.rb - rb) > tol;
+      if (moved) {
+        Object.assign(ev, { ax, ay, bx, by, ra, rb });
+        const g = ev.g;
+        g.clear();
+        const dx = bx - ax;
+        const dy = by - ay;
+        const len = Math.hypot(dx, dy) || 1;
+        const ux = dx / len;
+        const uy = dy / len;
+        ev.width = 0;
+        if (len >= ra + rb) {
+          const sx = ax + ux * ra;
+          const sy = ay + uy * ra;
+          const ex = bx - ux * rb;
+          const ey = by - uy * rb;
+          const bend = (hash(e.from + e.to) % 2 ? 1 : -1) * len * (e.kind === "bridge" ? 0.22 : 0.14);
+          const cx = (sx + ex) / 2 - uy * bend;
+          const cy = (sy + ey) / 2 + ux * bend;
+          Object.assign(ev, { sx, sy, cx, cy, ex, ey });
+          if (e.kind === "bridge") {
+            for (let i = 1; i < 24; i++) {
+              const p = quad(sx, sy, cx, cy, ex, ey, i / 24);
+              g.circle(p.x, p.y, 2.6);
+            }
+            g.fill({ color: 0xc4b5fd, alpha: 0.28 });
+          } else {
+            const width = a.node.kind === "root" ? 5 : a.node.kind === "topic" ? 3.5 : 2.5;
+            ev.width = width;
+            if (this.quality < 2) g.moveTo(sx, sy).quadraticCurveTo(cx, cy, ex, ey).stroke({ width: width * 2.6, color, alpha: 0.12 * lineK, cap: "round" });
+            g.moveTo(sx, sy).quadraticCurveTo(cx, cy, ex, ey).stroke({ width, color, alpha: 0.65 * lineK, cap: "round" });
+          }
         }
-        g.fill({ color: 0xc4b5fd, alpha: 0.28 * vis });
-        continue;
       }
+      ev.g.visible = true;
+      ev.g.alpha = vis;
 
-      const width = a.node.kind === "root" ? 5 : a.node.kind === "topic" ? 3.5 : 2.5;
-      g.moveTo(sx, sy).quadraticCurveTo(cx, cy, ex, ey).stroke({ width: width * 2.6, color, alpha: 0.12 * lineK * vis, cap: "round" });
-      g.moveTo(sx, sy).quadraticCurveTo(cx, cy, ex, ey).stroke({ width, color, alpha: 0.65 * lineK * vis, cap: "round" });
-
-      if (!this.reduceMotion && vis > 0.3) {
+      // A soft light travels along each connector.
+      if (pulses && ev.width && vis > 0.3) {
+        if (!ev.pulse) {
+          ev.pulse = new Sprite(this.textures.glow("#FFFFFF"));
+          ev.pulse.anchor.set(0.5);
+          ev.pulse.tint = color;
+          ev.pulse.eventMode = "none";
+          this.pulsesG.addChild(ev.pulse);
+        }
         const phase = (((t * 0.0002 + (hash(e.to) % 1000) / 1000) % 1) + 1) % 1;
-        const p = quad(sx, sy, cx, cy, ex, ey, phase);
-        const fade = Math.sin(phase * Math.PI);
-        pg.circle(p.x, p.y, width * 2).fill({ color: 0xffffff, alpha: 0.14 * fade * vis });
-        pg.circle(p.x, p.y, width).fill({ color, alpha: 0.8 * fade * vis });
-      }
+        const p = quad(ev.sx, ev.sy, ev.cx, ev.cy, ev.ex, ev.ey, phase);
+        ev.pulse.position.set(p.x, p.y);
+        ev.pulse.scale.set((ev.width * 2.4) / 64);
+        ev.pulse.alpha = Math.sin(phase * Math.PI) * vis * 0.95;
+        ev.pulse.visible = true;
+      } else if (ev.pulse) ev.pulse.visible = false;
     }
+  }
+
+  /**
+   * Adaptive quality: if frames keep coming in slow, step down (sharpness, dust, sparks,
+   * travelling lights) so the map stays smooth. Never steps back up within a visit.
+   */
+  private watchFrameRate(dtMs: number) {
+    if (this.quality >= 2 || document.hidden) return;
+    const p = this.perf;
+    if (!p.since) p.since = this.time + 1500; // let the first paint and textures settle
+    if (this.time < p.since || dtMs > 250) return; // ignore start-up and tab switches
+    p.frames++;
+    if (dtMs > 26) p.slow++;
+    if (p.frames < 90) return;
+    if (p.slow / p.frames > 0.4) this.setQuality(this.quality + 1);
+    p.frames = p.slow = 0;
+    p.since = this.time + 600;
+  }
+
+  private setQuality(q: number) {
+    this.quality = q;
+    const dpr = window.devicePixelRatio || 1;
+    // Never below 1.5 on sharp screens: blurry text looks broken, and costs more than it saves.
+    this.app.renderer.resolution = Math.min(dpr, q === 0 ? 2 : 1.5);
+    this.dust.visible = q === 0;
+    this.atmosphere.children.forEach((c, i) => (c.visible = q === 0 || i % 2 === 0));
+    for (const v of this.views.values()) v.embers?.forEach((e) => (e.visible = false));
+    // Rebuild connectors without their soft outer glow on the lowest setting.
+    for (const ev of this.edgeViews.values()) ev.ax = NaN;
+    this.textRes = 0;
+  }
+
+  /** How present a bubble is right now (semantic zoom, focus dimming, blooming in or out). */
+  private presence(v: NodeView): number {
+    if (v.dynamic && v.bloom <= 0 && v.bloomTarget === 0) return 0;
+    return v.alpha * (v.dynamic ? Math.min(1, v.bloom * 1.5) : 1);
+  }
+
+  private pop(v: NodeView): number {
+    return v.dynamic ? 0.6 + 0.4 * easeOutCubic(v.bloom) : 1;
   }
 
   private drawFx() {
