@@ -24,6 +24,8 @@ export interface EngineOptions {
   fonts: { sans: string; serif: string };
   /** agree/disagree totals for a contribution, used to size bubbles */
   votes: (id: string) => { agree: number; disagree: number };
+  /** how busy the debate is around a topic or thought, 0..1 (hot zones glow) */
+  heat?: (id: string) => number;
 }
 
 export interface EngineCallbacks {
@@ -66,6 +68,12 @@ interface NodeView {
   bloomDelay: number;
   /** created on demand; animates out from its parent */
   dynamic: boolean;
+  /** hot-zone glow behind the bubble (animated towards heatTarget) */
+  heat: number;
+  heatTarget: number;
+  halo?: Sprite;
+  /** sparks drifting off the busiest bubbles */
+  embers?: Sprite[];
 }
 
 interface Ripple {
@@ -96,6 +104,8 @@ export class MapEngine {
   private dust = new Container();
   private edgesG = new Graphics();
   private pulsesG = new Graphics();
+  /** hot-zone glows, under every bubble so they never tint a neighbour's text */
+  private heatLayer = new Container();
   private nodesLayer = new Container();
   private dynamicLayer = new Container();
   private fxG = new Graphics();
@@ -152,7 +162,7 @@ export class MapEngine {
     this.host.appendChild(canvas);
 
     this.app.stage.addChild(this.atmosphere, this.dust, this.world);
-    this.world.addChild(this.edgesG, this.pulsesG, this.nodesLayer, this.dynamicLayer, this.fxG);
+    this.world.addChild(this.edgesG, this.pulsesG, this.heatLayer, this.nodesLayer, this.dynamicLayer, this.fxG);
     this.buildAtmosphere();
 
     // Tapping empty space closes an open conversation.
@@ -254,6 +264,11 @@ export class MapEngine {
         if (parentShowing) this.revealNodes(n.parentId!, [n], false);
       }
     }
+  }
+
+  /** Activity changed: hot zones brighten or cool down smoothly. */
+  refreshHeat() {
+    for (const v of this.views.values()) this.applyHeat(v, false);
   }
 
   /** Votes changed: bubbles smoothly grow or shrink to match. */
@@ -527,9 +542,46 @@ export class MapEngine {
       bloomTarget: dynamic ? 0 : 1,
       bloomDelay: 0,
       dynamic,
+      heat: 0,
+      heatTarget: 0,
     };
     view.size = view.sizeTarget = this.sizeFor(n);
+    this.applyHeat(view, true);
     return view;
+  }
+
+  /**
+   * Hot zones: a soft glow in the topic's colour behind busy topics and conversations,
+   * brighter the busier the debate. Replies stay plain; they're already in the spotlight.
+   */
+  private applyHeat(v: NodeView, instant: boolean) {
+    const n = v.node;
+    const h = n.kind === "reply" ? 0 : (this.opts.heat?.(n.id) ?? 0);
+    v.heatTarget = h;
+    if (instant) v.heat = h;
+    if (h > 0 && !v.halo) {
+      const halo = new Sprite(this.textures.glow(topicStyle(n.rootTopicId).color));
+      halo.anchor.set(0.5);
+      halo.blendMode = "add";
+      halo.eventMode = "none";
+      halo.alpha = 0;
+      this.heatLayer.addChild(halo);
+      v.halo = halo;
+    }
+    // The busiest few also give off slow sparks, so hot zones read at a glance.
+    if (h > 0.6 && !v.embers && !this.reduceMotion) {
+      const tex = this.textures.glow("#FFFFFF");
+      v.embers = Array.from({ length: n.kind === "thought" ? 3 : 5 }, () => {
+        const e = new Sprite(tex);
+        e.anchor.set(0.5);
+        e.blendMode = "add";
+        e.eventMode = "none";
+        e.tint = hexNum(topicStyle(n.rootTopicId).color);
+        e.alpha = 0;
+        this.heatLayer.addChild(e);
+        return e;
+      });
+    }
   }
 
   /**
@@ -548,7 +600,11 @@ export class MapEngine {
 
   private rebuild() {
     const g = this.graph!;
-    for (const v of this.views.values()) v.c.destroy({ children: true });
+    for (const v of this.views.values()) {
+      v.c.destroy({ children: true });
+      v.halo?.destroy();
+      v.embers?.forEach((e) => e.destroy());
+    }
     this.views.clear();
     const keep = this.selected && g.nodes.has(this.selected) ? this.selected : null;
     if (this.selected && !keep) this.cb.onSelect(null);
@@ -1101,6 +1157,8 @@ export class MapEngine {
         }
         if (v.bloom <= 0 && v.bloomTarget === 0) {
           v.c.visible = false;
+          if (v.halo) v.halo.visible = false;
+          v.embers?.forEach((e) => (e.visible = false));
           continue;
         }
       }
@@ -1145,6 +1203,8 @@ export class MapEngine {
       const onScreen = v.p.x + R > view.minX && v.p.x - R < view.minX + (view.maxX - view.minX) && v.p.y + R > view.minY && v.p.y - R < view.maxY;
       const visible = onScreen && v.alpha > 0.02;
       v.c.visible = visible;
+      if (v.halo && !visible) v.halo.visible = false;
+      if (v.embers && !visible) v.embers.forEach((e) => (e.visible = false));
       if (!visible) continue;
 
       const pop = v.dynamic ? 0.6 + 0.4 * easeOutCubic(v.bloom) : 1;
@@ -1170,6 +1230,35 @@ export class MapEngine {
         const k = Math.max(1, 15 / (v.font * s * v.c.scale.x));
         v.label.scale.set(k);
         if (v.badge) v.badge.scale.set(k);
+      }
+
+      if (v.halo) {
+        v.heat = lerp(v.heat, v.heatTarget, 1 - Math.pow(0.97, dt / 16.7));
+        // A slow breath, like embers; still for reduced motion.
+        const breath = 0.82 + 0.18 * Math.sin(t * 0.0011 * v.freq + v.phase) * motion;
+        v.halo.alpha = v.c.alpha * v.heat * breath * (n.kind === "thought" ? 0.55 : 0.8);
+        // The glow reaches past the bubble's edge, wider the hotter it is.
+        v.halo.position.set(v.p.x, v.p.y);
+        // Zoomed out, topic glows spread wider so hot zones read across the whole map.
+        const spread = n.kind === "thought" ? 1 : lerp(2.4, 1, smoothstep(0.08, 0.4, s));
+        v.halo.scale.set(v.c.scale.x * spread * ((v.r * (1.45 + 0.35 * v.heat)) / 64) * (1 + 0.04 * (breath - 0.82) * motion));
+        v.halo.visible = v.halo.alpha > 0.01;
+      }
+      if (v.embers) {
+        // Each spark rises from the rim, drifts outward and fades, then starts again.
+        const R = v.r * v.c.scale.x;
+        const strength = smoothstep(0.55, 0.9, v.heat) * v.c.alpha;
+        const dot = Math.max(3 / s, R * 0.05) / 64;
+        v.embers.forEach((e, i) => {
+          const period = 4200 + i * 730;
+          const k = mod(t + v.phase * 1000 + i * 1900, period) / period;
+          const a = v.phase + i * 2.39996 + k * 0.5;
+          const dist = R * (0.95 + 0.45 * k);
+          e.position.set(v.p.x + Math.cos(a) * dist, v.p.y + Math.sin(a) * dist - R * 0.35 * k);
+          e.scale.set(dot * (1 - 0.4 * k));
+          e.alpha = strength * Math.sin(Math.PI * k) * 0.9;
+          e.visible = e.alpha > 0.01;
+        });
       }
 
       if (settled && resBudget > 0 && v.label.resolution !== this.textRes) {
