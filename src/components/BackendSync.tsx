@@ -8,6 +8,7 @@ import { loadDisplayName } from "@/lib/auth";
 import { useAccount } from "@/store/account";
 import { useContent } from "@/store/content";
 import { useNotice } from "@/store/notice";
+import { fromBubbleRow, useBubbles } from "@/store/bubbles";
 
 const VOTE_REFRESH_MS = 30_000;
 
@@ -39,13 +40,24 @@ export function BackendSync() {
       });
     refreshCounts();
 
+    const refreshBubbles = () =>
+      backend
+        .loadBubbles()
+        .then(({ bubbles, members }) => !stopped && useBubbles.getState().setRemote(bubbles.map(fromBubbleRow), members))
+        .catch((e) => console.warn("bubbles", e));
+    refreshBubbles();
+
     const stopLive = backend.onContributionChanges({
       insert: (c) => content().receive(c),
       update: (c) => content().receiveUpdate(c),
       remove: (id) => content().receiveDelete(id),
     });
     const timer = setInterval(refreshCounts, VOTE_REFRESH_MS);
-    const onVisible = () => document.visibilityState === "visible" && refreshCounts();
+    const onVisible = () => {
+      if (document.visibilityState !== "visible") return;
+      refreshCounts();
+      refreshBubbles();
+    };
     document.addEventListener("visibilitychange", onVisible);
 
     const handleSession = async (session: Session | null) => {

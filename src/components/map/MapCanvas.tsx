@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { SEED, voteTotals } from "@/lib/content";
 import { computeHeat } from "@/lib/heat";
 import { useContent } from "@/store/content";
+import { useBubbles } from "@/store/bubbles";
 import { useUi, type MapMode } from "@/store/ui";
 import { buildGraph } from "./engine/graph";
 import type { MapEngine } from "./engine/MapEngine";
@@ -26,6 +27,8 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
   const contributions = useContent((s) => s.contributions);
   const followed = useContent((s) => s.followedTopics);
   const selectedId = useUi((s) => s.selectedId);
+  // Community bubbles join the topic tree at runtime; rebuild when they change.
+  const bubblesVersion = useBubbles((s) => s.version);
 
   // Hot zones: read by the engine, recomputed (in the browser, since it depends on the time)
   // when thoughts, replies or votes change.
@@ -35,7 +38,8 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
 
   const graph = useMemo(
     () => buildGraph({ mode, topics: SEED.topics, topicLinks: SEED.topicLinks, contributions, followed }),
-    [mode, contributions, followed],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [mode, contributions, followed, bubblesVersion],
   );
 
   // Create the engine once per mount; save the camera when leaving the tab.

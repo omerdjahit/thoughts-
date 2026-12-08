@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import { Search, UserRound } from "lucide-react";
+import Link from "next/link";
+import { CircleDot, Search, UserRound } from "lucide-react";
 import { Logo } from "./Logo";
 import { BottomTabs, TopTabs } from "./nav";
 import { SearchOverlay } from "./SearchOverlay";
@@ -12,6 +13,7 @@ import { Onboarding } from "./onboarding/Onboarding";
 import { useContent } from "@/store/content";
 import { loadLocalProfile, useAccount } from "@/store/account";
 import { useSocial } from "@/store/social";
+import { useBubbles } from "@/store/bubbles";
 import { useUi } from "@/store/ui";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -21,6 +23,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     useContent.persist.rehydrate();
+    useBubbles.persist.rehydrate();
     loadLocalProfile();
     // Mutes, blocks and reports hide things everywhere; reduce motion calms the whole app.
     const applyMotion = (on: boolean) => (document.documentElement.dataset.reduceMotion = on ? "1" : "0");
@@ -40,6 +43,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <Logo className="text-2xl" />
         <TopTabs />
         <div className="flex items-center gap-1">
+          <Link
+            href="/bubbles"
+            aria-label="Community bubbles"
+            title="Community bubbles"
+            className="rounded-full p-2 text-muted hover:bg-white/5 hover:text-white"
+          >
+            <CircleDot size={20} />
+          </Link>
           <button
             type="button"
             onClick={() => setSearchOpen(true)}

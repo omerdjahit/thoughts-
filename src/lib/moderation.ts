@@ -104,3 +104,14 @@ export function checkPost(kind: "thought" | "reply", body: string, parentId: str
 
   return null;
 }
+
+/** Names and descriptions (e.g. community bubbles): no slurs, spam or links. */
+export function checkText(text: string, { min, max, label }: { min: number; max: number; label: string }): string | null {
+  const t = text.trim();
+  if (t.length < min) return `${label} needs at least ${min} characters.`;
+  if (t.length > max) return `${label} can be up to ${max} characters.`;
+  const norm = normalise(t);
+  if (SLUR_RE.test(norm) || PHRASE_RE.test(norm)) return `That ${label.toLowerCase()} includes language we don't allow.`;
+  if (SPAM_RE.test(norm) || LINK_RE.test(t)) return `Please keep links and adverts out of the ${label.toLowerCase()}.`;
+  return null;
+}
