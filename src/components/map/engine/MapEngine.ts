@@ -5,7 +5,7 @@ import { STANCE_TONE, TYPE_TONE } from "@/lib/type-style";
 import { activeTheme } from "@/lib/theme";
 import { TYPE_LABEL, canVote } from "@/lib/types";
 import type { MapGraph, MapNode } from "./graph";
-import { ancestors, conversationRoot, hiddenChildren } from "./graph";
+import { ancestors, conversationRoot, extraChildren, hiddenChildren } from "./graph";
 import { bloomPositions, layoutGraph, type Point } from "./layout";
 import { clamp, easeInOutCubic, hash, lerp, rng, smoothstep } from "./rng";
 
@@ -256,9 +256,7 @@ export class MapEngine {
       return;
     }
     this.select(null);
-    for (const a of ancestors(g, id)) {
-      if (hiddenChildren(g, a).length && !this.expanded.has(a)) this.expandTopic(a, false);
-    }
+    this.revealPath(id);
     if (this.expanded.has(id)) this.collapseTopic(id, false);
     const v = this.views.get(id);
     if (!v) return;
@@ -315,7 +313,7 @@ export class MapEngine {
   resetView() {
     this.select(null);
     // Tidy up: fold every opened level away, back to the first two levels.
-    for (const id of [...this.expanded]) if (this.expanded.has(id)) this.collapseTopic(id, false);
+    for (const id of [...this.expanded].reverse()) if (this.expanded.has(id)) this.collapseTopic(id, false);
     this.setTrail(null);
     const b = this.bounds;
     this.flyTo({ x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2 }, this.minScale(), 800);
@@ -357,12 +355,7 @@ export class MapEngine {
     const g = this.graph;
     const n = g?.nodes.get(id);
     if (!g || !n) return;
-    for (const a of ancestors(g, n.kind === "reply" ? conversationRoot(g, id) : id)) {
-      const an = g.nodes.get(a)!;
-      if ((an.kind === "topic" || an.kind === "root") && hiddenChildren(g, a).length && !this.expanded.has(a)) {
-        this.expandTopic(a, false);
-      }
-    }
+    this.revealPath(n.kind === "reply" ? conversationRoot(g, id) : id);
     if (n.kind === "thought" || n.kind === "reply") {
       this.select(id);
       return;
@@ -452,6 +445,7 @@ export class MapEngine {
   private styleFor(n: MapNode): { style: BubbleStyle; rim: string; eyebrow?: { text: string; color: string } } {
     const topic = topicStyle(n.rootTopicId);
     if (n.kind === "root" || n.kind === "topic") return { style: "topic", rim: topic.color };
+    if (n.kind === "more") return { style: "reply", rim: topic.color };
     const c = n.contribution!;
     if (n.kind === "reply" && c.stance) {
       const agree = c.stance === 1;
@@ -467,7 +461,7 @@ export class MapEngine {
 
   private makeView(n: MapNode, dynamic: boolean): NodeView {
     const topic = topicStyle(n.rootTopicId);
-    const isTopic = n.kind === "root" || n.kind === "topic";
+    const isTopic = n.kind === "root" || n.kind === "topic" || n.kind === "more";
     const seed = hash(n.id);
     const c = new Container();
     const look = this.styleFor(n);
@@ -475,7 +469,7 @@ export class MapEngine {
     const res = Math.min(window.devicePixelRatio || 1, 2);
 
     const fontSize =
-      n.kind === "root" ? (worldMode ? 68 : 46) : n.kind === "topic" ? (n.depth > 1 ? 24 : 28) : n.kind === "thought" ? 20 : 17;
+      n.kind === "root" ? (worldMode ? 68 : 46) : n.kind === "topic" ? (n.depth > 1 ? 24 : 28) : n.kind === "thought" ? 20 : n.kind === "more" ? 22 : 17;
     const wrap = n.kind === "thought" ? 220 : n.kind === "reply" ? 190 : 400;
     const label = new Text({
       text: isTopic ? n.label : clip(n.label, 150),
@@ -507,7 +501,7 @@ export class MapEngine {
     // Topics with deeper branches show how many are waiting inside.
     let badge: Text | undefined;
     const g = this.graph;
-    const hidden = g && isTopic ? hiddenChildren(g, n.id).length : 0;
+    const hidden = g && isTopic && n.kind !== "more" ? this.innerCount(n.id) : 0;
     if (hidden) {
       badge = new Text({
         text: `+${hidden}`,
@@ -522,7 +516,9 @@ export class MapEngine {
     const textH = label.height + (eyebrow ? 24 : 0) + (badge ? 22 : 0);
     const textR = Math.hypot(label.width / 2, textH / 2);
     const r =
-      n.kind === "root"
+      n.kind === "more"
+        ? Math.max(66, textR + 20)
+        : n.kind === "root"
         ? Math.max(worldMode ? 230 : 170, textR + 40)
         : n.kind === "topic"
           ? Math.max(n.depth > 1 ? 84 : 98, textR + 28)
@@ -654,7 +650,7 @@ export class MapEngine {
     this.openConversation = null;
 
     // Big things underneath small things.
-    const order = { root: 0, topic: 1, thought: 2, reply: 3 } as const;
+    const order = { root: 0, topic: 1, more: 2, thought: 2, reply: 3 } as const;
     const base = g.layoutIds.map((id) => g.nodes.get(id)!).sort((a, b) => order[a.kind] - order[b.kind]);
     for (const n of base) {
       const v = this.makeView(n, false);
@@ -678,6 +674,10 @@ export class MapEngine {
     // looks at bubbles rather than the empty space where a branch used to be.
     for (const id of this.pendingExpanded) {
       const n = g.nodes.get(id);
+      if (n?.kind === "more") {
+        if (n.parentId && this.isShowing(n.parentId) && !this.expanded.has(id)) this.openMore(n.parentId, false, true);
+        continue;
+      }
       if (!n || this.expanded.has(id) || !this.views.has(id)) continue;
       if (n.parentId && n.deep && !this.expanded.has(n.parentId)) continue;
       this.expandTopic(id, false, true);
@@ -755,11 +755,80 @@ export class MapEngine {
   }
 
   private collapseTopic(id: string, updateTrail = true) {
+    const n = this.graph!.nodes.get(id);
+    if (n?.kind === "more") {
+      this.closeMore(n.parentId!);
+      return;
+    }
     this.expanded.delete(id);
-    if (updateTrail) this.setTrail(this.graph!.nodes.get(id)?.parentId ?? null);
+    if (updateTrail) this.setTrail(n?.parentId ?? null);
     this.hideBelow(id, false);
     const v = this.views.get(id)!;
-    this.setBadge(v, `+${hiddenChildren(this.graph!, id).length}`);
+    this.setBadge(v, `+${this.innerCount(id)}`);
+  }
+
+  /** How many branches (subtopics and thoughts) a topic holds, shown as its +N. */
+  private innerCount(id: string): number {
+    const n = this.graph?.nodes.get(id);
+    return n ? n.children.filter((c) => { const k = this.graph!.nodes.get(c)!.kind; return k === "topic" || k === "thought"; }).length : 0;
+  }
+
+  /** "+N more": the quieter branches of a level bloom out and the bubble steps aside. */
+  private openMore(parentId: string, fly = true, instant = false) {
+    const g = this.graph!;
+    const moreId = `${parentId}::more`;
+    const extras = extraChildren(g, parentId);
+    const parent = this.views.get(parentId);
+    if (!extras.length || !parent || this.expanded.has(moreId)) return;
+    this.expanded.add(moreId);
+    const mv = this.views.get(moreId);
+    if (mv) {
+      mv.dynamic = true;
+      mv.bloom = instant ? 0 : Math.max(mv.bloom, 0.999);
+      mv.bloomTarget = 0;
+      mv.bloomDelay = this.time;
+    }
+    this.setTrail(parentId);
+    this.revealNodes(parentId, extras, instant);
+    if (fly) this.flyToBranch(parent, extras.map((k) => this.views.get(k.id)!));
+  }
+
+  /** Fold a level's quieter branches back behind its "+N more". */
+  private closeMore(parentId: string) {
+    const moreId = `${parentId}::more`;
+    if (!this.expanded.has(moreId)) return;
+    this.expanded.delete(moreId);
+    const g = this.graph!;
+    for (const k of extraChildren(g, parentId)) {
+      const v = this.views.get(k.id);
+      if (v && v.bloomTarget > 0) {
+        v.bloomTarget = 0;
+        v.bloomDelay = this.time;
+      }
+      if (this.expanded.has(k.id)) this.collapseTopic(k.id, false);
+      this.hideBelow(k.id, false);
+    }
+    const mv = this.views.get(moreId);
+    if (mv && this.isShowing(parentId)) {
+      mv.bloomTarget = 1;
+      mv.bloomDelay = this.time;
+    }
+    this.settle(new Set(), new Set());
+  }
+
+  /** Make sure a node is on the map: open every level above it (and any "+N more" it sits behind). */
+  private revealPath(id: string) {
+    const g = this.graph!;
+    const chain = [...ancestors(g, id), id];
+    chain.forEach((a, i) => {
+      const an = g.nodes.get(a);
+      if (!an) return;
+      if (an.extra && an.parentId) this.openMore(an.parentId, false);
+      const last = i === chain.length - 1;
+      if (!last && (an.kind === "topic" || an.kind === "root") && hiddenChildren(g, a).length && !this.expanded.has(a)) {
+        this.expandTopic(a, false);
+      }
+    });
   }
 
   private setBadge(v: NodeView, text: string) {
@@ -896,7 +965,7 @@ export class MapEngine {
       }
       if (n.kind !== "reply" && this.expanded.has(cid)) {
         this.expanded.delete(cid);
-        if (v) this.setBadge(v, `+${hiddenChildren(g, cid).length}`);
+        if (v) this.setBadge(v, `+${this.innerCount(cid)}`);
       }
       if (this.openConversation === cid) {
         this.openConversation = null;
@@ -920,9 +989,13 @@ export class MapEngine {
       return;
     }
     this.select(null);
+    this.addRipple(v);
+    if (k === "more") {
+      this.openMore(v.node.parentId!);
+      return;
+    }
     const g = this.graph!;
     const hasHidden = hiddenChildren(g, v.node.id).length > 0;
-    this.addRipple(v);
     if (hasHidden && !this.expanded.has(v.node.id)) this.expandTopic(v.node.id);
     else if (hasHidden) this.collapseTopic(v.node.id);
     else this.focusTopic(v);
