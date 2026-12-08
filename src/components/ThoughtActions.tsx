@@ -12,7 +12,16 @@ const btn =
  * Context-appropriate actions: questions get Discuss / Save / Explore;
  * perspectives and ideas also get Agree / Disagree.
  */
-export function ThoughtActions({ thought, compact = false }: { thought: Contribution; compact?: boolean }) {
+export function ThoughtActions({
+  thought,
+  compact = false,
+  onDiscuss,
+}: {
+  thought: Contribution;
+  compact?: boolean;
+  /** Opens the answer section. Without it the Discuss button stays disabled. */
+  onDiscuss?: () => void;
+}) {
   const vote = useContent((s) => s.vote);
   const toggleSave = useContent((s) => s.toggleSave);
   const isSaved = useContent((s) => !!s.saved[thought.id]);
@@ -41,7 +50,13 @@ export function ThoughtActions({ thought, compact = false }: { thought: Contribu
           </button>
         </>
       )}
-      <button type="button" className={`${btn} text-white/85`} disabled title="Conversations arrive in slice 3">
+      <button
+        type="button"
+        className={`${btn} text-white/85`}
+        disabled={!onDiscuss}
+        onClick={onDiscuss}
+        title={onDiscuss ? undefined : "Conversations arrive in slice 3"}
+      >
         <MessageCircle size={16} aria-hidden /> Discuss
       </button>
       <button

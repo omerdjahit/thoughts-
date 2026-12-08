@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { rootOf } from "@/lib/content";
 import { topicStyle } from "@/lib/topic-style";
 import { useContent, useReplyCount } from "@/store/content";
 import { useUi } from "@/store/ui";
+import { AnswerSheet } from "@/components/AnswerSheet";
 import { ThoughtActions } from "@/components/ThoughtActions";
 import { ThoughtMeta } from "@/components/ThoughtMeta";
 import type { Contribution } from "@/lib/types";
@@ -48,6 +49,7 @@ function FeedCard({ thought }: { thought: Contribution }) {
   const root = rootOf(thought.topicIds[0]);
   const style = topicStyle(root?.id);
   const replies = useReplyCount(thought.id);
+  const [open, setOpen] = useState(false);
   return (
     <div className="flex h-full snap-start snap-always flex-col items-center justify-center gap-6 px-6">
       <article
@@ -58,13 +60,14 @@ function FeedCard({ thought }: { thought: Contribution }) {
           <ThoughtMeta thought={thought} />
           <p className="mt-4 text-xl leading-snug font-bold sm:text-2xl">{thought.body}</p>
         </div>
-        <p className="text-sm text-muted">
+        <button type="button" onClick={() => setOpen(true)} className="self-start text-sm text-muted hover:text-white">
           {replies > 0
-            ? `${replies} ${replies === 1 ? "perspective" : "perspectives"}`
-            : "No perspectives yet. Be the first."}
-        </p>
+            ? `${replies} ${replies === 1 ? "reply" : "replies"} · tap to join in`
+            : "No replies yet. Be the first."}
+        </button>
       </article>
-      <ThoughtActions thought={thought} />
+      <ThoughtActions thought={thought} onDiscuss={() => setOpen(true)} />
+      {open && <AnswerSheet thought={thought} onClose={() => setOpen(false)} />}
     </div>
   );
 }
