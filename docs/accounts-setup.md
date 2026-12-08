@@ -19,7 +19,7 @@ You never need to paste anything secret into chat. The two values you copy below
 
 ## 3. Auth settings (2 minutes)
 1. **Authentication > URL Configuration**: set **Site URL** to the live app address, e.g. `https://thoughts-xxxx.vercel.app`.
-   Under **Redirect URLs** add your preview address with wildcards, e.g. `https://thoughts-*.vercel.app/**`, so email links also work on previews.
+   Under **Redirect URLs** add your preview address with wildcards, e.g. `https://thoughts-*-odj1.vercel.app/**`, so email links also work on previews.
 2. **Authentication > Sign In / Providers > Email**: for the friends demo, turn **Confirm email** off.
    Supabase's free email sender only sends a few emails an hour, so with it on, friends may wait for confirmation emails.
    Turn it back on before a public launch (with a free SMTP provider).
