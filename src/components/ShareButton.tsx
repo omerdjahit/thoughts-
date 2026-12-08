@@ -8,7 +8,7 @@ import { authorLabel } from "@/store/content";
 import type { Contribution } from "@/lib/types";
 
 /** One tap: makes a Neon image of the thought and shares it, or lets you download it. */
-export function ShareButton({ thought, className = "", label = "Share" }: { thought: Contribution; className?: string; label?: string }) {
+export function ShareButton({ thought, className = "", label = "Share", split }: { thought: Contribution; className?: string; label?: string; split?: { agree: number; disagree: number } }) {
   const [busy, setBusy] = useState(false);
   const [preview, setPreview] = useState<{ blob: Blob; url: string } | null>(null);
 
@@ -18,7 +18,7 @@ export function ShareButton({ thought, className = "", label = "Share" }: { thou
     const topic = primaryTopic(thought);
     const root = topic ? rootOf(topic.id) : undefined;
     const topicLabel = topic && root && topic.id !== root.id ? `${root.name} · ${topic.name}` : (root?.name ?? "");
-    return renderShareCard(thought, topicLabel, authorLabel(thought));
+    return renderShareCard(thought, topicLabel, authorLabel(thought), split);
   };
 
   const onClick = async () => {
