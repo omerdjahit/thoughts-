@@ -40,6 +40,9 @@ interface UiState {
   feedIndex: number;
   feedTab: "for-you" | "following";
   searchOpen: boolean;
+  /** "take me there": the map flies to this topic, thought or reply (search, links) */
+  goTo: { id: string; n: number } | null;
+  showOnMap: (id: string) => void;
   setMapMode: (m: MapMode) => void;
   setFeedIndex: (i: number) => void;
   setFeedTab: (t: "for-you" | "following") => void;
@@ -71,4 +74,6 @@ export const useUi = create<UiState>()((set) => ({
   setFeedIndex: (feedIndex) => set({ feedIndex }),
   setFeedTab: (feedTab) => set({ feedTab, feedIndex: 0 }),
   setSearchOpen: (searchOpen) => set({ searchOpen }),
+  goTo: null,
+  showOnMap: (id) => set((s) => ({ goTo: { id, n: (s.goTo?.n ?? 0) + 1 }, listView: false, selectedId: null })),
 }));

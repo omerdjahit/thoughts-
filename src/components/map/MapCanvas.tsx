@@ -167,7 +167,21 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
     e.select(selectedId);
   }, [selectedId, panelOpen, ready]);
 
-  // Deep links: /explore#<topic-or-thought-id> flies there (used by search and "Explore" buttons).
+  // Deep links: /explore#<topic-or-thought-id> flies there (used by "Explore" buttons and shares),
+  // and so does "show on map" from search.
+  const goTo = useUi((s) => s.goTo);
+  useEffect(() => {
+    const e = engine.current;
+    if (!ready || !goTo || !e) return;
+    useUi.setState({ goTo: null }); // handled: don't fly here again when the map remounts
+    if (e.has(goTo.id)) e.focus(goTo.id);
+    else if (useUi.getState().mapMode === "yours") {
+      // Not on Your Map (e.g. an unfollowed topic): show it on World Map instead.
+      pendingFocus.current = goTo.id;
+      useUi.getState().setMapMode("world");
+    }
+  }, [goTo, ready]);
+
   useEffect(() => {
     if (!ready) return;
     const go = () => {
