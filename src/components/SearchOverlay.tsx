@@ -96,7 +96,7 @@ export function SearchOverlay() {
                 {results.thoughts.map((c) => (
                   <li key={c.id}>
                     <Link
-                      href={`/explore#${c.topicIds[0]}`}
+                      href={`/explore#${c.id}`}
                       onClick={close}
                       className="block rounded-2xl bg-white/4 px-4 py-3 hover:bg-white/8"
                     >

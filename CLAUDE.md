@@ -20,7 +20,13 @@ A topic-first social discovery app: a living, zoomable map of thoughts, a one-at
 - Brand: lowercase "thoughts" with lavender "?" (#A78BFA), near-black base #101019.
 
 ## Stack
-Next.js (App Router) + TypeScript + Tailwind v4, Zustand for client state. Map renderer: PixiJS (from slice 2). Deployed on Vercel.
+Next.js (App Router) + TypeScript + Tailwind v4, Zustand for client state. Deployed on Vercel.
+
+Map: PixiJS v8 (WebGL), in `src/components/map/engine/` (pure TS, no React):
+- `graph.ts` builds the World Map / Your Map graph from the store; `layout.ts` is a deterministic organic layout;
+  `textures.ts` draws the bubble textures; `MapEngine.ts` owns camera, gestures, semantic zoom, effects and reply bloom.
+- `MapCanvas.tsx` mounts it and syncs with the stores; `ThoughtPanel.tsx` is the conversation panel.
+- Keep the list views (`components/explore/*List.tsx`) as the accessible alternative.
 
 ## Commands
 - `npm run dev` — local dev server

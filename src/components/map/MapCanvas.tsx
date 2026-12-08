@@ -1,0 +1,113 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { SEED } from "@/lib/content";
+import { useContent } from "@/store/content";
+import { useUi, type MapMode } from "@/store/ui";
+import { buildGraph } from "./engine/graph";
+import type { MapEngine } from "./engine/MapEngine";
+
+/**
+ * Mounts the WebGL map and keeps it in sync with the shared stores:
+ * the graph (mode + follows), each map's camera, and the open conversation.
+ */
+export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boolean }) {
+  const host = useRef<HTMLDivElement>(null);
+  const engine = useRef<MapEngine | null>(null);
+  const [ready, setReady] = useState(false);
+  const shownMode = useRef<MapMode | null>(null);
+  const pendingFocus = useRef<string | null>(null);
+
+  const contributions = useContent((s) => s.contributions);
+  const followed = useContent((s) => s.followedTopics);
+  const selectedId = useUi((s) => s.selectedId);
+
+  const graph = useMemo(
+    () => buildGraph({ mode, topics: SEED.topics, topicLinks: SEED.topicLinks, contributions, followed }),
+    [mode, contributions, followed],
+  );
+
+  // Create the engine once per mount; save the camera when leaving the tab.
+  useEffect(() => {
+    let cancelled = false;
+    let instance: MapEngine | null = null;
+    (async () => {
+      const { MapEngine } = await import("./engine/MapEngine");
+      if (cancelled || !host.current) return;
+      instance = new MapEngine(host.current, {
+        onSelect: (id) => useUi.getState().setSelectedId(id),
+        onInteract: () => useUi.getState().setMapHintSeen(),
+      });
+      engine.current = instance;
+      await instance.init();
+      if (cancelled) return;
+      setReady(true);
+    })();
+    return () => {
+      cancelled = true;
+      const m = shownMode.current;
+      if (instance && m) useUi.getState().setCamera(m, instance.getCamera());
+      instance?.destroy();
+      engine.current = null;
+      shownMode.current = null;
+    };
+  }, []);
+
+  // Swap the graph when the mode or follows change, keeping each map's own camera.
+  useEffect(() => {
+    const e = engine.current;
+    if (!ready || !e) return;
+    const ui = useUi.getState();
+    const prev = shownMode.current;
+    let camera = ui.cameras[mode] ?? null;
+    if (prev && prev !== mode) ui.setCamera(prev, e.getCamera());
+    if (prev === mode) camera = e.getCamera(); // same map, new data (e.g. a follow): stay put
+    e.setGraph(graph, camera);
+    shownMode.current = mode;
+    if (pendingFocus.current && e.has(pendingFocus.current)) {
+      const id = pendingFocus.current;
+      pendingFocus.current = null;
+      requestAnimationFrame(() => e.focus(id));
+    }
+  }, [graph, mode, ready]);
+
+  // Keep the engine's selection in step with the conversation panel.
+  useEffect(() => {
+    const e = engine.current;
+    if (!ready || !e) return;
+    const mobile = window.innerWidth < 768;
+    e.setInsets(panelOpen && !mobile ? 420 : 0, panelOpen && mobile ? window.innerHeight * 0.44 : 0);
+    e.select(selectedId);
+  }, [selectedId, panelOpen, ready]);
+
+  // Deep links: /explore#<topic-or-thought-id> flies there (used by search and "Explore" buttons).
+  useEffect(() => {
+    if (!ready) return;
+    const go = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      const e = engine.current;
+      if (!id || !e) return;
+      if (e.has(id)) e.focus(id);
+      else if (useUi.getState().mapMode === "yours") {
+        // Not on Your Map (e.g. an unfollowed topic): show it on World Map instead.
+        pendingFocus.current = id;
+        useUi.getState().setMapMode("world");
+      }
+    };
+    go();
+    window.addEventListener("hashchange", go);
+    return () => window.removeEventListener("hashchange", go);
+  }, [ready]);
+
+  return (
+    <div
+      ref={host}
+      tabIndex={0}
+      role="application"
+      aria-roledescription="map"
+      aria-label={`${mode === "world" ? "World Map" : "Your Map"}. Drag or use arrow keys to move, pinch, scroll or plus and minus to zoom. Switch to list view for a screen-reader friendly version.`}
+      onKeyDown={(e) => engine.current?.key(e.nativeEvent)}
+      className="absolute inset-0 outline-none"
+    />
+  );
+}
