@@ -7,3 +7,12 @@ export function Logo({ className = "" }: { className?: string }) {
     </Link>
   );
 }
+
+/** The wordmark without a link, for use inside cards. */
+export function LogoMark({ className = "" }: { className?: string }) {
+  return (
+    <span aria-label="thoughts?" className={`font-extrabold tracking-tight ${className}`}>
+      thoughts<span className="text-lavender">?</span>
+    </span>
+  );
+}

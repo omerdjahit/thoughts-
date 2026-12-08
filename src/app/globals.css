@@ -80,3 +80,89 @@ body {
     opacity: 0;
   }
 }
+
+.card-float {
+  animation: card-bob 10s ease-in-out infinite;
+}
+
+@keyframes card-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes float-away {
+  to {
+    transform: translateY(-90px) scale(0.86);
+    opacity: 0;
+  }
+}
+
+@keyframes orb-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(26px, -34px) scale(1.08);
+  }
+}
+
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(2px);
+  animation: orb-drift 14s ease-in-out infinite;
+  opacity: 0.28;
+  background: radial-gradient(circle at 30% 28%, rgb(255 255 255 / 0.16), transparent 45%),
+    radial-gradient(circle, color-mix(in oklab, var(--orb) 38%, transparent), transparent 70%);
+  box-shadow: inset 0 0 40px -10px color-mix(in oklab, var(--orb) 60%, transparent);
+}
+
+/* Hold still while you're reading or typing. */
+.card-float:hover,
+.card-float:focus-within {
+  animation-play-state: paused;
+}
+
+/* For You card: calm and soft. The thought's type sets the tint (--tone), so questions,
+   perspectives and ideas read differently at a glance. */
+.feed-card {
+  border-radius: 2.5rem;
+  background:
+    radial-gradient(90% 70% at 20% 0%, color-mix(in oklab, var(--tone) 7%, transparent), transparent 70%),
+    linear-gradient(170deg, #17172b, #11111f);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--tone) 20%, transparent),
+    0 30px 60px -36px rgb(0 0 0 / 0.6);
+  transition:
+    filter 0.7s ease,
+    box-shadow 0.7s ease;
+}
+.feed-card[data-state="idle"] {
+  filter: saturate(0.5) brightness(0.95);
+}
+.feed-card[data-state="idle"]:focus-within {
+  filter: saturate(0.8) brightness(1);
+}
+.feed-card[data-state="sent"],
+.feed-card[data-state="leaving"] {
+  filter: none;
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--tone) 55%, transparent),
+    0 0 44px -10px color-mix(in oklab, var(--tone) 45%, transparent);
+}
+.feed-card[data-state="leaving"] {
+  animation: float-away 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.tone-focus:focus {
+  border-color: var(--tone);
+}
+.tone-send {
+  background: color-mix(in oklab, var(--tone) 85%, white);
+  color: #12121c;
+}

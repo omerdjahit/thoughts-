@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { rootOf } from "@/lib/content";
-import { topicStyle } from "@/lib/topic-style";
-import { useContent, useReplyCount } from "@/store/content";
+import { primaryTopic, rootOf } from "@/lib/content";
+import { TYPE_TONE } from "@/lib/type-style";
+import { TYPE_LABEL } from "@/lib/types";
+import { useFeedState } from "@/store/feed";
+import { useContent, useReplies } from "@/store/content";
 import { useUi } from "@/store/ui";
+import { AnswerBox } from "@/components/AnswerBox";
 import { AnswerSheet } from "@/components/AnswerSheet";
 import { ThoughtActions } from "@/components/ThoughtActions";
-import { ThoughtMeta } from "@/components/ThoughtMeta";
 import type { Contribution } from "@/lib/types";
 
 /** Deterministic shuffle so the feed order is stable between visits. */
@@ -46,28 +48,65 @@ function useFeed(tab: "for-you" | "following") {
 }
 
 function FeedCard({ thought }: { thought: Contribution }) {
-  const root = rootOf(thought.topicIds[0]);
-  const style = topicStyle(root?.id);
-  const replies = useReplyCount(thought.id);
+  const topic = primaryTopic(thought);
+  const root = topic ? rootOf(topic.id) : undefined;
+  const topicLabel = topic && root && topic.id !== root.id ? `${root.name} · ${topic.name}` : (root?.name ?? "");
+  const replies = useReplies(thought.id);
+  const top = replies.find((r) => r.body.length <= 180) ?? replies[0];
+  const markAnswered = useFeedState((s) => s.markAnswered);
   const [open, setOpen] = useState(false);
+  const [state, setState] = useState<"idle" | "sent" | "leaving">("idle");
+  const tone = TYPE_TONE[thought.type];
+
+  // Answered: light up, hold a beat, float away, then stay gone (also after a reload).
+  const onSent = () => {
+    setState("sent");
+    setTimeout(() => setState("leaving"), 900);
+    setTimeout(() => markAnswered(thought.id), 1650);
+  };
+
   return (
-    <div className="flex h-full snap-start snap-always flex-col items-center justify-center gap-6 px-6">
-      <article
-        className="thought-bubble flex aspect-[4/3.4] w-full max-w-md flex-col justify-between p-7"
-        style={{ "--topic": style.color } as React.CSSProperties}
-      >
-        <div>
-          <ThoughtMeta thought={thought} />
-          <p className="mt-4 text-xl leading-snug font-bold sm:text-2xl">{thought.body}</p>
+    <div className="flex h-full snap-start snap-always overflow-y-auto px-4 py-3 sm:px-8">
+      <div className="m-auto flex w-full max-w-md flex-col items-center gap-4 lg:max-w-3xl xl:max-w-4xl">
+        <div className={`w-full ${state === "idle" ? "card-float" : ""}`}>
+          <article
+            data-state={state}
+            className="feed-card flex w-full flex-col gap-5 p-6 sm:p-8 lg:p-12"
+            style={{ "--tone": tone } as React.CSSProperties}
+          >
+            <div>
+              <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold tracking-[0.14em] uppercase">
+                <span className="flex items-center gap-1.5" style={{ color: tone }}>
+                  <span className="size-1.5 rounded-full" style={{ background: tone }} aria-hidden />
+                  {TYPE_LABEL[thought.type]}
+                </span>
+                <span className="text-faint">{topicLabel}</span>
+              </p>
+              <p className="mt-3 text-xl leading-snug font-semibold sm:text-2xl lg:text-4xl">{thought.body}</p>
+            </div>
+            {top && (
+              <button
+                type="button"
+                onClick={() => setOpen(true)}
+                className="border-l-2 py-0.5 pl-3 text-left text-sm leading-snug text-white/70 hover:text-white"
+                style={{ borderColor: "color-mix(in oklab, var(--tone) 55%, transparent)" }}
+              >
+                <span className="line-clamp-2">&ldquo;{top.body}&rdquo;</span>
+                <span className="mt-0.5 block text-xs text-faint">
+                  {top.authorName ?? "Anonymous"}
+                  {replies.length > 1 ? ` · ${replies.length - 1} more` : ""}
+                </span>
+              </button>
+            )}
+            <AnswerBox thought={thought} onSent={onSent} disabled={state !== "idle"} />
+            {(state !== "idle" || !top) && (
+              <p className="text-sm text-muted">{state !== "idle" ? "Posted. Nice one." : "No replies yet. Be the first."}</p>
+            )}
+          </article>
         </div>
-        <button type="button" onClick={() => setOpen(true)} className="self-start text-sm text-muted hover:text-white">
-          {replies > 0
-            ? `${replies} ${replies === 1 ? "reply" : "replies"} · tap to join in`
-            : "No replies yet. Be the first."}
-        </button>
-      </article>
-      <ThoughtActions thought={thought} onDiscuss={() => setOpen(true)} />
-      {open && <AnswerSheet thought={thought} onClose={() => setOpen(false)} />}
+        <ThoughtActions thought={thought} hideVotes onDiscuss={() => setOpen(true)} />
+        {open && <AnswerSheet thought={thought} onClose={() => setOpen(false)} />}
+      </div>
     </div>
   );
 }
@@ -77,16 +116,23 @@ export default function ForYouPage() {
   const setTab = useUi((s) => s.setFeedTab);
   const feedIndex = useUi((s) => s.feedIndex);
   const setFeedIndex = useUi((s) => s.setFeedIndex);
-  const feed = useFeed(tab);
+  const answered = useFeedState((s) => s.answeredIds);
+  const hydrated = useFeedState((s) => s.hydrated);
+  const resetFeed = useFeedState((s) => s.reset);
+  useEffect(() => {
+    void useFeedState.persist.rehydrate();
+  }, []);
+  const allFeed = useFeed(tab);
+  const feed = useMemo(() => (hydrated ? allFeed.filter((c) => !answered[c.id]) : []), [allFeed, answered, hydrated]);
   const scroller = useRef<HTMLDivElement>(null);
 
   // Restore the feed position when coming back to this tab.
   useEffect(() => {
     const el = scroller.current;
     if (el) el.scrollTop = feedIndex * el.clientHeight;
-    // only on mount / tab change
+    // only on mount / tab change / once the feed has loaded
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tab]);
+  }, [tab, hydrated]);
 
   const onScroll = () => {
     const el = scroller.current;
@@ -96,8 +142,15 @@ export default function ForYouPage() {
   };
 
   return (
-    <div className="flex h-full flex-col">
-      <div className="flex justify-center px-4 pb-2">
+    <div className="relative flex h-full flex-col overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 hidden md:block" aria-hidden>
+        <span className="orb -top-10 left-[6%] size-72" style={{ "--orb": "#8b7fd0" } as React.CSSProperties} />
+        <span className="orb top-[38%] right-[4%] size-96 [animation-delay:-5s]" style={{ "--orb": "#7f9bc4" } as React.CSSProperties} />
+        <span className="orb bottom-[-4rem] left-[18%] size-56 [animation-delay:-9s]" style={{ "--orb": "#a98fb0" } as React.CSSProperties} />
+        <span className="orb top-[18%] left-[42%] size-32 [animation-delay:-3s]" style={{ "--orb": "#b8a9e3" } as React.CSSProperties} />
+        <span className="orb right-[22%] bottom-[8%] size-40 [animation-delay:-7s]" style={{ "--orb": "#8fb3a3" } as React.CSSProperties} />
+      </div>
+      <div className="relative flex justify-center px-4 pb-2">
         <div role="tablist" aria-label="Feed" className="flex w-full max-w-sm rounded-full border border-ink-line p-1">
           {(["for-you", "following"] as const).map((t) => (
             <button
@@ -107,7 +160,7 @@ export default function ForYouPage() {
               aria-selected={tab === t}
               onClick={() => setTab(t)}
               className={`flex-1 rounded-full py-1.5 text-sm ${
-                tab === t ? "bg-lavender-deep text-white" : "text-muted hover:text-white"
+                tab === t ? "bg-white/10 text-white" : "text-muted hover:text-white"
               }`}
             >
               {t === "for-you" ? "For You" : "Following"}
@@ -115,15 +168,24 @@ export default function ForYouPage() {
           ))}
         </div>
       </div>
-      {feed.length === 0 ? (
-        <p className="mx-auto mt-16 max-w-xs text-center text-muted">
-          Follow a few topics on World Map and their thoughts will show up here.
-        </p>
+      {!hydrated ? null : feed.length === 0 ? (
+        <div className="relative mx-auto mt-16 max-w-xs text-center text-muted">
+          <p>
+            {allFeed.length > 0
+              ? "You've answered everything in this feed. Come back later, or explore the map."
+              : "Follow a few topics on World Map and their thoughts will show up here."}
+          </p>
+          {allFeed.length > 0 && (
+            <button type="button" onClick={resetFeed} className="mt-4 rounded-full border border-ink-line px-4 py-2 text-sm text-white hover:bg-white/5">
+              Start this feed again
+            </button>
+          )}
+        </div>
       ) : (
         <div
           ref={scroller}
           onScroll={onScroll}
-          className="no-scrollbar min-h-0 flex-1 snap-y snap-mandatory overflow-y-auto"
+          className="no-scrollbar relative min-h-0 flex-1 snap-y snap-mandatory overflow-y-auto"
           aria-label="Thought feed. Scroll for the next thought."
         >
           {feed.map((c) => (

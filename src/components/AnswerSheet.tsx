@@ -62,7 +62,7 @@ export function AnswerSheet({ thought, onClose }: { thought: Contribution; onClo
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <ThoughtMeta thought={thought} />
-              <p className="mt-1.5 line-clamp-3 text-base leading-snug font-bold">{thought.body}</p>
+              <p className="mt-1.5 line-clamp-3 text-base leading-snug font-semibold">{thought.body}</p>
             </div>
             <button type="button" onClick={onClose} aria-label="Close" className="shrink-0 rounded-full p-1.5 text-muted hover:bg-white/8 hover:text-white">
               <X size={20} />
@@ -72,7 +72,7 @@ export function AnswerSheet({ thought, onClose }: { thought: Contribution; onClo
             <div role="tablist" aria-label="Filter replies" className="mt-4 flex rounded-full border border-ink-line bg-ink/60 p-1">
               {FILTERS.map((f) => {
                 const active = filter === f.key;
-                const tone = f.key === 1 ? "bg-emerald-500/90" : f.key === -1 ? "bg-rose-500/90" : "bg-lavender-deep";
+                const tone = f.key === 1 ? "bg-agree/20 text-agree" : f.key === -1 ? "bg-disagree/20 text-disagree" : "bg-white/10 text-white";
                 return (
                   <button
                     key={String(f.key)}
@@ -80,7 +80,7 @@ export function AnswerSheet({ thought, onClose }: { thought: Contribution; onClo
                     type="button"
                     aria-selected={active}
                     onClick={() => setFilter(f.key)}
-                    className={`flex-1 rounded-full py-2 text-sm font-semibold transition-colors ${active ? `${tone} text-white` : "text-muted hover:text-white"}`}
+                    className={`flex-1 rounded-full py-2 text-sm font-semibold transition-colors ${active ? tone : "text-muted hover:text-white"}`}
                   >
                     {f.label} <span className="text-xs opacity-75">{count(f.key)}</span>
                   </button>
@@ -105,7 +105,7 @@ export function AnswerSheet({ thought, onClose }: { thought: Contribution; onClo
                 <p className="flex items-center gap-2 text-xs font-semibold text-muted">
                   {r.authorName ?? "Anonymous"}
                   {r.stance && (
-                    <span className={`rounded-full px-2 py-0.5 text-[10px] tracking-wide uppercase ${r.stance === 1 ? "bg-emerald-500/15 text-emerald-300" : "bg-rose-500/15 text-rose-300"}`}>
+                    <span className={`rounded-full px-2 py-0.5 text-[10px] tracking-wide uppercase ${r.stance === 1 ? "bg-agree/10 text-agree" : "bg-disagree/10 text-disagree"}`}>
                       {r.stance === 1 ? "Agrees" : "Disagrees"}
                     </span>
                   )}
@@ -130,13 +130,13 @@ export function AnswerSheet({ thought, onClose }: { thought: Contribution; onClo
             rows={1}
             maxLength={500}
             placeholder={placeholder}
-            className="max-h-32 min-h-11 flex-1 resize-none rounded-2xl border border-ink-line bg-ink px-4 py-2.5 text-base text-white placeholder:text-faint focus:border-lavender focus-visible:outline-none"
+            className="max-h-32 min-h-11 flex-1 resize-none rounded-2xl border border-ink-line bg-ink px-4 py-2.5 text-base text-white placeholder:text-faint focus:border-white/30 focus-visible:outline-none"
           />
           <button
             type="submit"
             disabled={!draft.trim()}
             aria-label="Post reply"
-            className="mb-0.5 flex size-11 shrink-0 items-center justify-center rounded-full bg-lavender-deep text-white transition-opacity disabled:opacity-35"
+            className="mb-0.5 flex size-11 shrink-0 items-center justify-center rounded-full bg-white/90 text-ink transition-opacity disabled:opacity-30"
           >
             <Send size={18} />
           </button>
