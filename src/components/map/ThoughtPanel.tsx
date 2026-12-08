@@ -25,7 +25,7 @@ function Votes({ c, size = "md" }: { c: Contribution; size?: "sm" | "md" }) {
         type="button"
         aria-pressed={mine === 1}
         onClick={() => vote(c.id, 1)}
-        className={`flex items-center rounded-full transition-colors hover:bg-white/8 ${cls} ${mine === 1 ? "bg-emerald-400/15 text-emerald-300" : "text-white/80"}`}
+        className={`flex items-center rounded-full transition-colors hover:bg-white/8 ${cls} ${mine === 1 ? "bg-agree/15 text-agree" : "text-white/80"}`}
       >
         <ThumbsUp size={icon} aria-hidden /> Agree{agree > 0 && <span className="opacity-70">{agree}</span>}
       </button>
@@ -33,7 +33,7 @@ function Votes({ c, size = "md" }: { c: Contribution; size?: "sm" | "md" }) {
         type="button"
         aria-pressed={mine === -1}
         onClick={() => vote(c.id, -1)}
-        className={`flex items-center rounded-full transition-colors hover:bg-white/8 ${cls} ${mine === -1 ? "bg-rose-400/15 text-rose-300" : "text-white/80"}`}
+        className={`flex items-center rounded-full transition-colors hover:bg-white/8 ${cls} ${mine === -1 ? "bg-disagree/15 text-disagree" : "text-white/80"}`}
       >
         <ThumbsDown size={icon} aria-hidden /> Disagree{disagree > 0 && <span className="opacity-70">{disagree}</span>}
       </button>
@@ -69,8 +69,8 @@ function ReplyTree({
               <span className="text-[10px] font-semibold tracking-widest text-faint uppercase">
                 {c.authorName === "You" ? "You · " : ""}
                 {c.type}
-                {c.stance === 1 && <span className="text-emerald-300/80"> · agrees</span>}
-                {c.stance === -1 && <span className="text-rose-300/80"> · disagrees</span>}
+                {c.stance === 1 && <span className="text-agree/80"> · agrees</span>}
+                {c.stance === -1 && <span className="text-disagree/80"> · disagrees</span>}
               </span>
               <p className="mt-0.5 font-serif text-[15px] leading-snug">{c.body}</p>
             </button>
@@ -114,8 +114,8 @@ function ReplyBox({ target }: { target: Contribution }) {
               className={`rounded-full border px-3 py-1 text-xs transition-colors ${
                 stance === v
                   ? v === 1
-                    ? "border-emerald-400/60 bg-emerald-400/15 text-emerald-300"
-                    : "border-rose-400/60 bg-rose-400/15 text-rose-300"
+                    ? "border-agree/60 bg-agree/15 text-agree"
+                    : "border-disagree/60 bg-disagree/15 text-disagree"
                   : "border-ink-line text-muted hover:text-white"
               }`}
             >

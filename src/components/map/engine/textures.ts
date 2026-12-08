@@ -2,13 +2,11 @@ import { Texture } from "pixi.js";
 import { rng } from "./rng";
 
 /**
- * Bubble looks:
- * - topic: a softly lit, filled orb in its territory's colour
- * - question: deep and open, with a thin luminous ring (it's asking, not stating)
- * - perspective: a fuller tinted body (a position someone holds)
- * - idea: a warm bright core, like a light switching on
- * - reply: a lighter, smaller version of perspective
- * Rims carry the type colour (shared with For You); bodies carry a hint of the topic colour.
+ * Bubble looks, deliberately restrained:
+ * - topic: dark tinted glass in its territory's (muted) tone, softly lit from the top left
+ * - thoughts and replies: one calm neutral glass for every type; the type shows only in a
+ *   fine rim tone and the small label above the text (set by the engine)
+ * Shadows are soft and dark, with only a whisper of colour.
  */
 export type BubbleStyle = "topic" | "question" | "perspective" | "idea" | "reply";
 
@@ -56,80 +54,60 @@ function draw(style: BubbleStyle, rim: string, body: string, deep: string, varia
   const ctx = c.getContext("2d")!;
   const R = TEX_RADIUS;
   ctx.translate(TEX_SIZE / 2, TEX_SIZE / 2);
-  const seed = variant * 7919 + style.length * 31;
+  const seed = variant * 7919 + (style === "topic" ? 1 : 2) * 31;
+  const topic = style === "topic";
 
-  // Subtle outer glow: a whisper, not a halo.
+  // Soft drop shadow for depth, plus the faintest tint of colour around the edge.
   ctx.save();
-  blobPath(ctx, R * 0.985, seed);
-  ctx.shadowColor = rgba(style === "topic" ? body : rim, style === "topic" ? 0.5 : 0.38);
-  ctx.shadowBlur = style === "topic" ? 22 : 14;
+  blobPath(ctx, R * 0.98, seed);
+  ctx.shadowColor = "rgba(0,0,0,0.55)";
+  ctx.shadowBlur = 16;
+  ctx.shadowOffsetY = 5;
+  ctx.fillStyle = rgba(INK, 1);
+  ctx.fill();
+  ctx.restore();
+  ctx.save();
+  blobPath(ctx, R * 0.99, seed);
+  ctx.shadowColor = rgba(topic ? body : rim, topic ? 0.22 : 0.12);
+  ctx.shadowBlur = 12;
   ctx.fillStyle = rgba(INK, 1);
   ctx.fill();
   ctx.restore();
 
   // Body.
   blobPath(ctx, R, seed);
-  let g: CanvasGradient;
-  switch (style) {
-    case "topic":
-      g = ctx.createRadialGradient(-R * 0.3, -R * 0.35, R * 0.05, 0, 0, R * 1.05);
-      g.addColorStop(0, mix(body, "#ffffff", 0.28));
-      g.addColorStop(0.5, body);
-      g.addColorStop(1, mix(deep, INK, 0.15));
-      break;
-    case "question":
-      g = ctx.createRadialGradient(0, 0, R * 0.1, 0, 0, R);
-      g.addColorStop(0, mix(body, INK, 0.9));
-      g.addColorStop(0.82, mix(body, INK, 0.86));
-      g.addColorStop(1, mix(rim, INK, 0.62));
-      break;
-    case "idea":
-      g = ctx.createRadialGradient(0, -R * 0.1, R * 0.02, 0, 0, R);
-      g.addColorStop(0, mix(rim, INK, 0.45));
-      g.addColorStop(0.45, mix(body, INK, 0.75));
-      g.addColorStop(1, mix(body, INK, 0.82));
-      break;
-    case "reply":
-      g = ctx.createRadialGradient(-R * 0.25, -R * 0.3, R * 0.05, 0, 0, R);
-      g.addColorStop(0, mix(rim, INK, 0.72));
-      g.addColorStop(1, mix(body, INK, 0.84));
-      break;
-    default: // perspective
-      g = ctx.createRadialGradient(-R * 0.25, -R * 0.3, R * 0.05, 0, 0, R);
-      g.addColorStop(0, mix(body, INK, 0.55));
-      g.addColorStop(0.7, mix(body, INK, 0.72));
-      g.addColorStop(1, mix(rim, INK, 0.6));
+  const g = ctx.createRadialGradient(-R * 0.35, -R * 0.4, R * 0.05, 0, 0, R * 1.05);
+  if (topic) {
+    g.addColorStop(0, mix(body, INK, 0.32));
+    g.addColorStop(0.55, mix(body, INK, 0.55));
+    g.addColorStop(1, mix(deep, INK, 0.45));
+  } else {
+    g.addColorStop(0, mix(body, INK, 0.84));
+    g.addColorStop(1, mix(body, INK, 0.93));
   }
   ctx.fillStyle = g;
   ctx.fill();
 
-  // Soft inner rim light.
+  // Faint inner light along the rim, like the edge of glass.
   ctx.save();
   blobPath(ctx, R, seed);
   ctx.clip();
-  ctx.filter = "blur(5px)";
+  ctx.filter = "blur(6px)";
   blobPath(ctx, R, seed);
-  ctx.lineWidth = 10;
-  ctx.strokeStyle = rgba(style === "topic" ? mix(body, "#ffffff", 0.4) : rim, style === "topic" ? 0.35 : 0.4);
+  ctx.lineWidth = 8;
+  ctx.strokeStyle = topic ? rgba(mix(body, "#ffffff", 0.3), 0.22) : "rgba(255,255,255,0.05)";
   ctx.stroke();
   ctx.restore();
 
-  // Fine edge.
+  // Fine edge: the only place a thought's type colour appears on the bubble itself.
   blobPath(ctx, R, seed);
-  ctx.lineWidth = style === "question" ? 2.2 : 1.4;
-  ctx.strokeStyle = rgba(style === "topic" ? mix(body, "#ffffff", 0.35) : rim, style === "question" ? 0.85 : 0.6);
+  ctx.lineWidth = topic ? 1.2 : 1.3;
+  ctx.strokeStyle = topic ? rgba(mix(body, "#ffffff", 0.25), 0.5) : rgba(rim, 0.55);
   ctx.stroke();
-  if (style === "question") {
-    // A second faint ring: questions are open, they invite you in.
-    blobPath(ctx, R * 0.9, seed + 1);
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = rgba(rim, 0.22);
-    ctx.stroke();
-  }
 
-  // Gentle specular sheen.
-  const h = ctx.createRadialGradient(-R * 0.38, -R * 0.45, 0, -R * 0.38, -R * 0.45, R * 0.6);
-  h.addColorStop(0, `rgba(255,255,255,${style === "topic" ? 0.22 : 0.06})`);
+  // Gentle sheen.
+  const h = ctx.createRadialGradient(-R * 0.4, -R * 0.48, 0, -R * 0.4, -R * 0.48, R * 0.65);
+  h.addColorStop(0, `rgba(255,255,255,${topic ? 0.1 : 0.035})`);
   h.addColorStop(1, "rgba(255,255,255,0)");
   ctx.fillStyle = h;
   blobPath(ctx, R, seed);

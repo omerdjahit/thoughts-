@@ -1,12 +1,14 @@
 import { Application, Circle, Container, Graphics, Sprite, Text, type FederatedPointerEvent } from "pixi.js";
 import { sound } from "@/lib/sound";
 import { topicStyle } from "@/lib/topic-style";
-import { TYPE_TONE } from "@/lib/type-style";
+import { STANCE_TONE, TYPE_TONE } from "@/lib/type-style";
 import { TYPE_LABEL, canVote } from "@/lib/types";
 import type { MapGraph, MapNode } from "./graph";
 import { ancestors, conversationRoot, hiddenChildren } from "./graph";
 import { bloomPositions, layoutGraph, type Point } from "./layout";
-import { clamp, easeInOutCubic, easeOutBack, hash, lerp, rng, smoothstep } from "./rng";
+import { clamp, easeInOutCubic, hash, lerp, rng, smoothstep } from "./rng";
+
+const easeOutCubic = (k: number) => 1 - Math.pow(1 - k, 3);
 import { BubbleTextures, TEX_RADIUS, type BubbleStyle } from "./textures";
 
 export interface Camera {
@@ -73,8 +75,8 @@ interface Ripple {
 
 const ABS_MIN_SCALE = 0.04;
 const MAX_SCALE = 3;
-const AGREE = "#6EE7B7";
-const DISAGREE = "#FDA4AF";
+const AGREE = STANCE_TONE.agree;
+const DISAGREE = STANCE_TONE.disagree;
 
 const hexNum = (hex: string) => parseInt(hex.slice(1), 16);
 
@@ -118,6 +120,7 @@ export class MapEngine {
   private time = 0;
   private lastCameraChange = 0;
   private textRes = 0;
+  private stillness = 0;
   private interacted = false;
   /** world-space box around everything showing; the camera stays inside it */
   private bounds = { minX: -1000, maxX: 1000, minY: -1000, maxY: 1000 };
@@ -233,6 +236,13 @@ export class MapEngine {
   }
 
   /** Screen space covered by UI (side panel / bottom sheet), so focus lands in the visible part. */
+  /** Space the conversation panel covers: a side panel on desktop, a bottom sheet on phones. */
+  static panelInsets(open: boolean) {
+    if (!open) return { right: 0, bottom: 0 };
+    const mobile = window.innerWidth < 768;
+    return { right: mobile ? 0 : 420, bottom: mobile ? window.innerHeight * 0.5 : 0 };
+  }
+
   setInsets(right: number, bottom: number) {
     if (right === this.insets.right && bottom === this.insets.bottom) return;
     this.insets = { right, bottom };
@@ -291,6 +301,9 @@ export class MapEngine {
       const v = this.views.get(id);
       if (v) {
         this.addRipple(v);
+        // The conversation panel is about to open: aim for the space beside it from the start,
+        // so the camera never has to change course mid-flight (that read as a jolt).
+        this.insets = MapEngine.panelInsets(true);
         // A comfortable reading zoom with room for the replies around it.
         const s = this.host.clientWidth < 700 ? 0.75 : 0.9;
         this.flyTo(this.centerFor(v.base, s), s, 650);
@@ -433,18 +446,6 @@ export class MapEngine {
     bubble.anchor.set(0.5);
     bubble.scale.set(r / TEX_RADIUS);
     c.addChild(bubble);
-    // A faint "?" behind questions: the brand mark, and a cue that this one is asking.
-    if (look.style === "question") {
-      const q = new Text({
-        text: "?",
-        resolution: res,
-        style: { fontFamily: this.opts.fonts.serif, fontSize: r * 1.5, fill: hexNum(TYPE_TONE.question) },
-      });
-      q.anchor.set(0.5);
-      q.alpha = 0.07;
-      q.y = r * 0.05;
-      c.addChild(q);
-    }
     c.addChild(label);
     if (eyebrow) c.addChild(eyebrow);
     if (badge) c.addChild(badge);
@@ -1022,6 +1023,11 @@ export class MapEngine {
 
     const spot = this.openConversation;
     const motion = this.reduceMotion ? 0 : 1;
+    // While the camera moves or a conversation is open, the whole scene eases to a stop:
+    // drifting bubbles under a moving camera read as shaking.
+    const camMoving = !!this.fly || this.pointers.size > 0 || t - this.lastCameraChange < 250;
+    const wantStill = camMoving || !!this.openConversation ? 1 : 0;
+    this.stillness = lerp(this.stillness, wantStill, 1 - Math.pow(wantStill ? 0.9 : 0.985, dt / 16.7));
     // Float is capped in screen pixels so zoomed-in bubbles drift gently instead of wobbling.
     const floatCap = 2.5 / s;
 
@@ -1049,12 +1055,13 @@ export class MapEngine {
       const inConvo = !!spot && (n.id === spot || (n.kind === "reply" && conversationRoot(this.graph!, n.id) === spot));
       if (spot && !inConvo) target *= n.kind === "root" ? 0.55 : 0.3;
       v.alpha = lerp(v.alpha, target, 1 - Math.pow(0.82, dt / 16.7));
-      v.hover = lerp(v.hover, v.hoverTarget, 1 - Math.pow(0.8, dt / 16.7));
+      // Hover only counts while the map is at rest, so bubbles sliding under a still
+      // cursor (during a fly or drag) don't pulse.
+      v.hover = lerp(v.hover, camMoving ? 0 : v.hoverTarget, 1 - Math.pow(0.85, dt / 16.7));
       v.size = lerp(v.size, v.sizeTarget, 1 - Math.pow(0.88, dt / 16.7));
 
       // Calm float; the open conversation holds still so it's easy to read.
-      const calm = inConvo || n.id === this.selected ? 0.2 : 1;
-      const amp = Math.min(n.kind === "root" ? 7 : 5, floatCap) * motion * calm;
+      const amp = Math.min(n.kind === "root" ? 7 : 5, floatCap) * motion * (1 - this.stillness);
       const fx = Math.sin(t * 0.00045 * v.freq + v.phase) * amp;
       const fy = Math.cos(t * 0.00038 * v.freq + v.phase * 1.7) * amp;
       const tx = v.base.x + fx;
@@ -1063,7 +1070,7 @@ export class MapEngine {
         const parent = this.views.get(n.parentId);
         const from = parent ? parent.p : v.p;
         if (v.bloom < 1) {
-          const e = v.bloomTarget > 0 ? easeOutBack(v.bloom) : v.bloom;
+          const e = easeOutCubic(v.bloom); // glide out, no bounce
           v.p.x = lerp(from.x, tx, e);
           v.p.y = lerp(from.y, ty, e);
         } else {
@@ -1083,15 +1090,15 @@ export class MapEngine {
       v.c.visible = visible;
       if (!visible) continue;
 
-      const pop = v.dynamic ? (v.bloomTarget > 0 ? easeOutBack(v.bloom) : v.bloom) : 1;
-      const sel = n.id === this.selected ? 0.04 : 0;
+      const pop = v.dynamic ? 0.6 + 0.4 * easeOutCubic(v.bloom) : 1;
       v.c.position.set(v.p.x, v.p.y);
-      v.c.scale.set(pop * v.size * (1 + 0.05 * v.hover + sel));
+      // No size jump on select, and only a whisper of growth on hover.
+      v.c.scale.set(pop * v.size * (1 + 0.02 * v.hover));
       v.c.alpha = v.alpha * (v.dynamic ? Math.min(1, v.bloom * 1.5) : 1);
       v.c.eventMode = v.c.alpha > 0.4 ? "static" : "none";
 
       // Free-flowing shape: the bubble (not its text) slowly turns and stretches.
-      const m = motion * (n.id === this.selected ? 0.3 : 1);
+      const m = motion * (1 - this.stillness);
       v.bubble.rotation = Math.sin(t * 0.00021 * v.freq + v.phase) * 0.09 * m;
       const stretch = Math.sin(t * 0.00033 * v.freq + v.phase * 2.3) * 0.025 * m;
       const base = v.r / TEX_RADIUS;

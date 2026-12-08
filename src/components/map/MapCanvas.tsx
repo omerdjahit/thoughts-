@@ -118,8 +118,8 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
   useEffect(() => {
     const e = engine.current;
     if (!ready || !e) return;
-    const mobile = window.innerWidth < 768;
-    e.setInsets(panelOpen && !mobile ? 420 : 0, panelOpen && mobile ? window.innerHeight * 0.5 : 0);
+    const inset = (e.constructor as typeof MapEngine).panelInsets(panelOpen);
+    e.setInsets(inset.right, inset.bottom);
     e.select(selectedId);
   }, [selectedId, panelOpen, ready]);
 
