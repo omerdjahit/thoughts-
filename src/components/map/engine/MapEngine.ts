@@ -287,6 +287,7 @@ export class MapEngine {
     if (!this.ready || !old) return;
     for (const n of graph.nodes.values()) {
       if (old.nodes.has(n.id) || this.views.has(n.id)) continue;
+      if (n.parentId) this.refreshCounts(n.parentId);
       const parentShowing = n.parentId ? this.isShowing(n.parentId) : false;
       if (n.kind === "reply") {
         if (this.openConversation && conversationRoot(graph, n.id) === this.openConversation) {
@@ -491,7 +492,7 @@ export class MapEngine {
     let eyebrow: Text | undefined;
     if (look.eyebrow) {
       eyebrow = new Text({
-        text: look.eyebrow.text,
+        text: this.eyebrowText(n, look.eyebrow.text),
         resolution: res,
         style: { fontFamily: this.opts.fonts.sans, fontSize: n.kind === "reply" ? 10 : 11, fontWeight: "600", fill: hexNum(look.eyebrow.color), letterSpacing: 2 },
       });
@@ -501,12 +502,12 @@ export class MapEngine {
     // Topics with deeper branches show how many are waiting inside.
     let badge: Text | undefined;
     const g = this.graph;
-    const hidden = g && isTopic && n.kind !== "more" ? this.innerCount(n.id) : 0;
-    if (hidden) {
+    const count = g && isTopic && n.kind !== "more" ? this.countLabel(n.id) : "";
+    if (count) {
       badge = new Text({
-        text: `+${hidden}`,
+        text: count,
         resolution: res,
-        style: { fontFamily: this.opts.fonts.sans, fontSize: n.kind === "root" ? 22 : 15, fontWeight: "600", fill: 0xffffff, letterSpacing: 1 },
+        style: { fontFamily: this.opts.fonts.sans, fontSize: n.kind === "root" ? 20 : 14, fontWeight: "500", fill: 0xffffff, letterSpacing: 0.3 },
       });
       badge.anchor.set(0.5);
       badge.alpha = 0.75;
@@ -749,7 +750,7 @@ export class MapEngine {
     this.setTrail(id);
     this.revealNodes(id, kids, instant);
     const v = this.views.get(id)!;
-    this.setBadge(v, `−`);
+
     if (fly) this.flyToBranch(v, kids.map((k) => this.views.get(k.id)!));
     return kids.length;
   }
@@ -763,14 +764,35 @@ export class MapEngine {
     this.expanded.delete(id);
     if (updateTrail) this.setTrail(n?.parentId ?? null);
     this.hideBelow(id, false);
-    const v = this.views.get(id)!;
-    this.setBadge(v, `+${this.innerCount(id)}`);
   }
 
-  /** How many branches (subtopics and thoughts) a topic holds, shown as its +N. */
-  private innerCount(id: string): number {
-    const n = this.graph?.nodes.get(id);
-    return n ? n.children.filter((c) => { const k = this.graph!.nodes.get(c)!.kind; return k === "topic" || k === "thought"; }).length : 0;
+  /** A topic's plain-English count, e.g. "12 thoughts" (real counts, everything inside it). */
+  private countLabel(id: string): string {
+    const g = this.graph;
+    if (!g) return "";
+    let thoughts = 0;
+    const stack = [id];
+    while (stack.length) {
+      const n = g.nodes.get(stack.pop()!);
+      if (!n) continue;
+      if (n.kind === "thought") thoughts++;
+      else if (n.kind === "root" || n.kind === "topic") stack.push(...n.children);
+    }
+    return thoughts ? `${thoughts} thought${thoughts === 1 ? "" : "s"}` : "";
+  }
+
+  /** A thought's small label: its type, and how many replies it has (real count). */
+  private eyebrowText(n: MapNode, base: string): string {
+    if (n.kind !== "thought" || !this.graph) return base;
+    let replies = 0;
+    const stack = [...n.children];
+    while (stack.length) {
+      const c = this.graph.nodes.get(stack.pop()!);
+      if (c?.kind !== "reply") continue;
+      replies++;
+      stack.push(...c.children);
+    }
+    return replies ? `${base} · ${replies} ${replies === 1 ? "REPLY" : "REPLIES"}` : base;
   }
 
   /** "+N more": the quieter branches of a level bloom out and the bubble steps aside. */
@@ -831,8 +853,16 @@ export class MapEngine {
     });
   }
 
-  private setBadge(v: NodeView, text: string) {
-    if (v.badge) v.badge.text = text;
+  /** New content: update the counts on every bubble above it ("12 thoughts", "3 replies"). */
+  private refreshCounts(id: string) {
+    const g = this.graph!;
+    for (let n = g.nodes.get(id); n; n = n.parentId ? g.nodes.get(n.parentId) : undefined) {
+      const v = this.views.get(n.id);
+      if (!v) continue;
+      if (v.badge && (n.kind === "root" || n.kind === "topic")) v.badge.text = this.countLabel(n.id);
+      const base = this.styleFor(n).eyebrow?.text;
+      if (v.eyebrow && base) v.eyebrow.text = this.eyebrowText(n, base);
+    }
   }
 
   /** Open a thought's whole conversation (all reply levels). Returns how many replies. */
@@ -965,7 +995,7 @@ export class MapEngine {
       }
       if (n.kind !== "reply" && this.expanded.has(cid)) {
         this.expanded.delete(cid);
-        if (v) this.setBadge(v, `+${this.innerCount(cid)}`);
+
       }
       if (this.openConversation === cid) {
         this.openConversation = null;
@@ -1014,8 +1044,17 @@ export class MapEngine {
     const w = this.host.clientWidth;
     const h = this.host.clientHeight;
     const fit = Math.min(w / (b.maxX - b.minX + 160), h / (b.maxY - b.minY + 160));
-    const scale = clamp(fit, Math.max(this.minScale(), 0.3), 0.8);
-    this.flyTo({ x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2 }, scale, 750);
+    // When thoughts open, get close enough to read them, even if a few spill off the edge
+    // of a phone screen (drag to see them); otherwise the bubbles look empty.
+    const readable = kids.some((k) => k.node.kind === "thought") ? 0.48 : 0.3;
+    const scale = clamp(fit, Math.max(this.minScale(), readable), 0.8);
+    const center = { x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2 };
+    if (fit < readable) {
+      // Lean towards the topic itself so you can see where you are.
+      center.x = lerp(center.x, v.base.x, 0.35);
+      center.y = lerp(center.y, v.base.y, 0.35);
+    }
+    this.flyTo(center, scale, 750);
   }
 
   private addRipple(v: NodeView) {

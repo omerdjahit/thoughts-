@@ -132,7 +132,7 @@ export default function ExplorePage() {
           className="pointer-events-none absolute bottom-20 left-1/2 z-10 flex -translate-x-1/2 animate-pulse items-center gap-4 rounded-full border border-white/10 bg-ink/70 px-4 py-2 text-xs whitespace-nowrap text-muted backdrop-blur"
         >
           <span className="flex items-center gap-1.5">
-            <Move size={14} /> Drag to explore
+            <Move size={14} /> Drag to look around
           </span>
           <span className="flex items-center gap-1.5">
             <ZoomIn size={14} /> Pinch or scroll to zoom
