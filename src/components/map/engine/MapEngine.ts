@@ -329,7 +329,7 @@ export class MapEngine {
   static panelInsets(open: boolean) {
     if (!open) return { right: 0, bottom: 0 };
     const mobile = window.innerWidth < 768;
-    return { right: mobile ? 0 : 420, bottom: mobile ? window.innerHeight * 0.5 : 0 };
+    return { right: mobile ? 0 : 420, bottom: mobile ? window.innerHeight * 0.62 : 0 };
   }
 
   setInsets(right: number, bottom: number) {

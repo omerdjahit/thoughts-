@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Bookmark, SendHorizontal, ThumbsDown, ThumbsUp, X } from "lucide-react";
+import { Bookmark, MessageCircle, SendHorizontal, ThumbsDown, ThumbsUp, X } from "lucide-react";
 import { sound } from "@/lib/sound";
 import { rootOf } from "@/lib/content";
 import { topicStyle } from "@/lib/topic-style";
 import { canVote, type Contribution } from "@/lib/types";
 import { authorLabel, useContent, useVoteCounts } from "@/store/content";
+import { ShareButton } from "../ShareButton";
 import { ThoughtMeta } from "../ThoughtMeta";
 
 function Votes({ c, size = "md" }: { c: Contribution; size?: "sm" | "md" }) {
@@ -40,6 +41,19 @@ function Votes({ c, size = "md" }: { c: Contribution; size?: "sm" | "md" }) {
   );
 }
 
+function ago(iso?: string): string {
+  if (!iso) return "";
+  const m = Math.max(0, (Date.now() - Date.parse(iso)) / 60000);
+  if (m < 1) return "now";
+  if (m < 60) return `${Math.floor(m)}m`;
+  if (m < 1440) return `${Math.floor(m / 60)}h`;
+  return `${Math.floor(m / 1440)}d`;
+}
+
+/**
+ * Replies as a familiar thread: a small marker in the reply's stance colour, a line
+ * running down to its own replies, the text, then a slim action row.
+ */
 function ReplyTree({
   parentId,
   all,
@@ -56,36 +70,61 @@ function ReplyTree({
   const kids = all.filter((c) => c.parentId === parentId);
   if (!kids.length) return null;
   return (
-    <ul className={depth > 0 ? "mt-2 ml-3 border-l border-white/10 pl-3" : "space-y-3"}>
-      {kids.map((c) => (
-        <li key={c.id} id={`reply-${c.id}`} className={depth > 0 ? "mt-2" : ""}>
-          <div
-            className={`rounded-2xl px-4 py-3 transition-colors ${
-              highlight === c.id ? "bg-lavender/15 ring-1 ring-lavender/60" : "bg-white/4"
-            }`}
-          >
-            <button type="button" onClick={() => onPick(c.id)} className="block w-full text-left">
-              <span className="text-[10px] font-semibold tracking-widest text-faint uppercase">
-                {c.authorId || c.authorName === "You" ? `${authorLabel(c)} · ` : ""}
-                {c.type}
-                {c.stance === 1 && <span className="text-agree/80"> · agrees</span>}
-                {c.stance === -1 && <span className="text-disagree/80"> · disagrees</span>}
-              </span>
-              <p className="mt-0.5 font-serif text-[15px] leading-snug">{c.body}</p>
-            </button>
-            <div className="mt-2 -ml-2">
-              <Votes c={c} size="sm" />
+    <ul className={depth > 0 ? "mt-1 ml-[11px] border-l border-white/10 pl-4" : "divide-y divide-white/6"}>
+      {kids.map((c) => {
+        const tone =
+          c.stance === 1 ? "var(--color-agree)" : c.stance === -1 ? "var(--color-disagree)" : "rgba(255,255,255,0.35)";
+        const who = c.authorId || c.authorName === "You" ? authorLabel(c) : null;
+        const when = ago(c.createdAt);
+        const replyCount = all.filter((x) => x.parentId === c.id).length;
+        return (
+          <li key={c.id} id={`reply-${c.id}`} className={depth > 0 ? "pt-2" : "py-3"}>
+            <div
+              className={`-mx-2 rounded-xl px-2 py-1 transition-colors ${highlight === c.id ? "bg-lavender/12 ring-1 ring-lavender/50" : ""}`}
+            >
+              <div className="flex items-center gap-2 text-xs text-faint">
+                <span
+                  aria-hidden
+                  className="h-2.5 w-2.5 shrink-0 rounded-full"
+                  style={{ background: tone, boxShadow: `0 0 8px ${tone}` }}
+                />
+                {c.stance === 1 && <span className="font-semibold text-agree">Agrees</span>}
+                {c.stance === -1 && <span className="font-semibold text-disagree">Disagrees</span>}
+                {!c.stance && (
+                  <span className="font-semibold text-muted">{c.type === "question" ? "Asks" : depth === 0 && !c.stance ? "Answers" : "Replies"}</span>
+                )}
+                {who && <span>· {who}</span>}
+                {when && <span>· {when}</span>}
+              </div>
+              <p className="mt-1 pl-[18px] font-serif text-[15px] leading-snug">{c.body}</p>
+              <div className="mt-1 flex items-center gap-1 pl-2.5">
+                <button
+                  type="button"
+                  onClick={() => onPick(c.id)}
+                  className="flex items-center gap-1 rounded-full px-2 py-1 text-xs text-white/70 transition-colors hover:bg-white/8 hover:text-white"
+                >
+                  <MessageCircle size={13} aria-hidden /> Reply
+                  {replyCount > 0 && <span className="opacity-70">{replyCount}</span>}
+                </button>
+                <Votes c={c} size="sm" />
+              </div>
             </div>
-          </div>
-          <ReplyTree parentId={c.id} all={all} highlight={highlight} depth={depth + 1} onPick={onPick} />
-        </li>
-      ))}
+            <ReplyTree parentId={c.id} all={all} highlight={highlight} depth={depth + 1} onPick={onPick} />
+          </li>
+        );
+      })}
     </ul>
   );
 }
 
 /** Reply to whichever bubble is selected: the thought itself or any reply (that's how branches grow). */
-function ReplyBox({ target }: { target: Contribution }) {
+function ReplyBox({
+  target,
+  inputRef,
+}: {
+  target: Contribution;
+  inputRef: React.RefObject<HTMLTextAreaElement | null>;
+}) {
   const addReply = useContent((s) => s.addReply);
   const [text, setText] = useState("");
   const [stance, setStance] = useState<1 | -1 | undefined>(undefined);
@@ -131,6 +170,7 @@ function ReplyBox({ target }: { target: Contribution }) {
         }}
       >
         <textarea
+          ref={inputRef}
           value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => {
@@ -141,7 +181,7 @@ function ReplyBox({ target }: { target: Contribution }) {
           }}
           rows={1}
           maxLength={280}
-          placeholder="Add your perspective…"
+          placeholder={target.parentId ? "Write your reply…" : "Add your perspective…"}
           className="max-h-28 min-h-10 flex-1 resize-none rounded-2xl border border-ink-line bg-ink/60 px-4 py-2.5 text-sm outline-none placeholder:text-faint focus:border-lavender"
         />
         <button
@@ -161,7 +201,15 @@ function ReplyBox({ target }: { target: Contribution }) {
  * The open conversation: the thought, its perspectives as a branching tree,
  * and real votes (shared with every other view).
  */
-export function ThoughtPanel({ selectedId, onClose, onPick }: { selectedId: string; onClose: () => void; onPick: (id: string) => void }) {
+export function ThoughtPanel({
+  selectedId,
+  onClose,
+  onPick,
+}: {
+  selectedId: string;
+  onClose: () => void;
+  onPick: (id: string) => void;
+}) {
   const contributions = useContent((s) => s.contributions);
   const toggleSave = useContent((s) => s.toggleSave);
   const byId = useMemo(() => new Map(contributions.map((c) => [c.id, c])), [contributions]);
@@ -169,6 +217,8 @@ export function ThoughtPanel({ selectedId, onClose, onPick }: { selectedId: stri
   while (root?.parentId) root = byId.get(root.parentId);
   const isSaved = useContent((s) => (root ? !!s.saved[root.id] : false));
   const scroller = useRef<HTMLDivElement>(null);
+  const input = useRef<HTMLTextAreaElement>(null);
+  const rootVotes = useVoteCounts(root?.id ?? "");
 
   const replies = useMemo(() => {
     if (!root) return [];
@@ -200,50 +250,103 @@ export function ThoughtPanel({ selectedId, onClose, onPick }: { selectedId: stri
   const target = byId.get(selectedId) ?? root;
   const color = topicStyle(rootOf(root.topicIds[0])?.id).color;
   const count = replies.length;
+  const topicName = rootOf(root.topicIds[0])?.name ?? "?";
 
   return (
     <aside
       aria-label="Conversation"
-      className="absolute inset-x-0 bottom-0 z-20 flex max-h-[50dvh] flex-col rounded-t-3xl border-t border-white/10 bg-ink-raised/95 backdrop-blur-xl md:inset-x-auto md:top-3 md:right-3 md:bottom-3 md:max-h-none md:w-[400px] md:rounded-3xl md:border"
+      className="absolute inset-x-0 bottom-0 z-20 flex max-h-[62dvh] flex-col rounded-t-3xl border-t border-white/10 bg-ink-raised/95 backdrop-blur-xl md:inset-x-auto md:top-3 md:right-3 md:bottom-3 md:max-h-none md:w-[400px] md:rounded-3xl md:border"
       style={{ boxShadow: `0 0 60px -20px ${color}` }}
     >
       <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-white/20 md:hidden" aria-hidden />
-      <div className="flex items-start justify-between gap-3 px-5 pt-4">
-        <ThoughtMeta thought={root} />
-        <button type="button" onClick={onClose} aria-label="Close conversation" className="-mt-1 -mr-1 rounded-full p-1.5 text-muted hover:bg-white/8 hover:text-white">
-          <X size={18} />
-        </button>
-      </div>
       <div ref={scroller} className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-5 pb-6">
+        {/* The thought, like a post: who it's from (its topic, not a person), the text, then actions. */}
+        <div className="flex items-center gap-3 pt-4">
+          <span
+            aria-hidden
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-base font-bold text-ink"
+            style={{ background: color, boxShadow: `0 0 18px -4px ${color}` }}
+          >
+            {topicName.charAt(0)}
+          </span>
+          <div className="min-w-0 flex-1">
+            <ThoughtMeta thought={root} />
+            <p className="mt-0.5 truncate text-xs text-faint">
+              {authorLabel(root)}
+              {root.createdAt ? ` · ${ago(root.createdAt)}` : ""}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close conversation"
+            className="-mr-1 self-start rounded-full p-1.5 text-muted hover:bg-white/8 hover:text-white"
+          >
+            <X size={18} />
+          </button>
+        </div>
         <button
           type="button"
           onClick={() => onPick(root.id)}
-          className="mt-2 block text-left font-serif text-[22px] leading-snug font-medium"
+          className="mt-3 block text-left font-serif text-[22px] leading-snug font-medium"
         >
           {root.body}
         </button>
-        <div className="mt-3 flex flex-wrap items-center gap-1 -ml-2">
+        <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 border-b border-white/8 pb-3 text-sm text-muted">
+          <span>
+            <b className="font-semibold text-white">{count}</b> {count === 1 ? "reply" : "replies"}
+          </span>
+          {canVote(root.type) && (
+            <>
+              <span>
+                <b className="font-semibold text-white">{rootVotes.agree}</b> agree
+              </span>
+              <span>
+                <b className="font-semibold text-white">{rootVotes.disagree}</b> disagree
+              </span>
+            </>
+          )}
+        </p>
+        <div className="flex flex-wrap items-center justify-between border-b border-white/8 py-1">
+          <button
+            type="button"
+            onClick={() => {
+              onPick(root.id);
+              requestAnimationFrame(() => input.current?.focus());
+            }}
+            className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-white/80 hover:bg-white/8"
+          >
+            <MessageCircle size={16} aria-hidden /> Reply
+          </button>
           <Votes c={root} />
           <button
             type="button"
             aria-pressed={isSaved}
+            aria-label={isSaved ? "Saved" : "Save"}
             onClick={() => toggleSave(root.id)}
             className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm hover:bg-white/8 ${isSaved ? "text-lavender" : "text-white/80"}`}
           >
-            <Bookmark size={16} aria-hidden fill={isSaved ? "currentColor" : "none"} /> {isSaved ? "Saved" : "Save"}
+            <Bookmark size={16} aria-hidden fill={isSaved ? "currentColor" : "none"} />
           </button>
+          <ShareButton thought={root} className="text-white/80" label="" />
         </div>
 
-        <h3 className="mt-6 mb-3 text-xs font-semibold tracking-widest text-faint uppercase">
-          {count ? `${count} ${count === 1 ? "perspective" : "perspectives"}` : "No perspectives yet"}
-        </h3>
         {count ? (
-          <ReplyTree parentId={root.id} all={replies} highlight={selectedId} depth={0} onPick={onPick} />
+          <ReplyTree
+            parentId={root.id}
+            all={replies}
+            highlight={selectedId}
+            depth={0}
+            onPick={(id) => {
+              onPick(id);
+              requestAnimationFrame(() => input.current?.focus({ preventScroll: true }));
+            }}
+          />
         ) : (
-          <p className="text-sm text-muted">Be the first to share a perspective.</p>
+          <p className="py-6 text-center text-sm text-muted">No replies yet. Start the conversation.</p>
         )}
       </div>
-      <ReplyBox target={target} />
+      <ReplyBox target={target} inputRef={input} />
     </aside>
   );
 }
