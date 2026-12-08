@@ -7,6 +7,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
 - `**Subtopic**` sits under the topic. Go deeper with slashes: `**Football / Tactics**` puts Tactics inside Football. There is no depth limit.
 - `- Q:` Question, `- P:` Perspective, `- I:` Idea.
 - Indent two spaces under a thought to add a reply; indent again to reply to a reply.
+- A reply to a Perspective or Idea can take a side: `- P[+]:` agrees, `- P[-]:` disagrees. Leave it off for replies to Questions.
 - After editing, run `npm run seed`.
 
 ---
@@ -18,18 +19,18 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P: Because embarrassment is the only memory that comes with a free re-live button.
     - Q: Does replaying them ever actually teach us anything?
 - P: Overthinking is just caring with nowhere to go.
-  - P: Or it's fear dressed up as preparation.
+  - P[-]: Or it's fear dressed up as preparation.
 
 **Memory**
 - P: We often miss the feeling of a memory, not the person we used to be.
-  - P: Nostalgia is homesickness for a version of time, not a place.
+  - P[+]: Nostalgia is homesickness for a version of time, not a place.
   - Q: Then is it possible to miss something you never actually felt at the time?
 - Q: If you could delete one memory, would you still be you?
   - P: The memories that hurt most are often the ones holding the rest of you together.
 
 **Habits**
 - I: Make bad habits boring instead of forbidden, and they lose their pull.
-  - P: Forbidding something just turns it into a reward.
+  - P[+]: Forbidding something just turns it into a reward.
 - Q: Is discipline a skill, or just the absence of better options?
   - P: Discipline is remembering what you want most instead of what you want now.
   - P: Most "disciplined" people just designed a life with fewer temptations in it.
@@ -39,11 +40,15 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P: You can practise noticing it. That's most of the skill.
   - P: Calling it a skill makes unhappy people feel like they're failing at something.
 - P: Chasing happiness directly is the surest way to miss it.
+  - P[+]: Happiness shows up as a side effect of being absorbed in something. Aim at the something.
+  - P[-]: Plenty of people decide to be happier, change their routines, and get there. Not chasing it can be just as passive.
 
 **Fear**
 - Q: Are we more afraid of failing or of being seen failing?
   - P: Being seen. Almost nobody is scared of failing alone in a locked room.
 - P: Most of our fears are borrowed from other people.
+  - P[+]: Nobody is born afraid of failing at a career. We pick it up from watching adults worry.
+  - P[-]: Heights, the dark and snakes aren't borrowed. Some fears are older than culture.
 
 **Emotions / Anger**
 - Q: Is anger ever the right response?
@@ -87,7 +92,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
 - Q: Can you truly love someone you don't fully know?
   - P: Nobody fully knows anyone. Love is choosing someone through the gaps.
 - P: Love is less a feeling than a decision repeated.
-  - P: Feelings start it. Decisions keep it alive.
+  - P[+]: Feelings start it. Decisions keep it alive.
 
 **Family**
 - Q: Do we owe our families anything just for being family?
@@ -103,8 +108,8 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
 **Football**
 - Q: Has football become more about business than the game?
   - P: The game hasn't changed; the money just made it louder.
-    - P: Ask any fan priced out of their own stadium if nothing has changed.
-      - I: Cap away ticket prices league-wide and see who complains.
+    - P[-]: Ask any fan priced out of their own stadium if nothing has changed.
+      - I[+]: Cap away ticket prices league-wide and see who complains.
   - P: Business is why you can watch every match from your sofa. Fans asked for this.
   - Q: Was there ever a time when it wasn't about business?
 - Q: Is loyalty worth more than winning?
@@ -117,7 +122,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
 
 **Football / Players**
 - P: Talent is overrated without discipline.
-  - P: Discipline gets you to the top level. Talent decides what you do there.
+  - P[-]: Discipline gets you to the top level. Talent decides what you do there.
 - Q: Would you rather win trophies or build a legacy?
 
 **Football / Rivalries**
@@ -139,10 +144,12 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
 - Q: Why do sad songs make us feel better?
   - P: Someone else putting your feeling into words makes you feel less alone with it.
 - P: Sad music makes us feel understood rather than sadder.
+  - P[+]: It's company. Someone else already found words for the thing you can't say.
+  - P[-]: Not when you're already low. Sometimes the sad song just digs the hole deeper.
 
 **Identity**
 - P: Our music taste reflects who we want to be, not who we are.
-  - P: At 15, sure. By 30 it's just what you like.
+  - P[-]: At 15, sure. By 30 it's just what you like.
 - Q: Is music more about escape or expression?
 
 **Memory**
@@ -155,6 +162,8 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P: More similar. Songs are now written to survive the skip button.
   - P: Never been easier to find something genuinely weird. You just have to look.
 - P: An artist's best album is almost always the one before they got famous.
+  - P[+]: Before fame, every song had to earn its place. Afterwards, nobody says no.
+  - P[-]: Plenty peak after the breakthrough. They finally have the money and time to make what they heard in their head.
 
 **Society**
 - Q: Can music still change society, or only soundtrack it?
@@ -203,18 +212,22 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
 
 **Social media**
 - P: Technology can connect us without making us less lonely.
-  - P: Connection is easy. Closeness takes time no app can compress.
+  - P[+]: Connection is easy. Closeness takes time no app can compress.
 - Q: Has modern life made us more connected or more alone?
 
 **Privacy**
 - Q: Would you give up all your online privacy for free healthcare?
   - P: We already give it up for free email.
 - P: "I've got nothing to hide" only works until the rules change.
+  - P[+]: History is full of people who had nothing to hide until the day the definition changed.
+  - P[-]: For most people most of the time, the practical risk is tiny. Constant worry has a cost too.
 
 **Future**
 - Q: Which job that exists today will sound strangest in 50 years?
   - P: Driver. Our grandkids will find it wild we let humans steer two tonnes of metal.
 - I: Every new device should come with a "how to be without me" mode.
+  - P[+]: A fair test of a product is whether you'd be fine if it vanished tomorrow.
+  - P[-]: That's a nice thought, but companies make money from you needing them. It has to be a rule, not a feature.
 
 ## Food
 **Culture**

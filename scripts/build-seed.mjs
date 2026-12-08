@@ -3,6 +3,7 @@
 //   ## Topic                     top-level territory
 //   **Sub** or **Sub / Deeper**   subtopic path under the current topic, any depth
 //   - Q|P|I: text                a thought; indent 2 spaces per level for replies
+//   - P[+]: text / P[-]: text    a reply that agrees / disagrees with the thought above it
 import { readFileSync, writeFileSync } from "node:fs";
 
 const md = readFileSync(new URL("../content/starter-content.md", import.meta.url), "utf8");
@@ -50,7 +51,7 @@ for (const raw of md.split("\n")) {
       stack.length = 0;
       continue;
     }
-    const item = line.match(/^( *)- ([QPI]): (.+)$/);
+    const item = line.match(/^( *)- ([QPI])(?:\[([+-])\])?: (.+)$/);
     if (item && current) {
       const depth = item[1].length / 2;
       if (!Number.isInteger(depth) || depth > stack.length) throw new Error(`Bad indent: ${line}`);
@@ -62,13 +63,14 @@ for (const raw of md.split("\n")) {
       const c = {
         id: `t${++n}`,
         type: TYPES[item[2]],
-        body: item[3].trim(),
+        body: item[4].trim(),
         parentId: parent ? parent.id : null,
         rootId: parent ? (parent.rootId ?? parent.id) : null,
         topicIds,
         authorName: "Thoughts Team", // the house account that posts seed content
         isSeed: true,
       };
+      if (item[3]) c.stance = item[3] === "+" ? 1 : -1; // agrees / disagrees with the thought it replies to
       contributions.push(c);
       stack.push(c);
     }
