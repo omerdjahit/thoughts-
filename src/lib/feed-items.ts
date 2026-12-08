@@ -45,12 +45,14 @@ export function buildFeed(
   tab: "for-you" | "following",
   /** Id of today's daily question (known on the client only). */
   dailyToday?: string,
+  /** Bumped by the refresh button for a fresh order (0 = the usual order). */
+  shuffle = 0,
 ): FeedItem[] {
   const byId = new Map(contributions.map((c) => [c.id, c]));
   const kids = new Map<string, Contribution[]>();
   for (const c of contributions) if (c.parentId) kids.set(c.parentId, [...(kids.get(c.parentId) ?? []), c]);
 
-  const roots = seededShuffle(contributions.filter((c) => !c.parentId && !isDailyId(c.id))); // daily questions have their own card
+  const roots = seededShuffle(contributions.filter((c) => !c.parentId && !isDailyId(c.id)), 7 + shuffle * 101); // daily questions have their own card
   const mine = roots.filter(isFollowed);
   let thoughts: Contribution[];
   if (tab === "following") thoughts = mine;
@@ -69,9 +71,9 @@ export function buildFeed(
   // Arguments from the map: replies that can be agreed or disagreed with.
   const swipes = seededShuffle(
     contributions.filter((c) => c.parentId && canVote(c.type) && inScope(c)),
-    11,
+    11 + shuffle * 101,
   );
-  const chains = seededShuffle(roots.filter(inScope), 13)
+  const chains = seededShuffle(roots.filter(inScope), 13 + shuffle * 101)
     .map((r) => longestChain(r, kids))
     .filter((p) => p.length >= 3);
 
