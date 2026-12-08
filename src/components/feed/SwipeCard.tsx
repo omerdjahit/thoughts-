@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ThumbsDown, ThumbsUp } from "lucide-react";
 import { primaryTopic, rootOf } from "@/lib/content";
 import { TYPE_TONE } from "@/lib/type-style";
@@ -30,6 +30,9 @@ export function SwipeCard({
   const [dragging, setDragging] = useState(false);
   const [gone, setGone] = useState<1 | -1 | 0>(0);
   const start = useRef<{ x: number; id: number } | null>(null);
+  const card = useRef<HTMLElement>(null);
+  const wheelTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const commitRef = useRef<(v: 1 | -1) => void>(() => {});
 
   const topic = primaryTopic(target);
   const root = topic ? rootOf(topic.id) : undefined;
@@ -44,6 +47,64 @@ export function SwipeCard({
     setGone(v);
     setTimeout(() => markAnswered(itemKey), 380);
   };
+
+  useEffect(() => {
+    commitRef.current = commit;
+  });
+
+  // Laptop trackpads: a two-finger sideways swipe arrives as horizontal wheel events.
+  // Follow it like a drag, and stop the browser treating it as "go back a page".
+  useEffect(() => {
+    const el = card.current;
+    if (!el) return;
+    let acc = 0;
+    let done = false;
+    const onWheel = (e: WheelEvent) => {
+      if (done || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      acc -= e.deltaX;
+      setDragging(true);
+      setDx(acc);
+      clearTimeout(wheelTimer.current);
+      if (Math.abs(acc) > THRESHOLD) {
+        done = true;
+        setDragging(false);
+        commitRef.current(acc > 0 ? 1 : -1);
+        return;
+      }
+      wheelTimer.current = setTimeout(() => {
+        acc = 0;
+        setDragging(false);
+        setDx(0);
+      }, 140);
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      el.removeEventListener("wheel", onWheel);
+      clearTimeout(wheelTimer.current);
+    };
+  }, []);
+
+  // Arrow keys work whenever this card is the one on screen (no need to focus it first).
+  const [active, setActive] = useState(false);
+  useEffect(() => {
+    const el = card.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setActive(entry.intersectionRatio > 0.6), { threshold: [0, 0.6, 1] });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!active) return;
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === "TEXTAREA" || t.tagName === "INPUT")) return;
+      if (e.key === "ArrowRight") commitRef.current(1);
+      if (e.key === "ArrowLeft") commitRef.current(-1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [active]);
 
   const onDown = (e: React.PointerEvent) => {
     if (gone) return;
@@ -71,18 +132,15 @@ export function SwipeCard({
     <div className="flex h-full snap-start snap-always overflow-y-auto px-4 py-3 sm:px-8">
       <div className="m-auto flex w-full max-w-md flex-col items-center gap-5 lg:max-w-2xl">
         <article
+          ref={card}
           tabIndex={0}
           aria-label="Swipe right to agree, left to disagree. Or press the arrow keys."
           onPointerDown={onDown}
           onPointerMove={onMove}
           onPointerUp={onUp}
           onPointerCancel={onUp}
-          onKeyDown={(e) => {
-            if (e.key === "ArrowRight") commit(1);
-            if (e.key === "ArrowLeft") commit(-1);
-          }}
           data-state="live"
-          className="feed-card relative w-full cursor-grab touch-pan-y select-none p-6 active:cursor-grabbing sm:p-8 lg:p-10"
+          className="feed-card relative w-full cursor-grab touch-pan-y overscroll-x-contain select-none p-6 active:cursor-grabbing sm:p-8 lg:p-10"
           style={{
             "--tone": tone,
             transform: `translateX(${x}px) rotate(${x / 22}deg)`,
@@ -131,7 +189,7 @@ export function SwipeCard({
           >
             <ThumbsDown size={22} aria-hidden />
           </button>
-          <p className="text-xs text-faint">Swipe or tap</p>
+          <p className="text-center text-xs text-faint">Swipe, drag, or use ← →</p>
           <button
             type="button"
             onClick={() => commit(1)}
