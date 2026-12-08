@@ -11,6 +11,7 @@ import { DemoDirector } from "./demo/DemoDirector";
 import { Onboarding } from "./onboarding/Onboarding";
 import { useContent } from "@/store/content";
 import { loadLocalProfile, useAccount } from "@/store/account";
+import { useSocial } from "@/store/social";
 import { useUi } from "@/store/ui";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -21,6 +22,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     useContent.persist.rehydrate();
     loadLocalProfile();
+    // Mutes, blocks and reports hide things everywhere; reduce motion calms the whole app.
+    const applyMotion = (on: boolean) => (document.documentElement.dataset.reduceMotion = on ? "1" : "0");
+    Promise.resolve(useSocial.persist.rehydrate()).then(() => {
+      useContent.getState().refresh();
+      applyMotion(useSocial.getState().settings.reduceMotion);
+    });
+    return useSocial.subscribe((s, prev) => {
+      if (s.muted !== prev.muted || s.blocked !== prev.blocked || s.reported !== prev.reported) useContent.getState().refresh();
+      if (s.settings.reduceMotion !== prev.settings.reduceMotion) applyMotion(s.settings.reduceMotion);
+    });
   }, []);
 
   return (

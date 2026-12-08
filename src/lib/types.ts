@@ -31,6 +31,14 @@ export interface Contribution {
   authorName?: string;
   /** account id of the author, for content in the shared database */
   authorId?: string;
+  /** set when the author changed it after posting */
+  editedAt?: string;
+  /** removed by its author but kept because it has replies */
+  deleted?: boolean;
+  /** the thought this one quotes */
+  quoteId?: string;
+  /** the community bubble it was posted in */
+  bubbleId?: string;
   createdAt?: string;
   /** Demo engagement on seed content (agree/disagree), added to real votes. See docs/decisions.md. */
   seedVotes?: { agree: number; disagree: number };

@@ -41,12 +41,14 @@ export const useAccount = create<AccountState>()((set) => ({
 }));
 
 /**
- * Writing to the shared database needs an account. Returns true when the action
- * can go ahead; otherwise opens the sign-in sheet and returns false.
+ * Posting and saving need an account (or, before the shared database is connected,
+ * a profile on this device). Returns true when the action can go ahead; otherwise
+ * opens the sign-up sheet and returns false.
  */
 export function requireAccount(reason: string): boolean {
-  const { status, openSheet } = useAccount.getState();
-  if (status === "local" || status === "signed-in") return true;
+  const { status, me, openSheet } = useAccount.getState();
+  // Browsing never needs an account; posting and saving do (on this device, a profile).
+  if (status === "signed-in" || (status === "local" && me)) return true;
   openSheet(reason);
   return false;
 }

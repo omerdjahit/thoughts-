@@ -143,7 +143,8 @@ export class MapEngine {
   ) {}
 
   async init() {
-    this.reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    this.reduceMotion =
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.reduceMotion === "1";
     await this.app.init({
       resizeTo: this.host,
       backgroundAlpha: 0,

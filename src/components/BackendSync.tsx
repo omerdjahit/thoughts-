@@ -39,7 +39,11 @@ export function BackendSync() {
       });
     refreshCounts();
 
-    const stopLive = backend.onNewContribution((c) => content().receive(c));
+    const stopLive = backend.onContributionChanges({
+      insert: (c) => content().receive(c),
+      update: (c) => content().receiveUpdate(c),
+      remove: (id) => content().receiveDelete(id),
+    });
     const timer = setInterval(refreshCounts, VOTE_REFRESH_MS);
     const onVisible = () => document.visibilityState === "visible" && refreshCounts();
     document.addEventListener("visibilitychange", onVisible);

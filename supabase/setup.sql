@@ -80,16 +80,72 @@ create table if not exists public.contributions (
   check ((parent_id is null) = (root_id is null))
 );
 
+-- Added for edits, deletes, quotes and community bubbles (safe to run on an existing database).
+alter table public.contributions add column if not exists edited_at timestamptz;
+alter table public.contributions add column if not exists deleted boolean not null default false;
+alter table public.contributions add column if not exists quote_id text;
+alter table public.contributions add column if not exists bubble_id text;
+create index if not exists contributions_bubble_idx on public.contributions (bubble_id);
+
+-- People you've blocked can't reply to your thoughts. Private to the blocker.
+create table if not exists public.blocks (
+  blocker uuid not null default auth.uid() references public.profiles (id) on delete cascade,
+  blocked uuid not null references public.profiles (id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (blocker, blocked)
+);
+alter table public.blocks enable row level security;
+drop policy if exists "Own blocks" on public.blocks;
+create policy "Own blocks" on public.blocks
+  for all to authenticated using (blocker = auth.uid()) with check (blocker = auth.uid());
+
+-- True when the author of the thought being replied to has blocked the current user.
+-- (Runs with owner rights because blocks are private to the blocker.)
+create or replace function public.blocked_from_replying(parent text)
+returns boolean language sql stable security definer set search_path = public as $$
+  select parent is not null and exists (
+    select 1 from public.contributions p
+    join public.blocks b on b.blocker = p.author_id and b.blocked = auth.uid()
+    where p.id = parent
+  )
+$$;
+grant execute on function public.blocked_from_replying(text) to authenticated;
+
 create index if not exists contributions_created_at_idx on public.contributions (created_at desc);
 create index if not exists contributions_parent_idx on public.contributions (parent_id);
 
+-- Stamps the author and repeats the app's posting filters that matter most:
+-- rate limits, and no links from brand-new accounts.
 create or replace function public.stamp_contribution()
 returns trigger language plpgsql security definer set search_path = public as $$
+declare
+  joined timestamptz;
+  recent int;
+  posts int;
 begin
   new.author_id := auth.uid();
-  new.author_name := (select display_name from public.profiles where id = auth.uid());
+  select display_name, created_at into new.author_name, joined from public.profiles where id = auth.uid();
   new.is_seed := false;
+  new.deleted := false;
+  new.edited_at := null;
   new.created_at := now();
+
+  select count(*) into recent from public.contributions
+   where author_id = auth.uid() and created_at > now() - interval '10 minutes'
+     and (parent_id is null) = (new.parent_id is null);
+  if (new.parent_id is null and recent >= 5) or (new.parent_id is not null and recent >= 20) then
+    raise exception 'Posting too fast. Please try again in a few minutes.';
+  end if;
+  if exists (select 1 from public.contributions where author_id = auth.uid() and created_at > now() - interval '8 seconds') then
+    raise exception 'Posting too fast. Please try again in a few seconds.';
+  end if;
+
+  if new.body ~* '(https?://|www\.)' then
+    select count(*) into posts from public.contributions where author_id = auth.uid();
+    if joined > now() - interval '1 day' or posts < 5 then
+      raise exception 'Links unlock once you''ve been here a day and posted a few times.';
+    end if;
+  end if;
   return new;
 end;
 $$;
@@ -106,11 +162,92 @@ create policy "Thoughts are public" on public.contributions for select using (tr
 
 drop policy if exists "Members post as themselves" on public.contributions;
 create policy "Members post as themselves" on public.contributions
-  for insert to authenticated with check (author_id = auth.uid());
+  for insert to authenticated with check (
+    author_id = auth.uid()
+    -- you can't reply to someone who has blocked you
+    and not public.blocked_from_replying(parent_id)
+  );
 
 drop policy if exists "Members delete their own" on public.contributions;
 create policy "Members delete their own" on public.contributions
   for delete to authenticated using (author_id = auth.uid());
+
+-- Edit within 15 minutes of posting (the wording only).
+create or replace function public.edit_contribution(target text, new_body text)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if char_length(trim(new_body)) not between 1 and 1000 then
+    raise exception 'That is too short or too long.';
+  end if;
+  update public.contributions
+     set body = trim(new_body), edited_at = now()
+   where id = target and author_id = auth.uid() and not deleted
+     and created_at > now() - interval '15 minutes';
+  if not found then
+    raise exception 'Thoughts can only be edited for 15 minutes after posting.';
+  end if;
+end;
+$$;
+grant execute on function public.edit_contribution(text, text) to authenticated;
+
+-- Delete your own post. If people have replied, it stays as "deleted" so their replies keep their place.
+create or replace function public.delete_contribution(target text)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if exists (select 1 from public.contributions where parent_id = target) then
+    update public.contributions set body = '', deleted = true where id = target and author_id = auth.uid();
+  else
+    delete from public.contributions where id = target and author_id = auth.uid();
+  end if;
+end;
+$$;
+grant execute on function public.delete_contribution(text) to authenticated;
+
+-- The body check above allows '' only for deleted posts.
+alter table public.contributions drop constraint if exists contributions_body_check;
+alter table public.contributions add constraint contributions_body_check
+  check (deleted or char_length(trim(body)) between 1 and 1000);
+
+-- ---------------------------------------------------------------- reports
+-- Anyone signed in can report; only you (in the Supabase dashboard) can read them.
+create table if not exists public.reports (
+  id bigint generated always as identity primary key,
+  reporter uuid not null default auth.uid() references public.profiles (id) on delete cascade,
+  contribution_id text not null,
+  reason text not null check (char_length(reason) between 1 and 200),
+  created_at timestamptz not null default now(),
+  unique (reporter, contribution_id)
+);
+alter table public.reports enable row level security;
+drop policy if exists "Members report" on public.reports;
+create policy "Members report" on public.reports
+  for insert to authenticated with check (reporter = auth.uid());
+
+-- ---------------------------------------------------------------- community bubbles
+-- A bubble is a community's own space on the map. Joining one is following its topic id
+-- ("bubble:<id>") in the follows table, so it shows on your map like any topic.
+create table if not exists public.bubbles (
+  id text primary key default gen_random_uuid()::text,
+  name text not null check (char_length(trim(name)) between 3 and 40),
+  description text not null default '' check (char_length(description) <= 200),
+  anchor_topic text not null,
+  created_by uuid not null default auth.uid() references public.profiles (id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+create unique index if not exists bubbles_name_key on public.bubbles (lower(name));
+alter table public.bubbles enable row level security;
+drop policy if exists "Bubbles are public" on public.bubbles;
+create policy "Bubbles are public" on public.bubbles for select using (true);
+drop policy if exists "Members create bubbles" on public.bubbles;
+create policy "Members create bubbles" on public.bubbles
+  for insert to authenticated with check (
+    created_by = auth.uid()
+    and (select count(*) from public.bubbles b where b.created_by = auth.uid() and b.created_at > now() - interval '1 day') < 3
+  );
+drop policy if exists "Creators edit bubbles" on public.bubbles;
+create policy "Creators edit bubbles" on public.bubbles
+  for update to authenticated using (created_by = auth.uid()) with check (created_by = auth.uid());
+
 
 -- ---------------------------------------------------------------- votes (private; only totals are public)
 create table if not exists public.votes (
@@ -163,6 +300,14 @@ alter table public.follows enable row level security;
 drop policy if exists "Own follows" on public.follows;
 create policy "Own follows" on public.follows
   for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+-- How many people have joined each bubble (no names).
+create or replace function public.bubble_member_counts()
+returns table (bubble_id text, members bigint)
+language sql stable security definer set search_path = public as $$
+  select substr(topic_id, 8), count(*) from public.follows where topic_id like 'bubble:%' group by topic_id
+$$;
+grant execute on function public.bubble_member_counts() to anon, authenticated;
 
 -- ---------------------------------------------------------------- live updates
 -- New thoughts and replies appear for everyone without refreshing.
