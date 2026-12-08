@@ -2,18 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowRight, Compass, Layers, MessagesSquare, Play, RotateCcw, Sparkles, TrendingUp, X } from "lucide-react";
+import { ArrowRight, Compass, Heart, Layers, MessagesSquare, Play, RotateCcw, Sparkles, TrendingUp, X } from "lucide-react";
 import { SEED, topicsById } from "@/lib/content";
 import { sound } from "@/lib/sound";
 import { canVote, type Contribution } from "@/lib/types";
 import { useAccount } from "@/store/account";
 import { useContent } from "@/store/content";
 import { useDemo } from "@/store/demo";
+import { useOnboarding } from "@/store/onboarding";
 import { useUi } from "@/store/ui";
 import { Logo } from "@/components/Logo";
 
 /** Roughly how long the tour lasts, for the progress bar. Steps below add up to about this. */
-const TOTAL_MS = 56_000;
+const TOTAL_MS = 63_000;
 
 interface Caption {
   step: number;
@@ -23,7 +24,7 @@ interface Caption {
   color: string;
 }
 
-const STEPS = 6;
+const STEPS = 7;
 class Cancelled extends Error {}
 
 /** The deepest branch under a territory, e.g. Sport › Football › Leagues › Premier League › Clubs › Arsenal. */
@@ -70,6 +71,7 @@ export function DemoDirector() {
   const [caption, setCaption] = useState<Caption | null>(null);
   const ended = useDemo((s) => s.ended);
   const finish = useDemo((s) => s.finish);
+  const onboardingStage = useOnboarding((s) => s.stage);
 
   useEffect(() => {
     if (!active) return;
@@ -229,10 +231,25 @@ export function DemoDirector() {
         await wait(2000);
       }
 
-      // 6. The private thinking profile (a labelled sample during the demo).
-      go("/activity");
+      // 6. Follow what you care about: whole topics or just the parts you love.
+      go("/explore");
+      map().setListView(false);
+      map().setMapMode("yours");
       say({
         step: 6,
+        icon: Heart,
+        title: "Follow what you care about",
+        body: "Follow a whole topic like Sport, or just the parts you love, like Football or even Arsenal. Your Map grows around them.",
+        color: "#F472B6",
+      });
+      await wait(900);
+      map().resetMap();
+      await wait(5600);
+
+      // 7. The private thinking profile (a labelled sample during the demo).
+      go("/activity");
+      say({
+        step: 7,
         icon: Sparkles,
         title: "Your private thinking profile",
         body: "Which ideas you lean into, and how often you agree or push back. Only you see it. Ideas over identities.",
@@ -286,6 +303,9 @@ export function DemoDirector() {
   });
 
   if (!active) return null;
+
+  // First visit: the onboarding journey takes over from the closing card.
+  if (ended && onboardingStage === "demo") return null;
 
   if (ended)
     return (

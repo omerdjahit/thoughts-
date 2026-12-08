@@ -9,8 +9,10 @@ export interface Me {
 }
 
 /**
- * Who is signed in. Without the shared database ("local" mode) there are no
- * accounts: everything is kept on this device, as in the original prototype.
+ * Who is signed in. Without the shared database ("local" mode) a person can still
+ * make a profile (display name, 18+) that is kept on this device; everything else
+ * is kept on the device too. Once the database is connected, real accounts take over
+ * and saves and follows move into the account on sign-in.
  */
 interface AccountState {
   status: "local" | "loading" | "signed-out" | "signed-in";
@@ -19,9 +21,11 @@ interface AccountState {
   sheetOpen: boolean;
   /** why the sheet opened, e.g. "to post a thought" */
   sheetReason: string | null;
+  /** which form the sheet opens on when signed out */
+  sheetMode: "sign-up" | "sign-in";
   /** came back from a "reset password" email: ask for a new password */
   recovering: boolean;
-  openSheet: (reason?: string) => void;
+  openSheet: (reason?: string, mode?: "sign-up" | "sign-in") => void;
   closeSheet: () => void;
 }
 
@@ -31,7 +35,8 @@ export const useAccount = create<AccountState>()((set) => ({
   sheetOpen: false,
   sheetReason: null,
   recovering: false,
-  openSheet: (reason) => set({ sheetOpen: true, sheetReason: reason ?? null }),
+  sheetMode: "sign-up",
+  openSheet: (reason, mode = "sign-up") => set({ sheetOpen: true, sheetReason: reason ?? null, sheetMode: mode }),
   closeSheet: () => set({ sheetOpen: false, sheetReason: null, recovering: false }),
 }));
 
@@ -45,3 +50,35 @@ export function requireAccount(reason: string): boolean {
   openSheet(reason);
   return false;
 }
+
+const LOCAL_KEY = "thoughts-local-profile";
+export const LOCAL_ID = "local";
+
+/** Restore the on-device profile (local mode only). Called once on the client by <AppShell>. */
+export function loadLocalProfile() {
+  if (useAccount.getState().status !== "local") return;
+  try {
+    const name = localStorage.getItem(LOCAL_KEY);
+    if (name) useAccount.setState({ me: { id: LOCAL_ID, displayName: name } });
+  } catch {}
+}
+
+/** Create the on-device profile (local mode only). */
+export function setLocalProfile(displayName: string) {
+  const name = displayName.trim();
+  try {
+    localStorage.setItem(LOCAL_KEY, name);
+  } catch {}
+  useAccount.setState({ me: { id: LOCAL_ID, displayName: name } });
+}
+
+export function clearLocalProfile() {
+  try {
+    localStorage.removeItem(LOCAL_KEY);
+  } catch {}
+  useAccount.setState({ me: null });
+}
+
+/** Has a profile: a real signed-in account, or an on-device one in local mode. */
+export const hasProfile = (s: Pick<AccountState, "status" | "me"> = useAccount.getState()) =>
+  s.status === "signed-in" || (s.status === "local" && !!s.me);

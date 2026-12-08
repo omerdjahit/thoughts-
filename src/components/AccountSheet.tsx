@@ -4,11 +4,10 @@ import { useEffect, useState } from "react";
 import { LoaderCircle, PlayCircle, Sparkles, X } from "lucide-react";
 import Link from "next/link";
 import { useDemo } from "@/store/demo";
-import { useAccount } from "@/store/account";
+import { clearLocalProfile, setLocalProfile, useAccount } from "@/store/account";
 import { useNotice } from "@/store/notice";
 import { checkDisplayName, sendPasswordReset, setNewPassword, signIn, signOut, signUp } from "@/lib/auth";
 import { explain } from "@/lib/backend";
-import { Logo } from "./Logo";
 
 type Mode = "sign-in" | "sign-up" | "forgot";
 
@@ -104,16 +103,81 @@ function SheetBody() {
   return <SignedOut />;
 }
 
+/** No shared database yet: a display name kept on this device stands in for an account. */
 function LocalOnly() {
+  const me = useAccount((s) => s.me);
+  const reason = useAccount((s) => s.sheetReason);
+  const close = useAccount((s) => s.closeSheet);
+  const [name, setName] = useState("");
+  const [adult, setAdult] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  if (me)
+    return (
+      <>
+        <p className="text-xs font-semibold tracking-widest text-faint uppercase">Your profile</p>
+        <p className="mt-1 text-2xl font-bold">{me.displayName}</p>
+        <p className="mt-3 text-sm leading-relaxed text-muted">
+          Saved on this device for now. Your map, answers and thinking profile stay here when you come back. When
+          shared accounts switch on, you&rsquo;ll be able to sign in from anywhere and see what friends post.
+        </p>
+        <button
+          type="button"
+          onClick={() => {
+            clearLocalProfile();
+            close();
+          }}
+          className="mt-6 w-full rounded-full border border-ink-line py-3 font-semibold text-muted transition-colors hover:text-white"
+        >
+          Remove profile from this device
+        </button>
+      </>
+    );
+
   return (
-    <>
-      <Logo className="text-2xl" />
-      <p className="mt-4 font-semibold">Accounts aren&rsquo;t switched on yet</p>
-      <p className="mt-2 text-sm leading-relaxed text-muted">
-        Everything you post, vote on, save or follow is kept on this device, so it&rsquo;s still here when you come back.
-        Once the shared database is connected, you&rsquo;ll be able to create an account and see what friends post.
+    <form
+      className="space-y-3"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const problem = checkDisplayName(name);
+        if (problem) return setError(problem);
+        if (!adult) return setError("thoughts? is for people aged 18 and over.");
+        setLocalProfile(name);
+        close();
+      }}
+    >
+      <p className="text-xl font-bold">Join thoughts?</p>
+      <p className="text-sm text-muted">
+        {reason ? `Create your profile ${reason}. ` : ""}Pick a display name. No followers, no real names: ideas over
+        identities.
       </p>
-    </>
+      <label className="block">
+        <span className="mb-1 block text-xs text-faint">Display name (shown on what you post)</span>
+        <input
+          className={input}
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          maxLength={24}
+          autoComplete="nickname"
+          placeholder="e.g. quiet_thinker"
+          autoFocus
+          required
+        />
+      </label>
+      <label className="flex items-start gap-3 pt-1 text-sm text-muted">
+        <input type="checkbox" checked={adult} onChange={(e) => setAdult(e.target.checked)} className="mt-0.5 size-4 accent-lavender" />
+        I confirm I&rsquo;m 18 or over.
+      </label>
+      {error && (
+        <p role="alert" className="rounded-xl bg-disagree/10 px-3 py-2 text-sm text-disagree">
+          {error}
+        </p>
+      )}
+      <button type="submit" className={primary}>
+        Create profile
+      </button>
+      <p className="text-center text-xs text-faint">Kept on this device until shared accounts switch on.</p>
+    </form>
   );
 }
 
@@ -147,7 +211,8 @@ function SignedIn() {
 
 function SignedOut() {
   const reason = useAccount((s) => s.sheetReason);
-  const [mode, setMode] = useState<Mode>("sign-up");
+  const initialMode = useAccount((s) => s.sheetMode);
+  const [mode, setMode] = useState<Mode>(initialMode);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");

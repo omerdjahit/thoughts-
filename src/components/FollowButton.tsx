@@ -2,9 +2,11 @@
 
 import { Check, Plus } from "lucide-react";
 import { useContent } from "@/store/content";
+import { coveredBy } from "@/lib/follows";
 
 export function FollowButton({ topicId, name }: { topicId: string; name: string }) {
-  const following = useContent((s) => !!s.followedTopics[topicId]);
+  // Following a parent (e.g. Sport) covers its subtopics too.
+  const following = useContent((s) => !!coveredBy(s.followedTopics, topicId));
   const toggle = useContent((s) => s.toggleFollow);
   return (
     <button

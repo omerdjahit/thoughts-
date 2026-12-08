@@ -7,6 +7,7 @@ import { SEED, voteTotals } from "@/lib/content";
 import { canVote, type Contribution, type ContributionType, type VoteValue } from "@/lib/types";
 import { backendEnabled } from "@/lib/supabase";
 import * as backend from "@/lib/backend";
+import { toggleTopic } from "@/lib/follows";
 import { requireAccount, useAccount } from "./account";
 import { useNotice } from "./notice";
 
@@ -35,6 +36,8 @@ interface ContentState {
   vote: (id: string, value: VoteValue) => boolean;
   toggleSave: (id: string) => void;
   toggleFollow: (topicId: string) => void;
+  /** Replace the followed topics in one go (e.g. from the topic picker), syncing only what changed. */
+  setFollows: (next: Record<string, true>) => void;
   /** Returns false if the reply wasn't posted (empty, or the user needs to sign in first). */
   addReply: (parentId: string, body: string, stance?: VoteValue) => boolean;
   /** Publish a new root thought; returns its id, or null if the user needs to sign in first. */
@@ -175,21 +178,18 @@ export const useContent = create<ContentState>()(
           });
       },
 
-      toggleFollow: (topicId) => {
-        const on = !get().followedTopics[topicId];
-        const apply = (v: boolean) =>
-          set((s) => {
-            const followedTopics = { ...s.followedTopics };
-            if (v) followedTopics[topicId] = true;
-            else delete followedTopics[topicId];
-            return { followedTopics };
-          });
-        apply(on);
-        if (signedIn())
-          backend.putFollow(topicId, on).catch((e) => {
-            apply(!on);
-            fail("Follow wasn't saved")(e);
-          });
+      // Following works at any level; see lib/follows.ts for how parents and subtopics combine.
+      toggleFollow: (topicId) => get().setFollows(toggleTopic(get().followedTopics, topicId)),
+
+      setFollows: (next) => {
+        const prev = get().followedTopics;
+        set({ followedTopics: next });
+        if (!signedIn()) return;
+        const added = Object.keys(next).filter((id) => !prev[id]);
+        const removed = Object.keys(prev).filter((id) => !next[id]);
+        Promise.all([...added.map((id) => backend.putFollow(id, true)), ...removed.map((id) => backend.putFollow(id, false))]).catch(
+          fail("Your topics weren't all saved"),
+        );
       },
 
       setRemote: (remote) => set((s) => ({ remote, contributions: combine(s.myReplies, remote) })),

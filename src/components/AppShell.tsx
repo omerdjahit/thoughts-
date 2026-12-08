@@ -8,8 +8,9 @@ import { SearchOverlay } from "./SearchOverlay";
 import { AccountSheet, NoticeToast } from "./AccountSheet";
 import { BackendSync } from "./BackendSync";
 import { DemoDirector } from "./demo/DemoDirector";
+import { Onboarding } from "./onboarding/Onboarding";
 import { useContent } from "@/store/content";
-import { useAccount } from "@/store/account";
+import { loadLocalProfile, useAccount } from "@/store/account";
 import { useUi } from "@/store/ui";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -19,6 +20,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     useContent.persist.rehydrate();
+    loadLocalProfile();
   }, []);
 
   return (
@@ -59,6 +61,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <NoticeToast />
       <BackendSync />
       <DemoDirector />
+      <Onboarding />
     </div>
   );
 }
