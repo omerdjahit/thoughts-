@@ -1,17 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check } from "lucide-react";
+import { Check, Flame } from "lucide-react";
 import { TYPE_TONE } from "@/lib/type-style";
 import { AnswerBox } from "@/components/AnswerBox";
 import { AnswerSheet } from "@/components/AnswerSheet";
 import { ShareButton } from "@/components/ShareButton";
-import { isMine, useReplies } from "@/store/content";
+import { dailyStreak } from "@/lib/streak";
+import { isMine, useContent, useReplies } from "@/store/content";
 import type { Contribution } from "@/lib/types";
 
 /** Today's question: pinned first in For You, stays after you answer. */
 export function DailyCard({ prompt }: { prompt: Contribution }) {
   const replies = useReplies(prompt.id);
+  const contributions = useContent((s) => s.contributions);
+  const streak = dailyStreak(contributions, isMine);
   const [open, setOpen] = useState(false);
   const mine = replies.find(isMine);
   const others = replies.filter((r) => !isMine(r)).slice(0, 3);
@@ -24,11 +27,16 @@ export function DailyCard({ prompt }: { prompt: Contribution }) {
   return (
     <div className="flex h-full snap-start snap-always overflow-y-auto px-4 py-3 sm:px-8">
       <div className="m-auto flex w-full max-w-md flex-col items-center gap-4 lg:max-w-3xl xl:max-w-4xl">
-        <article className="feed-card flex w-full flex-col gap-5 p-6 sm:p-8 lg:p-12" style={{ "--tone": tone } as React.CSSProperties}>
+        <article id="daily-card" className="feed-card daily-glow flex w-full flex-col gap-5 p-6 sm:p-8 lg:p-12" style={{ "--tone": tone } as React.CSSProperties}>
           <div>
             <p className="flex flex-wrap items-center gap-x-3 text-[11px] font-semibold tracking-[0.14em] uppercase">
-              <span style={{ color: tone }}>Today&rsquo;s question</span>
+              <span className="rounded-full bg-lavender/15 px-2.5 py-1 text-lavender">Today&rsquo;s question</span>
               <span className="text-faint">{date}</span>
+              {streak > 0 && (
+                <span className="ml-auto flex items-center gap-1 text-white/80" title="Days in a row you've answered">
+                  <Flame size={14} aria-hidden className="text-lavender" /> {streak} day{streak === 1 ? "" : "s"} in a row
+                </span>
+              )}
             </p>
             <p className="mt-3 text-2xl leading-snug font-semibold sm:text-3xl lg:text-5xl">{prompt.body}</p>
           </div>
@@ -38,6 +46,7 @@ export function DailyCard({ prompt }: { prompt: Contribution }) {
                 <Check size={14} aria-hidden /> You answered
               </p>
               <p className="text-base leading-snug">&ldquo;{mine.body}&rdquo;</p>
+              <p className="text-xs text-faint">{streak > 1 ? `That's ${streak} days in a row. Come back tomorrow to keep it going.` : "Come back tomorrow for a new question and start a streak."}</p>
             </div>
           ) : (
             <AnswerBox thought={prompt} onSent={() => {}} />
