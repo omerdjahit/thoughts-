@@ -14,14 +14,25 @@ export const SHOW_SEED_LABEL = false;
 /**
  * Whether demo agree/disagree counts on seed content are counted. On for the private
  * prototype so bubble sizes and counts can be demoed (Omer, 8 Dec 2026). Must be off
- * before real users join: real counts only. See docs/decisions.md.
+ * before real users join: real counts only. Switch it off without a code change by
+ * setting NEXT_PUBLIC_DEMO_VOTES=off in Vercel. See docs/decisions.md.
  */
-export const USE_SEED_ENGAGEMENT = true;
+export const USE_SEED_ENGAGEMENT = process.env.NEXT_PUBLIC_DEMO_VOTES !== "off";
 
-/** Agree/disagree totals for a contribution, including the current user's own vote. */
-export function voteTotals(c: Contribution | undefined, mine: 1 | -1 | undefined) {
+/**
+ * Agree/disagree totals for a contribution: other people's votes from the shared
+ * database (if any), plus the current user's own vote, plus demo counts if switched on.
+ */
+export function voteTotals(
+  c: Contribution | undefined,
+  mine: 1 | -1 | undefined,
+  others: { agree: number; disagree: number } = { agree: 0, disagree: 0 },
+) {
   const seed = USE_SEED_ENGAGEMENT && c?.seedVotes ? c.seedVotes : { agree: 0, disagree: 0 };
-  return { agree: seed.agree + (mine === 1 ? 1 : 0), disagree: seed.disagree + (mine === -1 ? 1 : 0) };
+  return {
+    agree: seed.agree + others.agree + (mine === 1 ? 1 : 0),
+    disagree: seed.disagree + others.disagree + (mine === -1 ? 1 : 0),
+  };
 }
 
 export const topicsById = new Map<string, Topic>(SEED.topics.map((t) => [t.id, t]));

@@ -6,15 +6,14 @@ import { sound } from "@/lib/sound";
 import { rootOf } from "@/lib/content";
 import { topicStyle } from "@/lib/topic-style";
 import { canVote, type Contribution } from "@/lib/types";
-import { useContent, useVoteCounts } from "@/store/content";
+import { authorLabel, useContent, useVoteCounts } from "@/store/content";
 import { ThoughtMeta } from "../ThoughtMeta";
 
 function Votes({ c, size = "md" }: { c: Contribution; size?: "sm" | "md" }) {
   const rawVote = useContent((s) => s.vote);
   const { agree, disagree, mine } = useVoteCounts(c.id);
   const vote = (id: string, v: 1 | -1) => {
-    if (mine !== v) sound.vote(v === 1);
-    rawVote(id, v);
+    if (rawVote(id, v) && mine !== v) sound.vote(v === 1);
   };
   if (!canVote(c.type)) return null;
   const cls = size === "sm" ? "px-2 py-1 text-xs gap-1" : "px-3 py-1.5 text-sm gap-1.5";
@@ -67,7 +66,7 @@ function ReplyTree({
           >
             <button type="button" onClick={() => onPick(c.id)} className="block w-full text-left">
               <span className="text-[10px] font-semibold tracking-widest text-faint uppercase">
-                {c.authorName === "You" ? "You · " : ""}
+                {c.authorId || c.authorName === "You" ? `${authorLabel(c)} · ` : ""}
                 {c.type}
                 {c.stance === 1 && <span className="text-agree/80"> · agrees</span>}
                 {c.stance === -1 && <span className="text-disagree/80"> · disagrees</span>}
@@ -93,7 +92,7 @@ function ReplyBox({ target }: { target: Contribution }) {
   const votable = canVote(target.type);
   const send = () => {
     if (!text.trim()) return;
-    addReply(target.id, text, votable ? stance : undefined);
+    if (!addReply(target.id, text, votable ? stance : undefined)) return;
     sound.chime(3, 0, 0.06);
     setText("");
     setStance(undefined);

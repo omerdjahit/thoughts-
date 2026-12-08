@@ -5,11 +5,16 @@ import { Search, UserRound } from "lucide-react";
 import { Logo } from "./Logo";
 import { BottomTabs, TopTabs } from "./nav";
 import { SearchOverlay } from "./SearchOverlay";
+import { AccountSheet, NoticeToast } from "./AccountSheet";
+import { BackendSync } from "./BackendSync";
 import { useContent } from "@/store/content";
+import { useAccount } from "@/store/account";
 import { useUi } from "@/store/ui";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const setSearchOpen = useUi((s) => s.setSearchOpen);
+  const openAccount = useAccount((s) => s.openSheet);
+  const me = useAccount((s) => s.me);
 
   useEffect(() => {
     useContent.persist.rehydrate();
@@ -31,17 +36,27 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </button>
           <button
             type="button"
-            aria-label="Account (coming soon)"
-            title="Accounts arrive in Phase 2"
+            onClick={() => openAccount()}
+            aria-label={me ? `Account: signed in as ${me.displayName}` : "Account"}
+            title={me ? me.displayName : "Account"}
             className="rounded-full p-2 text-muted hover:bg-white/5 hover:text-white"
           >
-            <UserRound size={20} />
+            {me ? (
+              <span className="flex size-5 items-center justify-center rounded-full bg-lavender-deep text-[11px] font-bold text-white uppercase">
+                {me.displayName.slice(0, 1)}
+              </span>
+            ) : (
+              <UserRound size={20} />
+            )}
           </button>
         </div>
       </header>
       <main className="relative z-10 min-h-0 flex-1">{children}</main>
       <BottomTabs />
       <SearchOverlay />
+      <AccountSheet />
+      <NoticeToast />
+      <BackendSync />
     </div>
   );
 }
