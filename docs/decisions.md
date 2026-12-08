@@ -68,5 +68,23 @@ Agreed with Omer on 8 Dec 2026. Every build thread follows these. The spec (.doc
 - Without the shared database, "Create account" makes a profile on the device (display name and 18+). Follows and saves move into a real account on first sign-in once Supabase is connected.
 - `/welcome` replays the journey. It lives in `components/onboarding/Onboarding.tsx`, `store/onboarding.ts` and `lib/onboarding.ts`.
 
+## Open access, safety and core features (8 Dec 2026, overnight list)
+- **Open access:** anyone can browse, vote and follow without an account. Posting, replying, saving and creating a bubble ask for one: a profile on the device until Supabase is connected.
+- **Posting filters** (`lib/moderation.ts`, free and on-device, with the key ones repeated in the database):
+  - Minimum length: 10 characters and 3 words for a thought, a couple of characters for a reply.
+  - Duplicates are blocked: your own repeats, a thought that's already on the map, or the same reply twice in one place.
+  - A keyword filter blocks slurs, direct harassment ("kys"), spam phrases, shouting and repeated characters.
+  - Links unlock after a day and 5 posts.
+  - Rate limits: 5 thoughts or 20 replies per 10 minutes, and 8 seconds between posts.
+- **Community bubbles:** anyone can create one (3 a day) in a territory. It appears on the map as a topic (`bubble:<id>`). Joining one means following it; members post in it and invite people with a link (`/bubble#<id>`). Member counts are real.
+- **Thought menu (⋯)**, available everywhere:
+  - Copy link (opens the thought on the map), follow the conversation, quote (a new thought that embeds the original), save to a collection.
+  - On your own posts: edit within 15 minutes (shows "edited"), and delete. A deleted post that has replies stays as "Deleted by its author".
+  - On other people's posts: report (hidden for you straight away), mute (hidden everywhere) and block (hidden, and they can't reply to you).
+- **Replies sort** by Best, Newest or Most divided. Unsent text is kept as a draft.
+- **Notifications** are built from real activity only and live at the top of Activity, with a dot on the tab. They cover replies to you, quotes of your thoughts, new replies in conversations you follow (you follow the ones you post in automatically), new posts in your bubbles, and the daily question.
+- **Settings** (`/settings`): notification types, hiding the thinking profile, muted and blocked lists, reduce motion, sound, and downloading your data. Theme stays Neon.
+- **Suggested topics** on Activity come from what you vote on, save and reply to.
+
 ## Still open (decide after the prototype)
 Monetisation, ranking weights, character limits, links/images in posts, topic creation by users.
