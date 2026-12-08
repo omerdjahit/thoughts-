@@ -18,6 +18,9 @@ interface FeedState {
   /** the most recent swipe, so "Bring back" can undo it (not persisted) */
   lastSwipe: { key: string; thoughtId: string; value: 1 | -1; prev: 1 | -1 | undefined; at: number } | null;
   setLastSwipe: (s: FeedState["lastSwipe"]) => void;
+  /** set by "Bring back" so the card with that key returns to its voting state */
+  undo: { key: string; n: number } | null;
+  requestUndo: (key: string) => void;
   /** refresh counter: each bump reshuffles the feed (not persisted) */
   shuffle: number;
   refresh: () => void;
@@ -39,6 +42,8 @@ export const useFeedState = create<FeedState>()(
           return { answeredIds };
         }),
       lastSwipe: null,
+      undo: null,
+      requestUndo: (key) => set((s) => ({ undo: { key, n: (s.undo?.n ?? 0) + 1 } })),
       setLastSwipe: (lastSwipe) => set({ lastSwipe }),
       shuffle: 0,
       refresh: () => set((s) => ({ shuffle: s.shuffle + 1 })),
