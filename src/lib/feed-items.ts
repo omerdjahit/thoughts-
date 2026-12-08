@@ -1,10 +1,12 @@
+import { isDailyId } from "./daily";
 import { canVote, type Contribution } from "./types";
 
 /** What can appear in the For You feed. */
 export type FeedItem =
   | { kind: "thought"; key: string; thought: Contribution }
   | { kind: "swipe"; key: string; target: Contribution; parent: Contribution | undefined }
-  | { kind: "chain"; key: string; chain: Contribution[] };
+  | { kind: "chain"; key: string; chain: Contribution[] }
+  | { kind: "daily"; key: string; prompt: Contribution };
 
 /** Deterministic shuffle so the feed order is stable between visits. */
 export function seededShuffle<T>(items: T[], seed = 7): T[] {
@@ -41,12 +43,14 @@ export function buildFeed(
   contributions: Contribution[],
   isFollowed: (c: Contribution) => boolean,
   tab: "for-you" | "following",
+  /** Id of today's daily question (known on the client only). */
+  dailyToday?: string,
 ): FeedItem[] {
   const byId = new Map(contributions.map((c) => [c.id, c]));
   const kids = new Map<string, Contribution[]>();
   for (const c of contributions) if (c.parentId) kids.set(c.parentId, [...(kids.get(c.parentId) ?? []), c]);
 
-  const roots = seededShuffle(contributions.filter((c) => !c.parentId));
+  const roots = seededShuffle(contributions.filter((c) => !c.parentId && !isDailyId(c.id))); // daily questions have their own card
   const mine = roots.filter(isFollowed);
   let thoughts: Contribution[];
   if (tab === "following") thoughts = mine;
@@ -72,6 +76,8 @@ export function buildFeed(
     .filter((p) => p.length >= 3);
 
   const out: FeedItem[] = [];
+  const today = dailyToday ? byId.get(dailyToday) : undefined;
+  if (tab === "for-you" && today) out.push({ kind: "daily", key: `d:${today.id}`, prompt: today });
   let si = 0;
   let ci = 0;
   thoughts.forEach((t, i) => {

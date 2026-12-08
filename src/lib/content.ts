@@ -1,9 +1,11 @@
 import seedJson from "@/data/seed.generated.json";
+import { dailyContributions } from "./daily";
 import type { Contribution, SeedData, Topic } from "./types";
 
 const seed = seedJson as SeedData;
 
-export const SEED: SeedData = seed;
+// The seeded content plus one big question for each day so far (see lib/daily.ts).
+export const SEED: SeedData = { ...seed, contributions: [...seed.contributions, ...dailyContributions()] };
 
 /**
  * Whether seed content shows a visible label. Off for the private prototype
