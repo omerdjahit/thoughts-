@@ -1,0 +1,32 @@
+@AGENTS.md
+
+# thoughts? — project guide for Claude
+
+A topic-first social discovery app: a living, zoomable map of thoughts, a one-at-a-time feed, and branching conversations. "Ideas over identities."
+
+## Read before working
+- `docs/decisions.md` — agreed decisions. Overrides the spec where they differ.
+- `docs/spec.md` — product behaviour (the source of truth for how things work).
+- `docs/vision/slide-*.jpg` — visual reference (slides 2–11). Example counts in the art are illustrative.
+- `content/starter-content.md` — seed topics and thoughts. Edit it, then run `npm run seed`.
+
+## Hard rules
+- Three primary tabs only: Explore, For You, Activity. Search, compose and account are utilities.
+- Explore has exactly two map modes, World Map and Your Map, each full canvas. Never split-screen.
+- No follower counts, no people-first features, no fake engagement numbers. Show real counts or none.
+- One shared content store: a vote/save/reply in one view must show in every view.
+- Thought types: Question, Perspective, Idea. Questions get no agree/disagree on themselves.
+- Zero extra spend: free tiers only, no paid APIs.
+- Brand: lowercase "thoughts" with lavender "?" (#A78BFA), near-black base #101019.
+
+## Stack
+Next.js (App Router) + TypeScript + Tailwind v4, Zustand for client state. Map renderer: PixiJS (from slice 2). Deployed on Vercel.
+
+## Commands
+- `npm run dev` — local dev server
+- `npm run build` — production build (must pass before a PR)
+- `npm run lint`
+- `npm run seed` — regenerate `src/data/seed.generated.json` from `content/starter-content.md`
+
+## Working style
+The owner (Omer) reviews via PR preview links, not code. PR descriptions should say in plain English what to try on the preview.
