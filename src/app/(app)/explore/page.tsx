@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { List, Map as MapIcon, Maximize2, Move, PenLine, Volume2, VolumeX, ZoomIn } from "lucide-react";
+import { FontPicker, useFontChoice } from "@/components/explore/FontPicker";
 import { MapToggle } from "@/components/explore/MapToggle";
 import { ThoughtComposer } from "@/components/explore/ThoughtComposer";
 import { WorldList } from "@/components/explore/WorldList";
@@ -31,6 +32,7 @@ export default function ExplorePage() {
   const hintSeen = useUi((s) => s.mapHintSeen);
   const resetMap = useUi((s) => s.resetMap);
   const muted = useMuted();
+  const font = useFontChoice();
   const [composing, setComposing] = useState(false);
 
   const onPublished = (id: string) => {
@@ -50,7 +52,7 @@ export default function ExplorePage() {
         </div>
       ) : (
         <>
-          <MapCanvas mode={mode} panelOpen={!!selectedId} />
+          <MapCanvas key={font} mode={mode} panelOpen={!!selectedId} />
           {selectedId && (
             <ThoughtPanel selectedId={selectedId} onClose={() => setSelectedId(null)} onPick={setSelectedId} />
           )}
@@ -101,6 +103,7 @@ export default function ExplorePage() {
         >
           {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
         </button>
+        <FontPicker className={control} />
       </div>
 
       {/* Share a thought: a utility action on Explore, not a fourth tab. */}

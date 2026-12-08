@@ -237,8 +237,13 @@ export class MapEngine {
     if (right === this.insets.right && bottom === this.insets.bottom) return;
     this.insets = { right, bottom };
     const v = this.selected ? this.views.get(this.selected) : undefined;
-    if (v) {
-      const s = this.targetScale();
+    if (!v) return;
+    const s = this.targetScale();
+    if (this.fly) {
+      // Already flying to it (the panel opened as a result of the tap): adjust the
+      // destination instead of restarting the move, which would stutter.
+      this.fly.to = this.clampCamera({ ...this.centerFor(v.base, s), scale: s });
+    } else {
       this.flyTo(this.centerFor(v.base, s), s, 450);
     }
   }
@@ -1027,7 +1032,9 @@ export class MapEngine {
       if (v.dynamic) {
         if (t >= v.bloomDelay) {
           const speed = dt / 420;
-          v.bloom = v.bloomTarget > v.bloom ? Math.min(1, v.bloom + speed) : Math.max(0, v.bloom - speed * 1.8);
+          // Grow towards 1 or shrink towards 0; once there, hold still (no flip-flopping at 1).
+          if (v.bloomTarget > 0) v.bloom = Math.min(1, v.bloom + speed);
+          else v.bloom = Math.max(0, v.bloom - speed * 1.8);
         }
         if (v.bloom <= 0 && v.bloomTarget === 0) {
           v.c.visible = false;

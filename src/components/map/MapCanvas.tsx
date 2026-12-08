@@ -44,6 +44,9 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
       document.body.appendChild(probe);
       const serif = getComputedStyle(probe).fontFamily || "Georgia, serif";
       probe.remove();
+      // A newly picked font may not be downloaded yet: wait for it before drawing text.
+      await Promise.all([document.fonts.load(`600 20px ${sans}`), document.fonts.load(`400 20px ${serif}`)]).catch(() => {});
+      if (cancelled || !host.current) return;
       instance = new MapEngine(
         host.current,
         {
