@@ -719,6 +719,616 @@
       "id": "relationships--love--marriage--weddings",
       "name": "Weddings",
       "parentId": "relationships--love--marriage"
+    },
+    {
+      "id": "psychology--emotions--anxiety",
+      "name": "Anxiety",
+      "parentId": "psychology--emotions"
+    },
+    {
+      "id": "psychology--emotions--anxiety--social-anxiety",
+      "name": "Social anxiety",
+      "parentId": "psychology--emotions--anxiety"
+    },
+    {
+      "id": "psychology--emotions--anxiety--social-anxiety--public-speaking",
+      "name": "Public speaking",
+      "parentId": "psychology--emotions--anxiety--social-anxiety"
+    },
+    {
+      "id": "psychology--emotions--anxiety--health-anxiety",
+      "name": "Health anxiety",
+      "parentId": "psychology--emotions--anxiety"
+    },
+    {
+      "id": "psychology--emotions--jealousy",
+      "name": "Jealousy",
+      "parentId": "psychology--emotions"
+    },
+    {
+      "id": "psychology--mind",
+      "name": "Mind",
+      "parentId": "psychology"
+    },
+    {
+      "id": "psychology--mind--dreams",
+      "name": "Dreams",
+      "parentId": "psychology--mind"
+    },
+    {
+      "id": "psychology--mind--dreams--lucid-dreaming",
+      "name": "Lucid dreaming",
+      "parentId": "psychology--mind--dreams"
+    },
+    {
+      "id": "psychology--mind--personality",
+      "name": "Personality",
+      "parentId": "psychology--mind"
+    },
+    {
+      "id": "psychology--mind--personality--introverts",
+      "name": "Introverts",
+      "parentId": "psychology--mind--personality"
+    },
+    {
+      "id": "psychology--mind--personality--personality-tests",
+      "name": "Personality tests",
+      "parentId": "psychology--mind--personality"
+    },
+    {
+      "id": "psychology--mind--motivation",
+      "name": "Motivation",
+      "parentId": "psychology--mind"
+    },
+    {
+      "id": "psychology--mind--motivation--procrastination",
+      "name": "Procrastination",
+      "parentId": "psychology--mind--motivation"
+    },
+    {
+      "id": "psychology--therapy",
+      "name": "Therapy",
+      "parentId": "psychology"
+    },
+    {
+      "id": "psychology--therapy--talking-therapy",
+      "name": "Talking therapy",
+      "parentId": "psychology--therapy"
+    },
+    {
+      "id": "life--places--cities--london--living-costs",
+      "name": "Living costs",
+      "parentId": "life--places--cities--london"
+    },
+    {
+      "id": "life--places--cities--manchester",
+      "name": "Manchester",
+      "parentId": "life--places--cities"
+    },
+    {
+      "id": "life--places--countryside",
+      "name": "Countryside",
+      "parentId": "life--places"
+    },
+    {
+      "id": "life--places--travel--solo-travel",
+      "name": "Solo travel",
+      "parentId": "life--places--travel"
+    },
+    {
+      "id": "life--places--travel--solo-travel--backpacking",
+      "name": "Backpacking",
+      "parentId": "life--places--travel--solo-travel"
+    },
+    {
+      "id": "life--time--mornings",
+      "name": "Mornings",
+      "parentId": "life--time"
+    },
+    {
+      "id": "life--growing-up--university",
+      "name": "University",
+      "parentId": "life--growing-up"
+    },
+    {
+      "id": "life--growing-up--university--student-life",
+      "name": "Student life",
+      "parentId": "life--growing-up--university"
+    },
+    {
+      "id": "life--growing-up--first-jobs",
+      "name": "First jobs",
+      "parentId": "life--growing-up"
+    },
+    {
+      "id": "life--home",
+      "name": "Home",
+      "parentId": "life"
+    },
+    {
+      "id": "life--home--moving-out",
+      "name": "Moving out",
+      "parentId": "life--home"
+    },
+    {
+      "id": "life--home--moving-out--living-with-parents",
+      "name": "Living with parents",
+      "parentId": "life--home--moving-out"
+    },
+    {
+      "id": "relationships--friendship--group-chats",
+      "name": "Group chats",
+      "parentId": "relationships--friendship"
+    },
+    {
+      "id": "relationships--friendship--making-friends-as-an-adult",
+      "name": "Making friends as an adult",
+      "parentId": "relationships--friendship"
+    },
+    {
+      "id": "relationships--dating--apps--hinge",
+      "name": "Hinge",
+      "parentId": "relationships--dating--apps"
+    },
+    {
+      "id": "relationships--dating--first-dates",
+      "name": "First dates",
+      "parentId": "relationships--dating"
+    },
+    {
+      "id": "relationships--dating--first-dates--who-pays",
+      "name": "Who pays",
+      "parentId": "relationships--dating--first-dates"
+    },
+    {
+      "id": "relationships--dating--situationships",
+      "name": "Situationships",
+      "parentId": "relationships--dating"
+    },
+    {
+      "id": "relationships--love--marriage--weddings--guest-etiquette",
+      "name": "Guest etiquette",
+      "parentId": "relationships--love--marriage--weddings"
+    },
+    {
+      "id": "relationships--family--siblings",
+      "name": "Siblings",
+      "parentId": "relationships--family"
+    },
+    {
+      "id": "relationships--family--parents",
+      "name": "Parents",
+      "parentId": "relationships--family"
+    },
+    {
+      "id": "relationships--family--parents--ageing-parents",
+      "name": "Ageing parents",
+      "parentId": "relationships--family--parents"
+    },
+    {
+      "id": "sport--formula-1",
+      "name": "Formula 1",
+      "parentId": "sport"
+    },
+    {
+      "id": "sport--formula-1--drivers",
+      "name": "Drivers",
+      "parentId": "sport--formula-1"
+    },
+    {
+      "id": "sport--cricket",
+      "name": "Cricket",
+      "parentId": "sport"
+    },
+    {
+      "id": "sport--cricket--test-cricket",
+      "name": "Test cricket",
+      "parentId": "sport--cricket"
+    },
+    {
+      "id": "sport--running",
+      "name": "Running",
+      "parentId": "sport"
+    },
+    {
+      "id": "sport--running--marathons",
+      "name": "Marathons",
+      "parentId": "sport--running"
+    },
+    {
+      "id": "sport--gym",
+      "name": "Gym",
+      "parentId": "sport"
+    },
+    {
+      "id": "sport--gym--strength-training",
+      "name": "Strength training",
+      "parentId": "sport--gym"
+    },
+    {
+      "id": "music--genres--hip-hop--us-rap",
+      "name": "US rap",
+      "parentId": "music--genres--hip-hop"
+    },
+    {
+      "id": "music--genres--hip-hop--us-rap--lyricism",
+      "name": "Lyricism",
+      "parentId": "music--genres--hip-hop--us-rap"
+    },
+    {
+      "id": "music--genres--electronic--house--uk-garage",
+      "name": "UK garage",
+      "parentId": "music--genres--electronic--house"
+    },
+    {
+      "id": "music--genres--pop--k-pop",
+      "name": "K-pop",
+      "parentId": "music--genres--pop"
+    },
+    {
+      "id": "music--live-music--festivals",
+      "name": "Festivals",
+      "parentId": "music--live-music"
+    },
+    {
+      "id": "music--live-music--festivals--glastonbury",
+      "name": "Glastonbury",
+      "parentId": "music--live-music--festivals"
+    },
+    {
+      "id": "music--instruments",
+      "name": "Instruments",
+      "parentId": "music"
+    },
+    {
+      "id": "music--instruments--guitar",
+      "name": "Guitar",
+      "parentId": "music--instruments"
+    },
+    {
+      "id": "science--space--planets--mars--colonising-mars",
+      "name": "Colonising Mars",
+      "parentId": "science--space--planets--mars"
+    },
+    {
+      "id": "science--space--aliens",
+      "name": "Aliens",
+      "parentId": "science--space"
+    },
+    {
+      "id": "science--biology--genetics",
+      "name": "Genetics",
+      "parentId": "science--biology"
+    },
+    {
+      "id": "science--biology--genetics--gene-editing",
+      "name": "Gene editing",
+      "parentId": "science--biology--genetics"
+    },
+    {
+      "id": "science--physics--time-travel",
+      "name": "Time travel",
+      "parentId": "science--physics"
+    },
+    {
+      "id": "science--mind--consciousness",
+      "name": "Consciousness",
+      "parentId": "science--mind"
+    },
+    {
+      "id": "science--environment--climate",
+      "name": "Climate",
+      "parentId": "science--environment"
+    },
+    {
+      "id": "science--environment--climate--electric-cars",
+      "name": "Electric cars",
+      "parentId": "science--environment--climate"
+    },
+    {
+      "id": "technology--ai--tools--chatbots--ai-companions",
+      "name": "AI companions",
+      "parentId": "technology--ai--tools--chatbots"
+    },
+    {
+      "id": "technology--ai--art",
+      "name": "Art",
+      "parentId": "technology--ai"
+    },
+    {
+      "id": "technology--ai--art--ai-music",
+      "name": "AI music",
+      "parentId": "technology--ai--art"
+    },
+    {
+      "id": "technology--gadgets--smartphones--iphone-vs-android",
+      "name": "iPhone vs Android",
+      "parentId": "technology--gadgets--smartphones"
+    },
+    {
+      "id": "technology--gadgets--wearables",
+      "name": "Wearables",
+      "parentId": "technology--gadgets"
+    },
+    {
+      "id": "technology--gadgets--wearables--smartwatches",
+      "name": "Smartwatches",
+      "parentId": "technology--gadgets--wearables"
+    },
+    {
+      "id": "technology--social-media--platforms",
+      "name": "Platforms",
+      "parentId": "technology--social-media"
+    },
+    {
+      "id": "technology--social-media--platforms--tiktok",
+      "name": "TikTok",
+      "parentId": "technology--social-media--platforms"
+    },
+    {
+      "id": "technology--social-media--platforms--instagram",
+      "name": "Instagram",
+      "parentId": "technology--social-media--platforms"
+    },
+    {
+      "id": "technology--gaming--consoles",
+      "name": "Consoles",
+      "parentId": "technology--gaming"
+    },
+    {
+      "id": "food--cuisines--italian--pizza--pineapple-on-pizza",
+      "name": "Pineapple on pizza",
+      "parentId": "food--cuisines--italian--pizza"
+    },
+    {
+      "id": "food--cuisines--japanese",
+      "name": "Japanese",
+      "parentId": "food--cuisines"
+    },
+    {
+      "id": "food--cuisines--japanese--sushi",
+      "name": "Sushi",
+      "parentId": "food--cuisines--japanese"
+    },
+    {
+      "id": "food--cuisines--mexican",
+      "name": "Mexican",
+      "parentId": "food--cuisines"
+    },
+    {
+      "id": "food--cuisines--mexican--tacos",
+      "name": "Tacos",
+      "parentId": "food--cuisines--mexican"
+    },
+    {
+      "id": "food--drinks--coffee--coffee-shops",
+      "name": "Coffee shops",
+      "parentId": "food--drinks--coffee"
+    },
+    {
+      "id": "food--drinks--alcohol",
+      "name": "Alcohol",
+      "parentId": "food--drinks"
+    },
+    {
+      "id": "food--drinks--alcohol--sober-curious",
+      "name": "Sober curious",
+      "parentId": "food--drinks--alcohol"
+    },
+    {
+      "id": "food--cooking",
+      "name": "Cooking",
+      "parentId": "food"
+    },
+    {
+      "id": "food--cooking--home-cooking",
+      "name": "Home cooking",
+      "parentId": "food--cooking"
+    },
+    {
+      "id": "food--cooking--home-cooking--meal-prep",
+      "name": "Meal prep",
+      "parentId": "food--cooking--home-cooking"
+    },
+    {
+      "id": "food--diets",
+      "name": "Diets",
+      "parentId": "food"
+    },
+    {
+      "id": "food--diets--veganism",
+      "name": "Veganism",
+      "parentId": "food--diets"
+    },
+    {
+      "id": "food--eating-out",
+      "name": "Eating out",
+      "parentId": "food"
+    },
+    {
+      "id": "food--eating-out--tipping",
+      "name": "Tipping",
+      "parentId": "food--eating-out"
+    },
+    {
+      "id": "culture--film--superheroes",
+      "name": "Superheroes",
+      "parentId": "culture--film"
+    },
+    {
+      "id": "culture--film--superheroes--marvel",
+      "name": "Marvel",
+      "parentId": "culture--film--superheroes"
+    },
+    {
+      "id": "culture--film--superheroes--marvel--spider-man",
+      "name": "Spider-Man",
+      "parentId": "culture--film--superheroes--marvel"
+    },
+    {
+      "id": "culture--film--animation",
+      "name": "Animation",
+      "parentId": "culture--film"
+    },
+    {
+      "id": "culture--film--animation--pixar",
+      "name": "Pixar",
+      "parentId": "culture--film--animation"
+    },
+    {
+      "id": "culture--tv--reality-tv--love-island",
+      "name": "Love Island",
+      "parentId": "culture--tv--reality-tv"
+    },
+    {
+      "id": "culture--tv--streaming",
+      "name": "Streaming",
+      "parentId": "culture--tv"
+    },
+    {
+      "id": "culture--tv--streaming--binge-watching",
+      "name": "Binge watching",
+      "parentId": "culture--tv--streaming"
+    },
+    {
+      "id": "culture--books--fiction--classics",
+      "name": "Classics",
+      "parentId": "culture--books--fiction"
+    },
+    {
+      "id": "culture--books--reading-habits",
+      "name": "Reading habits",
+      "parentId": "culture--books"
+    },
+    {
+      "id": "culture--books--reading-habits--audiobooks",
+      "name": "Audiobooks",
+      "parentId": "culture--books--reading-habits"
+    },
+    {
+      "id": "culture--fashion",
+      "name": "Fashion",
+      "parentId": "culture"
+    },
+    {
+      "id": "culture--fashion--streetwear",
+      "name": "Streetwear",
+      "parentId": "culture--fashion"
+    },
+    {
+      "id": "culture--fashion--streetwear--trainers",
+      "name": "Trainers",
+      "parentId": "culture--fashion--streetwear"
+    },
+    {
+      "id": "culture--fashion--fast-fashion",
+      "name": "Fast fashion",
+      "parentId": "culture--fashion"
+    },
+    {
+      "id": "philosophy--schools--stoicism--marcus-aurelius",
+      "name": "Marcus Aurelius",
+      "parentId": "philosophy--schools--stoicism"
+    },
+    {
+      "id": "philosophy--schools--stoicism--marcus-aurelius--meditations",
+      "name": "Meditations",
+      "parentId": "philosophy--schools--stoicism--marcus-aurelius"
+    },
+    {
+      "id": "philosophy--schools--utilitarianism",
+      "name": "Utilitarianism",
+      "parentId": "philosophy--schools"
+    },
+    {
+      "id": "philosophy--schools--nihilism",
+      "name": "Nihilism",
+      "parentId": "philosophy--schools"
+    },
+    {
+      "id": "philosophy--ethics--free-will",
+      "name": "Free will",
+      "parentId": "philosophy--ethics"
+    },
+    {
+      "id": "philosophy--ethics--lying",
+      "name": "Lying",
+      "parentId": "philosophy--ethics"
+    },
+    {
+      "id": "philosophy--ethics--lying--white-lies",
+      "name": "White lies",
+      "parentId": "philosophy--ethics--lying"
+    },
+    {
+      "id": "philosophy--thought-experiments--trolley-problem",
+      "name": "Trolley problem",
+      "parentId": "philosophy--thought-experiments"
+    },
+    {
+      "id": "philosophy--thought-experiments--simulation-theory",
+      "name": "Simulation theory",
+      "parentId": "philosophy--thought-experiments"
+    },
+    {
+      "id": "philosophy--existence--death",
+      "name": "Death",
+      "parentId": "philosophy--existence"
+    },
+    {
+      "id": "philosophy--existence--death--afterlife",
+      "name": "Afterlife",
+      "parentId": "philosophy--existence--death"
+    },
+    {
+      "id": "money-and-work--money--investing--property--renting",
+      "name": "Renting",
+      "parentId": "money-and-work--money--investing--property"
+    },
+    {
+      "id": "money-and-work--money--saving",
+      "name": "Saving",
+      "parentId": "money-and-work--money"
+    },
+    {
+      "id": "money-and-work--money--saving--budgeting",
+      "name": "Budgeting",
+      "parentId": "money-and-work--money--saving"
+    },
+    {
+      "id": "money-and-work--money--side-hustles",
+      "name": "Side hustles",
+      "parentId": "money-and-work--money"
+    },
+    {
+      "id": "money-and-work--work--remote-work",
+      "name": "Remote work",
+      "parentId": "money-and-work--work"
+    },
+    {
+      "id": "money-and-work--work--remote-work--four-day-week",
+      "name": "Four-day week",
+      "parentId": "money-and-work--work--remote-work"
+    },
+    {
+      "id": "money-and-work--work--office-culture",
+      "name": "Office culture",
+      "parentId": "money-and-work--work"
+    },
+    {
+      "id": "money-and-work--work--office-culture--meetings",
+      "name": "Meetings",
+      "parentId": "money-and-work--work--office-culture"
+    },
+    {
+      "id": "money-and-work--careers--ambition--starting-a-business",
+      "name": "Starting a business",
+      "parentId": "money-and-work--careers--ambition"
+    },
+    {
+      "id": "money-and-work--business--startups",
+      "name": "Startups",
+      "parentId": "money-and-work--business"
     }
   ],
   "topicLinks": [
@@ -15171,6 +15781,5552 @@
       "seedVotes": {
         "agree": 9,
         "disagree": 4
+      }
+    },
+    {
+      "id": "t838",
+      "type": "question",
+      "body": "Is anxiety getting more common, or are we just better at naming it?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "psychology--emotions--anxiety",
+        "psychology--emotions",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t839",
+      "type": "perspective",
+      "body": "My nan had \"bad nerves\" her whole life. Same thing, different words.",
+      "parentId": "t838",
+      "rootId": "t838",
+      "topicIds": [
+        "psychology--emotions--anxiety",
+        "psychology--emotions",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 14,
+        "disagree": 4
+      }
+    },
+    {
+      "id": "t840",
+      "type": "perspective",
+      "body": "Phones in our pockets screaming news all day can't be helping.",
+      "parentId": "t838",
+      "rootId": "t838",
+      "topicIds": [
+        "psychology--emotions--anxiety",
+        "psychology--emotions",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 40,
+        "disagree": 7
+      }
+    },
+    {
+      "id": "t841",
+      "type": "perspective",
+      "body": "Both. We talk about it more and we also live faster.",
+      "parentId": "t838",
+      "rootId": "t838",
+      "topicIds": [
+        "psychology--emotions--anxiety",
+        "psychology--emotions",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 11,
+        "disagree": 14
+      }
+    },
+    {
+      "id": "t842",
+      "type": "perspective",
+      "body": "Social anxiety isn't shyness. Shy people can enjoy a party. Anxious people spend it rehearsing.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "psychology--emotions--anxiety--social-anxiety",
+        "psychology--emotions--anxiety",
+        "psychology--emotions",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 30,
+        "disagree": 30
+      }
+    },
+    {
+      "id": "t843",
+      "type": "perspective",
+      "body": "I replay conversations for days after. Did I say something weird? Probably not. Still replaying.",
+      "parentId": "t842",
+      "rootId": "t842",
+      "topicIds": [
+        "psychology--emotions--anxiety--social-anxiety",
+        "psychology--emotions--anxiety",
+        "psychology--emotions",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 19,
+        "disagree": 12
+      }
+    },
+    {
+      "id": "t844",
+      "type": "perspective",
+      "body": "I think for a lot of people they're the same thing on a scale.",
+      "parentId": "t842",
+      "rootId": "t842",
+      "topicIds": [
+        "psychology--emotions--anxiety--social-anxiety",
+        "psychology--emotions--anxiety",
+        "psychology--emotions",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 74,
+        "disagree": 16
+      }
+    },
+    {
+      "id": "t845",
+      "type": "question",
+      "body": "Why is public speaking scarier than things that are actually dangerous?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "psychology--emotions--anxiety--social-anxiety--public-speaking",
+        "psychology--emotions--anxiety--social-anxiety",
+        "psychology--emotions--anxiety",
+        "psychology--emotions",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t846",
+      "type": "perspective",
+      "body": "Being judged by the group used to mean being kicked out of the group. Our brains still think that's death.",
+      "parentId": "t845",
+      "rootId": "t845",
+      "topicIds": [
+        "psychology--emotions--anxiety--social-anxiety--public-speaking",
+        "psychology--emotions--anxiety--social-anxiety",
+        "psychology--emotions--anxiety",
+        "psychology--emotions",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 10,
+        "disagree": 20
+      }
+    },
+    {
+      "id": "t847",
+      "type": "perspective",
+      "body": "I'd honestly rather do a bungee jump than a best man speech.",
+      "parentId": "t845",
+      "rootId": "t845",
+      "topicIds": [
+        "psychology--emotions--anxiety--social-anxiety--public-speaking",
+        "psychology--emotions--anxiety--social-anxiety",
+        "psychology--emotions--anxiety",
+        "psychology--emotions",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 26,
+        "disagree": 8
+      }
+    },
+    {
+      "id": "t848",
+      "type": "perspective",
+      "body": "The trick for me was realising nobody remembers your speech as much as you do.",
+      "parentId": "t845",
+      "rootId": "t845",
+      "topicIds": [
+        "psychology--emotions--anxiety--social-anxiety--public-speaking",
+        "psychology--emotions--anxiety--social-anxiety",
+        "psychology--emotions--anxiety",
+        "psychology--emotions",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 19,
+        "disagree": 6
+      }
+    },
+    {
+      "id": "t849",
+      "type": "idea",
+      "body": "Start every talk with a story, not a slide. Your nerves settle once people are listening.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "psychology--emotions--anxiety--social-anxiety--public-speaking",
+        "psychology--emotions--anxiety--social-anxiety",
+        "psychology--emotions--anxiety",
+        "psychology--emotions",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t850",
+      "type": "perspective",
+      "body": "Tried this at work. First time I didn't shake.",
+      "parentId": "t849",
+      "rootId": "t849",
+      "topicIds": [
+        "psychology--emotions--anxiety--social-anxiety--public-speaking",
+        "psychology--emotions--anxiety--social-anxiety",
+        "psychology--emotions--anxiety",
+        "psychology--emotions",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 0,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t851",
+      "type": "perspective",
+      "body": "Depends on the audience. Some rooms just want the numbers.",
+      "parentId": "t849",
+      "rootId": "t849",
+      "topicIds": [
+        "psychology--emotions--anxiety--social-anxiety--public-speaking",
+        "psychology--emotions--anxiety--social-anxiety",
+        "psychology--emotions--anxiety",
+        "psychology--emotions",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 12,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t852",
+      "type": "perspective",
+      "body": "Googling symptoms has never once made anyone feel better.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "psychology--emotions--anxiety--health-anxiety",
+        "psychology--emotions--anxiety",
+        "psychology--emotions",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 11
+      }
+    },
+    {
+      "id": "t853",
+      "type": "perspective",
+      "body": "Headache to brain tumour in three clicks.",
+      "parentId": "t852",
+      "rootId": "t852",
+      "topicIds": [
+        "psychology--emotions--anxiety--health-anxiety",
+        "psychology--emotions--anxiety",
+        "psychology--emotions",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t854",
+      "type": "perspective",
+      "body": "It helped me push for a test my GP dismissed. It was something.",
+      "parentId": "t852",
+      "rootId": "t852",
+      "topicIds": [
+        "psychology--emotions--anxiety--health-anxiety",
+        "psychology--emotions--anxiety",
+        "psychology--emotions",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 117,
+        "disagree": 25
+      }
+    },
+    {
+      "id": "t855",
+      "type": "question",
+      "body": "Is a little jealousy in a relationship healthy?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "psychology--emotions--jealousy",
+        "psychology--emotions",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t856",
+      "type": "perspective",
+      "body": "A little shows you care. A lot shows you don't trust them.",
+      "parentId": "t855",
+      "rootId": "t855",
+      "topicIds": [
+        "psychology--emotions--jealousy",
+        "psychology--emotions",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t857",
+      "type": "perspective",
+      "body": "No. Jealousy is about your insecurity, not their behaviour.",
+      "parentId": "t855",
+      "rootId": "t855",
+      "topicIds": [
+        "psychology--emotions--jealousy",
+        "psychology--emotions",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 34,
+        "disagree": 52
+      }
+    },
+    {
+      "id": "t858",
+      "type": "perspective",
+      "body": "It's a signal, not a sin. What you do with it matters.",
+      "parentId": "t855",
+      "rootId": "t855",
+      "topicIds": [
+        "psychology--emotions--jealousy",
+        "psychology--emotions",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t859",
+      "type": "question",
+      "body": "Do dreams actually mean anything?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "psychology--mind--dreams",
+        "psychology--mind",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t860",
+      "type": "perspective",
+      "body": "They're your brain filing the day. Sometimes the filing system is drunk.",
+      "parentId": "t859",
+      "rootId": "t859",
+      "topicIds": [
+        "psychology--mind--dreams",
+        "psychology--mind",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 12,
+        "disagree": 20
+      }
+    },
+    {
+      "id": "t861",
+      "type": "perspective",
+      "body": "I dreamt about my ex the night before she texted me. Explain that.",
+      "parentId": "t859",
+      "rootId": "t859",
+      "topicIds": [
+        "psychology--mind--dreams",
+        "psychology--mind",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 10,
+        "disagree": 9
+      }
+    },
+    {
+      "id": "t862",
+      "type": "perspective",
+      "body": "Mostly noise, but recurring dreams usually point at something.",
+      "parentId": "t859",
+      "rootId": "t859",
+      "topicIds": [
+        "psychology--mind--dreams",
+        "psychology--mind",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t863",
+      "type": "idea",
+      "body": "Ask yourself \"am I dreaming?\" ten times a day. Eventually you'll ask it in a dream and know.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "psychology--mind--dreams--lucid-dreaming",
+        "psychology--mind--dreams",
+        "psychology--mind",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 20,
+        "disagree": 4
+      }
+    },
+    {
+      "id": "t864",
+      "type": "perspective",
+      "body": "Worked after about three weeks. Flew over my old school. Ten out of ten.",
+      "parentId": "t863",
+      "rootId": "t863",
+      "topicIds": [
+        "psychology--mind--dreams--lucid-dreaming",
+        "psychology--mind--dreams",
+        "psychology--mind",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 28,
+        "disagree": 32
+      }
+    },
+    {
+      "id": "t865",
+      "type": "perspective",
+      "body": "Did this for a month and just started asking it in dreams and answering \"no\".",
+      "parentId": "t863",
+      "rootId": "t863",
+      "topicIds": [
+        "psychology--mind--dreams--lucid-dreaming",
+        "psychology--mind--dreams",
+        "psychology--mind",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 84,
+        "disagree": 11
+      }
+    },
+    {
+      "id": "t866",
+      "type": "perspective",
+      "body": "Introverts aren't antisocial. They just pay for social time in energy.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "psychology--mind--personality--introverts",
+        "psychology--mind--personality",
+        "psychology--mind",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t867",
+      "type": "perspective",
+      "body": "Great night out, then two days of not speaking to anyone. Worth it.",
+      "parentId": "t866",
+      "rootId": "t866",
+      "topicIds": [
+        "psychology--mind--personality--introverts",
+        "psychology--mind--personality",
+        "psychology--mind",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 6,
+        "disagree": 28
+      }
+    },
+    {
+      "id": "t868",
+      "type": "perspective",
+      "body": "Most people are a mix. The labels make us more rigid than we are.",
+      "parentId": "t866",
+      "rootId": "t866",
+      "topicIds": [
+        "psychology--mind--personality--introverts",
+        "psychology--mind--personality",
+        "psychology--mind",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 0
+      }
+    },
+    {
+      "id": "t869",
+      "type": "question",
+      "body": "Are personality tests useful or just horoscopes for office workers?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "psychology--mind--personality--personality-tests",
+        "psychology--mind--personality",
+        "psychology--mind",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t870",
+      "type": "perspective",
+      "body": "Useful as a conversation starter. Useless as a hiring tool.",
+      "parentId": "t869",
+      "rootId": "t869",
+      "topicIds": [
+        "psychology--mind--personality--personality-tests",
+        "psychology--mind--personality",
+        "psychology--mind",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 24,
+        "disagree": 19
+      }
+    },
+    {
+      "id": "t871",
+      "type": "perspective",
+      "body": "Got a different Myers-Briggs every time I took it.",
+      "parentId": "t869",
+      "rootId": "t869",
+      "topicIds": [
+        "psychology--mind--personality--personality-tests",
+        "psychology--mind--personality",
+        "psychology--mind",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 0,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t872",
+      "type": "perspective",
+      "body": "The Big Five has actual research behind it. The rest is vibes.",
+      "parentId": "t869",
+      "rootId": "t869",
+      "topicIds": [
+        "psychology--mind--personality--personality-tests",
+        "psychology--mind--personality",
+        "psychology--mind",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 9
+      }
+    },
+    {
+      "id": "t873",
+      "type": "perspective",
+      "body": "Procrastination isn't laziness. It's avoiding a feeling, usually fear of doing it badly.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "psychology--mind--motivation--procrastination",
+        "psychology--mind--motivation",
+        "psychology--mind",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 7,
+        "disagree": 11
+      }
+    },
+    {
+      "id": "t874",
+      "type": "perspective",
+      "body": "This changed how I see myself. I'm not lazy, I'm scared of the blank page.",
+      "parentId": "t873",
+      "rootId": "t873",
+      "topicIds": [
+        "psychology--mind--motivation--procrastination",
+        "psychology--mind--motivation",
+        "psychology--mind",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 19,
+        "disagree": 4
+      }
+    },
+    {
+      "id": "t875",
+      "type": "perspective",
+      "body": "Sometimes it really is just that the sofa is comfy.",
+      "parentId": "t873",
+      "rootId": "t873",
+      "topicIds": [
+        "psychology--mind--motivation--procrastination",
+        "psychology--mind--motivation",
+        "psychology--mind",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 48,
+        "disagree": 93
+      }
+    },
+    {
+      "id": "t876",
+      "type": "idea",
+      "body": "Do the first two minutes only. Starting is the hard part; continuing is easy.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "psychology--mind--motivation--procrastination",
+        "psychology--mind--motivation",
+        "psychology--mind",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 11,
+        "disagree": 18
+      }
+    },
+    {
+      "id": "t877",
+      "type": "perspective",
+      "body": "How I've written every essay since year 10.",
+      "parentId": "t876",
+      "rootId": "t876",
+      "topicIds": [
+        "psychology--mind--motivation--procrastination",
+        "psychology--mind--motivation",
+        "psychology--mind",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 35,
+        "disagree": 6
+      }
+    },
+    {
+      "id": "t878",
+      "type": "question",
+      "body": "Should everyone go to therapy at least once?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "psychology--therapy--talking-therapy",
+        "psychology--therapy",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t879",
+      "type": "perspective",
+      "body": "Yes. You service your car. Why not your head?",
+      "parentId": "t878",
+      "rootId": "t878",
+      "topicIds": [
+        "psychology--therapy--talking-therapy",
+        "psychology--therapy",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 0,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t880",
+      "type": "perspective",
+      "body": "Only if you find the right person. A bad therapist can set you back.",
+      "parentId": "t878",
+      "rootId": "t878",
+      "topicIds": [
+        "psychology--therapy--talking-therapy",
+        "psychology--therapy",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 4
+      }
+    },
+    {
+      "id": "t881",
+      "type": "perspective",
+      "body": "The waiting lists make \"everyone\" impossible right now.",
+      "parentId": "t878",
+      "rootId": "t878",
+      "topicIds": [
+        "psychology--therapy--talking-therapy",
+        "psychology--therapy",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 24,
+        "disagree": 82
+      }
+    },
+    {
+      "id": "t882",
+      "type": "question",
+      "body": "Is London only for people who are already rich?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "life--places--cities--london--living-costs",
+        "life--places--cities--london",
+        "life--places--cities",
+        "life--places",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t883",
+      "type": "perspective",
+      "body": "Flatshare at 31 with three strangers. Love the city, hate the maths.",
+      "parentId": "t882",
+      "rootId": "t882",
+      "topicIds": [
+        "life--places--cities--london--living-costs",
+        "life--places--cities--london",
+        "life--places--cities",
+        "life--places",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 31,
+        "disagree": 7
+      }
+    },
+    {
+      "id": "t884",
+      "type": "perspective",
+      "body": "The best bits of London are free. It's the rent that kills you.",
+      "parentId": "t882",
+      "rootId": "t882",
+      "topicIds": [
+        "life--places--cities--london--living-costs",
+        "life--places--cities--london",
+        "life--places--cities",
+        "life--places",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 20,
+        "disagree": 62
+      }
+    },
+    {
+      "id": "t885",
+      "type": "perspective",
+      "body": "Moved out to Kent, commute in twice a week. Best of both.",
+      "parentId": "t882",
+      "rootId": "t882",
+      "topicIds": [
+        "life--places--cities--london--living-costs",
+        "life--places--cities--london",
+        "life--places--cities",
+        "life--places",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 4,
+        "disagree": 0
+      }
+    },
+    {
+      "id": "t886",
+      "type": "perspective",
+      "body": "Manchester has the music, the football and the nightlife of London at half the price.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "life--places--cities--manchester",
+        "life--places--cities",
+        "life--places",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t887",
+      "type": "perspective",
+      "body": "And people actually talk to you at the bus stop.",
+      "parentId": "t886",
+      "rootId": "t886",
+      "topicIds": [
+        "life--places--cities--manchester",
+        "life--places--cities",
+        "life--places",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t888",
+      "type": "perspective",
+      "body": "The rain is a full-time job though.",
+      "parentId": "t886",
+      "rootId": "t886",
+      "topicIds": [
+        "life--places--cities--manchester",
+        "life--places--cities",
+        "life--places",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 4,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t889",
+      "type": "question",
+      "body": "Would you swap the city for a quiet life in the countryside?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "life--places--countryside",
+        "life--places",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t890",
+      "type": "perspective",
+      "body": "Tried it. Lasted eight months. Missed being able to get a curry at 11pm.",
+      "parentId": "t889",
+      "rootId": "t889",
+      "topicIds": [
+        "life--places--countryside",
+        "life--places",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 22,
+        "disagree": 5
+      }
+    },
+    {
+      "id": "t891",
+      "type": "perspective",
+      "body": "In a heartbeat. Silence is the real luxury now.",
+      "parentId": "t889",
+      "rootId": "t889",
+      "topicIds": [
+        "life--places--countryside",
+        "life--places",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 0
+      }
+    },
+    {
+      "id": "t892",
+      "type": "perspective",
+      "body": "When I have kids, yes. Before that, no chance.",
+      "parentId": "t889",
+      "rootId": "t889",
+      "topicIds": [
+        "life--places--countryside",
+        "life--places",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t893",
+      "type": "perspective",
+      "body": "Everyone should backpack once before 30, ideally with not enough money.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "life--places--travel--solo-travel--backpacking",
+        "life--places--travel--solo-travel",
+        "life--places--travel",
+        "life--places",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 0,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t894",
+      "type": "perspective",
+      "body": "Sleeping in a Bangkok hostel with eleven strangers taught me more than uni.",
+      "parentId": "t893",
+      "rootId": "t893",
+      "topicIds": [
+        "life--places--travel--solo-travel--backpacking",
+        "life--places--travel--solo-travel",
+        "life--places--travel",
+        "life--places",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 10,
+        "disagree": 29
+      }
+    },
+    {
+      "id": "t895",
+      "type": "perspective",
+      "body": "That's a privilege a lot of people don't have. Don't make it a rule.",
+      "parentId": "t893",
+      "rootId": "t893",
+      "topicIds": [
+        "life--places--travel--solo-travel--backpacking",
+        "life--places--travel--solo-travel",
+        "life--places--travel",
+        "life--places",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t896",
+      "type": "question",
+      "body": "Hostels or cheap hotels?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "life--places--travel--solo-travel--backpacking",
+        "life--places--travel--solo-travel",
+        "life--places--travel",
+        "life--places",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t897",
+      "type": "perspective",
+      "body": "Hostels for people, hotels for sleep.",
+      "parentId": "t896",
+      "rootId": "t896",
+      "topicIds": [
+        "life--places--travel--solo-travel--backpacking",
+        "life--places--travel--solo-travel",
+        "life--places--travel",
+        "life--places",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 5,
+        "disagree": 4
+      }
+    },
+    {
+      "id": "t898",
+      "type": "perspective",
+      "body": "Hostels until about 26. Then your back decides for you.",
+      "parentId": "t896",
+      "rootId": "t896",
+      "topicIds": [
+        "life--places--travel--solo-travel--backpacking",
+        "life--places--travel--solo-travel",
+        "life--places--travel",
+        "life--places",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 14,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t899",
+      "type": "question",
+      "body": "Are morning people actually more successful, or just more smug?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "life--time--mornings",
+        "life--time",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t900",
+      "type": "perspective",
+      "body": "Both. I'm one. I'm sorry.",
+      "parentId": "t899",
+      "rootId": "t899",
+      "topicIds": [
+        "life--time--mornings",
+        "life--time",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 53,
+        "disagree": 6
+      }
+    },
+    {
+      "id": "t901",
+      "type": "perspective",
+      "body": "Productivity books are written by morning people for morning people.",
+      "parentId": "t899",
+      "rootId": "t899",
+      "topicIds": [
+        "life--time--mornings",
+        "life--time",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 23,
+        "disagree": 41
+      }
+    },
+    {
+      "id": "t902",
+      "type": "perspective",
+      "body": "My best work happens at 11pm. The world just isn't built for it.",
+      "parentId": "t899",
+      "rootId": "t899",
+      "topicIds": [
+        "life--time--mornings",
+        "life--time",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 18,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t903",
+      "type": "perspective",
+      "body": "University teaches you more about living with people than about your degree.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "life--growing-up--university--student-life",
+        "life--growing-up--university",
+        "life--growing-up",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 28,
+        "disagree": 31
+      }
+    },
+    {
+      "id": "t904",
+      "type": "perspective",
+      "body": "I learned more from fighting over the washing up than in any lecture.",
+      "parentId": "t903",
+      "rootId": "t903",
+      "topicIds": [
+        "life--growing-up--university--student-life",
+        "life--growing-up--university",
+        "life--growing-up",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 8,
+        "disagree": 45
+      }
+    },
+    {
+      "id": "t905",
+      "type": "perspective",
+      "body": "Speak for yourself, I'm a doctor now. The degree mattered.",
+      "parentId": "t903",
+      "rootId": "t903",
+      "topicIds": [
+        "life--growing-up--university--student-life",
+        "life--growing-up--university",
+        "life--growing-up",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 7
+      }
+    },
+    {
+      "id": "t906",
+      "type": "question",
+      "body": "Is uni still worth the debt?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "life--growing-up--university--student-life",
+        "life--growing-up--university",
+        "life--growing-up",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t907",
+      "type": "perspective",
+      "body": "For medicine, law, engineering, yes. For the rest, it depends what you do with it.",
+      "parentId": "t906",
+      "rootId": "t906",
+      "topicIds": [
+        "life--growing-up--university--student-life",
+        "life--growing-up--university",
+        "life--growing-up",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 17,
+        "disagree": 17
+      }
+    },
+    {
+      "id": "t908",
+      "type": "perspective",
+      "body": "The degree didn't get me the job. The people I met there did.",
+      "parentId": "t906",
+      "rootId": "t906",
+      "topicIds": [
+        "life--growing-up--university--student-life",
+        "life--growing-up--university",
+        "life--growing-up",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 52,
+        "disagree": 47
+      }
+    },
+    {
+      "id": "t909",
+      "type": "perspective",
+      "body": "Every first job should be in hospitality or retail. It teaches you how to treat people.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "life--growing-up--first-jobs",
+        "life--growing-up",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 5,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t910",
+      "type": "perspective",
+      "body": "Two summers in a café and I tip everyone now.",
+      "parentId": "t909",
+      "rootId": "t909",
+      "topicIds": [
+        "life--growing-up--first-jobs",
+        "life--growing-up",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 32,
+        "disagree": 52
+      }
+    },
+    {
+      "id": "t911",
+      "type": "perspective",
+      "body": "It teaches some people that being rude to staff has no consequences.",
+      "parentId": "t909",
+      "rootId": "t909",
+      "topicIds": [
+        "life--growing-up--first-jobs",
+        "life--growing-up",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 4
+      }
+    },
+    {
+      "id": "t912",
+      "type": "question",
+      "body": "Is living with your parents at 28 a failure or just smart?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "life--home--moving-out--living-with-parents",
+        "life--home--moving-out",
+        "life--home",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t913",
+      "type": "perspective",
+      "body": "Smart. I'll have a deposit by 30 and my friends will have receipts.",
+      "parentId": "t912",
+      "rootId": "t912",
+      "topicIds": [
+        "life--home--moving-out--living-with-parents",
+        "life--home--moving-out",
+        "life--home",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 76,
+        "disagree": 43
+      }
+    },
+    {
+      "id": "t914",
+      "type": "perspective",
+      "body": "Neither. It's just what this economy makes normal.",
+      "parentId": "t912",
+      "rootId": "t912",
+      "topicIds": [
+        "life--home--moving-out--living-with-parents",
+        "life--home--moving-out",
+        "life--home",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t915",
+      "type": "perspective",
+      "body": "It's fine as long as you're contributing, not just living like you're 14.",
+      "parentId": "t912",
+      "rootId": "t912",
+      "topicIds": [
+        "life--home--moving-out--living-with-parents",
+        "life--home--moving-out",
+        "life--home",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 53,
+        "disagree": 79
+      }
+    },
+    {
+      "id": "t916",
+      "type": "perspective",
+      "body": "The group chat is where friendships live now, and it's not quite enough.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "relationships--friendship--group-chats",
+        "relationships--friendship",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 36,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t917",
+      "type": "perspective",
+      "body": "We send 400 memes a week and haven't met up since March.",
+      "parentId": "t916",
+      "rootId": "t916",
+      "topicIds": [
+        "relationships--friendship--group-chats",
+        "relationships--friendship",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 74,
+        "disagree": 51
+      }
+    },
+    {
+      "id": "t918",
+      "type": "perspective",
+      "body": "It keeps us connected across four cities. Without it we'd have drifted.",
+      "parentId": "t916",
+      "rootId": "t916",
+      "topicIds": [
+        "relationships--friendship--group-chats",
+        "relationships--friendship",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t919",
+      "type": "question",
+      "body": "Is it rude to leave a group chat?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "relationships--friendship--group-chats",
+        "relationships--friendship",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t920",
+      "type": "perspective",
+      "body": "Mute, never leave. Leaving is a statement.",
+      "parentId": "t919",
+      "rootId": "t919",
+      "topicIds": [
+        "relationships--friendship--group-chats",
+        "relationships--friendship",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 10,
+        "disagree": 5
+      }
+    },
+    {
+      "id": "t921",
+      "type": "perspective",
+      "body": "If it's 200 messages a day about a stag do you're not going on, leave.",
+      "parentId": "t919",
+      "rootId": "t919",
+      "topicIds": [
+        "relationships--friendship--group-chats",
+        "relationships--friendship",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 44,
+        "disagree": 18
+      }
+    },
+    {
+      "id": "t922",
+      "type": "question",
+      "body": "Why is making friends after 25 so hard?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "relationships--friendship--making-friends-as-an-adult",
+        "relationships--friendship",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t923",
+      "type": "perspective",
+      "body": "At school you see people every day for years. Adults have to book each other in.",
+      "parentId": "t922",
+      "rootId": "t922",
+      "topicIds": [
+        "relationships--friendship--making-friends-as-an-adult",
+        "relationships--friendship",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 68,
+        "disagree": 7
+      }
+    },
+    {
+      "id": "t924",
+      "type": "perspective",
+      "body": "Everyone's already got their people and nobody's looking.",
+      "parentId": "t922",
+      "rootId": "t922",
+      "topicIds": [
+        "relationships--friendship--making-friends-as-an-adult",
+        "relationships--friendship",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 29,
+        "disagree": 19
+      }
+    },
+    {
+      "id": "t925",
+      "type": "perspective",
+      "body": "Join something weekly. Run club, five-a-side, choir. Repetition makes friends.",
+      "parentId": "t922",
+      "rootId": "t922",
+      "topicIds": [
+        "relationships--friendship--making-friends-as-an-adult",
+        "relationships--friendship",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 48,
+        "disagree": 16
+      }
+    },
+    {
+      "id": "t926",
+      "type": "idea",
+      "body": "Be the one who organises. Most people want plans; they just don't want to make them.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "relationships--friendship--making-friends-as-an-adult",
+        "relationships--friendship",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 4,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t927",
+      "type": "perspective",
+      "body": "Started a monthly dinner. Two years later it's the best thing in my week.",
+      "parentId": "t926",
+      "rootId": "t926",
+      "topicIds": [
+        "relationships--friendship--making-friends-as-an-adult",
+        "relationships--friendship",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t928",
+      "type": "perspective",
+      "body": "The prompts on dating apps have turned everyone into the same person.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "relationships--dating--apps--hinge",
+        "relationships--dating--apps",
+        "relationships--dating",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 9
+      }
+    },
+    {
+      "id": "t929",
+      "type": "perspective",
+      "body": "If I read \"looking for my partner in crime\" one more time.",
+      "parentId": "t928",
+      "rootId": "t928",
+      "topicIds": [
+        "relationships--dating--apps--hinge",
+        "relationships--dating--apps",
+        "relationships--dating",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 14,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t930",
+      "type": "perspective",
+      "body": "The prompts are the only reason I got past the photos and actually talked to someone.",
+      "parentId": "t928",
+      "rootId": "t928",
+      "topicIds": [
+        "relationships--dating--apps--hinge",
+        "relationships--dating--apps",
+        "relationships--dating",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 40,
+        "disagree": 9
+      }
+    },
+    {
+      "id": "t931",
+      "type": "question",
+      "body": "Who should pay on a first date?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "relationships--dating--first-dates--who-pays",
+        "relationships--dating--first-dates",
+        "relationships--dating",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t932",
+      "type": "perspective",
+      "body": "Whoever asked. Simple.",
+      "parentId": "t931",
+      "rootId": "t931",
+      "topicIds": [
+        "relationships--dating--first-dates--who-pays",
+        "relationships--dating--first-dates",
+        "relationships--dating",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 4,
+        "disagree": 12
+      }
+    },
+    {
+      "id": "t933",
+      "type": "perspective",
+      "body": "Split it. It's 2026.",
+      "parentId": "t931",
+      "rootId": "t931",
+      "topicIds": [
+        "relationships--dating--first-dates--who-pays",
+        "relationships--dating--first-dates",
+        "relationships--dating",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 16,
+        "disagree": 9
+      }
+    },
+    {
+      "id": "t934",
+      "type": "perspective",
+      "body": "Offer to split, but let them pay if they insist. Then get the next one.",
+      "parentId": "t931",
+      "rootId": "t931",
+      "topicIds": [
+        "relationships--dating--first-dates--who-pays",
+        "relationships--dating--first-dates",
+        "relationships--dating",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 45,
+        "disagree": 59
+      }
+    },
+    {
+      "id": "t935",
+      "type": "perspective",
+      "body": "A situationship is just a relationship where one person is waiting for the other to decide.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "relationships--dating--situationships",
+        "relationships--dating",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 5,
+        "disagree": 15
+      }
+    },
+    {
+      "id": "t936",
+      "type": "perspective",
+      "body": "Eight months of \"let's not put a label on it\". He's engaged now. To someone else.",
+      "parentId": "t935",
+      "rootId": "t935",
+      "topicIds": [
+        "relationships--dating--situationships",
+        "relationships--dating",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 11,
+        "disagree": 54
+      }
+    },
+    {
+      "id": "t937",
+      "type": "perspective",
+      "body": "Sometimes both people genuinely want it casual and that's fine.",
+      "parentId": "t935",
+      "rootId": "t935",
+      "topicIds": [
+        "relationships--dating--situationships",
+        "relationships--dating",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 10,
+        "disagree": 26
+      }
+    },
+    {
+      "id": "t938",
+      "type": "question",
+      "body": "Is a child-free wedding rude?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "relationships--love--marriage--weddings--guest-etiquette",
+        "relationships--love--marriage--weddings",
+        "relationships--love--marriage",
+        "relationships--love",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t939",
+      "type": "perspective",
+      "body": "It's their day. If they want quiet speeches, they get quiet speeches.",
+      "parentId": "t938",
+      "rootId": "t938",
+      "topicIds": [
+        "relationships--love--marriage--weddings--guest-etiquette",
+        "relationships--love--marriage--weddings",
+        "relationships--love--marriage",
+        "relationships--love",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t940",
+      "type": "perspective",
+      "body": "It's fine, but don't then invite your cousin's baby because it's \"family\".",
+      "parentId": "t938",
+      "rootId": "t938",
+      "topicIds": [
+        "relationships--love--marriage--weddings--guest-etiquette",
+        "relationships--love--marriage--weddings",
+        "relationships--love--marriage",
+        "relationships--love",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 17,
+        "disagree": 70
+      }
+    },
+    {
+      "id": "t941",
+      "type": "perspective",
+      "body": "Rude if it's abroad and parents have to find childcare for four days.",
+      "parentId": "t938",
+      "rootId": "t938",
+      "topicIds": [
+        "relationships--love--marriage--weddings--guest-etiquette",
+        "relationships--love--marriage--weddings",
+        "relationships--love--marriage",
+        "relationships--love",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 5,
+        "disagree": 13
+      }
+    },
+    {
+      "id": "t942",
+      "type": "question",
+      "body": "Does birth order actually shape who you become?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "relationships--family--siblings",
+        "relationships--family",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t943",
+      "type": "perspective",
+      "body": "Eldest daughter here. I was a project manager by age nine.",
+      "parentId": "t942",
+      "rootId": "t942",
+      "topicIds": [
+        "relationships--family--siblings",
+        "relationships--family",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 40,
+        "disagree": 18
+      }
+    },
+    {
+      "id": "t944",
+      "type": "perspective",
+      "body": "The research is weaker than people think. Family is more complicated than order.",
+      "parentId": "t942",
+      "rootId": "t942",
+      "topicIds": [
+        "relationships--family--siblings",
+        "relationships--family",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 35,
+        "disagree": 4
+      }
+    },
+    {
+      "id": "t945",
+      "type": "perspective",
+      "body": "Youngest kids get away with everything. Fact.",
+      "parentId": "t942",
+      "rootId": "t942",
+      "topicIds": [
+        "relationships--family--siblings",
+        "relationships--family",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 16,
+        "disagree": 76
+      }
+    },
+    {
+      "id": "t946",
+      "type": "perspective",
+      "body": "Nobody prepares you for the moment you start parenting your parents.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "relationships--family--parents--ageing-parents",
+        "relationships--family--parents",
+        "relationships--family",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 6
+      }
+    },
+    {
+      "id": "t947",
+      "type": "perspective",
+      "body": "Set up my dad's online banking and he cried. I didn't know what to do.",
+      "parentId": "t946",
+      "rootId": "t946",
+      "topicIds": [
+        "relationships--family--parents--ageing-parents",
+        "relationships--family--parents",
+        "relationships--family",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t948",
+      "type": "perspective",
+      "body": "Mine are 70 and run rings around me. Don't write them off early.",
+      "parentId": "t946",
+      "rootId": "t946",
+      "topicIds": [
+        "relationships--family--parents--ageing-parents",
+        "relationships--family--parents",
+        "relationships--family",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 14,
+        "disagree": 10
+      }
+    },
+    {
+      "id": "t949",
+      "type": "question",
+      "body": "Is F1 a sport or a car advert?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--formula-1",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t950",
+      "type": "perspective",
+      "body": "Both. The drivers are athletes; the championship is an engineering contest.",
+      "parentId": "t949",
+      "rootId": "t949",
+      "topicIds": [
+        "sport--formula-1",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 4
+      }
+    },
+    {
+      "id": "t951",
+      "type": "perspective",
+      "body": "Drive to Survive made me care about it. Before that I couldn't name a driver.",
+      "parentId": "t949",
+      "rootId": "t949",
+      "topicIds": [
+        "sport--formula-1",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 61,
+        "disagree": 32
+      }
+    },
+    {
+      "id": "t952",
+      "type": "perspective",
+      "body": "The best driver rarely wins the championship. The best car does.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--formula-1--drivers",
+        "sport--formula-1",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 18,
+        "disagree": 5
+      }
+    },
+    {
+      "id": "t953",
+      "type": "perspective",
+      "body": "Put Alonso in a top car for the last ten years and see what happens.",
+      "parentId": "t952",
+      "rootId": "t952",
+      "topicIds": [
+        "sport--formula-1--drivers",
+        "sport--formula-1",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 9,
+        "disagree": 12
+      }
+    },
+    {
+      "id": "t954",
+      "type": "perspective",
+      "body": "The great ones win in bad cars too. Look at Senna's early years.",
+      "parentId": "t952",
+      "rootId": "t952",
+      "topicIds": [
+        "sport--formula-1--drivers",
+        "sport--formula-1",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 17,
+        "disagree": 9
+      }
+    },
+    {
+      "id": "t955",
+      "type": "question",
+      "body": "Can Test cricket survive in a world of short attention spans?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--cricket--test-cricket",
+        "sport--cricket",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t956",
+      "type": "perspective",
+      "body": "Five days and it can still end in a draw. I love it, but I get why people don't.",
+      "parentId": "t955",
+      "rootId": "t955",
+      "topicIds": [
+        "sport--cricket--test-cricket",
+        "sport--cricket",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 0
+      }
+    },
+    {
+      "id": "t957",
+      "type": "perspective",
+      "body": "The Ashes still stops the country. It isn't dying, it's just not for everyone.",
+      "parentId": "t955",
+      "rootId": "t955",
+      "topicIds": [
+        "sport--cricket--test-cricket",
+        "sport--cricket",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 9,
+        "disagree": 16
+      }
+    },
+    {
+      "id": "t958",
+      "type": "perspective",
+      "body": "Running a marathon is the most fun you'll never want to do again.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--running--marathons",
+        "sport--running",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 13,
+        "disagree": 8
+      }
+    },
+    {
+      "id": "t959",
+      "type": "perspective",
+      "body": "Mile 22 I swore I'd never do it again. Signed up for next year at mile 26.",
+      "parentId": "t958",
+      "rootId": "t958",
+      "topicIds": [
+        "sport--running--marathons",
+        "sport--running",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 6
+      }
+    },
+    {
+      "id": "t960",
+      "type": "perspective",
+      "body": "Did five. Want to do fifty. It never gets old.",
+      "parentId": "t958",
+      "rootId": "t958",
+      "topicIds": [
+        "sport--running--marathons",
+        "sport--running",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 24,
+        "disagree": 12
+      }
+    },
+    {
+      "id": "t961",
+      "type": "idea",
+      "body": "Train for a half first. It teaches you whether you like the training, which is the real job.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--running--marathons",
+        "sport--running",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 53,
+        "disagree": 30
+      }
+    },
+    {
+      "id": "t962",
+      "type": "question",
+      "body": "Is lifting weights the most underrated thing for mental health?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--gym--strength-training",
+        "sport--gym",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t963",
+      "type": "perspective",
+      "body": "Stopped my anxiety spiralling more than anything else I've tried.",
+      "parentId": "t962",
+      "rootId": "t962",
+      "topicIds": [
+        "sport--gym--strength-training",
+        "sport--gym",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 83,
+        "disagree": 41
+      }
+    },
+    {
+      "id": "t964",
+      "type": "perspective",
+      "body": "It's great, but it's sold like a cure. It isn't for everyone.",
+      "parentId": "t962",
+      "rootId": "t962",
+      "topicIds": [
+        "sport--gym--strength-training",
+        "sport--gym",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 14
+      }
+    },
+    {
+      "id": "t965",
+      "type": "question",
+      "body": "Do lyrics still matter in rap, or is it all about the vibe now?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "music--genres--hip-hop--us-rap--lyricism",
+        "music--genres--hip-hop--us-rap",
+        "music--genres--hip-hop",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t966",
+      "type": "perspective",
+      "body": "The vibe sells. The lyrics are why you're still playing it ten years later.",
+      "parentId": "t965",
+      "rootId": "t965",
+      "topicIds": [
+        "music--genres--hip-hop--us-rap--lyricism",
+        "music--genres--hip-hop--us-rap",
+        "music--genres--hip-hop",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t967",
+      "type": "perspective",
+      "body": "Both have always existed. We just remember the lyrical ones.",
+      "parentId": "t965",
+      "rootId": "t965",
+      "topicIds": [
+        "music--genres--hip-hop--us-rap--lyricism",
+        "music--genres--hip-hop--us-rap",
+        "music--genres--hip-hop",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 20,
+        "disagree": 23
+      }
+    },
+    {
+      "id": "t968",
+      "type": "perspective",
+      "body": "UK garage is the most British sound ever made, and it keeps coming back every ten years.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "music--genres--electronic--house--uk-garage",
+        "music--genres--electronic--house",
+        "music--genres--electronic",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 28,
+        "disagree": 40
+      }
+    },
+    {
+      "id": "t969",
+      "type": "perspective",
+      "body": "My mum and I both know every word of \"Re-Rewind\". That's the power.",
+      "parentId": "t968",
+      "rootId": "t968",
+      "topicIds": [
+        "music--genres--electronic--house--uk-garage",
+        "music--genres--electronic--house",
+        "music--genres--electronic",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t970",
+      "type": "perspective",
+      "body": "It's mostly nostalgia now. The new stuff doesn't hit the same.",
+      "parentId": "t968",
+      "rootId": "t968",
+      "topicIds": [
+        "music--genres--electronic--house--uk-garage",
+        "music--genres--electronic--house",
+        "music--genres--electronic",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 8,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t971",
+      "type": "question",
+      "body": "Why did K-pop take over the world when other non-English music didn't?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "music--genres--pop--k-pop",
+        "music--genres--pop",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t972",
+      "type": "perspective",
+      "body": "The fandoms are organised like armies. That's half the story.",
+      "parentId": "t971",
+      "rootId": "t971",
+      "topicIds": [
+        "music--genres--pop--k-pop",
+        "music--genres--pop",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 38,
+        "disagree": 61
+      }
+    },
+    {
+      "id": "t973",
+      "type": "perspective",
+      "body": "Polished performances, perfect choreography, and the internet did the rest.",
+      "parentId": "t971",
+      "rootId": "t971",
+      "topicIds": [
+        "music--genres--pop--k-pop",
+        "music--genres--pop",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 35,
+        "disagree": 7
+      }
+    },
+    {
+      "id": "t974",
+      "type": "perspective",
+      "body": "Afrobeats and Latin music did too. K-pop was just first to get the headlines.",
+      "parentId": "t971",
+      "rootId": "t971",
+      "topicIds": [
+        "music--genres--pop--k-pop",
+        "music--genres--pop",
+        "music--genres",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 19,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t975",
+      "type": "question",
+      "body": "Are festivals worth the money any more?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "music--live-music--festivals",
+        "music--live-music",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t976",
+      "type": "perspective",
+      "body": "£350 for a ticket, £8 a pint, four nights in a tent. Still the best weekend of my year.",
+      "parentId": "t975",
+      "rootId": "t975",
+      "topicIds": [
+        "music--live-music--festivals",
+        "music--live-music",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 49,
+        "disagree": 65
+      }
+    },
+    {
+      "id": "t977",
+      "type": "perspective",
+      "body": "The line-ups all look the same now. I'd rather see one artist properly.",
+      "parentId": "t975",
+      "rootId": "t975",
+      "topicIds": [
+        "music--live-music--festivals",
+        "music--live-music",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 92,
+        "disagree": 19
+      }
+    },
+    {
+      "id": "t978",
+      "type": "perspective",
+      "body": "Glastonbury isn't a festival, it's a small city that happens to have music.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "music--live-music--festivals--glastonbury",
+        "music--live-music--festivals",
+        "music--live-music",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 11,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t979",
+      "type": "perspective",
+      "body": "I spent a whole day in the Green Fields and didn't see a single band. Perfect day.",
+      "parentId": "t978",
+      "rootId": "t978",
+      "topicIds": [
+        "music--live-music--festivals--glastonbury",
+        "music--live-music--festivals",
+        "music--live-music",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 46,
+        "disagree": 10
+      }
+    },
+    {
+      "id": "t980",
+      "type": "perspective",
+      "body": "It's become a TV event for people who watch it from the sofa.",
+      "parentId": "t978",
+      "rootId": "t978",
+      "topicIds": [
+        "music--live-music--festivals--glastonbury",
+        "music--live-music--festivals",
+        "music--live-music",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 34,
+        "disagree": 44
+      }
+    },
+    {
+      "id": "t981",
+      "type": "idea",
+      "body": "Learn three chords and you can play half the songs ever written. Start there, not with theory.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "music--instruments--guitar",
+        "music--instruments",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 46,
+        "disagree": 18
+      }
+    },
+    {
+      "id": "t982",
+      "type": "perspective",
+      "body": "G, C, D. Played at every party since.",
+      "parentId": "t981",
+      "rootId": "t981",
+      "topicIds": [
+        "music--instruments--guitar",
+        "music--instruments",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 27,
+        "disagree": 5
+      }
+    },
+    {
+      "id": "t983",
+      "type": "perspective",
+      "body": "Learn a bit of theory early or you'll hit a wall a year in.",
+      "parentId": "t981",
+      "rootId": "t981",
+      "topicIds": [
+        "music--instruments--guitar",
+        "music--instruments",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t984",
+      "type": "question",
+      "body": "Should we be trying to live on Mars before we've fixed Earth?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "science--space--planets--mars--colonising-mars",
+        "science--space--planets--mars",
+        "science--space--planets",
+        "science--space",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t985",
+      "type": "perspective",
+      "body": "Fixing Earth and going to Mars aren't competing projects. The engineering helps both.",
+      "parentId": "t984",
+      "rootId": "t984",
+      "topicIds": [
+        "science--space--planets--mars--colonising-mars",
+        "science--space--planets--mars",
+        "science--space--planets",
+        "science--space",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 19,
+        "disagree": 24
+      }
+    },
+    {
+      "id": "t986",
+      "type": "perspective",
+      "body": "The worst day on Earth is still more liveable than the best day on Mars.",
+      "parentId": "t984",
+      "rootId": "t984",
+      "topicIds": [
+        "science--space--planets--mars--colonising-mars",
+        "science--space--planets--mars",
+        "science--space--planets",
+        "science--space",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 53,
+        "disagree": 72
+      }
+    },
+    {
+      "id": "t987",
+      "type": "perspective",
+      "body": "Putting all humanity on one planet is risky. A backup makes sense.",
+      "parentId": "t984",
+      "rootId": "t984",
+      "topicIds": [
+        "science--space--planets--mars--colonising-mars",
+        "science--space--planets--mars",
+        "science--space--planets",
+        "science--space",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 39,
+        "disagree": 100
+      }
+    },
+    {
+      "id": "t988",
+      "type": "question",
+      "body": "Are we alone in the universe?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "science--space--aliens",
+        "science--space",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t989",
+      "type": "perspective",
+      "body": "Billions of galaxies. We'd have to be incredibly special for the answer to be yes.",
+      "parentId": "t988",
+      "rootId": "t988",
+      "topicIds": [
+        "science--space--aliens",
+        "science--space",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 107,
+        "disagree": 9
+      }
+    },
+    {
+      "id": "t990",
+      "type": "perspective",
+      "body": "Probably not alone, but too far apart to ever meet. Which is somehow worse.",
+      "parentId": "t988",
+      "rootId": "t988",
+      "topicIds": [
+        "science--space--aliens",
+        "science--space",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 10,
+        "disagree": 4
+      }
+    },
+    {
+      "id": "t991",
+      "type": "perspective",
+      "body": "If they're out there and haven't visited, maybe they've seen us and decided no.",
+      "parentId": "t988",
+      "rootId": "t988",
+      "topicIds": [
+        "science--space--aliens",
+        "science--space",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 13,
+        "disagree": 4
+      }
+    },
+    {
+      "id": "t992",
+      "type": "perspective",
+      "body": "Editing genes to prevent disease is fine. Editing them to choose eye colour is where it goes wrong.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "science--biology--genetics--gene-editing",
+        "science--biology--genetics",
+        "science--biology",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 116,
+        "disagree": 22
+      }
+    },
+    {
+      "id": "t993",
+      "type": "perspective",
+      "body": "Curing sickle cell is medicine. Designer babies are a catalogue.",
+      "parentId": "t992",
+      "rootId": "t992",
+      "topicIds": [
+        "science--biology--genetics--gene-editing",
+        "science--biology--genetics",
+        "science--biology",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t994",
+      "type": "perspective",
+      "body": "Every line we draw today will look arbitrary in 50 years.",
+      "parentId": "t992",
+      "rootId": "t992",
+      "topicIds": [
+        "science--biology--genetics--gene-editing",
+        "science--biology--genetics",
+        "science--biology",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 4,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t995",
+      "type": "question",
+      "body": "If you could travel in time once, past or future?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "science--physics--time-travel",
+        "science--physics",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t996",
+      "type": "perspective",
+      "body": "Future. The past is already written; I want to know how it ends.",
+      "parentId": "t995",
+      "rootId": "t995",
+      "topicIds": [
+        "science--physics--time-travel",
+        "science--physics",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 59,
+        "disagree": 32
+      }
+    },
+    {
+      "id": "t997",
+      "type": "perspective",
+      "body": "Past. I'd watch the pyramids being built and come home.",
+      "parentId": "t995",
+      "rootId": "t995",
+      "topicIds": [
+        "science--physics--time-travel",
+        "science--physics",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t998",
+      "type": "perspective",
+      "body": "Neither. With my luck I'd land in the middle of a plague.",
+      "parentId": "t995",
+      "rootId": "t995",
+      "topicIds": [
+        "science--physics--time-travel",
+        "science--physics",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 5,
+        "disagree": 5
+      }
+    },
+    {
+      "id": "t999",
+      "type": "question",
+      "body": "Could a machine ever be conscious?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "science--mind--consciousness",
+        "science--mind",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1000",
+      "type": "perspective",
+      "body": "If consciousness comes from physical stuff in brains, I don't see why not.",
+      "parentId": "t999",
+      "rootId": "t999",
+      "topicIds": [
+        "science--mind--consciousness",
+        "science--mind",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 11,
+        "disagree": 46
+      }
+    },
+    {
+      "id": "t1001",
+      "type": "perspective",
+      "body": "It could act conscious. Whether anyone's home is a different question.",
+      "parentId": "t999",
+      "rootId": "t999",
+      "topicIds": [
+        "science--mind--consciousness",
+        "science--mind",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 53,
+        "disagree": 72
+      }
+    },
+    {
+      "id": "t1002",
+      "type": "perspective",
+      "body": "Electric cars are better, but they won't save us. Fewer cars will.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "science--environment--climate--electric-cars",
+        "science--environment--climate",
+        "science--environment",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 22,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t1003",
+      "type": "perspective",
+      "body": "A traffic jam of electric cars is still a traffic jam.",
+      "parentId": "t1002",
+      "rootId": "t1002",
+      "topicIds": [
+        "science--environment--climate--electric-cars",
+        "science--environment--climate",
+        "science--environment",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 22,
+        "disagree": 52
+      }
+    },
+    {
+      "id": "t1004",
+      "type": "perspective",
+      "body": "Outside cities most people need a car. Making them clean matters a lot.",
+      "parentId": "t1002",
+      "rootId": "t1002",
+      "topicIds": [
+        "science--environment--climate--electric-cars",
+        "science--environment--climate",
+        "science--environment",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 100,
+        "disagree": 6
+      }
+    },
+    {
+      "id": "t1005",
+      "type": "question",
+      "body": "Is it sad or healthy to talk to an AI when you're lonely?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "technology--ai--tools--chatbots--ai-companions",
+        "technology--ai--tools--chatbots",
+        "technology--ai--tools",
+        "technology--ai",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1006",
+      "type": "perspective",
+      "body": "Healthy if it gets you through a bad night. Sad if it replaces calling a friend.",
+      "parentId": "t1005",
+      "rootId": "t1005",
+      "topicIds": [
+        "technology--ai--tools--chatbots--ai-companions",
+        "technology--ai--tools--chatbots",
+        "technology--ai--tools",
+        "technology--ai",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 33,
+        "disagree": 13
+      }
+    },
+    {
+      "id": "t1007",
+      "type": "perspective",
+      "body": "My gran talks to her smart speaker all day. It's company. I don't judge.",
+      "parentId": "t1005",
+      "rootId": "t1005",
+      "topicIds": [
+        "technology--ai--tools--chatbots--ai-companions",
+        "technology--ai--tools--chatbots",
+        "technology--ai--tools",
+        "technology--ai",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 9,
+        "disagree": 8
+      }
+    },
+    {
+      "id": "t1008",
+      "type": "perspective",
+      "body": "It worries me. Something that always agrees with you isn't a friend.",
+      "parentId": "t1005",
+      "rootId": "t1005",
+      "topicIds": [
+        "technology--ai--tools--chatbots--ai-companions",
+        "technology--ai--tools--chatbots",
+        "technology--ai--tools",
+        "technology--ai",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 48,
+        "disagree": 16
+      }
+    },
+    {
+      "id": "t1009",
+      "type": "perspective",
+      "body": "An AI song can sound perfect and still feel like nothing, because nobody meant it.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "technology--ai--art--ai-music",
+        "technology--ai--art",
+        "technology--ai",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 27,
+        "disagree": 8
+      }
+    },
+    {
+      "id": "t1010",
+      "type": "perspective",
+      "body": "Music is someone telling you something. Without the someone, it's wallpaper.",
+      "parentId": "t1009",
+      "rootId": "t1009",
+      "topicIds": [
+        "technology--ai--art--ai-music",
+        "technology--ai--art",
+        "technology--ai",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 9,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1011",
+      "type": "perspective",
+      "body": "Most people can't tell the difference in a blind test. Meaning is in the listener.",
+      "parentId": "t1009",
+      "rootId": "t1009",
+      "topicIds": [
+        "technology--ai--art--ai-music",
+        "technology--ai--art",
+        "technology--ai",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 6
+      }
+    },
+    {
+      "id": "t1012",
+      "type": "question",
+      "body": "Does it matter which phone you have any more?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "technology--gadgets--smartphones--iphone-vs-android",
+        "technology--gadgets--smartphones",
+        "technology--gadgets",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1013",
+      "type": "perspective",
+      "body": "Not really. They all do the same things. It's about which ecosystem you're stuck in.",
+      "parentId": "t1012",
+      "rootId": "t1012",
+      "topicIds": [
+        "technology--gadgets--smartphones--iphone-vs-android",
+        "technology--gadgets--smartphones",
+        "technology--gadgets",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 60,
+        "disagree": 43
+      }
+    },
+    {
+      "id": "t1014",
+      "type": "perspective",
+      "body": "Green bubbles in the group chat are a real social problem. I wish I was joking.",
+      "parentId": "t1012",
+      "rootId": "t1012",
+      "topicIds": [
+        "technology--gadgets--smartphones--iphone-vs-android",
+        "technology--gadgets--smartphones",
+        "technology--gadgets",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 111,
+        "disagree": 9
+      }
+    },
+    {
+      "id": "t1015",
+      "type": "perspective",
+      "body": "My smartwatch makes me healthier and more anxious at the same time.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "technology--gadgets--wearables--smartwatches",
+        "technology--gadgets--wearables",
+        "technology--gadgets",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 22,
+        "disagree": 6
+      }
+    },
+    {
+      "id": "t1016",
+      "type": "perspective",
+      "body": "Woke up, saw my sleep score was bad, felt tired all day. Placebo is real.",
+      "parentId": "t1015",
+      "rootId": "t1015",
+      "topicIds": [
+        "technology--gadgets--wearables--smartwatches",
+        "technology--gadgets--wearables",
+        "technology--gadgets",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t1017",
+      "type": "perspective",
+      "body": "It spotted an irregular heartbeat in my dad. It's not a toy.",
+      "parentId": "t1015",
+      "rootId": "t1015",
+      "topicIds": [
+        "technology--gadgets--wearables--smartwatches",
+        "technology--gadgets--wearables",
+        "technology--gadgets",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 59,
+        "disagree": 33
+      }
+    },
+    {
+      "id": "t1018",
+      "type": "question",
+      "body": "Is TikTok rewiring our attention spans?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "technology--social-media--platforms--tiktok",
+        "technology--social-media--platforms",
+        "technology--social-media",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1019",
+      "type": "perspective",
+      "body": "I can't watch a film without my phone now. I didn't used to be like this.",
+      "parentId": "t1018",
+      "rootId": "t1018",
+      "topicIds": [
+        "technology--social-media--platforms--tiktok",
+        "technology--social-media--platforms",
+        "technology--social-media",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 5,
+        "disagree": 6
+      }
+    },
+    {
+      "id": "t1020",
+      "type": "perspective",
+      "body": "People said the same about TV. Attention adapts.",
+      "parentId": "t1018",
+      "rootId": "t1018",
+      "topicIds": [
+        "technology--social-media--platforms--tiktok",
+        "technology--social-media--platforms",
+        "technology--social-media",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 46,
+        "disagree": 22
+      }
+    },
+    {
+      "id": "t1021",
+      "type": "perspective",
+      "body": "I've learned more cooking from TikTok than from any book.",
+      "parentId": "t1018",
+      "rootId": "t1018",
+      "topicIds": [
+        "technology--social-media--platforms--tiktok",
+        "technology--social-media--platforms",
+        "technology--social-media",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 6,
+        "disagree": 7
+      }
+    },
+    {
+      "id": "t1022",
+      "type": "perspective",
+      "body": "Instagram stopped being about your friends years ago. It's a shopping centre now.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "technology--social-media--platforms--instagram",
+        "technology--social-media--platforms",
+        "technology--social-media",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 62,
+        "disagree": 50
+      }
+    },
+    {
+      "id": "t1023",
+      "type": "perspective",
+      "body": "Three adverts, two influencers, one post from someone I actually know.",
+      "parentId": "t1022",
+      "rootId": "t1022",
+      "topicIds": [
+        "technology--social-media--platforms--instagram",
+        "technology--social-media--platforms",
+        "technology--social-media",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 12,
+        "disagree": 4
+      }
+    },
+    {
+      "id": "t1024",
+      "type": "perspective",
+      "body": "Close Friends stories are still basically the old Instagram.",
+      "parentId": "t1022",
+      "rootId": "t1022",
+      "topicIds": [
+        "technology--social-media--platforms--instagram",
+        "technology--social-media--platforms",
+        "technology--social-media",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 10,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t1025",
+      "type": "question",
+      "body": "Will consoles still exist in ten years, or will everything be streamed?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "technology--gaming--consoles",
+        "technology--gaming",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1026",
+      "type": "perspective",
+      "body": "Rural internet says consoles are safe for a while.",
+      "parentId": "t1025",
+      "rootId": "t1025",
+      "topicIds": [
+        "technology--gaming--consoles",
+        "technology--gaming",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 69,
+        "disagree": 15
+      }
+    },
+    {
+      "id": "t1027",
+      "type": "perspective",
+      "body": "Phones are already as powerful as old consoles. The box will disappear.",
+      "parentId": "t1025",
+      "rootId": "t1025",
+      "topicIds": [
+        "technology--gaming--consoles",
+        "technology--gaming",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 6,
+        "disagree": 4
+      }
+    },
+    {
+      "id": "t1028",
+      "type": "question",
+      "body": "Pineapple on pizza: crime or genius?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "food--cuisines--italian--pizza--pineapple-on-pizza",
+        "food--cuisines--italian--pizza",
+        "food--cuisines--italian",
+        "food--cuisines",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1029",
+      "type": "perspective",
+      "body": "Sweet and salty is a classic combination. Ham and pineapple works. Fight me.",
+      "parentId": "t1028",
+      "rootId": "t1028",
+      "topicIds": [
+        "food--cuisines--italian--pizza--pineapple-on-pizza",
+        "food--cuisines--italian--pizza",
+        "food--cuisines--italian",
+        "food--cuisines",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 0
+      }
+    },
+    {
+      "id": "t1030",
+      "type": "perspective",
+      "body": "Any Italian would rather you put it in the bin.",
+      "parentId": "t1028",
+      "rootId": "t1028",
+      "topicIds": [
+        "food--cuisines--italian--pizza--pineapple-on-pizza",
+        "food--cuisines--italian--pizza",
+        "food--cuisines--italian",
+        "food--cuisines",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 12,
+        "disagree": 5
+      }
+    },
+    {
+      "id": "t1031",
+      "type": "perspective",
+      "body": "Eat what makes you happy. Food rules are for snobs.",
+      "parentId": "t1028",
+      "rootId": "t1028",
+      "topicIds": [
+        "food--cuisines--italian--pizza--pineapple-on-pizza",
+        "food--cuisines--italian--pizza",
+        "food--cuisines--italian",
+        "food--cuisines",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 16,
+        "disagree": 39
+      }
+    },
+    {
+      "id": "t1032",
+      "type": "perspective",
+      "body": "Supermarket sushi has ruined a lot of people's opinion of real sushi.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "food--cuisines--japanese--sushi",
+        "food--cuisines--japanese",
+        "food--cuisines",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 43,
+        "disagree": 40
+      }
+    },
+    {
+      "id": "t1033",
+      "type": "perspective",
+      "body": "Had proper omakase once. It was a completely different food.",
+      "parentId": "t1032",
+      "rootId": "t1032",
+      "topicIds": [
+        "food--cuisines--japanese--sushi",
+        "food--cuisines--japanese",
+        "food--cuisines",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 4,
+        "disagree": 10
+      }
+    },
+    {
+      "id": "t1034",
+      "type": "perspective",
+      "body": "Supermarket sushi got me into it in the first place. It's a gateway.",
+      "parentId": "t1032",
+      "rootId": "t1032",
+      "topicIds": [
+        "food--cuisines--japanese--sushi",
+        "food--cuisines--japanese",
+        "food--cuisines",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 25,
+        "disagree": 11
+      }
+    },
+    {
+      "id": "t1035",
+      "type": "question",
+      "body": "Why is good Mexican food so hard to find in the UK?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "food--cuisines--mexican--tacos",
+        "food--cuisines--mexican",
+        "food--cuisines",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1036",
+      "type": "perspective",
+      "body": "Most places are Tex-Mex with a sombrero on the wall.",
+      "parentId": "t1035",
+      "rootId": "t1035",
+      "topicIds": [
+        "food--cuisines--mexican--tacos",
+        "food--cuisines--mexican",
+        "food--cuisines",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 62,
+        "disagree": 30
+      }
+    },
+    {
+      "id": "t1037",
+      "type": "perspective",
+      "body": "It's getting better. London has some proper taquerias now.",
+      "parentId": "t1035",
+      "rootId": "t1035",
+      "topicIds": [
+        "food--cuisines--mexican--tacos",
+        "food--cuisines--mexican",
+        "food--cuisines",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 42,
+        "disagree": 74
+      }
+    },
+    {
+      "id": "t1038",
+      "type": "perspective",
+      "body": "Coffee shops have become the office for people without one.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "food--drinks--coffee--coffee-shops",
+        "food--drinks--coffee",
+        "food--drinks",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1039",
+      "type": "perspective",
+      "body": "One flat white, five hours of Wi-Fi. I feel guilty but I keep doing it.",
+      "parentId": "t1038",
+      "rootId": "t1038",
+      "topicIds": [
+        "food--drinks--coffee--coffee-shops",
+        "food--drinks--coffee",
+        "food--drinks",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1040",
+      "type": "perspective",
+      "body": "Independent cafés are struggling because of it. Buy a second drink.",
+      "parentId": "t1038",
+      "rootId": "t1038",
+      "topicIds": [
+        "food--drinks--coffee--coffee-shops",
+        "food--drinks--coffee",
+        "food--drinks",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 14
+      }
+    },
+    {
+      "id": "t1041",
+      "type": "question",
+      "body": "Why are so many young people drinking less?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "food--drinks--alcohol--sober-curious",
+        "food--drinks--alcohol",
+        "food--drinks",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1042",
+      "type": "perspective",
+      "body": "Hangovers cost a whole day, and we don't have days to spare.",
+      "parentId": "t1041",
+      "rootId": "t1041",
+      "topicIds": [
+        "food--drinks--alcohol--sober-curious",
+        "food--drinks--alcohol",
+        "food--drinks",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 34,
+        "disagree": 16
+      }
+    },
+    {
+      "id": "t1043",
+      "type": "perspective",
+      "body": "Drinks are £7 now. It's a budget decision as much as a health one.",
+      "parentId": "t1041",
+      "rootId": "t1041",
+      "topicIds": [
+        "food--drinks--alcohol--sober-curious",
+        "food--drinks--alcohol",
+        "food--drinks",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 20,
+        "disagree": 56
+      }
+    },
+    {
+      "id": "t1044",
+      "type": "perspective",
+      "body": "Nights out are filmed. People want to stay in control.",
+      "parentId": "t1041",
+      "rootId": "t1041",
+      "topicIds": [
+        "food--drinks--alcohol--sober-curious",
+        "food--drinks--alcohol",
+        "food--drinks",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 31,
+        "disagree": 22
+      }
+    },
+    {
+      "id": "t1045",
+      "type": "idea",
+      "body": "Cook one big pot on Sunday, eat it three different ways in the week.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "food--cooking--home-cooking--meal-prep",
+        "food--cooking--home-cooking",
+        "food--cooking",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 78,
+        "disagree": 60
+      }
+    },
+    {
+      "id": "t1046",
+      "type": "perspective",
+      "body": "Chilli Sunday, chilli wraps Tuesday, chilli jacket potato Thursday. Changed my life.",
+      "parentId": "t1045",
+      "rootId": "t1045",
+      "topicIds": [
+        "food--cooking--home-cooking--meal-prep",
+        "food--cooking--home-cooking",
+        "food--cooking",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 12,
+        "disagree": 9
+      }
+    },
+    {
+      "id": "t1047",
+      "type": "perspective",
+      "body": "By Thursday I'd pay anything not to eat chilli again.",
+      "parentId": "t1045",
+      "rootId": "t1045",
+      "topicIds": [
+        "food--cooking--home-cooking--meal-prep",
+        "food--cooking--home-cooking",
+        "food--cooking",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 42,
+        "disagree": 70
+      }
+    },
+    {
+      "id": "t1048",
+      "type": "question",
+      "body": "Is going vegan the most effective thing one person can do for the planet?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "food--diets--veganism",
+        "food--diets",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1049",
+      "type": "perspective",
+      "body": "Fewer flights probably beat it, but diet is the change you make three times a day.",
+      "parentId": "t1048",
+      "rootId": "t1048",
+      "topicIds": [
+        "food--diets--veganism",
+        "food--diets",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t1050",
+      "type": "perspective",
+      "body": "Eating less meat is realistic for most people. Going fully vegan isn't.",
+      "parentId": "t1048",
+      "rootId": "t1048",
+      "topicIds": [
+        "food--diets--veganism",
+        "food--diets",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 99,
+        "disagree": 26
+      }
+    },
+    {
+      "id": "t1051",
+      "type": "perspective",
+      "body": "Service charge should just be included in the price. Hidden tipping guilt helps nobody.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "food--eating-out--tipping",
+        "food--eating-out",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 59,
+        "disagree": 45
+      }
+    },
+    {
+      "id": "t1052",
+      "type": "perspective",
+      "body": "Seeing 12.5% added at the end always feels like a trick.",
+      "parentId": "t1051",
+      "rootId": "t1051",
+      "topicIds": [
+        "food--eating-out--tipping",
+        "food--eating-out",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 9,
+        "disagree": 5
+      }
+    },
+    {
+      "id": "t1053",
+      "type": "perspective",
+      "body": "Tipping lets you reward someone who was actually great.",
+      "parentId": "t1051",
+      "rootId": "t1051",
+      "topicIds": [
+        "food--eating-out--tipping",
+        "food--eating-out",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 13,
+        "disagree": 6
+      }
+    },
+    {
+      "id": "t1054",
+      "type": "question",
+      "body": "Has the superhero era made films worse?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "culture--film--superheroes--marvel",
+        "culture--film--superheroes",
+        "culture--film",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1055",
+      "type": "perspective",
+      "body": "It's made cinemas only show one kind of film. That's the problem, not the films.",
+      "parentId": "t1054",
+      "rootId": "t1054",
+      "topicIds": [
+        "culture--film--superheroes--marvel",
+        "culture--film--superheroes",
+        "culture--film",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1056",
+      "type": "perspective",
+      "body": "Some of them are genuinely great. Snobbery about genre is old.",
+      "parentId": "t1054",
+      "rootId": "t1054",
+      "topicIds": [
+        "culture--film--superheroes--marvel",
+        "culture--film--superheroes",
+        "culture--film",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 62,
+        "disagree": 57
+      }
+    },
+    {
+      "id": "t1057",
+      "type": "perspective",
+      "body": "Twenty years of the same story with different costumes. I'm tired.",
+      "parentId": "t1054",
+      "rootId": "t1054",
+      "topicIds": [
+        "culture--film--superheroes--marvel",
+        "culture--film--superheroes",
+        "culture--film",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t1058",
+      "type": "question",
+      "body": "Why is Spider-Man the superhero everyone loves most?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "culture--film--superheroes--marvel--spider-man",
+        "culture--film--superheroes--marvel",
+        "culture--film--superheroes",
+        "culture--film",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1059",
+      "type": "perspective",
+      "body": "He's a kid with rent problems and homework. He's the only one who feels like us.",
+      "parentId": "t1058",
+      "rootId": "t1058",
+      "topicIds": [
+        "culture--film--superheroes--marvel--spider-man",
+        "culture--film--superheroes--marvel",
+        "culture--film--superheroes",
+        "culture--film",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 26,
+        "disagree": 64
+      }
+    },
+    {
+      "id": "t1060",
+      "type": "perspective",
+      "body": "Great power, great responsibility. Still the best line in any of them.",
+      "parentId": "t1058",
+      "rootId": "t1058",
+      "topicIds": [
+        "culture--film--superheroes--marvel--spider-man",
+        "culture--film--superheroes--marvel",
+        "culture--film--superheroes",
+        "culture--film",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 20,
+        "disagree": 23
+      }
+    },
+    {
+      "id": "t1061",
+      "type": "perspective",
+      "body": "Into the Spider-Verse is the best superhero film ever made. Not up for debate.",
+      "parentId": "t1058",
+      "rootId": "t1058",
+      "topicIds": [
+        "culture--film--superheroes--marvel--spider-man",
+        "culture--film--superheroes--marvel",
+        "culture--film--superheroes",
+        "culture--film",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t1062",
+      "type": "perspective",
+      "body": "The best Pixar films are made for adults and allowed to be watched by children.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "culture--film--animation--pixar",
+        "culture--film--animation",
+        "culture--film",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 6,
+        "disagree": 21
+      }
+    },
+    {
+      "id": "t1063",
+      "type": "perspective",
+      "body": "The first ten minutes of Up wrecked me at 30 more than at 10.",
+      "parentId": "t1062",
+      "rootId": "t1062",
+      "topicIds": [
+        "culture--film--animation--pixar",
+        "culture--film--animation",
+        "culture--film",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 4
+      }
+    },
+    {
+      "id": "t1064",
+      "type": "perspective",
+      "body": "They're for kids first. Adults just finally admit they enjoy them.",
+      "parentId": "t1062",
+      "rootId": "t1062",
+      "topicIds": [
+        "culture--film--animation--pixar",
+        "culture--film--animation",
+        "culture--film",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 12,
+        "disagree": 20
+      }
+    },
+    {
+      "id": "t1065",
+      "type": "question",
+      "body": "Is Love Island a guilty pleasure or a genuine look at how people date now?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "culture--tv--reality-tv--love-island",
+        "culture--tv--reality-tv",
+        "culture--tv",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1066",
+      "type": "perspective",
+      "body": "It's a social experiment where everyone is too attractive for it to be real.",
+      "parentId": "t1065",
+      "rootId": "t1065",
+      "topicIds": [
+        "culture--tv--reality-tv--love-island",
+        "culture--tv--reality-tv",
+        "culture--tv",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 68,
+        "disagree": 63
+      }
+    },
+    {
+      "id": "t1067",
+      "type": "perspective",
+      "body": "I've learned more about what red flags look like from Love Island than from my mum.",
+      "parentId": "t1065",
+      "rootId": "t1065",
+      "topicIds": [
+        "culture--tv--reality-tv--love-island",
+        "culture--tv--reality-tv",
+        "culture--tv",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 5
+      }
+    },
+    {
+      "id": "t1068",
+      "type": "perspective",
+      "body": "Releasing a whole series at once killed the weekly conversation about TV.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "culture--tv--streaming--binge-watching",
+        "culture--tv--streaming",
+        "culture--tv",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 43,
+        "disagree": 24
+      }
+    },
+    {
+      "id": "t1069",
+      "type": "perspective",
+      "body": "Nobody can talk about anything at work because everyone's on a different episode.",
+      "parentId": "t1068",
+      "rootId": "t1068",
+      "topicIds": [
+        "culture--tv--streaming--binge-watching",
+        "culture--tv--streaming",
+        "culture--tv",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 4,
+        "disagree": 8
+      }
+    },
+    {
+      "id": "t1070",
+      "type": "perspective",
+      "body": "I don't miss waiting a week. I miss the hype, not the waiting.",
+      "parentId": "t1068",
+      "rootId": "t1068",
+      "topicIds": [
+        "culture--tv--streaming--binge-watching",
+        "culture--tv--streaming",
+        "culture--tv",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t1071",
+      "type": "question",
+      "body": "Do you have to read the classics to be well read?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "culture--books--fiction--classics",
+        "culture--books--fiction",
+        "culture--books",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1072",
+      "type": "perspective",
+      "body": "Read what you love. \"Well read\" is a status thing.",
+      "parentId": "t1071",
+      "rootId": "t1071",
+      "topicIds": [
+        "culture--books--fiction--classics",
+        "culture--books--fiction",
+        "culture--books",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 72,
+        "disagree": 36
+      }
+    },
+    {
+      "id": "t1073",
+      "type": "perspective",
+      "body": "Some classics are classics for a reason. Read a few, then decide.",
+      "parentId": "t1071",
+      "rootId": "t1071",
+      "topicIds": [
+        "culture--books--fiction--classics",
+        "culture--books--fiction",
+        "culture--books",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 30,
+        "disagree": 35
+      }
+    },
+    {
+      "id": "t1074",
+      "type": "question",
+      "body": "Does listening to an audiobook count as reading?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "culture--books--reading-habits--audiobooks",
+        "culture--books--reading-habits",
+        "culture--books",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1075",
+      "type": "perspective",
+      "body": "Yes. Stories were spoken long before they were written.",
+      "parentId": "t1074",
+      "rootId": "t1074",
+      "topicIds": [
+        "culture--books--reading-habits--audiobooks",
+        "culture--books--reading-habits",
+        "culture--books",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 4
+      }
+    },
+    {
+      "id": "t1076",
+      "type": "perspective",
+      "body": "It counts, but I remember far less when I listen.",
+      "parentId": "t1074",
+      "rootId": "t1074",
+      "topicIds": [
+        "culture--books--reading-habits--audiobooks",
+        "culture--books--reading-habits",
+        "culture--books",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 9,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1077",
+      "type": "perspective",
+      "body": "Who's keeping score? If you got the story, you got it.",
+      "parentId": "t1074",
+      "rootId": "t1074",
+      "topicIds": [
+        "culture--books--reading-habits--audiobooks",
+        "culture--books--reading-habits",
+        "culture--books",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 69,
+        "disagree": 8
+      }
+    },
+    {
+      "id": "t1078",
+      "type": "perspective",
+      "body": "Trainer culture turned shoes into stocks.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "culture--fashion--streetwear--trainers",
+        "culture--fashion--streetwear",
+        "culture--fashion",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 9,
+        "disagree": 31
+      }
+    },
+    {
+      "id": "t1079",
+      "type": "perspective",
+      "body": "Kids are flipping trainers like day traders.",
+      "parentId": "t1078",
+      "rootId": "t1078",
+      "topicIds": [
+        "culture--fashion--streetwear--trainers",
+        "culture--fashion--streetwear",
+        "culture--fashion",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 5,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t1080",
+      "type": "perspective",
+      "body": "Collecting has always existed. It's stamps with laces.",
+      "parentId": "t1078",
+      "rootId": "t1078",
+      "topicIds": [
+        "culture--fashion--streetwear--trainers",
+        "culture--fashion--streetwear",
+        "culture--fashion",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 7
+      }
+    },
+    {
+      "id": "t1081",
+      "type": "question",
+      "body": "Can you care about the planet and still buy fast fashion?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "culture--fashion--fast-fashion",
+        "culture--fashion",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1082",
+      "type": "perspective",
+      "body": "If it's all you can afford, yes. The blame is on the companies, not the shoppers.",
+      "parentId": "t1081",
+      "rootId": "t1081",
+      "topicIds": [
+        "culture--fashion--fast-fashion",
+        "culture--fashion",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 34,
+        "disagree": 91
+      }
+    },
+    {
+      "id": "t1083",
+      "type": "perspective",
+      "body": "Buy less, wear it longer. That works whatever your budget.",
+      "parentId": "t1081",
+      "rootId": "t1081",
+      "topicIds": [
+        "culture--fashion--fast-fashion",
+        "culture--fashion",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 43,
+        "disagree": 5
+      }
+    },
+    {
+      "id": "t1084",
+      "type": "perspective",
+      "body": "An emperor writing private notes about staying humble is the most relatable thing in history.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "philosophy--schools--stoicism--marcus-aurelius",
+        "philosophy--schools--stoicism",
+        "philosophy--schools",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 39,
+        "disagree": 7
+      }
+    },
+    {
+      "id": "t1085",
+      "type": "perspective",
+      "body": "The most powerful man in the world, reminding himself not to be annoyed by people. Same.",
+      "parentId": "t1084",
+      "rootId": "t1084",
+      "topicIds": [
+        "philosophy--schools--stoicism--marcus-aurelius",
+        "philosophy--schools--stoicism",
+        "philosophy--schools",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t1086",
+      "type": "perspective",
+      "body": "It's easy to be calm when you own the empire.",
+      "parentId": "t1084",
+      "rootId": "t1084",
+      "topicIds": [
+        "philosophy--schools--stoicism--marcus-aurelius",
+        "philosophy--schools--stoicism",
+        "philosophy--schools",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 0
+      }
+    },
+    {
+      "id": "t1087",
+      "type": "question",
+      "body": "Is Meditations actually useful, or just a book people quote on Instagram?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "philosophy--schools--stoicism--marcus-aurelius--meditations",
+        "philosophy--schools--stoicism--marcus-aurelius",
+        "philosophy--schools--stoicism",
+        "philosophy--schools",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1088",
+      "type": "perspective",
+      "body": "Read it in a bad year. It genuinely helped. Short chapters, no fluff.",
+      "parentId": "t1087",
+      "rootId": "t1087",
+      "topicIds": [
+        "philosophy--schools--stoicism--marcus-aurelius--meditations",
+        "philosophy--schools--stoicism--marcus-aurelius",
+        "philosophy--schools--stoicism",
+        "philosophy--schools",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 94,
+        "disagree": 13
+      }
+    },
+    {
+      "id": "t1089",
+      "type": "perspective",
+      "body": "Both. The quotes are popular because they're good.",
+      "parentId": "t1087",
+      "rootId": "t1087",
+      "topicIds": [
+        "philosophy--schools--stoicism--marcus-aurelius--meditations",
+        "philosophy--schools--stoicism--marcus-aurelius",
+        "philosophy--schools--stoicism",
+        "philosophy--schools",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1090",
+      "type": "question",
+      "body": "Should we always do whatever creates the most happiness?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "philosophy--schools--utilitarianism",
+        "philosophy--schools",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1091",
+      "type": "perspective",
+      "body": "Sounds good until it justifies hurting one person to please a crowd.",
+      "parentId": "t1090",
+      "rootId": "t1090",
+      "topicIds": [
+        "philosophy--schools--utilitarianism",
+        "philosophy--schools",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 7,
+        "disagree": 6
+      }
+    },
+    {
+      "id": "t1092",
+      "type": "perspective",
+      "body": "As a rule of thumb it's not bad. As an absolute rule it's terrifying.",
+      "parentId": "t1090",
+      "rootId": "t1090",
+      "topicIds": [
+        "philosophy--schools--utilitarianism",
+        "philosophy--schools",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 22,
+        "disagree": 17
+      }
+    },
+    {
+      "id": "t1093",
+      "type": "perspective",
+      "body": "If nothing matters, then nothing stops you from making something matter to you.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "philosophy--schools--nihilism",
+        "philosophy--schools",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1094",
+      "type": "perspective",
+      "body": "That's the most freeing thing I've ever read.",
+      "parentId": "t1093",
+      "rootId": "t1093",
+      "topicIds": [
+        "philosophy--schools--nihilism",
+        "philosophy--schools",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1095",
+      "type": "perspective",
+      "body": "That's existentialism sneaking in. Real nihilism doesn't give you the comfort.",
+      "parentId": "t1093",
+      "rootId": "t1093",
+      "topicIds": [
+        "philosophy--schools--nihilism",
+        "philosophy--schools",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 7
+      }
+    },
+    {
+      "id": "t1096",
+      "type": "question",
+      "body": "If free will doesn't exist, should we still punish people?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "philosophy--ethics--free-will",
+        "philosophy--ethics",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1097",
+      "type": "perspective",
+      "body": "Yes, but to protect others and change behaviour, not for revenge.",
+      "parentId": "t1096",
+      "rootId": "t1096",
+      "topicIds": [
+        "philosophy--ethics--free-will",
+        "philosophy--ethics",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1098",
+      "type": "perspective",
+      "body": "We have to act as if it exists. Society can't run otherwise.",
+      "parentId": "t1096",
+      "rootId": "t1096",
+      "topicIds": [
+        "philosophy--ethics--free-will",
+        "philosophy--ethics",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 66,
+        "disagree": 26
+      }
+    },
+    {
+      "id": "t1099",
+      "type": "question",
+      "body": "Is a white lie ever the kind thing to do?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "philosophy--ethics--lying--white-lies",
+        "philosophy--ethics--lying",
+        "philosophy--ethics",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1100",
+      "type": "perspective",
+      "body": "\"I love the jumper.\" Yes. Always.",
+      "parentId": "t1099",
+      "rootId": "t1099",
+      "topicIds": [
+        "philosophy--ethics--lying--white-lies",
+        "philosophy--ethics--lying",
+        "philosophy--ethics",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1101",
+      "type": "perspective",
+      "body": "White lies are kind in the moment and costly over time.",
+      "parentId": "t1099",
+      "rootId": "t1099",
+      "topicIds": [
+        "philosophy--ethics--lying--white-lies",
+        "philosophy--ethics--lying",
+        "philosophy--ethics",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 13,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t1102",
+      "type": "perspective",
+      "body": "Kind, as long as nothing important depends on the truth.",
+      "parentId": "t1099",
+      "rootId": "t1099",
+      "topicIds": [
+        "philosophy--ethics--lying--white-lies",
+        "philosophy--ethics--lying",
+        "philosophy--ethics",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1103",
+      "type": "question",
+      "body": "Would you pull the lever?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "philosophy--thought-experiments--trolley-problem",
+        "philosophy--thought-experiments",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1104",
+      "type": "perspective",
+      "body": "Yes. Five is more than one. I'd be haunted, but yes.",
+      "parentId": "t1103",
+      "rootId": "t1103",
+      "topicIds": [
+        "philosophy--thought-experiments--trolley-problem",
+        "philosophy--thought-experiments",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 28,
+        "disagree": 43
+      }
+    },
+    {
+      "id": "t1105",
+      "type": "perspective",
+      "body": "No. Doing nothing and causing a death feel different, even if the maths doesn't.",
+      "parentId": "t1103",
+      "rootId": "t1103",
+      "topicIds": [
+        "philosophy--thought-experiments--trolley-problem",
+        "philosophy--thought-experiments",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 22,
+        "disagree": 16
+      }
+    },
+    {
+      "id": "t1106",
+      "type": "perspective",
+      "body": "I'd freeze. I think most people would.",
+      "parentId": "t1103",
+      "rootId": "t1103",
+      "topicIds": [
+        "philosophy--thought-experiments--trolley-problem",
+        "philosophy--thought-experiments",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 46,
+        "disagree": 78
+      }
+    },
+    {
+      "id": "t1107",
+      "type": "perspective",
+      "body": "If we're living in a simulation, it changes nothing about how I should treat people.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "philosophy--thought-experiments--simulation-theory",
+        "philosophy--thought-experiments",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 0,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t1108",
+      "type": "perspective",
+      "body": "Pain is still pain. Kindness still matters.",
+      "parentId": "t1107",
+      "rootId": "t1107",
+      "topicIds": [
+        "philosophy--thought-experiments--simulation-theory",
+        "philosophy--thought-experiments",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 59,
+        "disagree": 53
+      }
+    },
+    {
+      "id": "t1109",
+      "type": "perspective",
+      "body": "It changes everything about what \"real\" means.",
+      "parentId": "t1107",
+      "rootId": "t1107",
+      "topicIds": [
+        "philosophy--thought-experiments--simulation-theory",
+        "philosophy--thought-experiments",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 25,
+        "disagree": 4
+      }
+    },
+    {
+      "id": "t1110",
+      "type": "question",
+      "body": "Does believing in an afterlife make people live better or worse?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "philosophy--existence--death--afterlife",
+        "philosophy--existence--death",
+        "philosophy--existence",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1111",
+      "type": "perspective",
+      "body": "Better. It gives meaning to doing the right thing.",
+      "parentId": "t1110",
+      "rootId": "t1110",
+      "topicIds": [
+        "philosophy--existence--death--afterlife",
+        "philosophy--existence--death",
+        "philosophy--existence",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1112",
+      "type": "perspective",
+      "body": "Worse. If this is the only life, you treat it as precious.",
+      "parentId": "t1110",
+      "rootId": "t1110",
+      "topicIds": [
+        "philosophy--existence--death--afterlife",
+        "philosophy--existence--death",
+        "philosophy--existence",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 25,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t1113",
+      "type": "perspective",
+      "body": "Renting isn't \"throwing money away\". It's paying for flexibility and somewhere to live.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "money-and-work--money--investing--property--renting",
+        "money-and-work--money--investing--property",
+        "money-and-work--money--investing",
+        "money-and-work--money",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 24,
+        "disagree": 19
+      }
+    },
+    {
+      "id": "t1114",
+      "type": "perspective",
+      "body": "My landlord fixes the boiler. My mate with a mortgage just spent £4k on his.",
+      "parentId": "t1113",
+      "rootId": "t1113",
+      "topicIds": [
+        "money-and-work--money--investing--property--renting",
+        "money-and-work--money--investing--property",
+        "money-and-work--money--investing",
+        "money-and-work--money",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 12,
+        "disagree": 6
+      }
+    },
+    {
+      "id": "t1115",
+      "type": "perspective",
+      "body": "Thirty years of rent and you own nothing at the end. That's the problem.",
+      "parentId": "t1113",
+      "rootId": "t1113",
+      "topicIds": [
+        "money-and-work--money--investing--property--renting",
+        "money-and-work--money--investing--property",
+        "money-and-work--money--investing",
+        "money-and-work--money",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 73,
+        "disagree": 43
+      }
+    },
+    {
+      "id": "t1116",
+      "type": "idea",
+      "body": "Pay yourself first. Move savings out on payday before you see the money.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "money-and-work--money--saving--budgeting",
+        "money-and-work--money--saving",
+        "money-and-work--money",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1117",
+      "type": "perspective",
+      "body": "Automated it two years ago. Never miss it. Got an emergency fund now.",
+      "parentId": "t1116",
+      "rootId": "t1116",
+      "topicIds": [
+        "money-and-work--money--saving--budgeting",
+        "money-and-work--money--saving",
+        "money-and-work--money",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 89,
+        "disagree": 26
+      }
+    },
+    {
+      "id": "t1118",
+      "type": "perspective",
+      "body": "Works when there's something left over. For a lot of people there isn't.",
+      "parentId": "t1116",
+      "rootId": "t1116",
+      "topicIds": [
+        "money-and-work--money--saving--budgeting",
+        "money-and-work--money--saving",
+        "money-and-work--money",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 61,
+        "disagree": 59
+      }
+    },
+    {
+      "id": "t1119",
+      "type": "question",
+      "body": "Do you need a side hustle to get ahead now?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "money-and-work--money--side-hustles",
+        "money-and-work--money",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1120",
+      "type": "perspective",
+      "body": "The fact that one job isn't enough is the real story.",
+      "parentId": "t1119",
+      "rootId": "t1119",
+      "topicIds": [
+        "money-and-work--money--side-hustles",
+        "money-and-work--money",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 112,
+        "disagree": 9
+      }
+    },
+    {
+      "id": "t1121",
+      "type": "perspective",
+      "body": "My side hustle became my main job. Best decision I ever made.",
+      "parentId": "t1119",
+      "rootId": "t1119",
+      "topicIds": [
+        "money-and-work--money--side-hustles",
+        "money-and-work--money",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 4,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1122",
+      "type": "perspective",
+      "body": "Rest is not a waste of time. Not every hobby needs to make money.",
+      "parentId": "t1119",
+      "rootId": "t1119",
+      "topicIds": [
+        "money-and-work--money--side-hustles",
+        "money-and-work--money",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 128,
+        "disagree": 9
+      }
+    },
+    {
+      "id": "t1123",
+      "type": "question",
+      "body": "Is working from home better for everyone, or just for people with space?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "money-and-work--work--remote-work",
+        "money-and-work--work",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1124",
+      "type": "perspective",
+      "body": "In a studio flat, WFH means working from bed. Not great.",
+      "parentId": "t1123",
+      "rootId": "t1123",
+      "topicIds": [
+        "money-and-work--work--remote-work",
+        "money-and-work--work",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 0
+      }
+    },
+    {
+      "id": "t1125",
+      "type": "perspective",
+      "body": "Got two hours of my day back. I'm not going back.",
+      "parentId": "t1123",
+      "rootId": "t1123",
+      "topicIds": [
+        "money-and-work--work--remote-work",
+        "money-and-work--work",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t1126",
+      "type": "perspective",
+      "body": "Juniors learn by overhearing. Remote makes that much harder.",
+      "parentId": "t1123",
+      "rootId": "t1123",
+      "topicIds": [
+        "money-and-work--work--remote-work",
+        "money-and-work--work",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 117,
+        "disagree": 23
+      }
+    },
+    {
+      "id": "t1127",
+      "type": "perspective",
+      "body": "A four-day week would make people more productive, not less.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "money-and-work--work--remote-work--four-day-week",
+        "money-and-work--work--remote-work",
+        "money-and-work--work",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 22,
+        "disagree": 24
+      }
+    },
+    {
+      "id": "t1128",
+      "type": "perspective",
+      "body": "Our company trialled it. Same output, fewer sick days.",
+      "parentId": "t1127",
+      "rootId": "t1127",
+      "topicIds": [
+        "money-and-work--work--remote-work--four-day-week",
+        "money-and-work--work--remote-work",
+        "money-and-work--work",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 56,
+        "disagree": 33
+      }
+    },
+    {
+      "id": "t1129",
+      "type": "perspective",
+      "body": "Works in an office. Try telling a hospital or a school to close Fridays.",
+      "parentId": "t1127",
+      "rootId": "t1127",
+      "topicIds": [
+        "money-and-work--work--remote-work--four-day-week",
+        "money-and-work--work--remote-work",
+        "money-and-work--work",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 12,
+        "disagree": 53
+      }
+    },
+    {
+      "id": "t1130",
+      "type": "perspective",
+      "body": "Half of all meetings should have been an email, and the other half should have been a decision.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "money-and-work--work--office-culture--meetings",
+        "money-and-work--work--office-culture",
+        "money-and-work--work",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 17,
+        "disagree": 5
+      }
+    },
+    {
+      "id": "t1131",
+      "type": "perspective",
+      "body": "Forty minutes to agree to have another meeting.",
+      "parentId": "t1130",
+      "rootId": "t1130",
+      "topicIds": [
+        "money-and-work--work--office-culture--meetings",
+        "money-and-work--work--office-culture",
+        "money-and-work--work",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 113,
+        "disagree": 28
+      }
+    },
+    {
+      "id": "t1132",
+      "type": "perspective",
+      "body": "Some things need a room. Email is where nuance goes to die.",
+      "parentId": "t1130",
+      "rootId": "t1130",
+      "topicIds": [
+        "money-and-work--work--office-culture--meetings",
+        "money-and-work--work--office-culture",
+        "money-and-work--work",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 20,
+        "disagree": 17
+      }
+    },
+    {
+      "id": "t1133",
+      "type": "question",
+      "body": "Is starting your own business brave or reckless?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "money-and-work--careers--ambition--starting-a-business",
+        "money-and-work--careers--ambition",
+        "money-and-work--careers",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1134",
+      "type": "perspective",
+      "body": "Both. That's what makes it worth doing.",
+      "parentId": "t1133",
+      "rootId": "t1133",
+      "topicIds": [
+        "money-and-work--careers--ambition--starting-a-business",
+        "money-and-work--careers--ambition",
+        "money-and-work--careers",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 7,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t1135",
+      "type": "perspective",
+      "body": "Reckless without savings. Brave with a plan.",
+      "parentId": "t1133",
+      "rootId": "t1133",
+      "topicIds": [
+        "money-and-work--careers--ambition--starting-a-business",
+        "money-and-work--careers--ambition",
+        "money-and-work--careers",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 36,
+        "disagree": 57
+      }
+    },
+    {
+      "id": "t1136",
+      "type": "perspective",
+      "body": "It's never been cheaper to start. Failing is less expensive than it used to be.",
+      "parentId": "t1133",
+      "rootId": "t1133",
+      "topicIds": [
+        "money-and-work--careers--ambition--starting-a-business",
+        "money-and-work--careers--ambition",
+        "money-and-work--careers",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 0,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t1137",
+      "type": "perspective",
+      "body": "Most startups don't fail because the idea is bad. They fail because nobody needed it.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "money-and-work--business--startups",
+        "money-and-work--business",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 17,
+        "disagree": 7
+      }
+    },
+    {
+      "id": "t1138",
+      "type": "perspective",
+      "body": "Built an app for six months. Turns out the problem only existed in my head.",
+      "parentId": "t1137",
+      "rootId": "t1137",
+      "topicIds": [
+        "money-and-work--business--startups",
+        "money-and-work--business",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 8,
+        "disagree": 27
+      }
+    },
+    {
+      "id": "t1139",
+      "type": "perspective",
+      "body": "Plenty fail with a great idea and bad timing.",
+      "parentId": "t1137",
+      "rootId": "t1137",
+      "topicIds": [
+        "money-and-work--business--startups",
+        "money-and-work--business",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 3
       }
     }
   ]

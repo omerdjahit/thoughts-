@@ -23,6 +23,12 @@ interface UiState {
   mapHintSeen: boolean;
   /** bumped by the reset-zoom button */
   resetToken: number;
+  /** the topic level the map is showing (for the breadcrumb trail), null at the overview */
+  trail: string | null;
+  setTrail: (id: string | null) => void;
+  /** a breadcrumb was tapped: jump the map to that level (null = overview) */
+  jump: { id: string | null; n: number };
+  jumpTo: (id: string | null) => void;
   resetMap: () => void;
   setCamera: (m: MapMode, c: CameraState) => void;
   setSelectedId: (id: string | null) => void;
@@ -44,6 +50,10 @@ export const useUi = create<UiState>()((set) => ({
   listView: false,
   mapHintSeen: false,
   resetToken: 0,
+  trail: null,
+  setTrail: (trail) => set({ trail }),
+  jump: { id: null, n: 0 },
+  jumpTo: (id) => set((s) => ({ jump: { id, n: s.jump.n + 1 }, selectedId: null })),
   resetMap: () => set((s) => ({ resetToken: s.resetToken + 1, selectedId: null })),
   setCamera: (m, c) => set((s) => ({ cameras: { ...s.cameras, [m]: c } })),
   setSelectedId: (selectedId) => set({ selectedId }),
@@ -52,7 +62,7 @@ export const useUi = create<UiState>()((set) => ({
   feedIndex: 0,
   feedTab: "for-you",
   searchOpen: false,
-  setMapMode: (mapMode) => set({ mapMode, selectedId: null }),
+  setMapMode: (mapMode) => set({ mapMode, selectedId: null, trail: null }),
   setFeedIndex: (feedIndex) => set({ feedIndex }),
   setFeedTab: (feedTab) => set({ feedTab, feedIndex: 0 }),
   setSearchOpen: (searchOpen) => set({ searchOpen }),

@@ -2,7 +2,8 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { List, Map as MapIcon, Maximize2, Move, PenLine, Volume2, VolumeX, ZoomIn } from "lucide-react";
-import { FontPicker, useFontChoice } from "@/components/explore/FontPicker";
+import { Breadcrumbs } from "@/components/explore/Breadcrumbs";
+import { IntroTour, useTourDone } from "@/components/explore/IntroTour";
 import { MapToggle } from "@/components/explore/MapToggle";
 import { ThoughtComposer } from "@/components/explore/ThoughtComposer";
 import { WorldList } from "@/components/explore/WorldList";
@@ -32,8 +33,8 @@ export default function ExplorePage() {
   const hintSeen = useUi((s) => s.mapHintSeen);
   const resetMap = useUi((s) => s.resetMap);
   const muted = useMuted();
-  const font = useFontChoice();
   const [composing, setComposing] = useState(false);
+  const tourDone = useTourDone();
 
   const onPublished = (id: string) => {
     setComposing(false);
@@ -52,7 +53,7 @@ export default function ExplorePage() {
         </div>
       ) : (
         <>
-          <MapCanvas key={font} mode={mode} panelOpen={!!selectedId} />
+          <MapCanvas mode={mode} panelOpen={!!selectedId} />
           {selectedId && (
             <ThoughtPanel selectedId={selectedId} onClose={() => setSelectedId(null)} onPick={setSelectedId} />
           )}
@@ -61,8 +62,11 @@ export default function ExplorePage() {
 
       {/* Overlays float above the full canvas; the map is never split. */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-center px-4 pt-1">
-        <div className="pointer-events-auto w-full max-w-sm">
-          <MapToggle />
+        <div className="flex w-full max-w-xl flex-col items-center">
+          <div className="pointer-events-auto w-full max-w-sm">
+            <MapToggle />
+          </div>
+          {!listView && <Breadcrumbs />}
         </div>
       </div>
 
@@ -103,7 +107,6 @@ export default function ExplorePage() {
         >
           {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
         </button>
-        <FontPicker className={control} />
       </div>
 
       {/* Share a thought: a utility action on Explore, not a fourth tab. */}
@@ -118,7 +121,9 @@ export default function ExplorePage() {
         Share a thought
       </button>
 
-      {!listView && !hintSeen && !selectedId && (
+      {!listView && !tourDone && !selectedId && <IntroTour />}
+
+      {!listView && tourDone && !hintSeen && !selectedId && (
         <div
           aria-hidden
           className="pointer-events-none absolute bottom-20 left-1/2 z-10 flex -translate-x-1/2 animate-pulse items-center gap-4 rounded-full border border-white/10 bg-ink/70 px-4 py-2 text-xs whitespace-nowrap text-muted backdrop-blur"

@@ -7,7 +7,6 @@ import { BottomTabs, TopTabs } from "./nav";
 import { SearchOverlay } from "./SearchOverlay";
 import { useContent } from "@/store/content";
 import { useUi } from "@/store/ui";
-import "@/lib/font-choice"; // TEMPORARY: applies the picked preview font on every tab
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const setSearchOpen = useUi((s) => s.setSearchOpen);

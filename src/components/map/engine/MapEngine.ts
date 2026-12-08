@@ -2,6 +2,7 @@ import { Application, Circle, Container, Graphics, Sprite, Text, type FederatedP
 import { sound } from "@/lib/sound";
 import { topicStyle } from "@/lib/topic-style";
 import { STANCE_TONE, TYPE_TONE } from "@/lib/type-style";
+import { activeTheme } from "@/lib/theme";
 import { TYPE_LABEL, canVote } from "@/lib/types";
 import type { MapGraph, MapNode } from "./graph";
 import { ancestors, conversationRoot, hiddenChildren } from "./graph";
@@ -30,6 +31,8 @@ export interface EngineCallbacks {
   onSelect: (id: string | null) => void;
   /** first drag/zoom, to dismiss hints */
   onInteract?: () => void;
+  /** the topic level being looked at changed (breadcrumb trail); null = overview */
+  onTrail?: (topicId: string | null) => void;
 }
 
 interface NodeView {
@@ -75,8 +78,6 @@ interface Ripple {
 
 const ABS_MIN_SCALE = 0.04;
 const MAX_SCALE = 3;
-const AGREE = STANCE_TONE.agree;
-const DISAGREE = STANCE_TONE.disagree;
 
 const hexNum = (hex: string) => parseInt(hex.slice(1), 16);
 
@@ -194,7 +195,36 @@ export class MapEngine {
     this.graph = graph;
     this.pendingCamera = camera;
     this.expanded.clear();
+    this.setTrail(null);
     if (this.ready) this.rebuild();
+  }
+
+  /**
+   * Breadcrumb jump: show one topic's level. Anything opened below it folds away, its own
+   * next level opens, and the camera frames it. null goes back to the overview.
+   */
+  goLevel(id: string | null) {
+    const g = this.graph;
+    if (!id || !g?.nodes.has(id)) {
+      this.resetView();
+      return;
+    }
+    this.select(null);
+    for (const a of ancestors(g, id)) {
+      if (hiddenChildren(g, a).length && !this.expanded.has(a)) this.expandTopic(a, false);
+    }
+    if (this.expanded.has(id)) this.collapseTopic(id, false);
+    const v = this.views.get(id);
+    if (!v) return;
+    if (hiddenChildren(g, id).length) this.expandTopic(id);
+    else this.focusTopic(v);
+  }
+
+  private trailId: string | null = null;
+  private setTrail(id: string | null) {
+    if (id === this.trailId) return;
+    this.trailId = id;
+    this.cb.onTrail?.(id);
   }
 
   /**
@@ -227,6 +257,9 @@ export class MapEngine {
   /** Back to the full overview. */
   resetView() {
     this.select(null);
+    // Tidy up: fold every opened level away, back to the first two levels.
+    for (const id of [...this.expanded]) if (this.expanded.has(id)) this.collapseTopic(id, false);
+    this.setTrail(null);
     const b = this.bounds;
     this.flyTo({ x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2 }, this.minScale(), 800);
   }
@@ -292,6 +325,7 @@ export class MapEngine {
     if (convo !== this.openConversation) {
       if (this.openConversation) this.hideBelow(this.openConversation, true);
       this.openConversation = convo;
+      if (convo) this.setTrail(g!.nodes.get(convo)?.parentId ?? null);
       if (convo) {
         const n = this.openBranch(convo, false);
         if (n) sound.chime(n, this.reduceMotion ? 0 : 0.14, 0.07);
@@ -364,11 +398,14 @@ export class MapEngine {
     const c = n.contribution!;
     if (n.kind === "reply" && c.stance) {
       const agree = c.stance === 1;
-      return { style: "reply", rim: agree ? AGREE : DISAGREE, eyebrow: { text: agree ? "AGREES" : "DISAGREES", color: agree ? AGREE : DISAGREE } };
+      const tone = agree ? STANCE_TONE.agree : STANCE_TONE.disagree;
+      return { style: "reply", rim: tone, eyebrow: { text: agree ? "AGREES" : "DISAGREES", color: tone } };
     }
     const tone = TYPE_TONE[c.type];
     const style: BubbleStyle = n.kind === "reply" ? (c.type === "question" ? "question" : "reply") : c.type;
-    return { style, rim: tone, eyebrow: { text: TYPE_LABEL[c.type].toUpperCase(), color: tone } };
+    // Vision-deck themes glow in the topic's colour; the type lives in the label.
+    const rim = activeTheme().map.thoughtRim === "topic" ? topic.color : tone;
+    return { style, rim, eyebrow: { text: TYPE_LABEL[c.type].toUpperCase(), color: tone } };
   }
 
   private makeView(n: MapNode, dynamic: boolean): NodeView {
@@ -594,6 +631,7 @@ export class MapEngine {
     const kids = hiddenChildren(g, id);
     if (!kids.length) return 0;
     this.expanded.add(id);
+    this.setTrail(id);
     this.revealNodes(id, kids, false);
     const v = this.views.get(id)!;
     this.setBadge(v, `−`);
@@ -601,8 +639,9 @@ export class MapEngine {
     return kids.length;
   }
 
-  private collapseTopic(id: string) {
+  private collapseTopic(id: string, updateTrail = true) {
     this.expanded.delete(id);
+    if (updateTrail) this.setTrail(this.graph!.nodes.get(id)?.parentId ?? null);
     this.hideBelow(id, false);
     const v = this.views.get(id)!;
     this.setBadge(v, `+${hiddenChildren(this.graph!, id).length}`);
@@ -776,6 +815,7 @@ export class MapEngine {
 
   /** Zoom so a topic and its showing branches fill the view. */
   private focusTopic(v: NodeView) {
+    this.setTrail(v.node.id);
     const kids = v.node.children.map((id) => this.views.get(id)!).filter((c) => c && c.bloomTarget > 0 && c.node.kind !== "reply");
     this.flyToBranch(v, kids);
   }
@@ -1128,6 +1168,7 @@ export class MapEngine {
 
   private drawEdges(view: { minX: number; maxX: number; minY: number; maxY: number }) {
     const g = this.edgesG;
+    const lineK = activeTheme().map.edgeLine;
     const pg = this.pulsesG;
     g.clear();
     pg.clear();
@@ -1161,7 +1202,7 @@ export class MapEngine {
       const cx = (sx + ex) / 2 - uy * bend;
       const cy = (sy + ey) / 2 + ux * bend;
       const stance = b.node.contribution?.stance;
-      const colorHex = stance === 1 ? AGREE : stance === -1 ? DISAGREE : topicStyle(b.node.rootTopicId).color;
+      const colorHex = stance === 1 ? STANCE_TONE.agree : stance === -1 ? STANCE_TONE.disagree : topicStyle(b.node.rootTopicId).color;
       const color = hexNum(colorHex);
 
       if (e.kind === "bridge") {
@@ -1174,8 +1215,8 @@ export class MapEngine {
       }
 
       const width = a.node.kind === "root" ? 5 : a.node.kind === "topic" ? 3.5 : 2.5;
-      g.moveTo(sx, sy).quadraticCurveTo(cx, cy, ex, ey).stroke({ width: width * 2.4, color, alpha: 0.08 * vis, cap: "round" });
-      g.moveTo(sx, sy).quadraticCurveTo(cx, cy, ex, ey).stroke({ width, color, alpha: 0.55 * vis, cap: "round" });
+      g.moveTo(sx, sy).quadraticCurveTo(cx, cy, ex, ey).stroke({ width: width * 2.6, color, alpha: 0.12 * lineK * vis, cap: "round" });
+      g.moveTo(sx, sy).quadraticCurveTo(cx, cy, ex, ey).stroke({ width, color, alpha: 0.65 * lineK * vis, cap: "round" });
 
       if (!this.reduceMotion && vis > 0.3) {
         const phase = (((t * 0.0002 + (hash(e.to) % 1000) / 1000) % 1) + 1) % 1;

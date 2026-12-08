@@ -8,16 +8,16 @@
   --color-lavender-deep: #7c3aed;
   --color-muted: #a1a1c2;
   --color-faint: #6b6b8f;
-  --color-agree: #9cc8b2;
-  --color-disagree: #d7a3ac;
+  --color-agree: #6ee7b7;
+  --color-disagree: #fda4af;
   --font-sans: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-thought), ui-serif, Georgia, serif;
 }
 
 :root {
   color-scheme: dark;
-  --font-brand: var(--f-jakarta);
-  --font-thought: var(--f-fraunces);
+  --font-brand: var(--f-dmsans);
+  --font-thought: var(--f-dmsans);
 }
 
 html,
@@ -27,11 +27,27 @@ body {
   font-family: var(--font-sans);
 }
 
-/* Soft ambient glow behind every screen, echoing the map artwork. */
+/* Soft ambient glow behind every screen, echoing the map artwork (Neon theme, see
+   src/lib/theme.ts): ambient light, background orbs and For You card glow. */
+:root {
+  --amb-1: rgb(124 58 237 / 0.32);
+  --amb-2: rgb(236 72 153 / 0.14);
+  --orb-1: #a78bfa;
+  --orb-2: #22d3ee;
+  --orb-3: #f472b6;
+  --orb-4: #34d399;
+  --orb-5: #fbbf24;
+  --orb-opacity: 0.5;
+  --card-tint: 18%;
+  --card-ring: 75%;
+  --card-glow: 70%;
+  --card-top: #17172b;
+  --card-bottom: #11111f;
+}
 .ambient {
   background:
-    radial-gradient(60% 50% at 15% 10%, rgb(124 58 237 / 0.18), transparent 70%),
-    radial-gradient(50% 45% at 90% 85%, rgb(167 139 250 / 0.12), transparent 70%),
+    radial-gradient(60% 50% at 15% 10%, var(--amb-1), transparent 70%),
+    radial-gradient(50% 45% at 90% 85%, var(--amb-2), transparent 70%),
     var(--color-ink);
 }
 
@@ -117,7 +133,7 @@ body {
   border-radius: 9999px;
   filter: blur(2px);
   animation: orb-drift 14s ease-in-out infinite;
-  opacity: 0.28;
+  opacity: var(--orb-opacity);
   background: radial-gradient(circle at 30% 28%, rgb(255 255 255 / 0.16), transparent 45%),
     radial-gradient(circle, color-mix(in oklab, var(--orb) 38%, transparent), transparent 70%);
   box-shadow: inset 0 0 40px -10px color-mix(in oklab, var(--orb) 60%, transparent);
@@ -134,17 +150,18 @@ body {
 .feed-card {
   border-radius: 2.5rem;
   background:
-    radial-gradient(90% 70% at 20% 0%, color-mix(in oklab, var(--tone) 7%, transparent), transparent 70%),
-    linear-gradient(170deg, #17172b, #11111f);
+    radial-gradient(90% 70% at 20% 0%, color-mix(in oklab, var(--tone) var(--card-tint), transparent), transparent 70%),
+    linear-gradient(170deg, var(--card-top), var(--card-bottom));
   box-shadow:
-    0 0 0 1px color-mix(in oklab, var(--tone) 20%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--tone) var(--card-ring), transparent),
+    0 0 56px -8px color-mix(in oklab, var(--tone) var(--card-glow), transparent),
     0 30px 60px -36px rgb(0 0 0 / 0.6);
   transition:
     filter 0.7s ease,
     box-shadow 0.7s ease;
 }
 .feed-card[data-state="idle"] {
-  filter: saturate(0.5) brightness(0.95);
+  filter: saturate(0.92);
 }
 .feed-card[data-state="idle"]:focus-within {
   filter: saturate(0.8) brightness(1);
@@ -165,4 +182,51 @@ body {
 .tone-send {
   background: color-mix(in oklab, var(--tone) 85%, white);
   color: #12121c;
+}
+
+/* First-visit intro tour. */
+.tour-card {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--tour) 35%, transparent),
+    0 0 50px -14px var(--tour),
+    0 30px 60px -30px rgb(0 0 0 / 0.7);
+  transition: box-shadow 0.6s ease;
+  animation: sheet-up 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tour-orb {
+  color: #fff;
+  background: radial-gradient(circle at 32% 28%, color-mix(in oklab, var(--tour) 70%, white), var(--tour) 45%, color-mix(in oklab, var(--tour) 40%, #101019));
+  box-shadow: 0 0 26px -2px var(--tour);
+  animation: tour-pop 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), tour-breathe 2.4s ease-in-out 0.6s infinite;
+}
+.tour-text {
+  animation: tour-fade 0.45s ease;
+}
+.tour-progress {
+  width: 0;
+  animation-name: tour-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@keyframes tour-fill {
+  to {
+    width: 100%;
+  }
+}
+@keyframes tour-pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+@keyframes tour-breathe {
+  50% {
+    box-shadow: 0 0 36px 2px var(--tour);
+  }
+}
+@keyframes tour-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
 }
