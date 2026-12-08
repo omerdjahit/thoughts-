@@ -22,7 +22,7 @@ export function AnswerBox({ thought, onSent, disabled }: { thought: Contribution
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!ready) return;
-    addReply(thought.id, draft, side ?? undefined);
+    if (!addReply(thought.id, draft, side ?? undefined)) return;
     // Picking a side also records your vote on the thought, so there is one place to agree or disagree.
     if (side && myVote !== side) vote(thought.id, side);
     onSent();

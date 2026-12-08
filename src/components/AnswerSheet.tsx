@@ -40,7 +40,7 @@ export function AnswerSheet({ thought, onClose }: { thought: Contribution; onClo
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!draft.trim()) return;
-    addReply(thought.id, draft, stance);
+    if (!addReply(thought.id, draft, stance)) return;
     setDraft("");
     requestAnimationFrame(() => listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" }));
   };

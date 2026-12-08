@@ -29,6 +29,8 @@ export interface Contribution {
    */
   isSeed?: boolean;
   authorName?: string;
+  /** account id of the author, for content in the shared database */
+  authorId?: string;
   createdAt?: string;
   /** Demo engagement on seed content (agree/disagree), added to real votes. See docs/decisions.md. */
   seedVotes?: { agree: number; disagree: number };

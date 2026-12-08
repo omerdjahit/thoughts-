@@ -22,6 +22,10 @@ A topic-first social discovery app: a living, zoomable map of thoughts, a one-at
 ## Stack
 Next.js (App Router) + TypeScript + Tailwind v4, Zustand for client state. Deployed on Vercel.
 
+Accounts/shared data: Supabase (free tier), optional. `lib/supabase.ts` (client, `backendEnabled`), `lib/backend.ts` (all DB calls),
+`lib/auth.ts`, `store/account.ts` (`requireAccount`), `components/BackendSync.tsx` (loads, live updates, vote totals),
+`components/AccountSheet.tsx`. Schema + RLS in `supabase/setup.sql`. Store actions update instantly and write in the background.
+
 Map: PixiJS v8 (WebGL), in `src/components/map/engine/` (pure TS, no React):
 - `graph.ts` builds the World Map / Your Map graph from the store; `layout.ts` is a deterministic organic layout;
   `textures.ts` draws the bubble textures; `MapEngine.ts` owns camera, gestures, semantic zoom, effects and reply bloom.

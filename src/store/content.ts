@@ -5,13 +5,19 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { SEED, voteTotals } from "@/lib/content";
 import { canVote, type Contribution, type ContributionType, type VoteValue } from "@/lib/types";
+import { backendEnabled } from "@/lib/supabase";
+import * as backend from "@/lib/backend";
+import { requireAccount, useAccount } from "./account";
+import { useNotice } from "./notice";
 
 /**
  * The single shared content store. Every view (map, feed, activity) reads from
  * here, so a vote or save in one place shows up everywhere.
  *
- * Phase 1 keeps everything on-device (localStorage). Phase 2 swaps the
- * actions for API calls with optimistic updates.
+ * Without the shared database everything stays on-device (localStorage), as in
+ * the original prototype. With it (see lib/supabase.ts), actions update the
+ * store straight away and are then written to the database in the background;
+ * <BackendSync> loads everyone's content and keeps it fresh.
  */
 interface ContentState {
   contributions: Contribution[];
@@ -19,93 +25,213 @@ interface ContentState {
   myVotes: Record<string, VoteValue>;
   saved: Record<string, true>;
   followedTopics: Record<string, true>;
-  /** replies written by the current user (persisted; seed content always comes from code) */
+  /** thoughts and replies written on this device without an account (persisted) */
   myReplies: Contribution[];
-  vote: (id: string, value: VoteValue) => void;
+  /** content from the shared database (everyone's thoughts and replies) */
+  remote: Contribution[];
+  /** other people's votes from the shared database, not counting the current user's */
+  otherVotes: backend.VoteCounts;
+  /** Returns false if it couldn't be done (e.g. the user needs to sign in first). */
+  vote: (id: string, value: VoteValue) => boolean;
   toggleSave: (id: string) => void;
   toggleFollow: (topicId: string) => void;
-  addReply: (parentId: string, body: string, stance?: VoteValue) => void;
-  /** publish a new root thought; returns its id */
-  addThought: (input: { type: ContributionType; body: string; topicIds: string[] }) => string;
+  /** Returns false if the reply wasn't posted (empty, or the user needs to sign in first). */
+  addReply: (parentId: string, body: string, stance?: VoteValue) => boolean;
+  /** Publish a new root thought; returns its id, or null if the user needs to sign in first. */
+  addThought: (input: { type: ContributionType; body: string; topicIds: string[] }) => string | null;
+  /** --- used by BackendSync --- */
+  setRemote: (remote: Contribution[]) => void;
+  receive: (c: Contribution) => void;
+  setVoteCounts: (all: backend.VoteCounts) => void;
+  setMine: (mine: { votes: Record<string, VoteValue>; saved: string[]; follows: string[] }) => void;
+  /** forget the signed-in user's votes (on sign out) */
+  clearMine: () => void;
 }
 
-const DEFAULT_FOLLOWS = ["psychology", "music", "technology"];
+export const DEFAULT_FOLLOWS = ["psychology", "music", "technology"];
+
+const newId = () =>
+  backendEnabled && typeof crypto !== "undefined" && "randomUUID" in crypto
+    ? crypto.randomUUID()
+    : `u${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+
+/** Who to show as the author of something the current user writes. */
+function author(): Pick<Contribution, "authorName" | "authorId"> {
+  const me = useAccount.getState().me;
+  return me ? { authorName: me.displayName, authorId: me.id } : { authorName: "You" };
+}
+
+/** True when this was written by the current user (on this device, or with their account). */
+export function isMine(c: Contribution): boolean {
+  const me = useAccount.getState().me;
+  return c.authorName === "You" || (!!me && c.authorId === me.id);
+}
+
+/** "You" for the current user's own content, otherwise the author's display name. */
+export function authorLabel(c: Contribution): string {
+  return isMine(c) ? "You" : (c.authorName ?? "Anonymous");
+}
+
+const combine = (local: Contribution[], remote: Contribution[]) => {
+  const seen = new Set<string>();
+  const out: Contribution[] = [];
+  for (const c of [...SEED.contributions, ...local, ...remote]) {
+    if (seen.has(c.id)) continue;
+    seen.add(c.id);
+    out.push(c);
+  }
+  return out;
+};
+
+const fail = (what: string) => (error: unknown) => {
+  console.error(what, error);
+  useNotice.getState().show(`${what}: ${backend.explain(error)}`);
+};
+
+const signedIn = () => useAccount.getState().status === "signed-in";
 
 export const useContent = create<ContentState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       contributions: SEED.contributions,
       myVotes: {},
       saved: {},
       followedTopics: Object.fromEntries(DEFAULT_FOLLOWS.map((t) => [t, true as const])),
       myReplies: [],
+      remote: [],
+      otherVotes: {},
 
-      addReply: (parentId, body, stance) =>
-        set((s) => {
-          const parent = s.contributions.find((c) => c.id === parentId);
-          const text = body.trim();
-          if (!parent || !text) return s;
-          const reply: Contribution = {
-            id: `u${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
-            type: "perspective",
-            body: text,
-            parentId,
-            rootId: parent.rootId ?? parent.id,
-            topicIds: parent.topicIds,
-            authorName: "You",
-            createdAt: new Date().toISOString(),
-            ...(stance && canVote(parent.type) ? { stance } : {}),
-          };
-          return { contributions: [...s.contributions, reply], myReplies: [...s.myReplies, reply] };
-        }),
+      addReply: (parentId, body, stance) => {
+        const parent = get().contributions.find((c) => c.id === parentId);
+        const text = body.trim();
+        if (!parent || !text) return false;
+        if (!requireAccount("to reply")) return false;
+        const reply: Contribution = {
+          id: newId(),
+          type: "perspective",
+          body: text,
+          parentId,
+          rootId: parent.rootId ?? parent.id,
+          topicIds: parent.topicIds,
+          ...author(),
+          createdAt: new Date().toISOString(),
+          ...(stance && canVote(parent.type) ? { stance } : {}),
+        };
+        publish(reply);
+        return true;
+      },
 
       addThought: ({ type, body, topicIds }) => {
-        const id = `u${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+        if (!requireAccount("to post a thought")) return null;
         const thought: Contribution = {
-          id,
+          id: newId(),
           type,
           body: body.trim(),
           parentId: null,
           rootId: null,
           topicIds,
-          authorName: "You",
+          ...author(),
           createdAt: new Date().toISOString(),
         };
-        // Stored with the user's replies so it persists the same way.
-        set((s) => ({ contributions: [...s.contributions, thought], myReplies: [...s.myReplies, thought] }));
-        return id;
+        publish(thought);
+        return thought.id;
       },
 
       // Tapping the same vote again removes it; tapping the other one switches it.
-      vote: (id, value) =>
+      vote: (id, value) => {
+        if (!requireAccount("to agree or disagree")) return false;
+        const before = get().myVotes[id];
+        const next = before === value ? null : value;
+        const apply = (v: VoteValue | null | undefined) =>
+          set((s) => {
+            const myVotes = { ...s.myVotes };
+            if (v) myVotes[id] = v;
+            else delete myVotes[id];
+            return { myVotes };
+          });
+        apply(next);
+        if (signedIn())
+          backend.putVote(id, next).catch((e) => {
+            apply(before);
+            fail("Your vote wasn't saved")(e);
+          });
+        return true;
+      },
+
+      toggleSave: (id) => {
+        const on = !get().saved[id];
+        const apply = (v: boolean) =>
+          set((s) => {
+            const saved = { ...s.saved };
+            if (v) saved[id] = true;
+            else delete saved[id];
+            return { saved };
+          });
+        apply(on);
+        if (signedIn())
+          backend.putSave(id, on).catch((e) => {
+            apply(!on);
+            fail("That wasn't saved")(e);
+          });
+      },
+
+      toggleFollow: (topicId) => {
+        const on = !get().followedTopics[topicId];
+        const apply = (v: boolean) =>
+          set((s) => {
+            const followedTopics = { ...s.followedTopics };
+            if (v) followedTopics[topicId] = true;
+            else delete followedTopics[topicId];
+            return { followedTopics };
+          });
+        apply(on);
+        if (signedIn())
+          backend.putFollow(topicId, on).catch((e) => {
+            apply(!on);
+            fail("Follow wasn't saved")(e);
+          });
+      },
+
+      setRemote: (remote) => set((s) => ({ remote, contributions: combine(s.myReplies, remote) })),
+
+      receive: (c) =>
         set((s) => {
-          const myVotes = { ...s.myVotes };
-          if (myVotes[id] === value) delete myVotes[id];
-          else myVotes[id] = value;
-          return { myVotes };
+          if (s.contributions.some((x) => x.id === c.id)) return s;
+          const remote = [...s.remote, c];
+          return { remote, contributions: [...s.contributions, c] };
         }),
 
-      toggleSave: (id) =>
+      setVoteCounts: (all) =>
         set((s) => {
-          const saved = { ...s.saved };
-          if (saved[id]) delete saved[id];
-          else saved[id] = true;
-          return { saved };
+          // The totals include the user's own saved votes; take those out, since
+          // voteTotals adds the live one back (so a tap shows instantly).
+          const otherVotes: backend.VoteCounts = {};
+          for (const [id, n] of Object.entries(all)) {
+            const mine = signedIn() ? s.myVotes[id] : undefined;
+            otherVotes[id] = {
+              agree: Math.max(0, n.agree - (mine === 1 ? 1 : 0)),
+              disagree: Math.max(0, n.disagree - (mine === -1 ? 1 : 0)),
+            };
+          }
+          return { otherVotes };
         }),
 
-      toggleFollow: (topicId) =>
-        set((s) => {
-          const followedTopics = { ...s.followedTopics };
-          if (followedTopics[topicId]) delete followedTopics[topicId];
-          else followedTopics[topicId] = true;
-          return { followedTopics };
-        }),
+      setMine: ({ votes, saved, follows }) =>
+        set((s) => ({
+          myVotes: votes,
+          saved: { ...s.saved, ...Object.fromEntries(saved.map((id) => [id, true as const])) },
+          followedTopics: follows.length
+            ? Object.fromEntries(follows.map((id) => [id, true as const]))
+            : s.followedTopics,
+        })),
+
+      clearMine: () => set({ myVotes: {} }),
     }),
     {
       name: "thoughts-content-v1",
       // Rehydrated on the client by <AppShell> to avoid server/client mismatches.
       skipHydration: true,
-      // Seed content always comes from code; only the user's own actions persist.
+      // Seed and shared content come from code and the database; only the user's own actions persist.
       partialize: (s) => ({
         myVotes: s.myVotes,
         saved: s.saved,
@@ -115,18 +241,36 @@ export const useContent = create<ContentState>()(
       merge: (persisted, current) => {
         const p = (persisted ?? {}) as Partial<ContentState>;
         const myReplies = p.myReplies ?? [];
-        return { ...current, ...p, myReplies, contributions: [...SEED.contributions, ...myReplies] };
+        return { ...current, ...p, myReplies, contributions: combine(myReplies, current.remote) };
       },
     },
   ),
 );
 
-/** Real counts only. Seed thoughts start at zero; there is no fake engagement. */
-/** Real counts plus (in the prototype only) demo counts on seed content. */
+/** Add a new thought or reply now, then save it (to the database, or on this device). */
+function publish(c: Contribution) {
+  const shared = signedIn();
+  useContent.setState((s) =>
+    shared
+      ? { remote: [...s.remote, c], contributions: [...s.contributions, c] }
+      : { myReplies: [...s.myReplies, c], contributions: [...s.contributions, c] },
+  );
+  if (!shared) return;
+  backend.insertContribution(c).catch((e) => {
+    useContent.setState((s) => ({
+      remote: s.remote.filter((x) => x.id !== c.id),
+      contributions: s.contributions.filter((x) => x.id !== c.id),
+    }));
+    fail(c.parentId ? "Your reply wasn't posted" : "Your thought wasn't posted")(e);
+  });
+}
+
+/** Real counts, plus (in the prototype only) demo counts on seed content. */
 export function useVoteCounts(id: string) {
   const mine = useContent((s) => s.myVotes[id]);
+  const others = useContent((s) => s.otherVotes[id]);
   const c = useContent((s) => s.contributions.find((x) => x.id === id));
-  return { ...voteTotals(c, mine), mine };
+  return { ...voteTotals(c, mine, others), mine };
 }
 
 export function useReplyCount(id: string) {

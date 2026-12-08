@@ -57,7 +57,7 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
           fonts: { sans, serif },
           votes: (id) => {
             const s = useContent.getState();
-            return voteTotals(s.contributions.find((c) => c.id === id), s.myVotes[id]);
+            return voteTotals(s.contributions.find((c) => c.id === id), s.myVotes[id], s.otherVotes[id]);
           },
         },
       );
@@ -104,7 +104,7 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
   useEffect(() => {
     if (!ready) return;
     return useContent.subscribe((s, prev) => {
-      if (s.myVotes !== prev.myVotes) engine.current?.refreshSizes();
+      if (s.myVotes !== prev.myVotes || s.otherVotes !== prev.otherVotes) engine.current?.refreshSizes();
     });
   }, [ready]);
 

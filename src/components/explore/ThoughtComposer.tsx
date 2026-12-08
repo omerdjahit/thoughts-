@@ -58,6 +58,7 @@ export function ThoughtComposer({ onClose, onPublished }: { onClose: () => void;
   const publish = () => {
     if (!chosen.length) return;
     const id = addThought({ type, body, topicIds: topicIdsFor(chosen) });
+    if (!id) return; // needs an account first: the sign-in sheet is open, the draft stays
     setPublishedId(id);
     setStep(3);
     sound.unlock();

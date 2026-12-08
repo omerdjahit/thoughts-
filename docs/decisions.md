@@ -44,5 +44,12 @@ Agreed with Omer on 8 Dec 2026. Every build thread follows these. The spec (.doc
 - Map: PixiJS (WebGL) for bubbles/glow/camera; HTML overlay for text entry and accessibility.
 - Phase 1 uses a local seeded dataset; Phase 2 adds Supabase (Postgres, auth) in a London region.
 
+## Accounts and shared database (8 Dec 2026)
+- Supabase free tier (London). Switched on only when `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` are set; otherwise the app keeps everything on the device as before. Setup steps: `docs/accounts-setup.md`; schema and security rules: `supabase/setup.sql`.
+- Email + password accounts with a unique display name (2–24 characters) and an 18+ confirmation. "Thoughts Team" and staff-like names are reserved.
+- Reading is open to everyone; posting, replying and voting need an account (the sign-in sheet opens and the draft is kept). Saves and follows work signed out and move into the account on sign-in.
+- Topics and the Thoughts Team seed stay in code; the database holds people's thoughts, replies, votes, saves and follows. Individual votes are private; only totals are public.
+- Demo vote counts can be switched off with `NEXT_PUBLIC_DEMO_VOTES=off`.
+
 ## Still open (decide after the prototype)
 Monetisation, ranking weights, character limits, links/images in posts, topic creation by users.
