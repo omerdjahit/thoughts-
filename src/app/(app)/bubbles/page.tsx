@@ -94,7 +94,7 @@ function CreateBubble({ onCancel }: { onCancel: () => void }) {
       onSubmit={(e) => {
         e.preventDefault();
         const id = create({ name, description, anchorTopic: anchor });
-        if (id) router.push(`/bubbles/${encodeURIComponent(id)}`);
+        if (id) router.push(`/bubble#${encodeURIComponent(id)}`);
       }}
     >
       <label className="block">

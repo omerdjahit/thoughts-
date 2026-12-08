@@ -131,6 +131,7 @@ function LocalOnly() {
         >
           Remove profile from this device
         </button>
+        <SettingsLink />
       </>
     );
 
@@ -205,6 +206,7 @@ function SignedIn() {
       >
         Sign out
       </button>
+      <SettingsLink />
     </>
   );
 }
@@ -421,5 +423,14 @@ export function NoticeToast() {
         {text}
       </button>
     </div>
+  );
+}
+
+function SettingsLink() {
+  const close = useAccount((s) => s.closeSheet);
+  return (
+    <Link href="/settings" onClick={close} className="mt-3 block text-center text-sm text-lavender hover:underline">
+      Settings: notifications, privacy, your data
+    </Link>
   );
 }

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Bell, Compass, Layers } from "lucide-react";
+import { useNotifications } from "./activity/Notifications";
 
 export const TABS = [
   { href: "/explore", label: "Explore", Icon: Compass },
@@ -16,6 +17,13 @@ function useActive() {
 }
 
 /** Desktop: tabs centred in the top bar. */
+/** A small dot on Activity when there are unread notifications. */
+function UnreadDot() {
+  const { unread } = useNotifications();
+  if (!unread) return null;
+  return <span className="absolute -top-0.5 -right-0.5 size-2 rounded-full bg-lavender shadow-[0_0_8px_#a78bfa]" aria-label={`${unread} unread`} />;
+}
+
 export function TopTabs() {
   const isActive = useActive();
   return (
@@ -31,7 +39,10 @@ export function TopTabs() {
               active ? "bg-lavender-deep/80 text-white" : "text-muted hover:text-white"
             }`}
           >
-            <Icon size={16} aria-hidden />
+            <span className="relative">
+              <Icon size={16} aria-hidden />
+              {href === "/activity" && <UnreadDot />}
+            </span>
             {label}
           </Link>
         );
@@ -60,7 +71,10 @@ export function BottomTabs() {
                   active ? "text-lavender" : "text-faint"
                 }`}
               >
-                <Icon size={20} aria-hidden />
+                <span className="relative">
+                  <Icon size={20} aria-hidden />
+                  {href === "/activity" && <UnreadDot />}
+                </span>
                 {label}
               </Link>
             </li>

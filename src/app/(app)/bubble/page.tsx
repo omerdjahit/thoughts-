@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Users } from "lucide-react";
 import { lineage } from "@/lib/follows";
 import { rootOf } from "@/lib/content";
@@ -18,10 +17,21 @@ import { AnswerSheet } from "@/components/AnswerSheet";
 
 const TYPES: ContributionType[] = ["question", "perspective", "idea"];
 
-/** One community bubble: who it's for, its thoughts (newest first), and a box to post in it. */
+/** The bubble id from the address, e.g. /bubble#abc123 (a hash, so the page stays static). */
+function useHashId() {
+  const [id, setId] = useState<string | null>(null);
+  useEffect(() => {
+    const read = () => setId(decodeURIComponent(window.location.hash.slice(1)));
+    read();
+    window.addEventListener("hashchange", read);
+    return () => window.removeEventListener("hashchange", read);
+  }, []);
+  return id;
+}
+
+/** One community bubble (/bubble#<id>): who it's for, its thoughts (newest first), and a box to post in it. */
 export default function BubblePage() {
-  const params = useParams<{ id: string }>();
-  const id = decodeURIComponent(params.id);
+  const id = useHashId() ?? "";
   const local = useBubbles((s) => s.local);
   const remote = useBubbles((s) => s.remote);
   const bubble = allBubbles({ local, remote }).find((b) => b.id === id);
@@ -32,6 +42,7 @@ export default function BubblePage() {
   );
   const [open, setOpen] = useState<Contribution | null>(null);
 
+  if (!id) return null;
   if (!bubble)
     return (
       <div className="mx-auto max-w-2xl px-5 pt-10 text-center">

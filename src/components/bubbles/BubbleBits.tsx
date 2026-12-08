@@ -51,7 +51,7 @@ export function BubbleCard({ bubble }: { bubble: Bubble }) {
       >
         {bubble.name.slice(0, 1).toUpperCase()}
       </span>
-      <Link href={`/bubbles/${encodeURIComponent(bubble.id)}`} className="min-w-0 flex-1">
+      <Link href={`/bubble#${encodeURIComponent(bubble.id)}`} className="min-w-0 flex-1">
         <span className="block truncate font-semibold">{bubble.name}</span>
         <span className="block truncate text-sm text-muted">{bubble.description || topicsById.get(bubble.anchorTopic)?.name}</span>
         <span className="mt-0.5 flex items-center gap-3 text-xs text-faint">
@@ -72,7 +72,7 @@ export function BubbleCard({ bubble }: { bubble: Bubble }) {
 export function BubbleLinks({ bubble }: { bubble: Bubble }) {
   const [copied, setCopied] = useState(false);
   const url = useMemo(
-    () => (typeof window === "undefined" ? "" : `${window.location.origin}/bubbles/${encodeURIComponent(bubble.id)}`),
+    () => (typeof window === "undefined" ? "" : `${window.location.origin}/bubble#${encodeURIComponent(bubble.id)}`),
     [bubble.id],
   );
   const share = async () => {
