@@ -9,6 +9,9 @@ import { useUi, type MapMode } from "@/store/ui";
 import { buildGraph } from "./engine/graph";
 import type { MapEngine } from "./engine/MapEngine";
 
+/** The last breadcrumb jump the map acted on (kept across remounts, so a tab switch doesn't replay it). */
+let handledJump = 0;
+
 /**
  * Mounts the WebGL map and keeps it in sync with the shared stores:
  * the graph (mode + follows), each map's camera, and the open conversation.
@@ -119,7 +122,9 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
         camera = e.getCamera(); // same map, new follows: stay put
         expanded = e.getExpanded();
       }
+      const savedTrail = ui.trail;
       e.setGraph(graph, camera, expanded, prev === mode);
+      if (!prev) e.restoreTrail(savedTrail);
     }
     shownMode.current = mode;
     shownFollows.current = followed;
@@ -161,7 +166,10 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
   // Breadcrumb taps.
   const jump = useUi((s) => s.jump);
   useEffect(() => {
-    if (ready && jump.n) engine.current?.goLevel(jump.id);
+    // Only new taps: coming back from another tab must not replay an old jump.
+    if (!ready || jump.n <= handledJump) return;
+    handledJump = jump.n;
+    engine.current?.goLevel(jump.id);
   }, [jump, ready]);
 
   // Keep the engine's selection in step with the conversation panel.

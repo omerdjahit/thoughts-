@@ -283,6 +283,16 @@ export class MapEngine {
     else this.focusTopic(v);
   }
 
+  /**
+   * Coming back to the map (after another tab): show the level you were last on, if it's
+   * still on screen. Levels you only zoomed into aren't in the reopened set, so the
+   * restore alone would land one level too high.
+   */
+  restoreTrail(id: string | null) {
+    if (!id) return;
+    if (this.graph?.nodes.has(id) && this.views.has(id) && this.isShowing(id)) this.setTrail(id);
+  }
+
   private trailId: string | null = null;
   private pendingExpanded: string[] = [];
 
