@@ -7,7 +7,11 @@ Agreed with Omer on 8 Dec 2026. Every build thread follows these. The spec (.doc
 - **Purpose of v1:** a working, interactive demo for Omer, investors and friends. Polish of the map experience matters more than backend completeness.
 - **Identity:** users post under a display/account name. No real-name requirement, no follower counts.
 - **Minimum age:** 18+.
-- **Seed content:** Claude writes a starter set of topics and thoughts. They must be genuinely thought-provoking. In any public version they are labelled as starter content; no fake engagement counts.
+- **Launch scope:** about 10 big topics (currently 11: Psychology, Life, Relationships, Sport, Music, Science, Technology, Food, Culture, Philosophy, Money & Work). Each breaks into subtopics with no depth limit (e.g. Sport › Football › Tactics).
+- **Seed content:** Claude writes the starting thoughts and replies (`content/starter-content.md`). They must be genuinely thought-provoking. No fake engagement counts: votes and reply counts are always real.
+- **Seed attribution:** seed thoughts and replies are posted by a single house account, **"Thoughts Team"**. No "AI written" label is shown (Omer's decision, 8 Dec 2026).
+  - Every seed item keeps an internal `isSeed` flag, and `SHOW_SEED_LABEL` in `src/lib/content.ts` can switch a visible label on.
+  - Open before real users join: the original spec required AI starter content to be clearly labelled. Revisit this before any public launch.
 - **Content types (final):** Question, Perspective, Idea.
   - Question: Discuss, Save, Explore. No agree/disagree on the question itself; replies to it can be voted on.
   - Perspective (replaces "opinion"/"statement"/"theory" wording): Agree, Disagree, Discuss, Save, Explore.

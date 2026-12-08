@@ -1,0 +1,2667 @@
+{
+  "topics": [
+    {
+      "id": "psychology",
+      "name": "Psychology",
+      "parentId": null
+    },
+    {
+      "id": "psychology--overthinking",
+      "name": "Overthinking",
+      "parentId": "psychology"
+    },
+    {
+      "id": "psychology--memory",
+      "name": "Memory",
+      "parentId": "psychology"
+    },
+    {
+      "id": "psychology--habits",
+      "name": "Habits",
+      "parentId": "psychology"
+    },
+    {
+      "id": "psychology--happiness",
+      "name": "Happiness",
+      "parentId": "psychology"
+    },
+    {
+      "id": "psychology--fear",
+      "name": "Fear",
+      "parentId": "psychology"
+    },
+    {
+      "id": "psychology--emotions",
+      "name": "Emotions",
+      "parentId": "psychology"
+    },
+    {
+      "id": "psychology--emotions--anger",
+      "name": "Anger",
+      "parentId": "psychology--emotions"
+    },
+    {
+      "id": "life",
+      "name": "Life",
+      "parentId": null
+    },
+    {
+      "id": "life--meaning",
+      "name": "Meaning",
+      "parentId": "life"
+    },
+    {
+      "id": "life--comfort",
+      "name": "Comfort",
+      "parentId": "life"
+    },
+    {
+      "id": "life--time",
+      "name": "Time",
+      "parentId": "life"
+    },
+    {
+      "id": "life--growing-up",
+      "name": "Growing up",
+      "parentId": "life"
+    },
+    {
+      "id": "life--regret",
+      "name": "Regret",
+      "parentId": "life"
+    },
+    {
+      "id": "relationships",
+      "name": "Relationships",
+      "parentId": null
+    },
+    {
+      "id": "relationships--friendship",
+      "name": "Friendship",
+      "parentId": "relationships"
+    },
+    {
+      "id": "relationships--love",
+      "name": "Love",
+      "parentId": "relationships"
+    },
+    {
+      "id": "relationships--family",
+      "name": "Family",
+      "parentId": "relationships"
+    },
+    {
+      "id": "relationships--dating",
+      "name": "Dating",
+      "parentId": "relationships"
+    },
+    {
+      "id": "relationships--dating--apps",
+      "name": "Apps",
+      "parentId": "relationships--dating"
+    },
+    {
+      "id": "sport",
+      "name": "Sport",
+      "parentId": null
+    },
+    {
+      "id": "sport--football",
+      "name": "Football",
+      "parentId": "sport"
+    },
+    {
+      "id": "sport--football--tactics",
+      "name": "Tactics",
+      "parentId": "sport--football"
+    },
+    {
+      "id": "sport--football--players",
+      "name": "Players",
+      "parentId": "sport--football"
+    },
+    {
+      "id": "sport--football--rivalries",
+      "name": "Rivalries",
+      "parentId": "sport--football"
+    },
+    {
+      "id": "sport--fitness",
+      "name": "Fitness",
+      "parentId": "sport"
+    },
+    {
+      "id": "sport--competition",
+      "name": "Competition",
+      "parentId": "sport"
+    },
+    {
+      "id": "music",
+      "name": "Music",
+      "parentId": null
+    },
+    {
+      "id": "music--emotion",
+      "name": "Emotion",
+      "parentId": "music"
+    },
+    {
+      "id": "music--identity",
+      "name": "Identity",
+      "parentId": "music"
+    },
+    {
+      "id": "music--memory",
+      "name": "Memory",
+      "parentId": "music"
+    },
+    {
+      "id": "music--industry",
+      "name": "Industry",
+      "parentId": "music"
+    },
+    {
+      "id": "music--industry--streaming",
+      "name": "Streaming",
+      "parentId": "music--industry"
+    },
+    {
+      "id": "music--society",
+      "name": "Society",
+      "parentId": "music"
+    },
+    {
+      "id": "science",
+      "name": "Science",
+      "parentId": null
+    },
+    {
+      "id": "science--space",
+      "name": "Space",
+      "parentId": "science"
+    },
+    {
+      "id": "science--biology",
+      "name": "Biology",
+      "parentId": "science"
+    },
+    {
+      "id": "science--biology--ageing",
+      "name": "Ageing",
+      "parentId": "science--biology"
+    },
+    {
+      "id": "science--mind",
+      "name": "Mind",
+      "parentId": "science"
+    },
+    {
+      "id": "science--environment",
+      "name": "Environment",
+      "parentId": "science"
+    },
+    {
+      "id": "science--physics",
+      "name": "Physics",
+      "parentId": "science"
+    },
+    {
+      "id": "technology",
+      "name": "Technology",
+      "parentId": null
+    },
+    {
+      "id": "technology--ai",
+      "name": "AI",
+      "parentId": "technology"
+    },
+    {
+      "id": "technology--ai--ethics",
+      "name": "Ethics",
+      "parentId": "technology--ai"
+    },
+    {
+      "id": "technology--social-media",
+      "name": "Social media",
+      "parentId": "technology"
+    },
+    {
+      "id": "technology--privacy",
+      "name": "Privacy",
+      "parentId": "technology"
+    },
+    {
+      "id": "technology--future",
+      "name": "Future",
+      "parentId": "technology"
+    },
+    {
+      "id": "food",
+      "name": "Food",
+      "parentId": null
+    },
+    {
+      "id": "food--culture",
+      "name": "Culture",
+      "parentId": "food"
+    },
+    {
+      "id": "food--ethics",
+      "name": "Ethics",
+      "parentId": "food"
+    },
+    {
+      "id": "food--habits",
+      "name": "Habits",
+      "parentId": "food"
+    },
+    {
+      "id": "food--health",
+      "name": "Health",
+      "parentId": "food"
+    },
+    {
+      "id": "culture",
+      "name": "Culture",
+      "parentId": null
+    },
+    {
+      "id": "culture--society",
+      "name": "Society",
+      "parentId": "culture"
+    },
+    {
+      "id": "culture--identity",
+      "name": "Identity",
+      "parentId": "culture"
+    },
+    {
+      "id": "culture--art",
+      "name": "Art",
+      "parentId": "culture"
+    },
+    {
+      "id": "culture--trends",
+      "name": "Trends",
+      "parentId": "culture"
+    },
+    {
+      "id": "philosophy",
+      "name": "Philosophy",
+      "parentId": null
+    },
+    {
+      "id": "philosophy--ethics",
+      "name": "Ethics",
+      "parentId": "philosophy"
+    },
+    {
+      "id": "philosophy--existence",
+      "name": "Existence",
+      "parentId": "philosophy"
+    },
+    {
+      "id": "philosophy--justice",
+      "name": "Justice",
+      "parentId": "philosophy"
+    },
+    {
+      "id": "philosophy--thought-experiments",
+      "name": "Thought experiments",
+      "parentId": "philosophy"
+    },
+    {
+      "id": "money-and-work",
+      "name": "Money & Work",
+      "parentId": null
+    },
+    {
+      "id": "money-and-work--work",
+      "name": "Work",
+      "parentId": "money-and-work"
+    },
+    {
+      "id": "money-and-work--money",
+      "name": "Money",
+      "parentId": "money-and-work"
+    },
+    {
+      "id": "money-and-work--careers",
+      "name": "Careers",
+      "parentId": "money-and-work"
+    },
+    {
+      "id": "money-and-work--careers--ambition",
+      "name": "Ambition",
+      "parentId": "money-and-work--careers"
+    },
+    {
+      "id": "money-and-work--business",
+      "name": "Business",
+      "parentId": "money-and-work"
+    }
+  ],
+  "topicLinks": [
+    {
+      "source": "music--memory",
+      "target": "psychology--memory",
+      "relation": "related"
+    },
+    {
+      "source": "technology--ai",
+      "target": "culture--art",
+      "relation": "related"
+    },
+    {
+      "source": "sport--fitness",
+      "target": "psychology--habits",
+      "relation": "related"
+    },
+    {
+      "source": "technology--social-media",
+      "target": "relationships--friendship",
+      "relation": "related"
+    },
+    {
+      "source": "science--mind",
+      "target": "philosophy--existence",
+      "relation": "related"
+    },
+    {
+      "source": "food--culture",
+      "target": "culture--identity",
+      "relation": "related"
+    },
+    {
+      "source": "life--meaning",
+      "target": "philosophy--existence",
+      "relation": "related"
+    },
+    {
+      "source": "money-and-work--money",
+      "target": "psychology--happiness",
+      "relation": "related"
+    },
+    {
+      "source": "technology--ai--ethics",
+      "target": "philosophy--ethics",
+      "relation": "related"
+    }
+  ],
+  "contributions": [
+    {
+      "id": "t1",
+      "type": "question",
+      "body": "Why do we replay embarrassing moments from years ago but forget yesterday's lunch?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "psychology--overthinking",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t2",
+      "type": "perspective",
+      "body": "Our brains file social mistakes as survival threats. Being rejected by the group used to be dangerous.",
+      "parentId": "t1",
+      "rootId": "t1",
+      "topicIds": [
+        "psychology--overthinking",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t3",
+      "type": "perspective",
+      "body": "Because embarrassment is the only memory that comes with a free re-live button.",
+      "parentId": "t1",
+      "rootId": "t1",
+      "topicIds": [
+        "psychology--overthinking",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t4",
+      "type": "question",
+      "body": "Does replaying them ever actually teach us anything?",
+      "parentId": "t3",
+      "rootId": "t1",
+      "topicIds": [
+        "psychology--overthinking",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t5",
+      "type": "perspective",
+      "body": "Overthinking is just caring with nowhere to go.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "psychology--overthinking",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t6",
+      "type": "perspective",
+      "body": "Or it's fear dressed up as preparation.",
+      "parentId": "t5",
+      "rootId": "t5",
+      "topicIds": [
+        "psychology--overthinking",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t7",
+      "type": "perspective",
+      "body": "We often miss the feeling of a memory, not the person we used to be.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "psychology--memory",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t8",
+      "type": "perspective",
+      "body": "Nostalgia is homesickness for a version of time, not a place.",
+      "parentId": "t7",
+      "rootId": "t7",
+      "topicIds": [
+        "psychology--memory",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t9",
+      "type": "question",
+      "body": "Then is it possible to miss something you never actually felt at the time?",
+      "parentId": "t7",
+      "rootId": "t7",
+      "topicIds": [
+        "psychology--memory",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t10",
+      "type": "question",
+      "body": "If you could delete one memory, would you still be you?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "psychology--memory",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t11",
+      "type": "perspective",
+      "body": "The memories that hurt most are often the ones holding the rest of you together.",
+      "parentId": "t10",
+      "rootId": "t10",
+      "topicIds": [
+        "psychology--memory",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t12",
+      "type": "idea",
+      "body": "Make bad habits boring instead of forbidden, and they lose their pull.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "psychology--habits",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t13",
+      "type": "perspective",
+      "body": "Forbidding something just turns it into a reward.",
+      "parentId": "t12",
+      "rootId": "t12",
+      "topicIds": [
+        "psychology--habits",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t14",
+      "type": "question",
+      "body": "Is discipline a skill, or just the absence of better options?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "psychology--habits",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t15",
+      "type": "perspective",
+      "body": "Discipline is remembering what you want most instead of what you want now.",
+      "parentId": "t14",
+      "rootId": "t14",
+      "topicIds": [
+        "psychology--habits",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t16",
+      "type": "perspective",
+      "body": "Most \"disciplined\" people just designed a life with fewer temptations in it.",
+      "parentId": "t14",
+      "rootId": "t14",
+      "topicIds": [
+        "psychology--habits",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t17",
+      "type": "question",
+      "body": "Is happiness a skill you can practise?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "psychology--happiness",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t18",
+      "type": "perspective",
+      "body": "You can practise noticing it. That's most of the skill.",
+      "parentId": "t17",
+      "rootId": "t17",
+      "topicIds": [
+        "psychology--happiness",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t19",
+      "type": "perspective",
+      "body": "Calling it a skill makes unhappy people feel like they're failing at something.",
+      "parentId": "t17",
+      "rootId": "t17",
+      "topicIds": [
+        "psychology--happiness",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t20",
+      "type": "perspective",
+      "body": "Chasing happiness directly is the surest way to miss it.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "psychology--happiness",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t21",
+      "type": "question",
+      "body": "Are we more afraid of failing or of being seen failing?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "psychology--fear",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t22",
+      "type": "perspective",
+      "body": "Being seen. Almost nobody is scared of failing alone in a locked room.",
+      "parentId": "t21",
+      "rootId": "t21",
+      "topicIds": [
+        "psychology--fear",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t23",
+      "type": "perspective",
+      "body": "Most of our fears are borrowed from other people.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "psychology--fear",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t24",
+      "type": "question",
+      "body": "Is anger ever the right response?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "psychology--emotions--anger",
+        "psychology--emotions",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t25",
+      "type": "perspective",
+      "body": "Anger is information. It tells you a line was crossed. What you do next is the real question.",
+      "parentId": "t24",
+      "rootId": "t24",
+      "topicIds": [
+        "psychology--emotions--anger",
+        "psychology--emotions",
+        "psychology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t26",
+      "type": "question",
+      "body": "If nobody could see your achievements, would your ambitions still be the same?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "life--meaning",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t27",
+      "type": "perspective",
+      "body": "Half of mine would disappear overnight, and that's a little uncomfortable to admit.",
+      "parentId": "t26",
+      "rootId": "t26",
+      "topicIds": [
+        "life--meaning",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t28",
+      "type": "perspective",
+      "body": "The ones that survive are probably the ones worth keeping.",
+      "parentId": "t26",
+      "rootId": "t26",
+      "topicIds": [
+        "life--meaning",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t29",
+      "type": "perspective",
+      "body": "A meaningful life is mostly made of ordinary days done well.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "life--meaning",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t30",
+      "type": "question",
+      "body": "Is comfort quietly holding us back?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "life--comfort",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t31",
+      "type": "perspective",
+      "body": "Comfort isn't the problem. Never choosing discomfort is.",
+      "parentId": "t30",
+      "rootId": "t30",
+      "topicIds": [
+        "life--comfort",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t32",
+      "type": "question",
+      "body": "Who decided growth always has to hurt?",
+      "parentId": "t30",
+      "rootId": "t30",
+      "topicIds": [
+        "life--comfort",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t33",
+      "type": "perspective",
+      "body": "Boredom is the price of a good idea.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "life--comfort",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t34",
+      "type": "question",
+      "body": "Would you trade ten years of your life for guaranteed success in the rest of it?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "life--time",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t35",
+      "type": "perspective",
+      "body": "Guaranteed success sounds like a very long, very predictable film.",
+      "parentId": "t34",
+      "rootId": "t34",
+      "topicIds": [
+        "life--time",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t36",
+      "type": "idea",
+      "body": "Measure a week by what you remember, not what you finished.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "life--time",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t37",
+      "type": "question",
+      "body": "When did you realise your parents were just people figuring it out too?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "life--growing-up",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t38",
+      "type": "perspective",
+      "body": "The day I saw my dad nervous before a phone call.",
+      "parentId": "t37",
+      "rootId": "t37",
+      "topicIds": [
+        "life--growing-up",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t39",
+      "type": "perspective",
+      "body": "Adulthood is mostly pretending you know how to do things until you do.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "life--growing-up",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t40",
+      "type": "question",
+      "body": "Do we regret the things we did or the things we didn't do more?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "life--regret",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t41",
+      "type": "perspective",
+      "body": "Short term, what we did. Long term, always what we didn't.",
+      "parentId": "t40",
+      "rootId": "t40",
+      "topicIds": [
+        "life--regret",
+        "life"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t42",
+      "type": "question",
+      "body": "Can you stay close to someone you no longer have anything in common with?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "relationships--friendship",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t43",
+      "type": "perspective",
+      "body": "Shared history is a kind of common ground too.",
+      "parentId": "t42",
+      "rootId": "t42",
+      "topicIds": [
+        "relationships--friendship",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t44",
+      "type": "perspective",
+      "body": "Sometimes staying close means letting the friendship be smaller.",
+      "parentId": "t42",
+      "rootId": "t42",
+      "topicIds": [
+        "relationships--friendship",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t45",
+      "type": "perspective",
+      "body": "Adult friendship is mostly a scheduling problem.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "relationships--friendship",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t46",
+      "type": "question",
+      "body": "Can you truly love someone you don't fully know?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "relationships--love",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t47",
+      "type": "perspective",
+      "body": "Nobody fully knows anyone. Love is choosing someone through the gaps.",
+      "parentId": "t46",
+      "rootId": "t46",
+      "topicIds": [
+        "relationships--love",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t48",
+      "type": "perspective",
+      "body": "Love is less a feeling than a decision repeated.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "relationships--love",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t49",
+      "type": "perspective",
+      "body": "Feelings start it. Decisions keep it alive.",
+      "parentId": "t48",
+      "rootId": "t48",
+      "topicIds": [
+        "relationships--love",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t50",
+      "type": "question",
+      "body": "Do we owe our families anything just for being family?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "relationships--family",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t51",
+      "type": "perspective",
+      "body": "Respect, maybe. Access to your life, no.",
+      "parentId": "t50",
+      "rootId": "t50",
+      "topicIds": [
+        "relationships--family",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t52",
+      "type": "perspective",
+      "body": "Gratitude isn't a debt, but it shapes how we treat people.",
+      "parentId": "t50",
+      "rootId": "t50",
+      "topicIds": [
+        "relationships--family",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t53",
+      "type": "question",
+      "body": "Have dating apps made finding love easier or just made people easier to replace?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "relationships--dating--apps",
+        "relationships--dating",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t54",
+      "type": "perspective",
+      "body": "More choice made people pickier, not happier.",
+      "parentId": "t53",
+      "rootId": "t53",
+      "topicIds": [
+        "relationships--dating--apps",
+        "relationships--dating",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t55",
+      "type": "idea",
+      "body": "A dating app that only lets you talk to one person at a time.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "relationships--dating--apps",
+        "relationships--dating",
+        "relationships"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t56",
+      "type": "question",
+      "body": "Has football become more about business than the game?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t57",
+      "type": "perspective",
+      "body": "The game hasn't changed; the money just made it louder.",
+      "parentId": "t56",
+      "rootId": "t56",
+      "topicIds": [
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t58",
+      "type": "perspective",
+      "body": "Ask any fan priced out of their own stadium if nothing has changed.",
+      "parentId": "t57",
+      "rootId": "t56",
+      "topicIds": [
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t59",
+      "type": "idea",
+      "body": "Cap away ticket prices league-wide and see who complains.",
+      "parentId": "t58",
+      "rootId": "t56",
+      "topicIds": [
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t60",
+      "type": "perspective",
+      "body": "Business is why you can watch every match from your sofa. Fans asked for this.",
+      "parentId": "t56",
+      "rootId": "t56",
+      "topicIds": [
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t61",
+      "type": "question",
+      "body": "Was there ever a time when it wasn't about business?",
+      "parentId": "t56",
+      "rootId": "t56",
+      "topicIds": [
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t62",
+      "type": "question",
+      "body": "Is loyalty worth more than winning?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t63",
+      "type": "perspective",
+      "body": "Fans are loyal. Players are professionals. Expecting the same from both isn't fair.",
+      "parentId": "t62",
+      "rootId": "t62",
+      "topicIds": [
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t64",
+      "type": "question",
+      "body": "Is pressing overrated?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--football--tactics",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t65",
+      "type": "perspective",
+      "body": "Pressing works until the other team has one player who's calm on the ball.",
+      "parentId": "t64",
+      "rootId": "t64",
+      "topicIds": [
+        "sport--football--tactics",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t66",
+      "type": "perspective",
+      "body": "The best tactic is still having the best players.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--football--tactics",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t67",
+      "type": "perspective",
+      "body": "Talent is overrated without discipline.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--football--players",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t68",
+      "type": "perspective",
+      "body": "Discipline gets you to the top level. Talent decides what you do there.",
+      "parentId": "t67",
+      "rootId": "t67",
+      "topicIds": [
+        "sport--football--players",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t69",
+      "type": "question",
+      "body": "Would you rather win trophies or build a legacy?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--football--players",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t70",
+      "type": "question",
+      "body": "Would football be better or worse without rivalries?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--football--rivalries",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t71",
+      "type": "perspective",
+      "body": "Rivalries are the only time fans tell the truth about how much they care.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--football--rivalries",
+        "sport--football",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t72",
+      "type": "question",
+      "body": "Does recovery win more games than training?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--fitness",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t73",
+      "type": "perspective",
+      "body": "Rest is training. We just don't film it.",
+      "parentId": "t72",
+      "rootId": "t72",
+      "topicIds": [
+        "sport--fitness",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t74",
+      "type": "perspective",
+      "body": "Consistency beats intensity in almost everything.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--fitness",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t75",
+      "type": "question",
+      "body": "Should kids' sport keep score?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "sport--competition",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t76",
+      "type": "perspective",
+      "body": "Kids keep score anyway. Pretending otherwise just confuses them.",
+      "parentId": "t75",
+      "rootId": "t75",
+      "topicIds": [
+        "sport--competition",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t77",
+      "type": "perspective",
+      "body": "Learning to love the game comes before learning to win it.",
+      "parentId": "t75",
+      "rootId": "t75",
+      "topicIds": [
+        "sport--competition",
+        "sport"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t78",
+      "type": "question",
+      "body": "Why do sad songs make us feel better?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "music--emotion",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t79",
+      "type": "perspective",
+      "body": "Someone else putting your feeling into words makes you feel less alone with it.",
+      "parentId": "t78",
+      "rootId": "t78",
+      "topicIds": [
+        "music--emotion",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t80",
+      "type": "perspective",
+      "body": "Sad music makes us feel understood rather than sadder.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "music--emotion",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t81",
+      "type": "perspective",
+      "body": "Our music taste reflects who we want to be, not who we are.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "music--identity",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t82",
+      "type": "perspective",
+      "body": "At 15, sure. By 30 it's just what you like.",
+      "parentId": "t81",
+      "rootId": "t81",
+      "topicIds": [
+        "music--identity",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t83",
+      "type": "question",
+      "body": "Is music more about escape or expression?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "music--identity",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t84",
+      "type": "question",
+      "body": "Why can a song bring back a memory faster than a photo?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "music--memory",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t85",
+      "type": "perspective",
+      "body": "A photo shows you where you were. A song puts you back there.",
+      "parentId": "t84",
+      "rootId": "t84",
+      "topicIds": [
+        "music--memory",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t86",
+      "type": "idea",
+      "body": "Make a playlist for each year of your life and you'll have the most honest diary you own.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "music--memory",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t87",
+      "type": "question",
+      "body": "Have streaming algorithms made music better or just more similar?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "music--industry--streaming",
+        "music--industry",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t88",
+      "type": "perspective",
+      "body": "More similar. Songs are now written to survive the skip button.",
+      "parentId": "t87",
+      "rootId": "t87",
+      "topicIds": [
+        "music--industry--streaming",
+        "music--industry",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t89",
+      "type": "perspective",
+      "body": "Never been easier to find something genuinely weird. You just have to look.",
+      "parentId": "t87",
+      "rootId": "t87",
+      "topicIds": [
+        "music--industry--streaming",
+        "music--industry",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t90",
+      "type": "perspective",
+      "body": "An artist's best album is almost always the one before they got famous.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "music--industry--streaming",
+        "music--industry",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t91",
+      "type": "question",
+      "body": "Can music still change society, or only soundtrack it?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "music--society",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t92",
+      "type": "perspective",
+      "body": "It rarely starts change, but it gives movements a heartbeat.",
+      "parentId": "t91",
+      "rootId": "t91",
+      "topicIds": [
+        "music--society",
+        "music"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t93",
+      "type": "question",
+      "body": "Are we alone in the universe?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "science--space",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t94",
+      "type": "perspective",
+      "body": "Statistically almost certainly not. Practically, we might as well be.",
+      "parentId": "t93",
+      "rootId": "t93",
+      "topicIds": [
+        "science--space",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t95",
+      "type": "question",
+      "body": "Would finding life out there change how we treat life down here?",
+      "parentId": "t93",
+      "rootId": "t93",
+      "topicIds": [
+        "science--space",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t96",
+      "type": "question",
+      "body": "Should we colonise Mars before we fix Earth?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "science--space",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t97",
+      "type": "perspective",
+      "body": "There is no \"before\". We can do both, and learning one helps the other.",
+      "parentId": "t96",
+      "rootId": "t96",
+      "topicIds": [
+        "science--space",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t98",
+      "type": "perspective",
+      "body": "A backup planet is a terrible excuse to neglect the original.",
+      "parentId": "t96",
+      "rootId": "t96",
+      "topicIds": [
+        "science--space",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t99",
+      "type": "question",
+      "body": "Can ageing be slowed, and should it be?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "science--biology--ageing",
+        "science--biology",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t100",
+      "type": "perspective",
+      "body": "If we can, we will. The real question is who gets it first.",
+      "parentId": "t99",
+      "rootId": "t99",
+      "topicIds": [
+        "science--biology--ageing",
+        "science--biology",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t101",
+      "type": "perspective",
+      "body": "Curing diseases matters more than enhancing humans.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "science--biology--ageing",
+        "science--biology",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t102",
+      "type": "question",
+      "body": "Why do we dream?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "science--mind",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t103",
+      "type": "perspective",
+      "body": "Maybe the brain is just tidying up, and we happen to be watching.",
+      "parentId": "t102",
+      "rootId": "t102",
+      "topicIds": [
+        "science--mind",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t104",
+      "type": "question",
+      "body": "Is free will an illusion if every thought has a physical cause?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "science--mind",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t105",
+      "type": "perspective",
+      "body": "Being caused doesn't make it less yours. Your choices come from you.",
+      "parentId": "t104",
+      "rootId": "t104",
+      "topicIds": [
+        "science--mind",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t106",
+      "type": "question",
+      "body": "Is individual action on climate meaningful, or a distraction from systemic change?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "science--environment",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t107",
+      "type": "perspective",
+      "body": "Individual action is how norms shift, and norms are how systems change.",
+      "parentId": "t106",
+      "rootId": "t106",
+      "topicIds": [
+        "science--environment",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t108",
+      "type": "idea",
+      "body": "Price every product by its carbon cost and let people decide.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "science--environment",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t109",
+      "type": "question",
+      "body": "If time is relative, is \"now\" the same for everyone?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "science--physics",
+        "science"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t110",
+      "type": "question",
+      "body": "Will AI ever be truly conscious?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "technology--ai",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t111",
+      "type": "perspective",
+      "body": "We can't even agree what consciousness is in humans. We won't know it when we see it.",
+      "parentId": "t110",
+      "rootId": "t110",
+      "topicIds": [
+        "technology--ai",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t112",
+      "type": "question",
+      "body": "Does it matter, if it acts as if it is?",
+      "parentId": "t110",
+      "rootId": "t110",
+      "topicIds": [
+        "technology--ai",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t113",
+      "type": "question",
+      "body": "Can AI be creative, or only remix?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "technology--ai",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t114",
+      "type": "perspective",
+      "body": "Humans remix too. We just call it influence.",
+      "parentId": "t113",
+      "rootId": "t113",
+      "topicIds": [
+        "technology--ai",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t115",
+      "type": "question",
+      "body": "Will AI change education more than the internet did?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "technology--ai",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t116",
+      "type": "question",
+      "body": "Should AI ever be allowed to make life-or-death decisions?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "technology--ai--ethics",
+        "technology--ai",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t117",
+      "type": "perspective",
+      "body": "It already does, quietly, in triage systems and credit scores.",
+      "parentId": "t116",
+      "rootId": "t116",
+      "topicIds": [
+        "technology--ai--ethics",
+        "technology--ai",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t118",
+      "type": "perspective",
+      "body": "Technology can connect us without making us less lonely.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "technology--social-media",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t119",
+      "type": "perspective",
+      "body": "Connection is easy. Closeness takes time no app can compress.",
+      "parentId": "t118",
+      "rootId": "t118",
+      "topicIds": [
+        "technology--social-media",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t120",
+      "type": "question",
+      "body": "Has modern life made us more connected or more alone?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "technology--social-media",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t121",
+      "type": "question",
+      "body": "Would you give up all your online privacy for free healthcare?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "technology--privacy",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t122",
+      "type": "perspective",
+      "body": "We already give it up for free email.",
+      "parentId": "t121",
+      "rootId": "t121",
+      "topicIds": [
+        "technology--privacy",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t123",
+      "type": "perspective",
+      "body": "\"I've got nothing to hide\" only works until the rules change.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "technology--privacy",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t124",
+      "type": "question",
+      "body": "Which job that exists today will sound strangest in 50 years?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "technology--future",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t125",
+      "type": "perspective",
+      "body": "Driver. Our grandkids will find it wild we let humans steer two tonnes of metal.",
+      "parentId": "t124",
+      "rootId": "t124",
+      "topicIds": [
+        "technology--future",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t126",
+      "type": "idea",
+      "body": "Every new device should come with a \"how to be without me\" mode.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "technology--future",
+        "technology"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t127",
+      "type": "question",
+      "body": "Is cooking someone a meal the most honest way to say you care?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "food--culture",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t128",
+      "type": "perspective",
+      "body": "It's time, effort and risk on a plate. Hard to fake.",
+      "parentId": "t127",
+      "rootId": "t127",
+      "topicIds": [
+        "food--culture",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t129",
+      "type": "perspective",
+      "body": "Every culture's best food was invented by people who couldn't afford much.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "food--culture",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t130",
+      "type": "question",
+      "body": "If lab-grown meat tasted identical, would eating animals become indefensible?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "food--ethics",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t131",
+      "type": "perspective",
+      "body": "Tradition will keep it going long after the argument is lost.",
+      "parentId": "t130",
+      "rootId": "t130",
+      "topicIds": [
+        "food--ethics",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t132",
+      "type": "perspective",
+      "body": "Eating together matters more than what you eat.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "food--habits",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t133",
+      "type": "question",
+      "body": "Why does food taste better when someone else makes it?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "food--habits",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t134",
+      "type": "perspective",
+      "body": "You taste the dish without tasting the effort.",
+      "parentId": "t133",
+      "rootId": "t133",
+      "topicIds": [
+        "food--habits",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t135",
+      "type": "question",
+      "body": "Is there such a thing as a \"bad\" food, or only bad habits?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "food--health",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t136",
+      "type": "perspective",
+      "body": "Labelling foods as bad mostly makes people feel guilty, not healthier.",
+      "parentId": "t135",
+      "rootId": "t135",
+      "topicIds": [
+        "food--health",
+        "food"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t137",
+      "type": "question",
+      "body": "Is cancel culture accountability or mob rule?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "culture--society",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t138",
+      "type": "perspective",
+      "body": "Accountability has a path back. Mob rule doesn't.",
+      "parentId": "t137",
+      "rootId": "t137",
+      "topicIds": [
+        "culture--society",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t139",
+      "type": "perspective",
+      "body": "Every generation thinks the next one is ruining things, and is half right.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "culture--society",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t140",
+      "type": "question",
+      "body": "How much of your personality is actually your hometown?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "culture--identity",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t141",
+      "type": "perspective",
+      "body": "More than I'd like. I still apologise to furniture.",
+      "parentId": "t140",
+      "rootId": "t140",
+      "topicIds": [
+        "culture--identity",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t142",
+      "type": "question",
+      "body": "Are we becoming more ourselves online or less?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "culture--identity",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t143",
+      "type": "question",
+      "body": "Does art need to be made by a human to matter?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "culture--art",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t144",
+      "type": "perspective",
+      "body": "Art matters because of who receives it, not only who made it.",
+      "parentId": "t143",
+      "rootId": "t143",
+      "topicIds": [
+        "culture--art",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t145",
+      "type": "perspective",
+      "body": "Part of the meaning is knowing someone struggled to make it.",
+      "parentId": "t143",
+      "rootId": "t143",
+      "topicIds": [
+        "culture--art",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t146",
+      "type": "perspective",
+      "body": "Good art makes you uncomfortable before it makes you think.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "culture--art",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t147",
+      "type": "question",
+      "body": "Do trends move faster now, or do we just see more of them?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "culture--trends",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t148",
+      "type": "perspective",
+      "body": "Faster. A trend used to last a summer. Now it lasts a week.",
+      "parentId": "t147",
+      "rootId": "t147",
+      "topicIds": [
+        "culture--trends",
+        "culture"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t149",
+      "type": "question",
+      "body": "Is it ever right to lie to protect someone's feelings?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "philosophy--ethics",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t150",
+      "type": "perspective",
+      "body": "Small kindnesses, yes. Lies that steal someone's choices, no.",
+      "parentId": "t149",
+      "rootId": "t149",
+      "topicIds": [
+        "philosophy--ethics",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t151",
+      "type": "question",
+      "body": "Who decides which lies are small?",
+      "parentId": "t149",
+      "rootId": "t149",
+      "topicIds": [
+        "philosophy--ethics",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t152",
+      "type": "perspective",
+      "body": "Doing the right thing when no one is watching is the only kind that counts.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "philosophy--ethics",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t153",
+      "type": "question",
+      "body": "Would you want to know the date you'll die?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "philosophy--existence",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t154",
+      "type": "perspective",
+      "body": "No. I'd spend the whole time counting instead of living.",
+      "parentId": "t153",
+      "rootId": "t153",
+      "topicIds": [
+        "philosophy--existence",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t155",
+      "type": "question",
+      "body": "If nothing lasts forever, does anything really matter?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "philosophy--existence",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t156",
+      "type": "perspective",
+      "body": "Things matter because they don't last.",
+      "parentId": "t155",
+      "rootId": "t155",
+      "topicIds": [
+        "philosophy--existence",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t157",
+      "type": "question",
+      "body": "Is a fair society one where everyone gets the same, or one where everyone gets what they need?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "philosophy--justice",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t158",
+      "type": "perspective",
+      "body": "Same rules, different support. That's my best attempt.",
+      "parentId": "t157",
+      "rootId": "t157",
+      "topicIds": [
+        "philosophy--justice",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t159",
+      "type": "question",
+      "body": "If you replaced every part of a ship one at a time, is it still the same ship?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "philosophy--thought-experiments",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t160",
+      "type": "question",
+      "body": "And are you the same person you were ten years ago?",
+      "parentId": "t159",
+      "rootId": "t159",
+      "topicIds": [
+        "philosophy--thought-experiments",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t161",
+      "type": "idea",
+      "body": "Spend a day arguing for the view you disagree with most. You'll understand your own better.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "philosophy--thought-experiments",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t162",
+      "type": "question",
+      "body": "Would you still work if money were no longer a reason?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "money-and-work--work",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t163",
+      "type": "perspective",
+      "body": "Yes, but I'd work on very different things.",
+      "parentId": "t162",
+      "rootId": "t162",
+      "topicIds": [
+        "money-and-work--work",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t164",
+      "type": "perspective",
+      "body": "Work gives structure. Most people underestimate how much they'd miss it.",
+      "parentId": "t162",
+      "rootId": "t162",
+      "topicIds": [
+        "money-and-work--work",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t165",
+      "type": "perspective",
+      "body": "Your job is what you do, not who you are, but it's hard to believe that at 30.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "money-and-work--work",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t166",
+      "type": "question",
+      "body": "Can money buy happiness, or just remove reasons to be unhappy?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "money-and-work--money",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t167",
+      "type": "perspective",
+      "body": "It removes a lot of reasons. That's not nothing.",
+      "parentId": "t166",
+      "rootId": "t166",
+      "topicIds": [
+        "money-and-work--money",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t168",
+      "type": "perspective",
+      "body": "How you spend money says more about you than how much you have.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "money-and-work--money",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t169",
+      "type": "question",
+      "body": "Is hustle culture a path to success or a slow burnout?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "money-and-work--careers--ambition",
+        "money-and-work--careers",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t170",
+      "type": "perspective",
+      "body": "Hustle works in seasons. As a lifestyle, it breaks people.",
+      "parentId": "t169",
+      "rootId": "t169",
+      "topicIds": [
+        "money-and-work--careers--ambition",
+        "money-and-work--careers",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t171",
+      "type": "idea",
+      "body": "Judge a job by how you feel on Sunday evening.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "money-and-work--careers--ambition",
+        "money-and-work--careers",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t172",
+      "type": "question",
+      "body": "Should a business exist to make profit or to solve a problem?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "money-and-work--business",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t173",
+      "type": "perspective",
+      "body": "The best ones solve a problem so well that profit follows.",
+      "parentId": "t172",
+      "rootId": "t172",
+      "topicIds": [
+        "money-and-work--business",
+        "money-and-work"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    }
+  ]
+}
