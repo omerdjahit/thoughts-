@@ -7,6 +7,7 @@ import { useContent } from "@/store/content";
 import { FollowButton } from "@/components/FollowButton";
 import { ThoughtMeta } from "@/components/ThoughtMeta";
 import { ThreadCard, useThreadActivity } from "@/components/activity/ThreadCard";
+import { ThinkingProfile } from "@/components/activity/ThinkingProfile";
 
 /**
  * Activity: what is happening on your thoughts, the conversations you have joined,
@@ -37,6 +38,8 @@ export default function ActivityPage() {
             </div>
           )}
         </section>
+
+        <ThinkingProfile />
 
         {yours.length > 0 && (
           <section aria-labelledby="yours-title">

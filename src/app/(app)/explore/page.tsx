@@ -11,6 +11,7 @@ import { YourList } from "@/components/explore/YourList";
 import { MapCanvas } from "@/components/map/MapCanvas";
 import { ThoughtPanel } from "@/components/map/ThoughtPanel";
 import { sound } from "@/lib/sound";
+import { useDemo } from "@/store/demo";
 import { useUi } from "@/store/ui";
 
 const control =
@@ -33,8 +34,10 @@ export default function ExplorePage() {
   const hintSeen = useUi((s) => s.mapHintSeen);
   const resetMap = useUi((s) => s.resetMap);
   const muted = useMuted();
+  const demo = useDemo((s) => s.active);
   const [composing, setComposing] = useState(false);
-  const tourDone = useTourDone();
+  // The investor demo narrates the map itself: keep the first-visit tour and hints out of its way.
+  const tourDone = useTourDone() || demo;
 
   const onPublished = (id: string) => {
     setComposing(false);
@@ -123,7 +126,7 @@ export default function ExplorePage() {
 
       {!listView && !tourDone && !selectedId && <IntroTour />}
 
-      {!listView && tourDone && !hintSeen && !selectedId && (
+      {!listView && tourDone && !hintSeen && !selectedId && !demo && (
         <div
           aria-hidden
           className="pointer-events-none absolute bottom-20 left-1/2 z-10 flex -translate-x-1/2 animate-pulse items-center gap-4 rounded-full border border-white/10 bg-ink/70 px-4 py-2 text-xs whitespace-nowrap text-muted backdrop-blur"
