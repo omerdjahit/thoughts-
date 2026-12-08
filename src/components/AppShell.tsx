@@ -1,24 +1,19 @@
 "use client";
 
-import { Fragment, useEffect, useSyncExternalStore } from "react";
+import { useEffect } from "react";
 import { Search, UserRound } from "lucide-react";
 import { Logo } from "./Logo";
 import { BottomTabs, TopTabs } from "./nav";
 import { SearchOverlay } from "./SearchOverlay";
 import { useContent } from "@/store/content";
 import { useUi } from "@/store/ui";
-import "@/lib/font-choice"; // TEMPORARY: applies the picked preview font on every tab
-import { DEFAULT_THEME, themeChoice } from "@/lib/theme";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const setSearchOpen = useUi((s) => s.setSearchOpen);
 
   useEffect(() => {
     useContent.persist.rehydrate();
-    themeChoice.restore();
   }, []);
-  // Switching theme redraws every view (map textures, cards) in the new colours.
-  const theme = useSyncExternalStore(themeChoice.subscribe, themeChoice.get, () => DEFAULT_THEME);
 
   return (
     <div className="ambient flex h-dvh flex-col overflow-hidden">
@@ -44,9 +39,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </button>
         </div>
       </header>
-      <main className="relative z-10 min-h-0 flex-1">
-        <Fragment key={theme}>{children}</Fragment>
-      </main>
+      <main className="relative z-10 min-h-0 flex-1">{children}</main>
       <BottomTabs />
       <SearchOverlay />
     </div>

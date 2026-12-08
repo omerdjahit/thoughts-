@@ -27,7 +27,7 @@ Map: PixiJS v8 (WebGL), in `src/components/map/engine/` (pure TS, no React):
   `textures.ts` draws the bubble textures; `MapEngine.ts` owns camera, gestures, semantic zoom, effects and reply bloom.
 - Topics at depth 2+ (and their thoughts) are `deep` in `graph.ts`: not laid out up front, revealed on tap by `expandTopic`.
   `settle()` nudges neighbours aside so nothing overlaps. Use `mergeGraph` for new content and `setGraph` only for mode/follow changes.
-- Colours come from the active theme in `src/lib/theme.ts` (topic palette, type and stance tones, bubble style; CSS via html[data-theme]). `type-style.ts` / `topic-style.ts` read from it. Fonts: `--font-sans` (Plus Jakarta Sans), `--font-serif` (Fraunces) for thought text.
+- Colours come from the active theme in `src/lib/theme.ts` (topic palette, type and stance tones, bubble style; matching CSS vars in globals.css). `type-style.ts` / `topic-style.ts` read from it. Theme: Neon. Font: DM Sans everywhere (`--font-sans` and `--font-serif` both map to it).
 - `MapCanvas.tsx` mounts it and syncs with the stores; `ThoughtPanel.tsx` is the conversation panel.
 - Keep the list views (`components/explore/*List.tsx`) as the accessible alternative.
 
