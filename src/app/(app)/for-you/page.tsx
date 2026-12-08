@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { rootOf } from "@/lib/content";
-import { topicStyle } from "@/lib/topic-style";
-import { useContent, useReplyCount } from "@/store/content";
+import { primaryTopic, rootOf } from "@/lib/content";
+import { TYPE_TONE } from "@/lib/type-style";
+import { TYPE_LABEL } from "@/lib/types";
+import { useFeedState } from "@/store/feed";
+import { useContent, useReplies } from "@/store/content";
 import { useUi } from "@/store/ui";
 import { AnswerBox } from "@/components/AnswerBox";
 import { AnswerSheet } from "@/components/AnswerSheet";
 import { ThoughtActions } from "@/components/ThoughtActions";
-import { ThoughtMeta } from "@/components/ThoughtMeta";
 import type { Contribution } from "@/lib/types";
 
 /** Deterministic shuffle so the feed order is stable between visits. */
@@ -47,14 +48,17 @@ function useFeed(tab: "for-you" | "following") {
 }
 
 function FeedCard({ thought }: { thought: Contribution }) {
-  const root = rootOf(thought.topicIds[0]);
-  const style = topicStyle(root?.id);
-  const replies = useReplyCount(thought.id);
-  const markAnswered = useUi((s) => s.markAnswered);
+  const topic = primaryTopic(thought);
+  const root = topic ? rootOf(topic.id) : undefined;
+  const topicLabel = topic && root && topic.id !== root.id ? `${root.name} · ${topic.name}` : (root?.name ?? "");
+  const replies = useReplies(thought.id);
+  const top = replies.find((r) => r.body.length <= 180) ?? replies[0];
+  const markAnswered = useFeedState((s) => s.markAnswered);
   const [open, setOpen] = useState(false);
   const [state, setState] = useState<"idle" | "sent" | "leaving">("idle");
+  const tone = TYPE_TONE[thought.type];
 
-  // Answered: light up in the topic colour, hold a beat, float away, then drop out of the feed.
+  // Answered: light up, hold a beat, float away, then stay gone (also after a reload).
   const onSent = () => {
     setState("sent");
     setTimeout(() => setState("leaving"), 900);
@@ -67,23 +71,37 @@ function FeedCard({ thought }: { thought: Contribution }) {
         <div className={`w-full ${state === "idle" ? "card-float" : ""}`}>
           <article
             data-state={state}
-            className="thought-bubble flex w-full flex-col gap-5 p-6 sm:p-8 lg:p-12"
-            style={{ "--topic": style.color } as React.CSSProperties}
+            className="feed-card flex w-full flex-col gap-5 p-6 sm:p-8 lg:p-12"
+            style={{ "--tone": tone } as React.CSSProperties}
           >
             <div>
-              <ThoughtMeta thought={thought} />
-              <p className="mt-3 text-xl leading-snug font-bold sm:text-2xl lg:text-4xl">{thought.body}</p>
+              <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold tracking-[0.14em] uppercase">
+                <span className="flex items-center gap-1.5" style={{ color: tone }}>
+                  <span className="size-1.5 rounded-full" style={{ background: tone }} aria-hidden />
+                  {TYPE_LABEL[thought.type]}
+                </span>
+                <span className="text-faint">{topicLabel}</span>
+              </p>
+              <p className="mt-3 text-xl leading-snug font-semibold sm:text-2xl lg:text-4xl">{thought.body}</p>
             </div>
-            <AnswerBox thought={thought} onSent={onSent} disabled={state !== "idle"} />
-            <div className="flex items-center justify-between text-sm">
-              <button type="button" onClick={() => setOpen(true)} className="text-muted hover:text-white">
-                {state !== "idle"
-                  ? "Posted. Nice one."
-                  : replies > 0
-                    ? `Read ${replies} ${replies === 1 ? "reply" : "replies"}`
-                    : "No replies yet. Be the first."}
+            {top && (
+              <button
+                type="button"
+                onClick={() => setOpen(true)}
+                className="border-l-2 py-0.5 pl-3 text-left text-sm leading-snug text-white/70 hover:text-white"
+                style={{ borderColor: "color-mix(in oklab, var(--tone) 55%, transparent)" }}
+              >
+                <span className="line-clamp-2">&ldquo;{top.body}&rdquo;</span>
+                <span className="mt-0.5 block text-xs text-faint">
+                  {top.authorName ?? "Anonymous"}
+                  {replies.length > 1 ? ` · ${replies.length - 1} more` : ""}
+                </span>
               </button>
-            </div>
+            )}
+            <AnswerBox thought={thought} onSent={onSent} disabled={state !== "idle"} />
+            {(state !== "idle" || !top) && (
+              <p className="text-sm text-muted">{state !== "idle" ? "Posted. Nice one." : "No replies yet. Be the first."}</p>
+            )}
           </article>
         </div>
         <ThoughtActions thought={thought} hideVotes onDiscuss={() => setOpen(true)} />
@@ -98,18 +116,23 @@ export default function ForYouPage() {
   const setTab = useUi((s) => s.setFeedTab);
   const feedIndex = useUi((s) => s.feedIndex);
   const setFeedIndex = useUi((s) => s.setFeedIndex);
-  const answered = useUi((s) => s.answeredIds);
+  const answered = useFeedState((s) => s.answeredIds);
+  const hydrated = useFeedState((s) => s.hydrated);
+  const resetFeed = useFeedState((s) => s.reset);
+  useEffect(() => {
+    void useFeedState.persist.rehydrate();
+  }, []);
   const allFeed = useFeed(tab);
-  const feed = useMemo(() => allFeed.filter((c) => !answered[c.id]), [allFeed, answered]);
+  const feed = useMemo(() => (hydrated ? allFeed.filter((c) => !answered[c.id]) : []), [allFeed, answered, hydrated]);
   const scroller = useRef<HTMLDivElement>(null);
 
   // Restore the feed position when coming back to this tab.
   useEffect(() => {
     const el = scroller.current;
     if (el) el.scrollTop = feedIndex * el.clientHeight;
-    // only on mount / tab change
+    // only on mount / tab change / once the feed has loaded
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tab]);
+  }, [tab, hydrated]);
 
   const onScroll = () => {
     const el = scroller.current;
@@ -145,12 +168,19 @@ export default function ForYouPage() {
           ))}
         </div>
       </div>
-      {feed.length === 0 ? (
-        <p className="mx-auto mt-16 max-w-xs text-center text-muted">
-          {allFeed.length > 0
-            ? "You've answered everything in this feed. Come back later, or explore the map."
-            : "Follow a few topics on World Map and their thoughts will show up here."}
-        </p>
+      {!hydrated ? null : feed.length === 0 ? (
+        <div className="relative mx-auto mt-16 max-w-xs text-center text-muted">
+          <p>
+            {allFeed.length > 0
+              ? "You've answered everything in this feed. Come back later, or explore the map."
+              : "Follow a few topics on World Map and their thoughts will show up here."}
+          </p>
+          {allFeed.length > 0 && (
+            <button type="button" onClick={resetFeed} className="mt-4 rounded-full border border-ink-line px-4 py-2 text-sm text-white hover:bg-white/5">
+              Start this feed again
+            </button>
+          )}
+        </div>
       ) : (
         <div
           ref={scroller}

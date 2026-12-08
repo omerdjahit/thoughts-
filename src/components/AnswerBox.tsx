@@ -42,7 +42,7 @@ export function AnswerBox({ thought, onSent, disabled }: { thought: Contribution
   );
 
   return (
-    <form onSubmit={submit} className="rounded-3xl border border-white/10 bg-black/30 p-3.5 backdrop-blur-sm sm:p-4">
+    <form onSubmit={submit} className="rounded-3xl border border-white/8 bg-black/25 p-3.5 backdrop-blur-sm sm:p-4">
       <div className="flex items-center justify-between gap-3">
         <LogoMark className="text-xl sm:text-2xl" />
         {voteable && (
@@ -69,13 +69,13 @@ export function AnswerBox({ thought, onSent, disabled }: { thought: Contribution
           placeholder={
             !voteable ? "Your answer…" : side === 1 ? "Why do you agree?" : side === -1 ? "Why do you disagree?" : "Pick a side, then say why…"
           }
-          className="min-h-14 flex-1 resize-none rounded-2xl border border-white/10 bg-black/40 px-4 py-2.5 text-base text-white placeholder:text-white/40 focus:border-lavender focus-visible:outline-none"
+          className="min-h-14 flex-1 resize-none rounded-2xl border border-white/10 bg-black/40 px-4 py-2.5 text-base text-white placeholder:text-white/40 tone-focus focus-visible:outline-none"
         />
         <button
           type="submit"
           disabled={!ready}
           aria-label="Post response"
-          className="mb-1 flex size-11 shrink-0 items-center justify-center rounded-full bg-lavender-deep text-white transition-opacity disabled:opacity-35"
+          className="tone-send mb-1 flex size-11 shrink-0 items-center justify-center rounded-full transition-opacity disabled:opacity-35"
         >
           <Send size={18} />
         </button>
