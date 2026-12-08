@@ -1,0 +1,89 @@
+import { canVote, type Contribution } from "./types";
+
+/** What can appear in the For You feed. */
+export type FeedItem =
+  | { kind: "thought"; key: string; thought: Contribution }
+  | { kind: "swipe"; key: string; target: Contribution; parent: Contribution | undefined }
+  | { kind: "chain"; key: string; chain: Contribution[] };
+
+/** Deterministic shuffle so the feed order is stable between visits. */
+export function seededShuffle<T>(items: T[], seed = 7): T[] {
+  const a = [...items];
+  let s = seed;
+  for (let i = a.length - 1; i > 0; i--) {
+    s = (s * 9301 + 49297) % 233280;
+    const j = Math.floor((s / 233280) * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/** The longest run of replies down a conversation, from its root. */
+function longestChain(root: Contribution, kids: Map<string, Contribution[]>): Contribution[] {
+  let best = [root];
+  for (const k of kids.get(root.id) ?? []) {
+    const path = [root, ...longestChain(k, kids)];
+    if (path.length > best.length) best = path;
+  }
+  return best;
+}
+
+/**
+ * For You blends followed topics with discovery (roughly 2 followed : 1 other for now;
+ * proper ranking comes in Phase 3). Following shows only followed topics.
+ *
+ * Between thoughts it mixes in quick "swipe" cards (an argument from the map you can
+ * agree or disagree with) and, now and then, a "chain" of replies. The list is built from
+ * the full pools and answered items are filtered out afterwards, so cards never jump
+ * around as you work through the feed.
+ */
+export function buildFeed(
+  contributions: Contribution[],
+  isFollowed: (c: Contribution) => boolean,
+  tab: "for-you" | "following",
+): FeedItem[] {
+  const byId = new Map(contributions.map((c) => [c.id, c]));
+  const kids = new Map<string, Contribution[]>();
+  for (const c of contributions) if (c.parentId) kids.set(c.parentId, [...(kids.get(c.parentId) ?? []), c]);
+
+  const roots = seededShuffle(contributions.filter((c) => !c.parentId));
+  const mine = roots.filter(isFollowed);
+  let thoughts: Contribution[];
+  if (tab === "following") thoughts = mine;
+  else {
+    const other = roots.filter((c) => !isFollowed(c));
+    thoughts = [];
+    const m = [...mine];
+    while (m.length || other.length) {
+      if (m.length) thoughts.push(m.shift()!);
+      if (m.length) thoughts.push(m.shift()!);
+      if (other.length) thoughts.push(other.shift()!);
+    }
+  }
+
+  const inScope = (c: Contribution) => tab === "for-you" || isFollowed(c);
+  // Arguments from the map: replies that can be agreed or disagreed with.
+  const swipes = seededShuffle(
+    contributions.filter((c) => c.parentId && canVote(c.type) && inScope(c)),
+    11,
+  );
+  const chains = seededShuffle(roots.filter(inScope), 13)
+    .map((r) => longestChain(r, kids))
+    .filter((p) => p.length >= 3);
+
+  const out: FeedItem[] = [];
+  let si = 0;
+  let ci = 0;
+  thoughts.forEach((t, i) => {
+    out.push({ kind: "thought", key: t.id, thought: t });
+    if ((i + 1) % 2 === 0 && si < swipes.length) {
+      const target = swipes[si++];
+      out.push({ kind: "swipe", key: `s:${target.id}`, target, parent: target.parentId ? byId.get(target.parentId) : undefined });
+    }
+    if ((i + 1) % 5 === 0 && ci < chains.length) {
+      const chain = chains[ci++].slice(-5);
+      out.push({ kind: "chain", key: `c:${chain[0].id}`, chain });
+    }
+  });
+  return out;
+}
