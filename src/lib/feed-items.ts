@@ -79,7 +79,9 @@ export function buildFeed(
 
   const out: FeedItem[] = [];
   const today = dailyToday ? byId.get(dailyToday) : undefined;
-  if (tab === "for-you" && today) out.push({ kind: "daily", key: `d:${today.id}`, prompt: today });
+  const dailyItem: FeedItem | null = tab === "for-you" && today ? { kind: "daily", key: `d:${today.id}`, prompt: today } : null;
+  // Normally today's question leads. After a refresh it moves down a little so the top card is visibly new.
+  if (dailyItem && shuffle === 0) out.push(dailyItem);
   let si = 0;
   let ci = 0;
   thoughts.forEach((t, i) => {
@@ -93,5 +95,6 @@ export function buildFeed(
       out.push({ kind: "chain", key: `c:${chain[0].id}`, chain });
     }
   });
+  if (dailyItem && shuffle > 0) out.splice(Math.min(4, out.length), 0, dailyItem);
   return out;
 }

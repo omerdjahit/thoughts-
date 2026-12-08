@@ -109,6 +109,7 @@ export default function ForYouPage() {
   const hydrated = useFeedState((s) => s.hydrated);
   const resetFeed = useFeedState((s) => s.reset);
   const refreshFeed = useFeedState((s) => s.refresh);
+  const shuffle = useFeedState((s) => s.shuffle);
   const [spin, setSpin] = useState(false);
   const [pull, setPull] = useState(0);
   const pullStart = useRef<number | null>(null);
@@ -196,6 +197,11 @@ export default function ForYouPage() {
           {pull >= 70 ? "Release to refresh" : "Pull to refresh"}
         </p>
       )}
+      {spin && (
+        <p role="status" className="pointer-events-none absolute top-24 left-1/2 z-20 -translate-x-1/2 rounded-full border border-ink-line bg-[#101019]/90 px-4 py-1.5 text-sm text-white">
+          Fresh set of cards
+        </p>
+      )}
       <UndoToast />
       {!hydrated ? null : feed.length === 0 ? (
         <div className="relative mx-auto mt-16 max-w-xs text-center text-muted">
@@ -212,12 +218,13 @@ export default function ForYouPage() {
         </div>
       ) : (
         <div
+          key={shuffle}
           ref={scroller}
           onScroll={onScroll}
           onTouchStart={onTouchStart}
           onTouchMove={onTouchMove}
           onTouchEnd={onTouchEnd}
-          className="no-scrollbar relative min-h-0 flex-1 snap-y snap-mandatory overflow-y-auto"
+          className={`no-scrollbar relative min-h-0 flex-1 snap-y snap-mandatory overflow-y-auto ${shuffle > 0 ? "feed-fresh" : ""}`}
           aria-label="Thought feed. Scroll for the next thought."
         >
           {feed.map((i) =>

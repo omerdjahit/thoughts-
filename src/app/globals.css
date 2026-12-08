@@ -90,6 +90,12 @@ body {
   }
 }
 
+@keyframes feed-fresh {
+  from { opacity: 0; transform: translateY(40px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.feed-fresh { animation: feed-fresh 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
 @keyframes sheet-up {
   from {
     transform: translateY(40px);
