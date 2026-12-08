@@ -9,6 +9,9 @@ import { persist } from "zustand/middleware";
  */
 interface FeedState {
   answeredIds: Record<string, true>;
+  /** cards that have been on screen; later refreshes put them at the back */
+  seen: Record<string, true>;
+  markSeen: (key: string) => void;
   hydrated: boolean;
   markAnswered: (id: string) => void;
   unmark: (id: string) => void;
@@ -25,6 +28,8 @@ export const useFeedState = create<FeedState>()(
   persist(
     (set) => ({
       answeredIds: {},
+      seen: {},
+      markSeen: (key) => set((s) => (s.seen[key] ? s : { seen: { ...s.seen, [key]: true } })),
       hydrated: false,
       markAnswered: (id) => set((s) => ({ answeredIds: { ...s.answeredIds, [id]: true } })),
       unmark: (id) =>
@@ -37,13 +42,13 @@ export const useFeedState = create<FeedState>()(
       setLastSwipe: (lastSwipe) => set({ lastSwipe }),
       shuffle: 0,
       refresh: () => set((s) => ({ shuffle: s.shuffle + 1 })),
-      reset: () => set({ answeredIds: {} }),
+      reset: () => set({ answeredIds: {}, seen: {} }),
     }),
     {
       name: "thoughts-feed-v1",
       // Rehydrated by the For You page, after mount, to avoid server/client mismatches.
       skipHydration: true,
-      partialize: (s) => ({ answeredIds: s.answeredIds }),
+      partialize: (s) => ({ answeredIds: s.answeredIds, seen: s.seen }),
       onRehydrateStorage: () => () => useFeedState.setState({ hydrated: true }),
     },
   ),

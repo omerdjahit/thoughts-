@@ -29,10 +29,13 @@ function useFeed(tab: "for-you" | "following") {
     setDaily(dailyIdFor(Date.now())); // eslint-disable-line react-hooks/set-state-in-effect
   }, []);
   const shuffle = useFeedState((s) => s.shuffle);
+  const hydrated = useFeedState((s) => s.hydrated);
+  // What had been seen when this feed was dealt. Frozen until the next refresh, so cards never jump while you read.
+  const seen = useMemo(() => (hydrated ? useFeedState.getState().seen : {}), [hydrated, shuffle, tab]); // eslint-disable-line react-hooks/exhaustive-deps
   return useMemo(() => {
     const isFollowed = (c: Contribution) => c.topicIds.some((t) => followed[t] || followed[rootOf(t)?.id ?? ""]);
-    return buildFeed(contributions, isFollowed, tab, dailyToday, shuffle);
-  }, [contributions, followed, tab, dailyToday, shuffle]);
+    return buildFeed(contributions, isFollowed, tab, dailyToday, shuffle, seen);
+  }, [contributions, followed, tab, dailyToday, shuffle, seen]);
 }
 
 function FeedCard({ thought }: { thought: Contribution }) {
@@ -126,6 +129,11 @@ export default function ForYouPage() {
   const allFeed = useFeed(tab);
   const feed = useMemo(() => (hydrated ? allFeed.filter((i) => !answered[i.key]) : []), [allFeed, answered, hydrated]);
   const scroller = useRef<HTMLDivElement>(null);
+  const markSeen = useFeedState((s) => s.markSeen);
+  // The card on screen counts as seen.
+  useEffect(() => {
+    if (hydrated && feed[feedIndex]) markSeen(feed[feedIndex].key);
+  }, [hydrated, feed, feedIndex, markSeen]);
 
   // Restore the feed position when coming back to this tab.
   useEffect(() => {
