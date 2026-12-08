@@ -26,9 +26,6 @@ export function WorldList() {
           >
             <div className="flex items-start justify-between gap-3">
               <h2 id={`${t.id}-title`} className="text-xl font-bold">
-                <span aria-hidden className="mr-2">
-                  {style.icon}
-                </span>
                 {t.name}
               </h2>
               <FollowButton topicId={t.id} name={t.name} />

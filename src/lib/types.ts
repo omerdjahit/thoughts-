@@ -30,6 +30,8 @@ export interface Contribution {
   isSeed?: boolean;
   authorName?: string;
   createdAt?: string;
+  /** Demo engagement on seed content (agree/disagree), added to real votes. See docs/decisions.md. */
+  seedVotes?: { agree: number; disagree: number };
   /** For a reply to a perspective/idea: whether the author agrees (1) or disagrees (-1). Unset for seed replies and replies to questions. */
   stance?: VoteValue;
 }

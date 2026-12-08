@@ -16,6 +16,11 @@ export interface MapNode {
   depth: number;
   contribution?: Contribution;
   children: string[];
+  /**
+   * Hidden until its parent topic is expanded: topics two or more levels down, and
+   * thoughts that live in them. Keeps the map uncluttered while allowing unlimited depth.
+   */
+  deep: boolean;
 }
 
 export interface MapEdge {
@@ -27,7 +32,7 @@ export interface MapEdge {
 export interface MapGraph {
   mode: MapMode;
   nodes: Map<string, MapNode>;
-  /** laid-out nodes (everything except replies, which bloom on demand) */
+  /** laid-out nodes: always-visible topics and thoughts (deep topics and replies bloom on demand) */
   layoutIds: string[];
   edges: MapEdge[];
 }
@@ -74,8 +79,13 @@ export function buildGraph({ mode, topics, topicLinks, contributions, followed }
     (thoughtsByTopic.get(topicId)?.length ?? 0) > 0 ||
     topics.some((t) => t.parentId === topicId && hasContent(t.id));
 
-  const add = (n: Omit<MapNode, "children">) => {
-    const node: MapNode = { ...n, children: [] };
+  const add = (n: Omit<MapNode, "children" | "deep">) => {
+    const parent = n.parentId ? nodes.get(n.parentId) : undefined;
+    const deep =
+      n.kind === "reply" ||
+      (n.kind === "topic" && n.depth >= 2) ||
+      (n.kind === "thought" && !!parent && (parent.deep || parent.depth >= 2));
+    const node: MapNode = { ...n, children: [], deep };
     nodes.set(n.id, node);
     if (n.parentId) {
       nodes.get(n.parentId)?.children.push(n.id);
@@ -120,7 +130,7 @@ export function buildGraph({ mode, topics, topicLinks, contributions, followed }
     });
   }
 
-  const layoutIds = [...nodes.keys()];
+  const layoutIds = [...nodes.values()].filter((n) => !n.deep).map((n) => n.id);
 
   // Replies: present in the graph, laid out only when their conversation is opened.
   const replies = contributions.filter((c) => c.parentId);
@@ -146,6 +156,24 @@ export function buildGraph({ mode, topics, topicLinks, contributions, followed }
   }
 
   return { mode, nodes, layoutIds, edges };
+}
+
+/** Direct children revealed when a topic is expanded (deeper topics and their thoughts). */
+export function hiddenChildren(graph: MapGraph, topicId: string): MapNode[] {
+  const n = graph.nodes.get(topicId);
+  if (!n) return [];
+  return n.children.map((id) => graph.nodes.get(id)!).filter((c) => c.deep && c.kind !== "reply");
+}
+
+/** Topic ancestors from the top territory down to (not including) the node. */
+export function ancestors(graph: MapGraph, id: string): string[] {
+  const out: string[] = [];
+  let n = graph.nodes.get(id);
+  while (n?.parentId) {
+    out.unshift(n.parentId);
+    n = graph.nodes.get(n.parentId);
+  }
+  return out;
 }
 
 /** Root thought id of a thought or reply. */

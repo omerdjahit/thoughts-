@@ -7,7 +7,7 @@ export interface Point {
 }
 
 /** Gap between a parent bubble and its children, by kind. */
-const GAP = { root: 120, topic: 80, thought: 60 } as const;
+const GAP = { root: 110, topic: 80, thought: 60 } as const;
 
 /**
  * Deterministic organic layout:
@@ -27,14 +27,14 @@ export function layoutGraph(graph: MapGraph, radius: Map<string, number>): Map<s
   const w = (id: string): number => {
     if (weight.has(id)) return weight.get(id)!;
     const n = nodes.get(id)!;
-    const kids = n.children.filter((c) => nodes.get(c)!.kind !== "reply");
+    const kids = n.children.filter((c) => !nodes.get(c)!.deep);
     const v = 1 + kids.reduce((s, c) => s + w(c), 0);
     weight.set(id, v);
     return v;
   };
 
   const roots = ids.filter((id) => nodes.get(id)!.kind === "root");
-  const spacing = graph.mode === "world" ? 1500 : 1150;
+  const spacing = graph.mode === "world" ? 1500 : 1300;
   roots.forEach((id, i) => {
     const rand = rng(hash(id));
     // Golden-angle spiral gives an even, organic spread with no grid feel.
@@ -46,7 +46,7 @@ export function layoutGraph(graph: MapGraph, radius: Map<string, number>): Map<s
   const place = (id: string, centerAngle: number, span: number) => {
     const n = nodes.get(id)!;
     const p = pos.get(id)!;
-    const kids = n.children.filter((c) => nodes.get(c)!.kind !== "reply");
+    const kids = n.children.filter((c) => !nodes.get(c)!.deep);
     if (!kids.length) return;
     const total = kids.reduce((s, c) => s + w(c), 0);
     // Spread kids from the start of the sector; a single child sits on the centre line.
@@ -86,8 +86,8 @@ function relax(ids: string[], pos: Map<string, Point>, r: (id: string) => number
     .map((e) => [index.get(e.from)!, index.get(e.to)!] as const);
   const rest = treeEdges.map(([a, b]) => Math.hypot(pts[a].x - pts[b].x, pts[a].y - pts[b].y));
 
-  const PAD = 26;
-  for (let iter = 0; iter < 140; iter++) {
+  const PAD = 70;
+  for (let iter = 0; iter < 260; iter++) {
     let moved = 0;
     for (let i = 0; i < pts.length; i++) {
       for (let j = i + 1; j < pts.length; j++) {

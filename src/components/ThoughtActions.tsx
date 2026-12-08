@@ -33,7 +33,7 @@ export function ThoughtActions({
         <>
           <button
             type="button"
-            className={`${btn} ${mine === 1 ? "text-emerald-300" : "text-white/85"}`}
+            className={`${btn} ${mine === 1 ? "text-agree" : "text-white/85"}`}
             aria-pressed={mine === 1}
             onClick={() => vote(thought.id, 1)}
           >
@@ -41,7 +41,7 @@ export function ThoughtActions({
           </button>
           <button
             type="button"
-            className={`${btn} ${mine === -1 ? "text-rose-300" : "text-white/85"}`}
+            className={`${btn} ${mine === -1 ? "text-disagree" : "text-white/85"}`}
             aria-pressed={mine === -1}
             onClick={() => vote(thought.id, -1)}
           >

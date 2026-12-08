@@ -12,6 +12,16 @@ Agreed with Omer on 8 Dec 2026. Every build thread follows these. The spec (.doc
 - **Seed attribution:** seed thoughts and replies are posted by a single house account, **"Thoughts Team"**. No "AI written" label is shown (Omer's decision, 8 Dec 2026).
   - Every seed item keeps an internal `isSeed` flag, and `SHOW_SEED_LABEL` in `src/lib/content.ts` can switch a visible label on.
   - Open before real users join: the original spec required AI starter content to be clearly labelled. Revisit this before any public launch.
+- **Demo engagement (8 Dec 2026):** Omer asked for bubbles to grow/shrink with agrees and disagrees, so seed perspectives, ideas and replies carry generated `seedVotes` counts for the prototype. They are added to real votes when `USE_SEED_ENGAGEMENT` (in `src/lib/content.ts`) is on.
+  - This deliberately departs from the spec's "no invented engagement counts" rule for the private demo only. Switch it off before real users join.
+- **Bubble size:** perspectives, ideas and replies grow with net agreement and overall engagement, within caps (about 0.8x to 1.4x), so disagreement shrinks a bubble but never hides it.
+- **Map zoom:** you can't zoom out beyond the point where the whole map fits on screen, and you can't drag off into empty space. A reset button returns to the full overview.
+- **Sound:** soft synthesised sounds (no audio files) for tapping, blooming replies, flying and roaming the map, with a mute toggle remembered on the device.
+- **Look (revised 8 Dec 2026):** clean and restrained, not playful. One calm, desaturated palette (`src/lib/topic-style.ts`): topics are dark tinted glass; every thought and reply is the same neutral glass. The type shows only as a small label and a fine rim tone (`src/lib/type-style.ts`, shared with For You): Question mist blue #9FB7D6, Perspective soft lavender #B8A9E3, Idea muted gold #D6BE8A; replies agree in sage #9CC8B2, disagree in dusty rose #D7A3AC. No bright rings, no "?" watermark.
+- **Motion:** bubbles pop in without bounce, don't change size when selected, and the whole scene eases to a stop while the camera moves or a conversation is open.
+- **Fonts:** being chosen by Omer with a temporary picker on Explore (default: Plus Jakarta Sans for the interface, Fraunces for thoughts).
+- **Drill-down topics:** the map first shows big topics and their first level of subtopics. Deeper levels (e.g. Sport > Football > Leagues > Premier League > Clubs > Arsenal) are hidden and bloom out when you tap a topic, showing "+N" when there is more inside. Tapping again folds them away. Depth is unlimited.
+- **No overlaps:** when a branch or conversation opens, nearby bubbles glide aside to make room, then drift back when it closes. New thoughts and replies are added in place without redrawing the map.
 - **Content types (final):** Question, Perspective, Idea.
   - Question: Discuss, Save, Explore. No agree/disagree on the question itself; replies to it can be voted on.
   - Perspective (replaces "opinion"/"statement"/"theory" wording): Agree, Disagree, Discuss, Save, Explore.
