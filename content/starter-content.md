@@ -1094,6 +1094,489 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P[+]: £30k for one day and they spent it posing.
   - P[-]: The best weddings I've been to were small and nobody posted anything. Those still exist.
 
+## Psychology
+**Emotions / Anxiety**
+- Q: Is anxiety getting more common, or are we just better at naming it?
+  - P: My nan had "bad nerves" her whole life. Same thing, different words.
+  - P: Phones in our pockets screaming news all day can't be helping.
+  - P: Both. We talk about it more and we also live faster.
+
+**Emotions / Anxiety / Social anxiety**
+- P: Social anxiety isn't shyness. Shy people can enjoy a party. Anxious people spend it rehearsing.
+  - P[+]: I replay conversations for days after. Did I say something weird? Probably not. Still replaying.
+  - P[-]: I think for a lot of people they're the same thing on a scale.
+
+**Emotions / Anxiety / Social anxiety / Public speaking**
+- Q: Why is public speaking scarier than things that are actually dangerous?
+  - P: Being judged by the group used to mean being kicked out of the group. Our brains still think that's death.
+  - P: I'd honestly rather do a bungee jump than a best man speech.
+  - P: The trick for me was realising nobody remembers your speech as much as you do.
+- I: Start every talk with a story, not a slide. Your nerves settle once people are listening.
+  - P[+]: Tried this at work. First time I didn't shake.
+  - P[-]: Depends on the audience. Some rooms just want the numbers.
+
+**Emotions / Anxiety / Health anxiety**
+- P: Googling symptoms has never once made anyone feel better.
+  - P[+]: Headache to brain tumour in three clicks.
+  - P[-]: It helped me push for a test my GP dismissed. It was something.
+
+**Emotions / Jealousy**
+- Q: Is a little jealousy in a relationship healthy?
+  - P: A little shows you care. A lot shows you don't trust them.
+  - P: No. Jealousy is about your insecurity, not their behaviour.
+  - P: It's a signal, not a sin. What you do with it matters.
+
+**Mind / Dreams**
+- Q: Do dreams actually mean anything?
+  - P: They're your brain filing the day. Sometimes the filing system is drunk.
+  - P: I dreamt about my ex the night before she texted me. Explain that.
+  - P: Mostly noise, but recurring dreams usually point at something.
+
+**Mind / Dreams / Lucid dreaming**
+- I: Ask yourself "am I dreaming?" ten times a day. Eventually you'll ask it in a dream and know.
+  - P[+]: Worked after about three weeks. Flew over my old school. Ten out of ten.
+  - P[-]: Did this for a month and just started asking it in dreams and answering "no".
+
+**Mind / Personality / Introverts**
+- P: Introverts aren't antisocial. They just pay for social time in energy.
+  - P[+]: Great night out, then two days of not speaking to anyone. Worth it.
+  - P[-]: Most people are a mix. The labels make us more rigid than we are.
+
+**Mind / Personality / Personality tests**
+- Q: Are personality tests useful or just horoscopes for office workers?
+  - P: Useful as a conversation starter. Useless as a hiring tool.
+  - P: Got a different Myers-Briggs every time I took it.
+  - P: The Big Five has actual research behind it. The rest is vibes.
+
+**Mind / Motivation / Procrastination**
+- P: Procrastination isn't laziness. It's avoiding a feeling, usually fear of doing it badly.
+  - P[+]: This changed how I see myself. I'm not lazy, I'm scared of the blank page.
+  - P[-]: Sometimes it really is just that the sofa is comfy.
+- I: Do the first two minutes only. Starting is the hard part; continuing is easy.
+  - P[+]: How I've written every essay since year 10.
+
+**Therapy / Talking therapy**
+- Q: Should everyone go to therapy at least once?
+  - P: Yes. You service your car. Why not your head?
+  - P: Only if you find the right person. A bad therapist can set you back.
+  - P: The waiting lists make "everyone" impossible right now.
+
+## Life
+**Places / Cities / London / Living costs**
+- Q: Is London only for people who are already rich?
+  - P: Flatshare at 31 with three strangers. Love the city, hate the maths.
+  - P: The best bits of London are free. It's the rent that kills you.
+  - P: Moved out to Kent, commute in twice a week. Best of both.
+
+**Places / Cities / Manchester**
+- P: Manchester has the music, the football and the nightlife of London at half the price.
+  - P[+]: And people actually talk to you at the bus stop.
+  - P[-]: The rain is a full-time job though.
+
+**Places / Countryside**
+- Q: Would you swap the city for a quiet life in the countryside?
+  - P: Tried it. Lasted eight months. Missed being able to get a curry at 11pm.
+  - P: In a heartbeat. Silence is the real luxury now.
+  - P: When I have kids, yes. Before that, no chance.
+
+**Places / Travel / Solo travel / Backpacking**
+- P: Everyone should backpack once before 30, ideally with not enough money.
+  - P[+]: Sleeping in a Bangkok hostel with eleven strangers taught me more than uni.
+  - P[-]: That's a privilege a lot of people don't have. Don't make it a rule.
+- Q: Hostels or cheap hotels?
+  - P: Hostels for people, hotels for sleep.
+  - P: Hostels until about 26. Then your back decides for you.
+
+**Time / Mornings**
+- Q: Are morning people actually more successful, or just more smug?
+  - P: Both. I'm one. I'm sorry.
+  - P: Productivity books are written by morning people for morning people.
+  - P: My best work happens at 11pm. The world just isn't built for it.
+
+**Growing up / University / Student life**
+- P: University teaches you more about living with people than about your degree.
+  - P[+]: I learned more from fighting over the washing up than in any lecture.
+  - P[-]: Speak for yourself, I'm a doctor now. The degree mattered.
+- Q: Is uni still worth the debt?
+  - P: For medicine, law, engineering, yes. For the rest, it depends what you do with it.
+  - P: The degree didn't get me the job. The people I met there did.
+
+**Growing up / First jobs**
+- P: Every first job should be in hospitality or retail. It teaches you how to treat people.
+  - P[+]: Two summers in a café and I tip everyone now.
+  - P[-]: It teaches some people that being rude to staff has no consequences.
+
+**Home / Moving out / Living with parents**
+- Q: Is living with your parents at 28 a failure or just smart?
+  - P: Smart. I'll have a deposit by 30 and my friends will have receipts.
+  - P: Neither. It's just what this economy makes normal.
+  - P: It's fine as long as you're contributing, not just living like you're 14.
+
+## Relationships
+**Friendship / Group chats**
+- P: The group chat is where friendships live now, and it's not quite enough.
+  - P[+]: We send 400 memes a week and haven't met up since March.
+  - P[-]: It keeps us connected across four cities. Without it we'd have drifted.
+- Q: Is it rude to leave a group chat?
+  - P: Mute, never leave. Leaving is a statement.
+  - P: If it's 200 messages a day about a stag do you're not going on, leave.
+
+**Friendship / Making friends as an adult**
+- Q: Why is making friends after 25 so hard?
+  - P: At school you see people every day for years. Adults have to book each other in.
+  - P: Everyone's already got their people and nobody's looking.
+  - P: Join something weekly. Run club, five-a-side, choir. Repetition makes friends.
+- I: Be the one who organises. Most people want plans; they just don't want to make them.
+  - P[+]: Started a monthly dinner. Two years later it's the best thing in my week.
+
+**Dating / Apps / Hinge**
+- P: The prompts on dating apps have turned everyone into the same person.
+  - P[+]: If I read "looking for my partner in crime" one more time.
+  - P[-]: The prompts are the only reason I got past the photos and actually talked to someone.
+
+**Dating / First dates / Who pays**
+- Q: Who should pay on a first date?
+  - P: Whoever asked. Simple.
+  - P: Split it. It's 2026.
+  - P: Offer to split, but let them pay if they insist. Then get the next one.
+
+**Dating / Situationships**
+- P: A situationship is just a relationship where one person is waiting for the other to decide.
+  - P[+]: Eight months of "let's not put a label on it". He's engaged now. To someone else.
+  - P[-]: Sometimes both people genuinely want it casual and that's fine.
+
+**Love / Marriage / Weddings / Guest etiquette**
+- Q: Is a child-free wedding rude?
+  - P: It's their day. If they want quiet speeches, they get quiet speeches.
+  - P: It's fine, but don't then invite your cousin's baby because it's "family".
+  - P: Rude if it's abroad and parents have to find childcare for four days.
+
+**Family / Siblings**
+- Q: Does birth order actually shape who you become?
+  - P: Eldest daughter here. I was a project manager by age nine.
+  - P: The research is weaker than people think. Family is more complicated than order.
+  - P: Youngest kids get away with everything. Fact.
+
+**Family / Parents / Ageing parents**
+- P: Nobody prepares you for the moment you start parenting your parents.
+  - P[+]: Set up my dad's online banking and he cried. I didn't know what to do.
+  - P[-]: Mine are 70 and run rings around me. Don't write them off early.
+
+## Sport
+**Formula 1**
+- Q: Is F1 a sport or a car advert?
+  - P: Both. The drivers are athletes; the championship is an engineering contest.
+  - P: Drive to Survive made me care about it. Before that I couldn't name a driver.
+
+**Formula 1 / Drivers**
+- P: The best driver rarely wins the championship. The best car does.
+  - P[+]: Put Alonso in a top car for the last ten years and see what happens.
+  - P[-]: The great ones win in bad cars too. Look at Senna's early years.
+
+**Cricket / Test cricket**
+- Q: Can Test cricket survive in a world of short attention spans?
+  - P: Five days and it can still end in a draw. I love it, but I get why people don't.
+  - P: The Ashes still stops the country. It isn't dying, it's just not for everyone.
+
+**Running / Marathons**
+- P: Running a marathon is the most fun you'll never want to do again.
+  - P[+]: Mile 22 I swore I'd never do it again. Signed up for next year at mile 26.
+  - P[-]: Did five. Want to do fifty. It never gets old.
+- I: Train for a half first. It teaches you whether you like the training, which is the real job.
+
+**Gym / Strength training**
+- Q: Is lifting weights the most underrated thing for mental health?
+  - P: Stopped my anxiety spiralling more than anything else I've tried.
+  - P: It's great, but it's sold like a cure. It isn't for everyone.
+
+## Music
+**Genres / Hip-hop / US rap / Lyricism**
+- Q: Do lyrics still matter in rap, or is it all about the vibe now?
+  - P: The vibe sells. The lyrics are why you're still playing it ten years later.
+  - P: Both have always existed. We just remember the lyrical ones.
+
+**Genres / Electronic / House / UK garage**
+- P: UK garage is the most British sound ever made, and it keeps coming back every ten years.
+  - P[+]: My mum and I both know every word of "Re-Rewind". That's the power.
+  - P[-]: It's mostly nostalgia now. The new stuff doesn't hit the same.
+
+**Genres / Pop / K-pop**
+- Q: Why did K-pop take over the world when other non-English music didn't?
+  - P: The fandoms are organised like armies. That's half the story.
+  - P: Polished performances, perfect choreography, and the internet did the rest.
+  - P: Afrobeats and Latin music did too. K-pop was just first to get the headlines.
+
+**Live music / Festivals**
+- Q: Are festivals worth the money any more?
+  - P: £350 for a ticket, £8 a pint, four nights in a tent. Still the best weekend of my year.
+  - P: The line-ups all look the same now. I'd rather see one artist properly.
+
+**Live music / Festivals / Glastonbury**
+- P: Glastonbury isn't a festival, it's a small city that happens to have music.
+  - P[+]: I spent a whole day in the Green Fields and didn't see a single band. Perfect day.
+  - P[-]: It's become a TV event for people who watch it from the sofa.
+
+**Instruments / Guitar**
+- I: Learn three chords and you can play half the songs ever written. Start there, not with theory.
+  - P[+]: G, C, D. Played at every party since.
+  - P[-]: Learn a bit of theory early or you'll hit a wall a year in.
+
+## Science
+**Space / Planets / Mars / Colonising Mars**
+- Q: Should we be trying to live on Mars before we've fixed Earth?
+  - P: Fixing Earth and going to Mars aren't competing projects. The engineering helps both.
+  - P: The worst day on Earth is still more liveable than the best day on Mars.
+  - P: Putting all humanity on one planet is risky. A backup makes sense.
+
+**Space / Aliens**
+- Q: Are we alone in the universe?
+  - P: Billions of galaxies. We'd have to be incredibly special for the answer to be yes.
+  - P: Probably not alone, but too far apart to ever meet. Which is somehow worse.
+  - P: If they're out there and haven't visited, maybe they've seen us and decided no.
+
+**Biology / Genetics / Gene editing**
+- P: Editing genes to prevent disease is fine. Editing them to choose eye colour is where it goes wrong.
+  - P[+]: Curing sickle cell is medicine. Designer babies are a catalogue.
+  - P[-]: Every line we draw today will look arbitrary in 50 years.
+
+**Physics / Time travel**
+- Q: If you could travel in time once, past or future?
+  - P: Future. The past is already written; I want to know how it ends.
+  - P: Past. I'd watch the pyramids being built and come home.
+  - P: Neither. With my luck I'd land in the middle of a plague.
+
+**Mind / Consciousness**
+- Q: Could a machine ever be conscious?
+  - P: If consciousness comes from physical stuff in brains, I don't see why not.
+  - P: It could act conscious. Whether anyone's home is a different question.
+
+**Environment / Climate / Electric cars**
+- P: Electric cars are better, but they won't save us. Fewer cars will.
+  - P[+]: A traffic jam of electric cars is still a traffic jam.
+  - P[-]: Outside cities most people need a car. Making them clean matters a lot.
+
+## Technology
+**AI / Tools / Chatbots / AI companions**
+- Q: Is it sad or healthy to talk to an AI when you're lonely?
+  - P: Healthy if it gets you through a bad night. Sad if it replaces calling a friend.
+  - P: My gran talks to her smart speaker all day. It's company. I don't judge.
+  - P: It worries me. Something that always agrees with you isn't a friend.
+
+**AI / Art / AI music**
+- P: An AI song can sound perfect and still feel like nothing, because nobody meant it.
+  - P[+]: Music is someone telling you something. Without the someone, it's wallpaper.
+  - P[-]: Most people can't tell the difference in a blind test. Meaning is in the listener.
+
+**Gadgets / Smartphones / iPhone vs Android**
+- Q: Does it matter which phone you have any more?
+  - P: Not really. They all do the same things. It's about which ecosystem you're stuck in.
+  - P: Green bubbles in the group chat are a real social problem. I wish I was joking.
+
+**Gadgets / Wearables / Smartwatches**
+- P: My smartwatch makes me healthier and more anxious at the same time.
+  - P[+]: Woke up, saw my sleep score was bad, felt tired all day. Placebo is real.
+  - P[-]: It spotted an irregular heartbeat in my dad. It's not a toy.
+
+**Social media / Platforms / TikTok**
+- Q: Is TikTok rewiring our attention spans?
+  - P: I can't watch a film without my phone now. I didn't used to be like this.
+  - P: People said the same about TV. Attention adapts.
+  - P: I've learned more cooking from TikTok than from any book.
+
+**Social media / Platforms / Instagram**
+- P: Instagram stopped being about your friends years ago. It's a shopping centre now.
+  - P[+]: Three adverts, two influencers, one post from someone I actually know.
+  - P[-]: Close Friends stories are still basically the old Instagram.
+
+**Gaming / Consoles**
+- Q: Will consoles still exist in ten years, or will everything be streamed?
+  - P: Rural internet says consoles are safe for a while.
+  - P: Phones are already as powerful as old consoles. The box will disappear.
+
+## Food
+**Cuisines / Italian / Pizza / Pineapple on pizza**
+- Q: Pineapple on pizza: crime or genius?
+  - P: Sweet and salty is a classic combination. Ham and pineapple works. Fight me.
+  - P: Any Italian would rather you put it in the bin.
+  - P: Eat what makes you happy. Food rules are for snobs.
+
+**Cuisines / Japanese / Sushi**
+- P: Supermarket sushi has ruined a lot of people's opinion of real sushi.
+  - P[+]: Had proper omakase once. It was a completely different food.
+  - P[-]: Supermarket sushi got me into it in the first place. It's a gateway.
+
+**Cuisines / Mexican / Tacos**
+- Q: Why is good Mexican food so hard to find in the UK?
+  - P: Most places are Tex-Mex with a sombrero on the wall.
+  - P: It's getting better. London has some proper taquerias now.
+
+**Drinks / Coffee / Coffee shops**
+- P: Coffee shops have become the office for people without one.
+  - P[+]: One flat white, five hours of Wi-Fi. I feel guilty but I keep doing it.
+  - P[-]: Independent cafés are struggling because of it. Buy a second drink.
+
+**Drinks / Alcohol / Sober curious**
+- Q: Why are so many young people drinking less?
+  - P: Hangovers cost a whole day, and we don't have days to spare.
+  - P: Drinks are £7 now. It's a budget decision as much as a health one.
+  - P: Nights out are filmed. People want to stay in control.
+
+**Cooking / Home cooking / Meal prep**
+- I: Cook one big pot on Sunday, eat it three different ways in the week.
+  - P[+]: Chilli Sunday, chilli wraps Tuesday, chilli jacket potato Thursday. Changed my life.
+  - P[-]: By Thursday I'd pay anything not to eat chilli again.
+
+**Diets / Veganism**
+- Q: Is going vegan the most effective thing one person can do for the planet?
+  - P: Fewer flights probably beat it, but diet is the change you make three times a day.
+  - P: Eating less meat is realistic for most people. Going fully vegan isn't.
+
+**Eating out / Tipping**
+- P: Service charge should just be included in the price. Hidden tipping guilt helps nobody.
+  - P[+]: Seeing 12.5% added at the end always feels like a trick.
+  - P[-]: Tipping lets you reward someone who was actually great.
+
+## Culture
+**Film / Superheroes / Marvel**
+- Q: Has the superhero era made films worse?
+  - P: It's made cinemas only show one kind of film. That's the problem, not the films.
+  - P: Some of them are genuinely great. Snobbery about genre is old.
+  - P: Twenty years of the same story with different costumes. I'm tired.
+
+**Film / Superheroes / Marvel / Spider-Man**
+- Q: Why is Spider-Man the superhero everyone loves most?
+  - P: He's a kid with rent problems and homework. He's the only one who feels like us.
+  - P: Great power, great responsibility. Still the best line in any of them.
+  - P: Into the Spider-Verse is the best superhero film ever made. Not up for debate.
+
+**Film / Animation / Pixar**
+- P: The best Pixar films are made for adults and allowed to be watched by children.
+  - P[+]: The first ten minutes of Up wrecked me at 30 more than at 10.
+  - P[-]: They're for kids first. Adults just finally admit they enjoy them.
+
+**TV / Reality TV / Love Island**
+- Q: Is Love Island a guilty pleasure or a genuine look at how people date now?
+  - P: It's a social experiment where everyone is too attractive for it to be real.
+  - P: I've learned more about what red flags look like from Love Island than from my mum.
+
+**TV / Streaming / Binge watching**
+- P: Releasing a whole series at once killed the weekly conversation about TV.
+  - P[+]: Nobody can talk about anything at work because everyone's on a different episode.
+  - P[-]: I don't miss waiting a week. I miss the hype, not the waiting.
+
+**Books / Fiction / Classics**
+- Q: Do you have to read the classics to be well read?
+  - P: Read what you love. "Well read" is a status thing.
+  - P: Some classics are classics for a reason. Read a few, then decide.
+
+**Books / Reading habits / Audiobooks**
+- Q: Does listening to an audiobook count as reading?
+  - P: Yes. Stories were spoken long before they were written.
+  - P: It counts, but I remember far less when I listen.
+  - P: Who's keeping score? If you got the story, you got it.
+
+**Fashion / Streetwear / Trainers**
+- P: Trainer culture turned shoes into stocks.
+  - P[+]: Kids are flipping trainers like day traders.
+  - P[-]: Collecting has always existed. It's stamps with laces.
+
+**Fashion / Fast fashion**
+- Q: Can you care about the planet and still buy fast fashion?
+  - P: If it's all you can afford, yes. The blame is on the companies, not the shoppers.
+  - P: Buy less, wear it longer. That works whatever your budget.
+
+## Philosophy
+**Schools / Stoicism / Marcus Aurelius**
+- P: An emperor writing private notes about staying humble is the most relatable thing in history.
+  - P[+]: The most powerful man in the world, reminding himself not to be annoyed by people. Same.
+  - P[-]: It's easy to be calm when you own the empire.
+
+**Schools / Stoicism / Marcus Aurelius / Meditations**
+- Q: Is Meditations actually useful, or just a book people quote on Instagram?
+  - P: Read it in a bad year. It genuinely helped. Short chapters, no fluff.
+  - P: Both. The quotes are popular because they're good.
+
+**Schools / Utilitarianism**
+- Q: Should we always do whatever creates the most happiness?
+  - P: Sounds good until it justifies hurting one person to please a crowd.
+  - P: As a rule of thumb it's not bad. As an absolute rule it's terrifying.
+
+**Schools / Nihilism**
+- P: If nothing matters, then nothing stops you from making something matter to you.
+  - P[+]: That's the most freeing thing I've ever read.
+  - P[-]: That's existentialism sneaking in. Real nihilism doesn't give you the comfort.
+
+**Ethics / Free will**
+- Q: If free will doesn't exist, should we still punish people?
+  - P: Yes, but to protect others and change behaviour, not for revenge.
+  - P: We have to act as if it exists. Society can't run otherwise.
+
+**Ethics / Lying / White lies**
+- Q: Is a white lie ever the kind thing to do?
+  - P: "I love the jumper." Yes. Always.
+  - P: White lies are kind in the moment and costly over time.
+  - P: Kind, as long as nothing important depends on the truth.
+
+**Thought experiments / Trolley problem**
+- Q: Would you pull the lever?
+  - P: Yes. Five is more than one. I'd be haunted, but yes.
+  - P: No. Doing nothing and causing a death feel different, even if the maths doesn't.
+  - P: I'd freeze. I think most people would.
+
+**Thought experiments / Simulation theory**
+- P: If we're living in a simulation, it changes nothing about how I should treat people.
+  - P[+]: Pain is still pain. Kindness still matters.
+  - P[-]: It changes everything about what "real" means.
+
+**Existence / Death / Afterlife**
+- Q: Does believing in an afterlife make people live better or worse?
+  - P: Better. It gives meaning to doing the right thing.
+  - P: Worse. If this is the only life, you treat it as precious.
+
+## Money & Work
+**Money / Investing / Property / Renting**
+- P: Renting isn't "throwing money away". It's paying for flexibility and somewhere to live.
+  - P[+]: My landlord fixes the boiler. My mate with a mortgage just spent £4k on his.
+  - P[-]: Thirty years of rent and you own nothing at the end. That's the problem.
+
+**Money / Saving / Budgeting**
+- I: Pay yourself first. Move savings out on payday before you see the money.
+  - P[+]: Automated it two years ago. Never miss it. Got an emergency fund now.
+  - P[-]: Works when there's something left over. For a lot of people there isn't.
+
+**Money / Side hustles**
+- Q: Do you need a side hustle to get ahead now?
+  - P: The fact that one job isn't enough is the real story.
+  - P: My side hustle became my main job. Best decision I ever made.
+  - P: Rest is not a waste of time. Not every hobby needs to make money.
+
+**Work / Remote work**
+- Q: Is working from home better for everyone, or just for people with space?
+  - P: In a studio flat, WFH means working from bed. Not great.
+  - P: Got two hours of my day back. I'm not going back.
+  - P: Juniors learn by overhearing. Remote makes that much harder.
+
+**Work / Remote work / Four-day week**
+- P: A four-day week would make people more productive, not less.
+  - P[+]: Our company trialled it. Same output, fewer sick days.
+  - P[-]: Works in an office. Try telling a hospital or a school to close Fridays.
+
+**Work / Office culture / Meetings**
+- P: Half of all meetings should have been an email, and the other half should have been a decision.
+  - P[+]: Forty minutes to agree to have another meeting.
+  - P[-]: Some things need a room. Email is where nuance goes to die.
+
+**Careers / Ambition / Starting a business**
+- Q: Is starting your own business brave or reckless?
+  - P: Both. That's what makes it worth doing.
+  - P: Reckless without savings. Brave with a plan.
+  - P: It's never been cheaper to start. Failing is less expensive than it used to be.
+
+**Business / Startups**
+- P: Most startups don't fail because the idea is bad. They fail because nobody needed it.
+  - P[+]: Built an app for six months. Turns out the problem only existed in my head.
+  - P[-]: Plenty fail with a great idea and bad timing.
+
 ---
 
 ## Cross-topic bridges (for Your Map links)

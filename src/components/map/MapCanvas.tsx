@@ -52,6 +52,7 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
         {
           onSelect: (id) => useUi.getState().setSelectedId(id),
           onInteract: () => useUi.getState().setMapHintSeen(),
+          onTrail: (id) => useUi.getState().setTrail(id),
         },
         {
           fonts: { sans, serif },
@@ -113,6 +114,12 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
   useEffect(() => {
     if (ready && resetToken) engine.current?.resetView();
   }, [resetToken, ready]);
+
+  // Breadcrumb taps.
+  const jump = useUi((s) => s.jump);
+  useEffect(() => {
+    if (ready && jump.n) engine.current?.goLevel(jump.id);
+  }, [jump, ready]);
 
   // Keep the engine's selection in step with the conversation panel.
   useEffect(() => {

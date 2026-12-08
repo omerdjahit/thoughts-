@@ -31,6 +31,8 @@ export interface EngineCallbacks {
   onSelect: (id: string | null) => void;
   /** first drag/zoom, to dismiss hints */
   onInteract?: () => void;
+  /** the topic level being looked at changed (breadcrumb trail); null = overview */
+  onTrail?: (topicId: string | null) => void;
 }
 
 interface NodeView {
@@ -193,7 +195,36 @@ export class MapEngine {
     this.graph = graph;
     this.pendingCamera = camera;
     this.expanded.clear();
+    this.setTrail(null);
     if (this.ready) this.rebuild();
+  }
+
+  /**
+   * Breadcrumb jump: show one topic's level. Anything opened below it folds away, its own
+   * next level opens, and the camera frames it. null goes back to the overview.
+   */
+  goLevel(id: string | null) {
+    const g = this.graph;
+    if (!id || !g?.nodes.has(id)) {
+      this.resetView();
+      return;
+    }
+    this.select(null);
+    for (const a of ancestors(g, id)) {
+      if (hiddenChildren(g, a).length && !this.expanded.has(a)) this.expandTopic(a, false);
+    }
+    if (this.expanded.has(id)) this.collapseTopic(id, false);
+    const v = this.views.get(id);
+    if (!v) return;
+    if (hiddenChildren(g, id).length) this.expandTopic(id);
+    else this.focusTopic(v);
+  }
+
+  private trailId: string | null = null;
+  private setTrail(id: string | null) {
+    if (id === this.trailId) return;
+    this.trailId = id;
+    this.cb.onTrail?.(id);
   }
 
   /**
@@ -226,6 +257,9 @@ export class MapEngine {
   /** Back to the full overview. */
   resetView() {
     this.select(null);
+    // Tidy up: fold every opened level away, back to the first two levels.
+    for (const id of [...this.expanded]) if (this.expanded.has(id)) this.collapseTopic(id, false);
+    this.setTrail(null);
     const b = this.bounds;
     this.flyTo({ x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2 }, this.minScale(), 800);
   }
@@ -291,6 +325,7 @@ export class MapEngine {
     if (convo !== this.openConversation) {
       if (this.openConversation) this.hideBelow(this.openConversation, true);
       this.openConversation = convo;
+      if (convo) this.setTrail(g!.nodes.get(convo)?.parentId ?? null);
       if (convo) {
         const n = this.openBranch(convo, false);
         if (n) sound.chime(n, this.reduceMotion ? 0 : 0.14, 0.07);
@@ -596,6 +631,7 @@ export class MapEngine {
     const kids = hiddenChildren(g, id);
     if (!kids.length) return 0;
     this.expanded.add(id);
+    this.setTrail(id);
     this.revealNodes(id, kids, false);
     const v = this.views.get(id)!;
     this.setBadge(v, `−`);
@@ -603,8 +639,9 @@ export class MapEngine {
     return kids.length;
   }
 
-  private collapseTopic(id: string) {
+  private collapseTopic(id: string, updateTrail = true) {
     this.expanded.delete(id);
+    if (updateTrail) this.setTrail(this.graph!.nodes.get(id)?.parentId ?? null);
     this.hideBelow(id, false);
     const v = this.views.get(id)!;
     this.setBadge(v, `+${hiddenChildren(this.graph!, id).length}`);
@@ -778,6 +815,7 @@ export class MapEngine {
 
   /** Zoom so a topic and its showing branches fill the view. */
   private focusTopic(v: NodeView) {
+    this.setTrail(v.node.id);
     const kids = v.node.children.map((id) => this.views.get(id)!).filter((c) => c && c.bloomTarget > 0 && c.node.kind !== "reply");
     this.flyToBranch(v, kids);
   }

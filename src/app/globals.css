@@ -183,3 +183,50 @@ body {
   background: color-mix(in oklab, var(--tone) 85%, white);
   color: #12121c;
 }
+
+/* First-visit intro tour. */
+.tour-card {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--tour) 35%, transparent),
+    0 0 50px -14px var(--tour),
+    0 30px 60px -30px rgb(0 0 0 / 0.7);
+  transition: box-shadow 0.6s ease;
+  animation: sheet-up 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tour-orb {
+  color: #fff;
+  background: radial-gradient(circle at 32% 28%, color-mix(in oklab, var(--tour) 70%, white), var(--tour) 45%, color-mix(in oklab, var(--tour) 40%, #101019));
+  box-shadow: 0 0 26px -2px var(--tour);
+  animation: tour-pop 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), tour-breathe 2.4s ease-in-out 0.6s infinite;
+}
+.tour-text {
+  animation: tour-fade 0.45s ease;
+}
+.tour-progress {
+  width: 0;
+  animation-name: tour-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@keyframes tour-fill {
+  to {
+    width: 100%;
+  }
+}
+@keyframes tour-pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+@keyframes tour-breathe {
+  50% {
+    box-shadow: 0 0 36px 2px var(--tour);
+  }
+}
+@keyframes tour-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
