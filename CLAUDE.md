@@ -27,6 +27,11 @@ Accounts/shared data: Supabase (free tier), optional. `lib/supabase.ts` (client,
 `components/AccountSheet.tsx`. First-visit journey: `components/onboarding/Onboarding.tsx` (+ `store/onboarding.ts`, `lib/onboarding.ts`);
 follows at any topic level via `lib/follows.ts`. Schema + RLS in `supabase/setup.sql`. Store actions update instantly and write in the background.
 
+Landing (`/`, `src/app/page.tsx` + `components/landing/`): marketing page with a waitlist and referrals
+(`lib/waitlist.ts`, `supabase/waitlist.sql`, steps in `docs/waitlist-setup.md`). Installable app: `app/manifest.ts`,
+icons and iPhone launch screens in `public/brand/` (from `scripts/make-brand-images.mjs`), `components/Splash.tsx`.
+Landing screenshots: `scripts/landing-screenshots.cjs`.
+
 Map: PixiJS v8 (WebGL), in `src/components/map/engine/` (pure TS, no React):
 - `graph.ts` builds the World Map / Your Map graph from the store; `layout.ts` is a deterministic organic layout;
   `textures.ts` draws the bubble textures; `MapEngine.ts` owns camera, gestures, semantic zoom, effects and reply bloom.
