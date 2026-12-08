@@ -10,40 +10,18 @@ import { useUi } from "@/store/ui";
 import { AnswerBox } from "@/components/AnswerBox";
 import { AnswerSheet } from "@/components/AnswerSheet";
 import { ThoughtActions } from "@/components/ThoughtActions";
+import { buildFeed } from "@/lib/feed-items";
+import { ChainCard } from "@/components/feed/ChainCard";
+import { SwipeCard } from "@/components/feed/SwipeCard";
+import { TakeMeButton } from "@/components/feed/TakeMeButton";
 import type { Contribution } from "@/lib/types";
 
-/** Deterministic shuffle so the feed order is stable between visits. */
-function seededShuffle<T>(items: T[], seed = 7): T[] {
-  const a = [...items];
-  let s = seed;
-  for (let i = a.length - 1; i > 0; i--) {
-    s = (s * 9301 + 49297) % 233280;
-    const j = Math.floor((s / 233280) * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-/**
- * For You blends followed topics with discovery (roughly 2 followed : 1 other for now;
- * proper ranking comes in Phase 3). Following shows only followed topics.
- */
 function useFeed(tab: "for-you" | "following") {
   const contributions = useContent((s) => s.contributions);
   const followed = useContent((s) => s.followedTopics);
   return useMemo(() => {
-    const roots = seededShuffle(contributions.filter((c) => !c.parentId));
     const isFollowed = (c: Contribution) => c.topicIds.some((t) => followed[t] || followed[rootOf(t)?.id ?? ""]);
-    const mine = roots.filter(isFollowed);
-    if (tab === "following") return mine;
-    const other = roots.filter((c) => !isFollowed(c));
-    const out: Contribution[] = [];
-    while (mine.length || other.length) {
-      if (mine.length) out.push(mine.shift()!);
-      if (mine.length) out.push(mine.shift()!);
-      if (other.length) out.push(other.shift()!);
-    }
-    return out;
+    return buildFeed(contributions, isFollowed, tab);
   }, [contributions, followed, tab]);
 }
 
@@ -105,6 +83,7 @@ function FeedCard({ thought }: { thought: Contribution }) {
           </article>
         </div>
         <ThoughtActions thought={thought} hideVotes onDiscuss={() => setOpen(true)} />
+        <TakeMeButton thoughtId={thought.id} />
         {open && <AnswerSheet thought={thought} onClose={() => setOpen(false)} />}
       </div>
     </div>
@@ -123,7 +102,7 @@ export default function ForYouPage() {
     void useFeedState.persist.rehydrate();
   }, []);
   const allFeed = useFeed(tab);
-  const feed = useMemo(() => (hydrated ? allFeed.filter((c) => !answered[c.id]) : []), [allFeed, answered, hydrated]);
+  const feed = useMemo(() => (hydrated ? allFeed.filter((i) => !answered[i.key]) : []), [allFeed, answered, hydrated]);
   const scroller = useRef<HTMLDivElement>(null);
 
   // Restore the feed position when coming back to this tab.
@@ -188,9 +167,15 @@ export default function ForYouPage() {
           className="no-scrollbar relative min-h-0 flex-1 snap-y snap-mandatory overflow-y-auto"
           aria-label="Thought feed. Scroll for the next thought."
         >
-          {feed.map((c) => (
-            <FeedCard key={c.id} thought={c} />
-          ))}
+          {feed.map((i) =>
+            i.kind === "thought" ? (
+              <FeedCard key={i.key} thought={i.thought} />
+            ) : i.kind === "swipe" ? (
+              <SwipeCard key={i.key} itemKey={i.key} target={i.target} parent={i.parent} />
+            ) : (
+              <ChainCard key={i.key} itemKey={i.key} chain={i.chain} />
+            ),
+          )}
         </div>
       )}
     </div>
