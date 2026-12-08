@@ -27,11 +27,70 @@ body {
   font-family: var(--font-sans);
 }
 
-/* Soft ambient glow behind every screen, echoing the map artwork. */
+/* Soft ambient glow behind every screen, echoing the map artwork. Themes (html[data-theme],
+   see src/lib/theme.ts) set the light colours, background orbs and card glow. */
+:root {
+  --amb-1: rgb(124 58 237 / 0.18);
+  --amb-2: rgb(167 139 250 / 0.12);
+  --orb-1: #8b7fd0;
+  --orb-2: #7f9bc4;
+  --orb-3: #a98fb0;
+  --orb-4: #b8a9e3;
+  --orb-5: #8fb3a3;
+  --orb-opacity: 0.28;
+  --card-tint: 7%;
+  --card-ring: 20%;
+  --card-glow: 0%;
+  --card-top: #17172b;
+  --card-bottom: #11111f;
+}
+html[data-theme="neon"] {
+  --amb-1: rgb(124 58 237 / 0.32);
+  --amb-2: rgb(236 72 153 / 0.14);
+  --orb-1: #a78bfa;
+  --orb-2: #22d3ee;
+  --orb-3: #f472b6;
+  --orb-4: #34d399;
+  --orb-5: #fbbf24;
+  --orb-opacity: 0.5;
+  --card-tint: 18%;
+  --card-ring: 75%;
+  --card-glow: 70%;
+}
+html[data-theme="aurora"] {
+  --amb-1: rgb(139 92 246 / 0.34);
+  --amb-2: rgb(232 121 249 / 0.2);
+  --orb-1: #a78bfa;
+  --orb-2: #e879f9;
+  --orb-3: #818cf8;
+  --orb-4: #7dd3fc;
+  --orb-5: #f9a8d4;
+  --orb-opacity: 0.55;
+  --card-tint: 22%;
+  --card-ring: 50%;
+  --card-glow: 40%;
+  --card-top: #1d1740;
+  --card-bottom: #120f26;
+}
+html[data-theme="gilded"] {
+  --amb-1: rgb(232 199 126 / 0.12);
+  --amb-2: rgb(79 70 229 / 0.16);
+  --orb-1: #e8c77e;
+  --orb-2: #4f8fe6;
+  --orb-3: #d9649a;
+  --orb-4: #3fbf94;
+  --orb-5: #9f7aea;
+  --orb-opacity: 0.35;
+  --card-tint: 10%;
+  --card-ring: 45%;
+  --card-glow: 22%;
+  --card-top: #1a1726;
+  --card-bottom: #100f18;
+}
 .ambient {
   background:
-    radial-gradient(60% 50% at 15% 10%, rgb(124 58 237 / 0.18), transparent 70%),
-    radial-gradient(50% 45% at 90% 85%, rgb(167 139 250 / 0.12), transparent 70%),
+    radial-gradient(60% 50% at 15% 10%, var(--amb-1), transparent 70%),
+    radial-gradient(50% 45% at 90% 85%, var(--amb-2), transparent 70%),
     var(--color-ink);
 }
 
@@ -117,7 +176,7 @@ body {
   border-radius: 9999px;
   filter: blur(2px);
   animation: orb-drift 14s ease-in-out infinite;
-  opacity: 0.28;
+  opacity: var(--orb-opacity);
   background: radial-gradient(circle at 30% 28%, rgb(255 255 255 / 0.16), transparent 45%),
     radial-gradient(circle, color-mix(in oklab, var(--orb) 38%, transparent), transparent 70%);
   box-shadow: inset 0 0 40px -10px color-mix(in oklab, var(--orb) 60%, transparent);
@@ -134,10 +193,11 @@ body {
 .feed-card {
   border-radius: 2.5rem;
   background:
-    radial-gradient(90% 70% at 20% 0%, color-mix(in oklab, var(--tone) 7%, transparent), transparent 70%),
-    linear-gradient(170deg, #17172b, #11111f);
+    radial-gradient(90% 70% at 20% 0%, color-mix(in oklab, var(--tone) var(--card-tint), transparent), transparent 70%),
+    linear-gradient(170deg, var(--card-top), var(--card-bottom));
   box-shadow:
-    0 0 0 1px color-mix(in oklab, var(--tone) 20%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--tone) var(--card-ring), transparent),
+    0 0 56px -8px color-mix(in oklab, var(--tone) var(--card-glow), transparent),
     0 30px 60px -36px rgb(0 0 0 / 0.6);
   transition:
     filter 0.7s ease,
@@ -165,4 +225,9 @@ body {
 .tone-send {
   background: color-mix(in oklab, var(--tone) 85%, white);
   color: #12121c;
+}
+
+/* Expressive themes keep cards in full colour while they wait. */
+html:not([data-theme="calm"]) .feed-card[data-state="idle"] {
+  filter: saturate(0.92);
 }

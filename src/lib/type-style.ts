@@ -1,15 +1,8 @@
-import type { ContributionType } from "./types";
+import { liveStance, liveTypes } from "./theme";
 
 /**
- * A quiet tone per thought type. Used sparingly: the small type label and a fine rim,
- * never as a fill, so the map stays calm. Questions are mist blue, perspectives soft
- * lavender, ideas muted gold. Shared by Explore and For You.
+ * A tone per thought type, and for replies that take a side. Both follow the active
+ * theme (src/lib/theme.ts), so Explore and For You always match.
  */
-export const TYPE_TONE: Record<ContributionType, string> = {
-  question: "#9FB7D6",
-  perspective: "#B8A9E3",
-  idea: "#D6BE8A",
-};
-
-/** Replies that take a side: muted sage for agree, dusty rose for disagree. */
-export const STANCE_TONE = { agree: "#9CC8B2", disagree: "#D7A3AC" } as const;
+export const TYPE_TONE = liveTypes;
+export const STANCE_TONE = liveStance;

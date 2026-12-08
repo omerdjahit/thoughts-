@@ -1,12 +1,12 @@
 import { Texture } from "pixi.js";
 import { rng } from "./rng";
+import { activeTheme } from "@/lib/theme";
 
 /**
- * Bubble looks, deliberately restrained:
- * - topic: dark tinted glass in its territory's (muted) tone, softly lit from the top left
- * - thoughts and replies: one calm neutral glass for every type; the type shows only in a
- *   fine rim tone and the small label above the text (set by the engine)
- * Shadows are soft and dark, with only a whisper of colour.
+ * Bubble looks come from the active theme (src/lib/theme.ts): how topics are filled
+ * (luminous orb, tinted glass or jewel), how strongly everything glows, and which
+ * colour a thought's rim takes. Thoughts and replies share one glass look; their type
+ * shows in the rim (when the theme says so) and in the small label the engine adds.
  */
 export type BubbleStyle = "topic" | "question" | "perspective" | "idea" | "reply";
 
@@ -49,6 +49,7 @@ function blobPath(ctx: CanvasRenderingContext2D, R: number, seed: number) {
 const INK = "#14122a";
 
 function draw(style: BubbleStyle, rim: string, body: string, deep: string, variant: number): HTMLCanvasElement {
+  const T = activeTheme().map;
   const c = document.createElement("canvas");
   c.width = c.height = TEX_SIZE;
   const ctx = c.getContext("2d")!;
@@ -56,20 +57,21 @@ function draw(style: BubbleStyle, rim: string, body: string, deep: string, varia
   ctx.translate(TEX_SIZE / 2, TEX_SIZE / 2);
   const seed = variant * 7919 + (style === "topic" ? 1 : 2) * 31;
   const topic = style === "topic";
+  const glowColor = topic ? body : rim;
 
-  // Soft drop shadow for depth, plus the faintest tint of colour around the edge.
+  // A soft dark shadow for depth, then the theme's coloured glow.
   ctx.save();
   blobPath(ctx, R * 0.98, seed);
-  ctx.shadowColor = "rgba(0,0,0,0.55)";
-  ctx.shadowBlur = 16;
-  ctx.shadowOffsetY = 5;
+  ctx.shadowColor = "rgba(0,0,0,0.5)";
+  ctx.shadowBlur = 14;
+  ctx.shadowOffsetY = 4;
   ctx.fillStyle = rgba(INK, 1);
   ctx.fill();
   ctx.restore();
   ctx.save();
   blobPath(ctx, R * 0.99, seed);
-  ctx.shadowColor = rgba(topic ? body : rim, topic ? 0.22 : 0.12);
-  ctx.shadowBlur = 12;
+  ctx.shadowColor = rgba(glowColor, T.glowAlpha);
+  ctx.shadowBlur = topic ? T.glowTopic : T.glowThought;
   ctx.fillStyle = rgba(INK, 1);
   ctx.fill();
   ctx.restore();
@@ -77,37 +79,61 @@ function draw(style: BubbleStyle, rim: string, body: string, deep: string, varia
   // Body.
   blobPath(ctx, R, seed);
   const g = ctx.createRadialGradient(-R * 0.35, -R * 0.4, R * 0.05, 0, 0, R * 1.05);
-  if (topic) {
+  if (topic && T.topicFill === "luminous") {
+    g.addColorStop(0, mix(body, "#ffffff", 0.3));
+    g.addColorStop(0.45, body);
+    g.addColorStop(1, mix(deep, INK, 0.1));
+  } else if (topic && T.topicFill === "jewel") {
+    g.addColorStop(0, mix(body, "#ffffff", 0.12));
+    g.addColorStop(0.5, mix(body, deep, 0.45));
+    g.addColorStop(1, mix(deep, INK, 0.35));
+  } else if (topic) {
     g.addColorStop(0, mix(body, INK, 0.32));
     g.addColorStop(0.55, mix(body, INK, 0.55));
     g.addColorStop(1, mix(deep, INK, 0.45));
   } else {
-    g.addColorStop(0, mix(body, INK, 0.84));
-    g.addColorStop(1, mix(body, INK, 0.93));
+    // Thoughts: dark glass carrying a breath of its rim colour.
+    g.addColorStop(0, mix(rim, INK, T.thoughtInk - 0.06));
+    g.addColorStop(0.7, mix(rim, INK, T.thoughtInk + 0.04));
+    g.addColorStop(1, mix(rim, INK, T.thoughtInk - 0.1));
   }
   ctx.fillStyle = g;
   ctx.fill();
 
-  // Faint inner light along the rim, like the edge of glass.
+  // Iridescent wash across topics (Aurora).
+  if (topic && T.iris) {
+    ctx.save();
+    blobPath(ctx, R, seed);
+    ctx.clip();
+    const w = ctx.createLinearGradient(-R, R, R, -R);
+    w.addColorStop(0, rgba(T.iris, 0.42));
+    w.addColorStop(0.55, rgba(T.iris, 0));
+    ctx.fillStyle = w;
+    ctx.fillRect(-R, -R, R * 2, R * 2);
+    ctx.restore();
+  }
+
+  // Light just inside the rim, like the edge of lit glass.
   ctx.save();
   blobPath(ctx, R, seed);
   ctx.clip();
-  ctx.filter = "blur(6px)";
+  ctx.filter = "blur(7px)";
   blobPath(ctx, R, seed);
-  ctx.lineWidth = 8;
-  ctx.strokeStyle = topic ? rgba(mix(body, "#ffffff", 0.3), 0.22) : "rgba(255,255,255,0.05)";
+  ctx.lineWidth = topic ? 10 : 12;
+  ctx.strokeStyle = topic ? rgba(mix(body, "#ffffff", 0.4), Math.min(0.45, T.innerAlpha + 0.1)) : rgba(rim, T.innerAlpha);
   ctx.stroke();
   ctx.restore();
 
-  // Fine edge: the only place a thought's type colour appears on the bubble itself.
+  // Fine edge.
   blobPath(ctx, R, seed);
-  ctx.lineWidth = topic ? 1.2 : 1.3;
-  ctx.strokeStyle = topic ? rgba(mix(body, "#ffffff", 0.25), 0.5) : rgba(rim, 0.55);
+  ctx.lineWidth = topic ? Math.max(1.2, T.edgeWidth - 0.4) : T.edgeWidth;
+  const edge = T.edgeColor ?? (topic ? mix(body, "#ffffff", 0.35) : rim);
+  ctx.strokeStyle = rgba(edge, topic ? Math.min(0.7, T.edgeAlpha) : T.edgeAlpha);
   ctx.stroke();
 
-  // Gentle sheen.
+  // Sheen.
   const h = ctx.createRadialGradient(-R * 0.4, -R * 0.48, 0, -R * 0.4, -R * 0.48, R * 0.65);
-  h.addColorStop(0, `rgba(255,255,255,${topic ? 0.1 : 0.035})`);
+  h.addColorStop(0, `rgba(255,255,255,${topic ? (T.topicFill === "glass" ? 0.1 : 0.24) : 0.06})`);
   h.addColorStop(1, "rgba(255,255,255,0)");
   ctx.fillStyle = h;
   blobPath(ctx, R, seed);
