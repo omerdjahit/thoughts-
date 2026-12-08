@@ -191,9 +191,10 @@ export class MapEngine {
   // ---------------------------------------------------------------- public API
 
   /** Replace the whole graph (map mode or follows changed). */
-  setGraph(graph: MapGraph, camera: Camera | null) {
+  setGraph(graph: MapGraph, camera: Camera | null, expanded: string[] = []) {
     this.graph = graph;
     this.pendingCamera = camera;
+    this.pendingExpanded = expanded;
     this.expanded.clear();
     this.setTrail(null);
     if (this.ready) this.rebuild();
@@ -221,6 +222,12 @@ export class MapEngine {
   }
 
   private trailId: string | null = null;
+  private pendingExpanded: string[] = [];
+
+  /** Open topic levels, in the order they were opened (to restore them later). */
+  getExpanded(): string[] {
+    return [...this.expanded];
+  }
   private setTrail(id: string | null) {
     if (id === this.trailId) return;
     this.trailId = id;
@@ -569,6 +576,16 @@ export class MapEngine {
 
     this.fly = null;
     this.velocity = { x: 0, y: 0 };
+    // Re-open the levels that were open last time, instantly, so the saved camera still
+    // looks at bubbles rather than the empty space where a branch used to be.
+    for (const id of this.pendingExpanded) {
+      const n = g.nodes.get(id);
+      if (!n || this.expanded.has(id) || !this.views.has(id)) continue;
+      if (n.parentId && n.deep && !this.expanded.has(n.parentId)) continue;
+      this.expandTopic(id, false, true);
+    }
+    this.pendingExpanded = [];
+    for (const v of this.views.values()) v.p = { ...v.base };
     this.cam = this.pendingCamera ?? this.initialCamera();
     this.cam.scale = Math.max(this.cam.scale, this.minScale());
     this.pendingCamera = null;
@@ -626,13 +643,13 @@ export class MapEngine {
   }
 
   /** Open a topic's next level: its deeper subtopics and their thoughts bloom out. */
-  private expandTopic(id: string, fly = true) {
+  private expandTopic(id: string, fly = true, instant = false) {
     const g = this.graph!;
     const kids = hiddenChildren(g, id);
     if (!kids.length) return 0;
     this.expanded.add(id);
     this.setTrail(id);
-    this.revealNodes(id, kids, false);
+    this.revealNodes(id, kids, instant);
     const v = this.views.get(id)!;
     this.setBadge(v, `−`);
     if (fly) this.flyToBranch(v, kids.map((k) => this.views.get(k.id)!));

@@ -17,6 +17,9 @@ export interface CameraState {
 interface UiState {
   mapMode: MapMode;
   cameras: Partial<Record<MapMode, CameraState>>;
+  /** topic levels left open on each map, restored when you come back */
+  expanded: Partial<Record<MapMode, string[]>>;
+  setExpanded: (m: MapMode, ids: string[]) => void;
   /** thought or reply open on the map */
   selectedId: string | null;
   listView: boolean;
@@ -46,6 +49,8 @@ interface UiState {
 export const useUi = create<UiState>()((set) => ({
   mapMode: "yours",
   cameras: {},
+  expanded: {},
+  setExpanded: (m, ids) => set((s) => ({ expanded: { ...s.expanded, [m]: ids } })),
   selectedId: null,
   listView: false,
   mapHintSeen: false,
