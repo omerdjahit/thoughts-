@@ -25,6 +25,9 @@ interface UiState {
   setSelectedId: (id: string | null) => void;
   setListView: (on: boolean) => void;
   setMapHintSeen: () => void;
+  /** thoughts answered this visit; they float away from the feed (not persisted) */
+  answeredIds: Record<string, true>;
+  markAnswered: (id: string) => void;
   feedIndex: number;
   feedTab: "for-you" | "following";
   searchOpen: boolean;
@@ -44,6 +47,8 @@ export const useUi = create<UiState>()((set) => ({
   setSelectedId: (selectedId) => set({ selectedId }),
   setListView: (listView) => set({ listView }),
   setMapHintSeen: () => set({ mapHintSeen: true }),
+  answeredIds: {},
+  markAnswered: (id) => set((s) => ({ answeredIds: { ...s.answeredIds, [id]: true } })),
   feedIndex: 0,
   feedTab: "for-you",
   searchOpen: false,

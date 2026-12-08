@@ -16,11 +16,14 @@ export function ThoughtActions({
   thought,
   compact = false,
   onDiscuss,
+  hideVotes = false,
 }: {
   thought: Contribution;
   compact?: boolean;
   /** Opens the answer section. Without it the Discuss button stays disabled. */
   onDiscuss?: () => void;
+  /** Hide Agree/Disagree when the card already has its own side picker (For You). */
+  hideVotes?: boolean;
 }) {
   const vote = useContent((s) => s.vote);
   const toggleSave = useContent((s) => s.toggleSave);
@@ -29,7 +32,7 @@ export function ThoughtActions({
 
   return (
     <div className={`flex flex-wrap items-center justify-center ${compact ? "gap-0.5" : "gap-1"}`}>
-      {canVote(thought.type) && (
+      {canVote(thought.type) && !hideVotes && (
         <>
           <button
             type="button"
