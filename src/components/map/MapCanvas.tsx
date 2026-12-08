@@ -14,7 +14,10 @@ import type { MapEngine } from "./engine/MapEngine";
 export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boolean }) {
   const host = useRef<HTMLDivElement>(null);
   const engine = useRef<MapEngine | null>(null);
-  const [ready, setReady] = useState(false);
+  // Bumped each time a new engine finishes starting. Next keeps this page alive (hidden) when
+  // you switch tabs, so state survives while the engine is torn down and rebuilt; a plain
+  // true/false "ready" would stay true and the new engine would never get its graph (blank map).
+  const [ready, setReady] = useState(0);
   const shownMode = useRef<MapMode | null>(null);
   const shownFollows = useRef<Record<string, true> | null>(null);
   const pendingFocus = useRef<string | null>(null);
@@ -65,12 +68,16 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
       engine.current = instance;
       await instance.init();
       if (cancelled) return;
-      setReady(true);
+      setReady((n) => n + 1);
     })();
     return () => {
       cancelled = true;
       const m = shownMode.current;
-      if (instance && m) useUi.getState().setCamera(m, instance.getCamera());
+      if (instance && m) {
+        // Remember where you were, including which levels were open, for when you come back.
+        useUi.getState().setCamera(m, instance.getCamera());
+        useUi.getState().setExpanded(m, instance.getExpanded());
+      }
       instance?.destroy();
       engine.current = null;
       shownMode.current = null;
@@ -89,8 +96,13 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
       // Same map, new thoughts or replies: add them in place without redrawing everything.
       e.mergeGraph(graph);
     } else {
-      if (prev === mode) camera = e.getCamera(); // same map, new follows: stay put
-      e.setGraph(graph, camera);
+      let expanded = ui.expanded[mode] ?? [];
+      if (prev && prev !== mode) ui.setExpanded(prev, e.getExpanded());
+      if (prev === mode) {
+        camera = e.getCamera(); // same map, new follows: stay put
+        expanded = e.getExpanded();
+      }
+      e.setGraph(graph, camera, expanded);
     }
     shownMode.current = mode;
     shownFollows.current = followed;
