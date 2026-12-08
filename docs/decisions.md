@@ -12,6 +12,11 @@ Agreed with Omer on 8 Dec 2026. Every build thread follows these. The spec (.doc
 - **Seed attribution:** seed thoughts and replies are posted by a single house account, **"Thoughts Team"**. No "AI written" label is shown (Omer's decision, 8 Dec 2026).
   - Every seed item keeps an internal `isSeed` flag, and `SHOW_SEED_LABEL` in `src/lib/content.ts` can switch a visible label on.
   - Open before real users join: the original spec required AI starter content to be clearly labelled. Revisit this before any public launch.
+- **Demo engagement (8 Dec 2026):** Omer asked for bubbles to grow/shrink with agrees and disagrees, so seed perspectives, ideas and replies carry generated `seedVotes` counts for the prototype. They are added to real votes when `USE_SEED_ENGAGEMENT` (in `src/lib/content.ts`) is on.
+  - This deliberately departs from the spec's "no invented engagement counts" rule for the private demo only. Switch it off before real users join.
+- **Bubble size:** perspectives, ideas and replies grow with net agreement and overall engagement, within caps (about 0.8x to 1.4x), so disagreement shrinks a bubble but never hides it.
+- **Map zoom:** you can't zoom out beyond the point where the whole map fits on screen, and you can't drag off into empty space. A reset button returns to the full overview.
+- **Sound:** soft synthesised sounds (no audio files) for tapping, blooming replies, flying and roaming the map, with a mute toggle remembered on the device.
 - **Content types (final):** Question, Perspective, Idea.
   - Question: Discuss, Save, Explore. No agree/disagree on the question itself; replies to it can be voted on.
   - Perspective (replaces "opinion"/"statement"/"theory" wording): Agree, Disagree, Discuss, Save, Explore.

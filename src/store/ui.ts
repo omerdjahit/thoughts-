@@ -21,6 +21,9 @@ interface UiState {
   selectedId: string | null;
   listView: boolean;
   mapHintSeen: boolean;
+  /** bumped by the reset-zoom button */
+  resetToken: number;
+  resetMap: () => void;
   setCamera: (m: MapMode, c: CameraState) => void;
   setSelectedId: (id: string | null) => void;
   setListView: (on: boolean) => void;
@@ -40,6 +43,8 @@ export const useUi = create<UiState>()((set) => ({
   selectedId: null,
   listView: false,
   mapHintSeen: false,
+  resetToken: 0,
+  resetMap: () => set((s) => ({ resetToken: s.resetToken + 1, selectedId: null })),
   setCamera: (m, c) => set((s) => ({ cameras: { ...s.cameras, [m]: c } })),
   setSelectedId: (selectedId) => set({ selectedId }),
   setListView: (listView) => set({ listView }),

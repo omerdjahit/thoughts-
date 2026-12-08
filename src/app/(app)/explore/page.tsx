@@ -1,12 +1,26 @@
 "use client";
 
-import { List, Map as MapIcon, Move, ZoomIn } from "lucide-react";
+import { useState, useSyncExternalStore } from "react";
+import { List, Map as MapIcon, Maximize2, Move, PenLine, Volume2, VolumeX, ZoomIn } from "lucide-react";
 import { MapToggle } from "@/components/explore/MapToggle";
+import { ThoughtComposer } from "@/components/explore/ThoughtComposer";
 import { WorldList } from "@/components/explore/WorldList";
 import { YourList } from "@/components/explore/YourList";
 import { MapCanvas } from "@/components/map/MapCanvas";
 import { ThoughtPanel } from "@/components/map/ThoughtPanel";
+import { sound } from "@/lib/sound";
 import { useUi } from "@/store/ui";
+
+const control =
+  "pointer-events-auto flex items-center gap-2 rounded-full border border-ink-line bg-ink/80 text-muted backdrop-blur transition-colors hover:text-white";
+
+function useMuted() {
+  return useSyncExternalStore(
+    (cb) => sound.subscribe(cb),
+    () => sound.muted,
+    () => false,
+  );
+}
 
 export default function ExplorePage() {
   const mode = useUi((s) => s.mapMode);
@@ -15,11 +29,23 @@ export default function ExplorePage() {
   const selectedId = useUi((s) => s.selectedId);
   const setSelectedId = useUi((s) => s.setSelectedId);
   const hintSeen = useUi((s) => s.mapHintSeen);
+  const resetMap = useUi((s) => s.resetMap);
+  const muted = useMuted();
+  const [composing, setComposing] = useState(false);
+
+  const onPublished = (id: string) => {
+    setComposing(false);
+    setListView(false);
+    // The map picks up the new bubble, switches map if needed and flies to it.
+    requestAnimationFrame(() => {
+      window.location.hash = id;
+    });
+  };
 
   return (
     <div className="relative h-full overflow-hidden">
       {listView ? (
-        <div className="no-scrollbar h-full overflow-y-auto px-4 pt-16 pb-10 md:px-8">
+        <div className="no-scrollbar h-full overflow-y-auto px-4 pt-16 pb-24 md:px-8">
           <div className="mx-auto max-w-7xl">{mode === "world" ? <WorldList /> : <YourList />}</div>
         </div>
       ) : (
@@ -38,21 +64,61 @@ export default function ExplorePage() {
         </div>
       </div>
 
+      {/* Bottom-left: view controls. Hidden on phones while a conversation sheet is open. */}
+      <div
+        className={`pointer-events-none absolute bottom-4 left-4 z-10 flex gap-2 ${selectedId && !listView ? "hidden md:flex" : "flex"}`}
+      >
+        <button
+          type="button"
+          onClick={() => setListView(!listView)}
+          aria-label={listView ? "Map view" : "List view"}
+          className={`${control} px-3 py-2 text-xs`}
+        >
+          {listView ? <MapIcon size={14} aria-hidden /> : <List size={14} aria-hidden />}
+          <span className="hidden sm:inline">{listView ? "Map view" : "List view"}</span>
+        </button>
+        {!listView && (
+          <button
+            type="button"
+            onClick={resetMap}
+            aria-label="Reset zoom"
+            className={`${control} px-3 py-2 text-xs`}
+            title="Show the whole map (0)"
+          >
+            <Maximize2 size={14} aria-hidden />
+            <span className="hidden sm:inline">Reset zoom</span>
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={() => {
+            sound.unlock();
+            sound.setMuted(!muted);
+          }}
+          aria-label={muted ? "Turn sound on" : "Mute sound"}
+          aria-pressed={!muted}
+          className={`${control} p-2`}
+        >
+          {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
+        </button>
+      </div>
+
+      {/* Share a thought: a utility action on Explore, not a fourth tab. */}
       <button
         type="button"
-        onClick={() => setListView(!listView)}
-        className={`absolute left-4 z-10 flex items-center gap-2 rounded-full border border-ink-line bg-ink/80 px-3 py-1.5 text-xs text-muted backdrop-blur hover:text-white ${
-          selectedId && !listView ? "hidden md:flex md:bottom-4" : "bottom-4"
+        onClick={() => setComposing(true)}
+        className={`absolute right-4 bottom-4 z-10 items-center gap-2 rounded-full bg-lavender-deep px-5 py-3 text-sm font-semibold shadow-[0_0_30px_-6px_#a78bfa] transition-transform hover:scale-105 active:scale-95 ${
+          selectedId && !listView ? "hidden" : "flex"
         }`}
       >
-        {listView ? <MapIcon size={14} aria-hidden /> : <List size={14} aria-hidden />}
-        {listView ? "Map view" : "List view"}
+        <PenLine size={16} aria-hidden />
+        Share a thought
       </button>
 
       {!listView && !hintSeen && !selectedId && (
         <div
           aria-hidden
-          className="pointer-events-none absolute bottom-16 left-1/2 z-10 flex -translate-x-1/2 items-center gap-4 rounded-full border border-white/10 bg-ink/70 px-4 py-2 text-xs whitespace-nowrap text-muted backdrop-blur animate-pulse md:bottom-5"
+          className="pointer-events-none absolute bottom-20 left-1/2 z-10 flex -translate-x-1/2 animate-pulse items-center gap-4 rounded-full border border-white/10 bg-ink/70 px-4 py-2 text-xs whitespace-nowrap text-muted backdrop-blur"
         >
           <span className="flex items-center gap-1.5">
             <Move size={14} /> Drag to explore
@@ -62,6 +128,8 @@ export default function ExplorePage() {
           </span>
         </div>
       )}
+
+      {composing && <ThoughtComposer onClose={() => setComposing(false)} onPublished={onPublished} />}
     </div>
   );
 }

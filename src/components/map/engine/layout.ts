@@ -7,7 +7,7 @@ export interface Point {
 }
 
 /** Gap between a parent bubble and its children, by kind. */
-const GAP = { root: 120, topic: 80, thought: 60 } as const;
+const GAP = { root: 70, topic: 45, thought: 35 } as const;
 
 /**
  * Deterministic organic layout:
@@ -34,7 +34,7 @@ export function layoutGraph(graph: MapGraph, radius: Map<string, number>): Map<s
   };
 
   const roots = ids.filter((id) => nodes.get(id)!.kind === "root");
-  const spacing = graph.mode === "world" ? 1500 : 1150;
+  const spacing = graph.mode === "world" ? 1250 : 1050;
   roots.forEach((id, i) => {
     const rand = rng(hash(id));
     // Golden-angle spiral gives an even, organic spread with no grid feel.

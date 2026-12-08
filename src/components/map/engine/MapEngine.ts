@@ -1,6 +1,7 @@
 import { Application, Circle, Container, Graphics, Sprite, Text, type FederatedPointerEvent } from "pixi.js";
+import { sound } from "@/lib/sound";
 import { topicStyle } from "@/lib/topic-style";
-import { TYPE_LABEL } from "@/lib/types";
+import { TYPE_LABEL, canVote } from "@/lib/types";
 import type { MapGraph, MapNode } from "./graph";
 import { conversationRoot } from "./graph";
 import { bloomPositions, layoutGraph, type Point } from "./layout";
@@ -12,6 +13,13 @@ export interface Camera {
   x: number;
   y: number;
   scale: number;
+}
+
+export interface EngineOptions {
+  /** CSS font-family of the app font (next/font gives it a generated name) */
+  font: string;
+  /** agree/disagree totals for a contribution, used to size bubbles */
+  votes: (id: string) => { agree: number; disagree: number };
 }
 
 export interface EngineCallbacks {
@@ -39,6 +47,9 @@ interface NodeView {
   alpha: number;
   /** label font size in world units, for legibility-based fading */
   font: number;
+  /** vote-driven size multiplier (animated towards sizeTarget) */
+  size: number;
+  sizeTarget: number;
   /** 0..1 pop-in for replies */
   bloom: number;
   bloomTarget: number;
@@ -53,9 +64,8 @@ interface Ripple {
   start: number;
 }
 
-const MIN_SCALE = 0.12;
+const ABS_MIN_SCALE = 0.04;
 const MAX_SCALE = 3;
-const FONT = "Manrope, ui-sans-serif, system-ui, sans-serif";
 
 const hexNum = (hex: string) => parseInt(hex.slice(1), 16);
 
@@ -96,10 +106,14 @@ export class MapEngine {
   private lastZoomChange = 0;
   private textResScale = 0;
   private interacted = false;
+  /** world-space box around all laid-out bubbles; the camera stays inside it */
+  private bounds = { minX: -1000, maxX: 1000, minY: -1000, maxY: 1000 };
+  private lastCam: Camera = { x: 0, y: 0, scale: 1 };
 
   constructor(
     private host: HTMLElement,
     private cb: EngineCallbacks,
+    private opts: EngineOptions,
   ) {}
 
   async init() {
@@ -166,7 +180,22 @@ export class MapEngine {
     this.pendingCamera = camera;
     if (this.ready) this.rebuild();
   }
+
+  /** Votes changed: bubbles smoothly grow or shrink to match. */
+  refreshSizes() {
+    for (const v of this.views.values()) v.sizeTarget = this.sizeFor(v.node);
+  }
+
+  /** Back to the full overview. */
+  resetView() {
+    this.select(null);
+    const b = this.bounds;
+    this.flyTo({ x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2 }, this.minScale(), 800);
+  }
   private pendingCamera: Camera | null = null;
+
+  /** Sound and other effects need a user gesture first. */
+  private unlockAudio = () => sound.unlock();
 
   getCamera(): Camera {
     return { ...(this.fly ? this.fly.to : this.cam) };
@@ -209,7 +238,10 @@ export class MapEngine {
     if (convo !== this.openConversation) {
       if (this.openConversation) this.collapse(this.openConversation);
       this.openConversation = convo;
-      if (convo) this.bloom(convo);
+      if (convo) {
+        const n = this.bloom(convo);
+        if (n) sound.chime(n, this.reduceMotion ? 0 : 0.14, 0.07);
+      }
     }
     if (id) {
       const v = this.views.get(id);
@@ -229,17 +261,17 @@ export class MapEngine {
     // Big slow blurred colour fields, like the artwork's background bubbles.
     const colors = ["#7C3AED", "#A78BFA", "#2DD4BF", "#F472B6", "#60A5FA", "#FBBF24"];
     const rand = rng(42);
-    for (let i = 0; i < 9; i++) {
+    for (let i = 0; i < 14; i++) {
       const s = new Sprite(this.textures.glow(colors[i % colors.length]));
       s.anchor.set(0.5);
-      s.alpha = 0.07 + rand() * 0.06;
+      s.alpha = 0.08 + rand() * 0.08;
       s.scale.set(6 + rand() * 6);
       s.position.set((rand() - 0.5) * 4000, (rand() - 0.5) * 3000);
       (s as Sprite & { seed: number }).seed = rand() * 100;
       this.atmosphere.addChild(s);
     }
     // Fine dust drifting at a different depth for parallax.
-    for (let i = 0; i < 140; i++) {
+    for (let i = 0; i < 240; i++) {
       const s = new Sprite(this.textures.glow("#C4B5FD"));
       s.anchor.set(0.5);
       s.scale.set(0.03 + rand() * 0.05);
@@ -260,12 +292,12 @@ export class MapEngine {
     const fontSize = n.kind === "root" ? (worldMode ? 70 : 46) : n.kind === "topic" ? (n.depth > 1 ? 24 : 28) : n.kind === "thought" ? 19 : 16;
     const wrap = n.kind === "thought" ? 210 : n.kind === "reply" ? 180 : 400;
     const res = Math.min(window.devicePixelRatio || 1, 2);
-    const text = isTopic ? (n.kind === "root" ? `${style.icon}\n${n.label}` : n.label) : clip(n.label, 150);
+    const text = isTopic ? n.label : clip(n.label, 150);
     const label = new Text({
       text,
       resolution: res,
       style: {
-        fontFamily: FONT,
+        fontFamily: this.opts.font,
         fontSize,
         fontWeight: isTopic ? "800" : "600",
         fill: 0xffffff,
@@ -283,7 +315,7 @@ export class MapEngine {
       eyebrow = new Text({
         text: TYPE_LABEL[n.contribution.type].toUpperCase(),
         resolution: res,
-        style: { fontFamily: FONT, fontSize: n.kind === "reply" ? 10 : 11, fontWeight: "700", fill: hexNum(style.color), letterSpacing: 1.5 },
+        style: { fontFamily: this.opts.font, fontSize: n.kind === "reply" ? 10 : 11, fontWeight: "700", fill: hexNum(style.color), letterSpacing: 1.5 },
       });
       eyebrow.anchor.set(0.5);
     }
@@ -321,6 +353,8 @@ export class MapEngine {
       base: { x: 0, y: 0 },
       p: { x: 0, y: 0 },
       font: fontSize,
+      size: 1,
+      sizeTarget: 1,
       phase: rand() * Math.PI * 2,
       freq: 0.7 + rand() * 0.6,
       hover: 0,
@@ -330,40 +364,69 @@ export class MapEngine {
       bloomTarget: n.kind === "reply" ? 0 : 1,
       bloomDelay: 0,
     };
+    view.size = view.sizeTarget = this.sizeFor(n);
     return view;
+  }
+
+  /**
+   * Prominence from votes: net agreement grows a bubble, net disagreement shrinks it,
+   * and lots of engagement either way adds a little. Capped both ways so minority
+   * views stay visible and nothing dominates.
+   */
+  private sizeFor(n: MapNode): number {
+    const c = n.contribution;
+    if (!c || !canVote(c.type)) return 1;
+    const { agree, disagree } = this.opts.votes(c.id);
+    const net = agree - disagree;
+    const total = agree + disagree;
+    return clamp(1 + 0.3 * Math.tanh(net / 25) + 0.1 * Math.tanh(total / 60), 0.78, 1.4);
   }
 
   private rebuild() {
     const g = this.graph!;
     for (const v of this.views.values()) v.c.destroy({ children: true });
     this.views.clear();
-    const hadSelection = this.selected !== null;
+    // Keep an open conversation open when the data changes (e.g. you just replied).
+    const keep = this.selected && g.nodes.has(this.selected) ? this.selected : null;
+    if (this.selected && !keep) this.cb.onSelect(null);
     this.selected = null;
     this.openConversation = null;
-    if (hadSelection) this.cb.onSelect(null);
 
-    // Draw big things underneath small things.
+    // Draw big things underneath small things. Replies are created when their conversation opens.
     const order = { root: 0, topic: 1, thought: 2, reply: 3 } as const;
-    const sorted = [...g.nodes.values()].sort((a, b) => order[a.kind] - order[b.kind]);
+    const sorted = [...g.nodes.values()].filter((n) => n.kind !== "reply").sort((a, b) => order[a.kind] - order[b.kind]);
     for (const n of sorted) {
       const v = this.makeView(n);
       this.views.set(n.id, v);
-      (n.kind === "reply" ? this.repliesLayer : this.nodesLayer).addChild(v.c);
-      if (n.kind === "reply") v.c.visible = false;
+      this.nodesLayer.addChild(v.c);
     }
 
-    const radius = new Map([...this.views].map(([id, v]) => [id, v.r]));
+    const radius = new Map([...this.views].map(([id, v]) => [id, v.r * v.size]));
     const pos = layoutGraph(g, radius);
     for (const [id, p] of pos) {
       const v = this.views.get(id)!;
       v.base = { ...p };
       v.p = { ...p };
     }
+    const all = [...this.views.values()];
+    const pad = 60;
+    this.bounds = {
+      minX: Math.min(...all.map((v) => v.base.x - v.r * v.size)) - pad,
+      maxX: Math.max(...all.map((v) => v.base.x + v.r * v.size)) + pad,
+      minY: Math.min(...all.map((v) => v.base.y - v.r * v.size)) - pad,
+      maxY: Math.max(...all.map((v) => v.base.y + v.r * v.size)) + pad,
+    };
 
     this.fly = null;
     this.velocity = { x: 0, y: 0 };
     this.cam = this.pendingCamera ?? this.initialCamera();
+    this.cam.scale = Math.max(this.cam.scale, this.minScale());
     this.pendingCamera = null;
+    if (keep) {
+      this.selected = keep;
+      this.openConversation = conversationRoot(g, keep);
+      this.bloom(this.openConversation, true);
+    }
     this.textResScale = 0;
   }
 
@@ -374,10 +437,9 @@ export class MapEngine {
     const mobile = w < 700;
     const roots = [...this.views.values()].filter((v) => v.node.kind === "root");
     if (g.mode === "world") {
-      const b = bounds(roots.map((v) => ({ x: v.base.x, y: v.base.y, r: v.r + 300 })));
-      const fit = Math.min(w / (b.maxX - b.minX), h / (b.maxY - b.minY));
-      const scale = clamp(fit, mobile ? 0.2 : 0.17, 0.3);
-      return { x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2, scale };
+      // The whole world, a touch closer than the absolute limit so it fills the screen.
+      const b = this.bounds;
+      return { x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2, scale: this.minScale() * 1.12 };
     }
     // Your Map opens on the first interest cluster, with real thoughts readable straight away.
     const first = roots[0];
@@ -387,7 +449,7 @@ export class MapEngine {
     );
     const b = bounds(cluster.map((v) => ({ x: v.base.x, y: v.base.y, r: v.r })));
     const fit = Math.min(w / (b.maxX - b.minX), h / (b.maxY - b.minY)) * 1.05;
-    const scale = clamp(fit, mobile ? 0.5 : 0.45, 0.85);
+    const scale = clamp(fit, mobile ? 0.42 : 0.4, 0.8);
     return { x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2, scale };
   }
 
@@ -395,6 +457,7 @@ export class MapEngine {
 
   private onNodeTap(v: NodeView) {
     const k = v.node.kind;
+    sound.pop(k === "root" ? 0 : k === "topic" ? 1 : k === "thought" ? 2 : 3);
     if (k === "thought" || k === "reply") {
       this.select(v.node.id);
     } else {
@@ -415,27 +478,47 @@ export class MapEngine {
     const h = this.host.clientHeight;
     const fit = Math.min(w / (b.maxX - b.minX + 120), h / (b.maxY - b.minY + 120));
     const minForKids = this.graph?.mode === "world" ? (v.node.kind === "root" ? 0.42 : 0.7) : 0.55;
-    const scale = clamp(Math.max(fit, minForKids), MIN_SCALE, 1.6);
+    const scale = clamp(Math.max(fit, minForKids), this.minScale(), 1.6);
     this.flyTo({ x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2 }, scale, 750);
   }
 
-  private bloom(rootId: string) {
+  /** Open a conversation: its replies pop out from the thought. Returns how many. */
+  private bloom(rootId: string, instant = false): number {
     const g = this.graph!;
     const v = this.views.get(rootId);
-    if (!v) return;
+    if (!v) return 0;
+    // Create reply bubbles on first open.
+    const stack = [...g.nodes.get(rootId)!.children];
+    while (stack.length) {
+      const id = stack.shift()!;
+      const n = g.nodes.get(id)!;
+      if (n.kind !== "reply") continue;
+      if (!this.views.has(id)) {
+        const rv = this.makeView(n);
+        rv.c.visible = false;
+        this.views.set(id, rv);
+        this.repliesLayer.addChild(rv.c);
+      }
+      stack.push(...n.children);
+    }
     const parent = v.node.parentId ? this.views.get(v.node.parentId) : undefined;
-    const radius = new Map([...this.views].map(([id, x]) => [id, x.r]));
+    const radius = new Map([...this.views].map(([id, x]) => [id, x.r * x.sizeTarget]));
     const pos = bloomPositions(g, rootId, v.base, parent?.base ?? { x: v.base.x - 1, y: v.base.y }, radius);
     let i = 0;
     for (const [id, p] of pos) {
       const rv = this.views.get(id)!;
+      const wasOpen = rv.bloom > 0.5;
       rv.base = p;
-      rv.p = { ...v.p };
       rv.c.visible = true;
-      rv.bloom = 0;
       rv.bloomTarget = 1;
-      rv.bloomDelay = this.time + (this.reduceMotion ? 0 : 120 + i++ * 70);
+      if (instant && wasOpen) continue;
+      if (!instant || !wasOpen) {
+        rv.p = { ...v.p };
+        rv.bloom = instant ? rv.bloom : 0;
+        rv.bloomDelay = this.time + (this.reduceMotion || instant ? 0 : 120 + i++ * 70);
+      }
     }
+    return pos.size;
   }
 
   private collapse(rootId: string) {
@@ -466,8 +549,35 @@ export class MapEngine {
     return { x: p.x + this.insets.right / 2 / scale, y: p.y + this.insets.bottom / 2 / scale };
   }
 
+  /** Furthest zoom-out: the whole map fits on screen, and no further. */
+  private minScale() {
+    const w = this.host.clientWidth || 1200;
+    const h = this.host.clientHeight || 800;
+    const b = this.bounds;
+    return Math.max(ABS_MIN_SCALE, Math.min(w / (b.maxX - b.minX), h / (b.maxY - b.minY)));
+  }
+
+  /** Keep the camera over the map so the screen never drifts into empty space. */
+  private clampCamera(c: Camera): Camera {
+    const w = this.host.clientWidth || 1200;
+    const h = this.host.clientHeight || 800;
+    const b = this.bounds;
+    const s = c.scale;
+    const ax = (lo: number, hi: number, half: number, v: number, extra: number) => {
+      if (hi - lo <= half * 2) return (lo + hi) / 2;
+      return clamp(v, lo + half, hi - half + extra);
+    };
+    return {
+      scale: s,
+      x: ax(b.minX, b.maxX, w / 2 / s, c.x, this.insets.right / s),
+      y: ax(b.minY, b.maxY, h / 2 / s, c.y, this.insets.bottom / s),
+    };
+  }
+
   private flyTo(center: Point, scale: number, dur: number) {
-    const to = { x: center.x, y: center.y, scale: clamp(scale, MIN_SCALE, MAX_SCALE) };
+    const to = this.clampCamera({ x: center.x, y: center.y, scale: clamp(scale, this.minScale(), MAX_SCALE) });
+    const travel = Math.hypot(to.x - this.cam.x, to.y - this.cam.y) * to.scale + Math.abs(Math.log(to.scale / this.cam.scale)) * 400;
+    if (dur >= 400 && travel > 120) sound.whoosh(Math.min(0.9, dur / 1000 + 0.15));
     this.velocity = { x: 0, y: 0 };
     if (this.reduceMotion) {
       this.cam = to;
@@ -486,6 +596,7 @@ export class MapEngine {
   private prevent = (e: Event) => e.preventDefault();
 
   private onPointerDown = (e: PointerEvent) => {
+    this.unlockAudio();
     this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     this.fly = null;
     this.velocity = { x: 0, y: 0 };
@@ -571,7 +682,7 @@ export class MapEngine {
     const w = this.app.screen.width;
     const h = this.app.screen.height;
     const before = this.toWorld(screen);
-    this.cam.scale = clamp(this.cam.scale * factor, MIN_SCALE, MAX_SCALE);
+    this.cam.scale = clamp(this.cam.scale * factor, this.minScale(), MAX_SCALE);
     this.cam.x = before.x - (screen.x - w / 2) / this.cam.scale;
     this.cam.y = before.y - (screen.y - h / 2) / this.cam.scale;
     this.lastZoomChange = this.time;
@@ -585,6 +696,7 @@ export class MapEngine {
 
   /** Keyboard access: arrows pan, +/- zoom, Escape closes. */
   key(e: KeyboardEvent) {
+    this.unlockAudio();
     const step = 90 / this.cam.scale;
     const center = { x: this.app.screen.width / 2, y: this.app.screen.height / 2 };
     const map: Record<string, () => void> = {
@@ -595,6 +707,7 @@ export class MapEngine {
       "+": () => this.zoomAt(center, 1.25),
       "=": () => this.zoomAt(center, 1.25),
       "-": () => this.zoomAt(center, 0.8),
+      "0": () => this.resetView(),
       Escape: () => this.select(null),
     };
     const fn = map[e.key];
@@ -632,6 +745,19 @@ export class MapEngine {
       this.velocity.y *= decay;
     }
 
+    if (!this.fly) {
+      const c = this.clampCamera(this.cam);
+      if (c.x !== this.cam.x) this.velocity.x = 0;
+      if (c.y !== this.cam.y) this.velocity.y = 0;
+      this.cam = c;
+    }
+    // Roaming sound follows how fast the view is moving (pan and zoom).
+    const moved =
+      Math.hypot(this.cam.x - this.lastCam.x, this.cam.y - this.lastCam.y) * this.cam.scale +
+      Math.abs(Math.log(this.cam.scale / this.lastCam.scale)) * 600;
+    sound.roam(moved / dt);
+    this.lastCam = { ...this.cam };
+
     const s = this.cam.scale;
     this.world.scale.set(s);
     this.world.position.set(w / 2 - this.cam.x * s, h / 2 - this.cam.y * s);
@@ -659,7 +785,6 @@ export class MapEngine {
       maxY: this.cam.y + h / 2 / s + margin,
     };
 
-    const mode = this.graph?.mode ?? "world";
     const settled = this.time - this.lastZoomChange > 180 && this.pointers.size < 2;
     if (settled) {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -673,12 +798,11 @@ export class MapEngine {
       const n = v.node;
       // Semantic zoom: broad topics first, details as you get closer.
       let target = 1;
-      if (mode === "world") {
-        if (n.kind === "topic") target = n.depth === 1 ? smoothstep(0.13, 0.22, s) : smoothstep(0.24, 0.36, s);
-        if (n.kind === "thought") target = smoothstep(0.3, 0.45, s);
-      } else if (n.kind === "thought" || n.kind === "topic") {
-        target = smoothstep(0.16, 0.28, s);
-      }
+      // Semantic zoom: everything is present even fully zoomed out (so the map never looks
+      // empty); detail bubbles start softer and brighten as you get closer, and text only
+      // appears once it is legible.
+      if (n.kind === "topic") target = 0.75 + 0.25 * smoothstep(0.1, 0.25, s);
+      if (n.kind === "thought") target = 0.55 + 0.45 * smoothstep(0.15, 0.35, s);
       if (n.kind === "reply") target = 1;
       // Spotlight the open conversation; dim the rest.
       if (spot) {
@@ -687,6 +811,7 @@ export class MapEngine {
       }
       v.alpha = lerp(v.alpha, target, 1 - Math.pow(0.82, dt / 16.7));
       v.hover = lerp(v.hover, v.hoverTarget, 1 - Math.pow(0.75, dt / 16.7));
+      v.size = lerp(v.size, v.sizeTarget, 1 - Math.pow(0.88, dt / 16.7));
 
       // Reply bloom.
       if (n.kind === "reply") {
@@ -724,12 +849,17 @@ export class MapEngine {
       const pop = n.kind === "reply" ? easeOutBack(v.bloom) : 0.85 + 0.15 * v.alpha;
       const sel = n.id === this.selected ? 0.06 : 0;
       v.c.position.set(v.p.x, v.p.y);
-      v.c.scale.set(breathe * pop * (1 + 0.07 * v.hover + sel));
+      v.c.scale.set(breathe * pop * v.size * (1 + 0.07 * v.hover + sel));
       v.c.alpha = v.alpha * (n.kind === "reply" ? Math.min(1, v.bloom * 1.5) : 1);
       v.c.eventMode = v.alpha > 0.5 ? "static" : "none";
       // Text appears once it is big enough on screen to read, so tiny text never clutters.
       const legible = n.kind === "root" ? 1 : smoothstep(6.5, 9.5, v.font * s);
       v.label.alpha = smoothstep(0.35, 0.8, v.alpha) * legible;
+      // Territory names stay readable at any zoom, like region names on a map.
+      if (n.kind === "root") {
+        const k = Math.max(1, 15 / (v.font * s * v.c.scale.x));
+        v.label.scale.set(k);
+      }
       if (v.eyebrow) v.eyebrow.alpha = v.label.alpha;
 
       // Re-render text at a resolution matching the zoom once it settles (a few per frame).
@@ -770,10 +900,10 @@ export class MapEngine {
       // Start/end at bubble edges, curve sideways for an organic, hand-drawn feel.
       const ux = dx / len;
       const uy = dy / len;
-      const sx = a.p.x + ux * a.r * 0.92;
-      const sy = a.p.y + uy * a.r * 0.92;
-      const ex = b.p.x - ux * b.r * 0.92;
-      const ey = b.p.y - uy * b.r * 0.92;
+      const sx = a.p.x + ux * a.r * a.size * 0.92;
+      const sy = a.p.y + uy * a.r * a.size * 0.92;
+      const ex = b.p.x - ux * b.r * b.size * 0.92;
+      const ey = b.p.y - uy * b.r * b.size * 0.92;
       const bend = (hash(e.from + e.to) % 2 ? 1 : -1) * len * (e.kind === "bridge" ? 0.22 : 0.12);
       const cx = (sx + ex) / 2 - uy * bend;
       const cy = (sy + ey) / 2 + ux * bend;

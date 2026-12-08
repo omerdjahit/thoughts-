@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { SEED } from "@/lib/content";
+import { SEED, voteTotals } from "@/lib/content";
 import { useContent } from "@/store/content";
 import { useUi, type MapMode } from "@/store/ui";
 import { buildGraph } from "./engine/graph";
@@ -34,10 +34,24 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
     (async () => {
       const { MapEngine } = await import("./engine/MapEngine");
       if (cancelled || !host.current) return;
-      instance = new MapEngine(host.current, {
-        onSelect: (id) => useUi.getState().setSelectedId(id),
-        onInteract: () => useUi.getState().setMapHintSeen(),
-      });
+      // Bubble text must use the real app font, which next/font registers under a generated name.
+      await document.fonts.ready;
+      if (cancelled || !host.current) return;
+      const font = getComputedStyle(document.body).fontFamily;
+      instance = new MapEngine(
+        host.current,
+        {
+          onSelect: (id) => useUi.getState().setSelectedId(id),
+          onInteract: () => useUi.getState().setMapHintSeen(),
+        },
+        {
+          font,
+          votes: (id) => {
+            const s = useContent.getState();
+            return voteTotals(s.contributions.find((c) => c.id === id), s.myVotes[id]);
+          },
+        },
+      );
       engine.current = instance;
       await instance.init();
       if (cancelled) return;
@@ -71,12 +85,26 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
     }
   }, [graph, mode, ready]);
 
+  // Votes resize bubbles live, without rebuilding the map.
+  useEffect(() => {
+    if (!ready) return;
+    return useContent.subscribe((s, prev) => {
+      if (s.myVotes !== prev.myVotes) engine.current?.refreshSizes();
+    });
+  }, [ready]);
+
+  // Reset-zoom button.
+  const resetToken = useUi((s) => s.resetToken);
+  useEffect(() => {
+    if (ready && resetToken) engine.current?.resetView();
+  }, [resetToken, ready]);
+
   // Keep the engine's selection in step with the conversation panel.
   useEffect(() => {
     const e = engine.current;
     if (!ready || !e) return;
     const mobile = window.innerWidth < 768;
-    e.setInsets(panelOpen && !mobile ? 420 : 0, panelOpen && mobile ? window.innerHeight * 0.44 : 0);
+    e.setInsets(panelOpen && !mobile ? 420 : 0, panelOpen && mobile ? window.innerHeight * 0.5 : 0);
     e.select(selectedId);
   }, [selectedId, panelOpen, ready]);
 

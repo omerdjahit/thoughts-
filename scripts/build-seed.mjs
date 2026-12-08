@@ -11,6 +11,18 @@ const TYPES = { Q: "question", P: "perspective", I: "idea" };
 const slug = (s) =>
   s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
+// Deterministic, skewed vote counts: most items get a few, some get lots, some are divisive.
+function demoVotes(key) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 0x01000193);
+  const r1 = ((h >>> 0) % 1000) / 1000;
+  const r2 = ((Math.imul(h, 2654435761) >>> 0) % 1000) / 1000;
+  const total = Math.round(2 + Math.pow(r1, 2.4) * 140);
+  const agreeShare = 0.15 + r2 * 0.8;
+  const agree = Math.round(total * agreeShare);
+  return { agree, disagree: total - agree };
+}
+
 const topics = [];
 const topicLinks = [];
 const contributions = [];
@@ -71,6 +83,8 @@ for (const raw of md.split("\n")) {
         isSeed: true,
       };
       if (item[3]) c.stance = item[3] === "+" ? 1 : -1; // agrees / disagrees with the thought it replies to
+      // Demo engagement so bubble sizes vary (see docs/decisions.md). Questions are never voted on.
+      if (c.type !== "question") c.seedVotes = demoVotes(c.id + c.body);
       contributions.push(c);
       stack.push(c);
     }

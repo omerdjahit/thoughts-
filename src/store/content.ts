@@ -3,8 +3,8 @@
 import { useMemo } from "react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { SEED } from "@/lib/content";
-import { canVote, type Contribution, type VoteValue } from "@/lib/types";
+import { SEED, voteTotals } from "@/lib/content";
+import { canVote, type Contribution, type ContributionType, type VoteValue } from "@/lib/types";
 
 /**
  * The single shared content store. Every view (map, feed, activity) reads from
@@ -25,6 +25,8 @@ interface ContentState {
   toggleSave: (id: string) => void;
   toggleFollow: (topicId: string) => void;
   addReply: (parentId: string, body: string, stance?: VoteValue) => void;
+  /** publish a new root thought; returns its id */
+  addThought: (input: { type: ContributionType; body: string; topicIds: string[] }) => string;
 }
 
 const DEFAULT_FOLLOWS = ["psychology", "music", "technology"];
@@ -56,6 +58,23 @@ export const useContent = create<ContentState>()(
           };
           return { contributions: [...s.contributions, reply], myReplies: [...s.myReplies, reply] };
         }),
+
+      addThought: ({ type, body, topicIds }) => {
+        const id = `u${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+        const thought: Contribution = {
+          id,
+          type,
+          body: body.trim(),
+          parentId: null,
+          rootId: null,
+          topicIds,
+          authorName: "You",
+          createdAt: new Date().toISOString(),
+        };
+        // Stored with the user's replies so it persists the same way.
+        set((s) => ({ contributions: [...s.contributions, thought], myReplies: [...s.myReplies, thought] }));
+        return id;
+      },
 
       // Tapping the same vote again removes it; tapping the other one switches it.
       vote: (id, value) =>
@@ -103,9 +122,11 @@ export const useContent = create<ContentState>()(
 );
 
 /** Real counts only. Seed thoughts start at zero; there is no fake engagement. */
+/** Real counts plus (in the prototype only) demo counts on seed content. */
 export function useVoteCounts(id: string) {
   const mine = useContent((s) => s.myVotes[id]);
-  return { agree: mine === 1 ? 1 : 0, disagree: mine === -1 ? 1 : 0, mine };
+  const c = useContent((s) => s.contributions.find((x) => x.id === id));
+  return { ...voteTotals(c, mine), mine };
 }
 
 export function useReplyCount(id: string) {
