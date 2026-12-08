@@ -11,6 +11,7 @@ Agreed with Omer on 8 Dec 2026. Every build thread follows these. The spec (.doc
 - **Seed content:** Claude writes the starting thoughts and replies (`content/starter-content.md`). They must be genuinely thought-provoking. No fake engagement counts: votes and reply counts are always real.
 - **Seed attribution:** seed thoughts and replies are posted by a single house account, **"Thoughts Team"**. No "AI written" label is shown (Omer's decision, 8 Dec 2026).
   - Every seed item keeps an internal `isSeed` flag, and `SHOW_SEED_LABEL` in `src/lib/content.ts` can switch a visible label on.
+  - Seed IDs are numbered in file order, and real replies can point at them. New seed content is only ever added at the end of `content/starter-content.md` (just above "Cross-topic bridges"), never in the middle, so existing IDs never change.
   - Open before real users join: the original spec required AI starter content to be clearly labelled. Revisit this before any public launch.
 - **Demo engagement (8 Dec 2026):** Omer asked for bubbles to grow/shrink with agrees and disagrees, so seed perspectives, ideas and replies carry generated `seedVotes` counts for the prototype. They are added to real votes when `USE_SEED_ENGAGEMENT` (in `src/lib/content.ts`) is on.
   - This deliberately departs from the spec's "no invented engagement counts" rule for the private demo only. Switch it off before real users join.

@@ -1577,6 +1577,817 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P[+]: Built an app for six months. Turns out the problem only existed in my head.
   - P[-]: Plenty fail with a great idea and bad timing.
 
+## Psychology
+**Overthinking / 3am thoughts**
+- Q: Why do the worst thoughts always arrive at 3am?
+  - P: Nothing to distract you, nothing you can do about it, and you're tired. Perfect storm.
+    - P[+]: And somehow the problem is ten times bigger at 3am and tiny by breakfast.
+      - P[+]: I've started writing them down. In the morning half of them make no sense.
+  - P: Your brain finally has quiet to process the day. It just picks the scariest file first.
+  - P: Mine are always about something embarrassing from 2011. Never anything useful.
+    - P: Same. The brain has a highlights reel and it's all the wrong highlights.
+- I: Keep a notebook by the bed. Write the thought down and tell yourself you'll deal with it at 9am.
+  - P[+]: Sounds too simple to work. It works.
+  - P[-]: Writing it down makes it feel more real for me. I'd rather put a podcast on.
+    - P: Podcasts are my 3am lifeline too. Something boring with a calm voice.
+
+**Overthinking / Decision fatigue**
+- P: Choosing what to eat after a long day feels harder than anything I did at work.
+  - P[+]: Forty minutes scrolling delivery apps, then toast.
+    - P[+]: The toast always wins.
+  - P[-]: That's not fatigue, that's too much choice. Fewer options, easier choices.
+- Q: Do too many choices actually make us less happy?
+  - P: Yes. With three options I pick and move on. With thirty I wonder what I missed.
+  - P: Choice is freedom. People complaining about too much choice have never had none.
+    - P[+]: Fair. My grandparents had one shop and one brand of everything. Nobody was happier.
+    - P[-]: They might not have been happier, but they weren't scrolling for an hour either.
+
+**Memory / Nostalgia**
+- Q: Why does the past always feel better than it was?
+  - P: We edit out the boring bits. Memory is a highlights reel.
+  - P: Because we were younger and everything was new. It's the newness we miss, not the decade.
+    - P[+]: The first time you do anything is magic. The tenth time is Tuesday.
+  - P: It wasn't better. Ask anyone who was poor in the 90s.
+    - P[+]: My mum hates when people romanticise the 80s. She remembers the strikes.
+- P: Nostalgia is a business now. Every film is a remake and every brand is "retro".
+  - P[+]: They're selling me my own childhood back at £40 a T-shirt.
+  - P[-]: Some things were genuinely good. Bringing them back isn't cynical.
+
+**Memory / Nostalgia / Childhood TV**
+- Q: Was kids' TV actually better when you were young, or is that just nostalgia?
+  - P: Every generation says theirs was best. Including the generation now.
+  - P: It was slower. Kids' TV now moves so fast it makes me dizzy.
+    - P[+]: Watch an old episode of anything next to a new one. The pace is wild.
+    - P[-]: Kids today have amazing shows. Bluey is better than anything I watched.
+      - P[+]: Bluey is better than most adult TV, honestly.
+
+**Habits / Phones**
+- Q: Is it possible to have a healthy relationship with your phone?
+  - P: Yes, if you turn off every notification that isn't a real person.
+    - P[+]: Did this a month ago. My screen time halved.
+  - P: Not really. They're designed by thousands of people paid to keep you on it.
+  - P: Mine lives in another room after 10pm. Best sleep of my adult life.
+- I: Put your apps in folders on the second page. The extra swipe is just enough friction.
+  - P[+]: Tiny trick, huge difference.
+  - P[-]: I just learned to swipe faster.
+
+**Happiness / Gratitude**
+- P: Gratitude journals work, but only if you write something different every day.
+  - P[+]: Writing "my family" every night did nothing. Writing "the barista remembered my order" did.
+  - P[-]: I find them a bit forced. I'd rather just call someone I'm grateful for.
+- Q: Is happiness something you feel, or something you do?
+  - P: Something you do. Waiting to feel happy is how you end up waiting forever.
+  - P: Both. Do the things, and the feeling sometimes follows.
+
+**Fear / Failure**
+- Q: What would you try if you knew nobody would ever find out you failed?
+  - P: Stand-up comedy. Instantly.
+    - P: Do it anyway. Open mics are full of people failing. That's the point.
+      - P[+]: Did one last year. Died on stage. Still the most alive I've felt.
+  - P: Singing. In public. Even once.
+  - P: Asking for a promotion. Which is mad, because the worst case is "no".
+
+**Emotions / Boredom**
+- P: Being bored is good for you, and we've almost made it impossible.
+  - P[+]: My best ideas came from staring out of bus windows. Now I just scroll.
+    - P[+]: Same. Shower thoughts are the last place boredom survives.
+  - P[-]: Boredom is fine for adults with interesting heads. For some people it's just misery.
+- Q: When was the last time you were properly bored?
+  - P: Honestly can't remember. That's a bit scary.
+  - P: Airport with a dead phone. Ended up talking to a stranger for two hours. Lovely.
+
+**Emotions / Crying**
+- Q: Why do so many people feel embarrassed about crying?
+  - P: We're taught it's weakness, especially boys. That takes years to unlearn.
+    - P[+]: My dad cried at my wedding. First time I'd ever seen it. Changed how I see him.
+  - P: Because it's not something you can control, and people hate losing control in public.
+  - P: I cry at adverts. I've made peace with it.
+    - P: The John Lewis Christmas advert is a public health crisis.
+
+**Mind / Intuition**
+- Q: Should you trust your gut over the facts?
+  - P: Your gut is just fast facts. It's pattern spotting from experience.
+    - P[+]: That's why a nurse's gut is worth listening to and a random person's isn't.
+  - P: The facts, always. Gut feelings gave us every prejudice in history.
+    - P[+]: Gut feeling is how people decide who looks "suspicious".
+    - P[-]: Facts can be wrong too. Sometimes you know something's off before you can prove it.
+
+## Life
+**Meaning / Legacy**
+- Q: What do you want people to say about you when you're gone?
+  - P: That I was kind. Not impressive. Kind.
+    - P[+]: Went to a funeral last year. Nobody mentioned his job once. Just how he made people feel.
+  - P: That I made them laugh.
+  - P: Honestly I'm not bothered. I'll be gone. I care how I treat them now.
+- P: You don't need to change the world. Changing a few lives is already a legacy.
+  - P[+]: My old teacher has no idea she's the reason I went to uni.
+    - I: Tell her. Send the message. People rarely know.
+      - P[+]: Did it after reading this. She replied in tears.
+
+**Time / Ageing**
+- Q: Why does time speed up as you get older?
+  - P: Each year is a smaller part of your life. At 5 a year is 20 percent of everything.
+  - P: Routine. When every week looks the same, your brain stops recording it.
+    - P[+]: Holidays feel long because everything's new. Try a new thing each week and see.
+    - P[-]: I tried. Still went fast. I think it's just how it is.
+  - P: Kids. Ask any parent. The days are long but the years are short.
+- P: Getting older is better than people make it sound. You stop caring what strangers think.
+  - P[+]: Turned 40 and suddenly had nothing to prove. Wish I'd felt it at 20.
+  - P[-]: Easy to say if your knees still work.
+    - P: Ha. Fair. The confidence goes up, the knees go down.
+
+**Time / Weekends**
+- Q: Do weekends need a plan, or should they be empty?
+  - P: One plan per day, maximum. Any more and Monday feels like a rest.
+  - P: Empty. Sunday with nothing on is the best day of the week.
+    - P[-]: Empty Sundays make me anxious. I need a reason to get dressed.
+
+**Growing up / Adulting**
+- P: Nobody actually feels like an adult. Everyone is just pretending more convincingly.
+  - P[+]: I'm 34 with a mortgage and I still feel like someone will ask to speak to my parents.
+    - P[+]: My dad told me he still feels 25 inside. He's 66.
+  - P[-]: I felt like an adult the day I became a parent. Something shifted.
+- Q: What's a skill everyone should learn before 25?
+  - P: Cooking five meals well. Not fancy. Just well.
+  - P: How to say no without explaining yourself.
+  - P: Basic money: budgeting, pensions, what an ISA is. School never taught me any of it.
+    - P[+]: Learned what compound interest was at 30. Furious nobody told me earlier.
+
+**Comfort / Routine**
+- P: Routine sounds boring until life gets chaotic, then it's the only thing holding you together.
+  - P[+]: Same breakfast every day got me through the worst year of my life.
+  - P[-]: Too much routine and the years blur. Shake it up.
+
+**Regret / Second chances**
+- Q: Do people really change, or do they just get better at hiding who they are?
+  - P: People change. I'm nothing like I was at 20. Thank God.
+  - P: Core personality stays. Behaviour can change a lot.
+    - P[+]: You can't change your temper, but you can change what you do with it.
+  - P: People change when it costs them more to stay the same.
+
+**Places / Home**
+- Q: Is home a place or a set of people?
+  - P: People. I've moved six times. Home is wherever my sister is.
+  - P: A place. There's a street in my hometown that still feels like mine.
+  - P: Both. It's the place where the people are.
+    - P[+]: That's why going home after a parent dies feels so strange. The place is there but it isn't.
+
+**Places / Travel / Overtourism**
+- P: Some places are being loved to death by tourists.
+  - P[+]: Venice has more tourists than residents some days. That's not a city, it's a theme park.
+  - P[-]: Tourism pays a lot of bills. Locals complain and then complain when it drops.
+    - P: Both true. The money goes to the hotels, the crowds go to everyone.
+- Q: Should popular cities limit how many tourists can visit?
+  - P: Yes. Tickets for Venice have already started. More places will follow.
+  - P: That turns travel into something only the rich can plan for.
+
+## Relationships
+**Friendship / Drifting apart**
+- Q: Is it okay to let friendships fade without a reason?
+  - P: Yes. Some friends are for a season. It doesn't make them less real.
+    - P[+]: My uni friends were everything for three years. Now it's a birthday message. That's fine.
+  - P: I think we let too many go just because we're busy. Busy isn't a reason.
+    - P[+]: I sent a "thinking of you" text to an old friend. We're meeting next week after five years.
+  - P: Fading is fine. Ghosting someone who was close is cruel.
+- P: Friendships don't end with a fight. They end with "we should catch up soon" and then nothing.
+  - P[+]: Painfully accurate.
+  - P[-]: Real friends pick up where you left off even after years.
+
+**Friendship / Best friends**
+- Q: Can you have more than one best friend?
+  - P: Yes. Different best friends for different parts of you.
+  - P: Then nobody's the best, are they.
+    - P[-]: It's not a league table. You can love two people the most in different ways.
+
+**Friendship / Friends with exes**
+- Q: Can you genuinely be friends with an ex?
+  - P: Only if nobody's secretly hoping for more. Which is rare.
+  - P: Yes. My ex is one of my closest friends. Took two years of no contact first.
+    - P[+]: The no-contact period is the key. You need time to stop being "us".
+  - P: Not if either of you has a new partner who's uncomfortable with it.
+
+**Love / Love languages**
+- P: Love languages are a useful idea, even if the science is shaky.
+  - P[+]: Learning my partner's is acts of service changed everything. He doesn't want speeches. He wants the bins taken out.
+  - P[-]: It was invented by a pastor with no data. It's horoscopes for couples.
+    - P: Maybe, but if it starts the conversation, that's worth something.
+
+**Love / Long distance**
+- Q: Can long-distance relationships actually work?
+  - P: Did three years between London and Toronto. Married now. It works if there's an end date.
+    - P[+]: The end date is everything. Without it you're just waiting.
+  - P: It works if you're both independent. It's a nightmare if one person needs constant contact.
+  - P: It worked until it didn't. We grew into different people in different places.
+
+**Dating / Red flags**
+- Q: What's a red flag most people ignore?
+  - P: How they talk about their exes. If every ex was "crazy", the common factor is them.
+  - P: How they treat waiters.
+    - P[+]: Classic for a reason. You see who they are when they think it doesn't matter.
+  - P: Moving too fast. Love-bombing feels amazing until it isn't.
+- P: We call too many normal things red flags now. Nobody's perfect.
+  - P[+]: Liking pineapple on pizza is not a red flag, Twitter.
+  - P[-]: Some people need the warning. Better too careful than stuck.
+
+**Dating / Meeting in real life**
+- Q: Is it weird to ask someone out in person now?
+  - P: Not weird, just rare. Which makes it more impressive.
+  - P: A bit scary for the person being asked. Read the room.
+    - P[+]: In a gym or on a train, they can't leave. Pick somewhere they can.
+  - P: Met my partner at a bookshop. Still the best story at any dinner party.
+
+**Family / Family WhatsApp**
+- P: Every family WhatsApp group has one person who sends good morning GIFs and one who never replies.
+  - P[+]: My aunt sends a sunrise every single day. I would genuinely miss it.
+  - P: I'm the one who never replies. I read every message though.
+
+**Family / Holidays with family**
+- Q: Why does Christmas with family bring out the worst in everyone?
+  - P: Everyone regresses to who they were at 14 the minute they walk through the door.
+    - P[+]: I'm 37 and fought with my brother over the remote last year.
+  - P: Too much expectation. Everyone wants a perfect day and nobody gets one.
+  - P: Mine are lovely. I genuinely look forward to it all year.
+
+**Family / Grandparents**
+- I: Record your grandparents telling their stories. One day you'll want to hear their voice.
+  - P[+]: My nan died in March. I have one voicemail. I play it all the time.
+    - P: Sorry for your loss. That voicemail is precious.
+  - P[+]: Did this with my grandad. Found out he was a dancer in the 50s. No idea.
+
+## Sport
+**Football / Fans / Matchday**
+- Q: Is going to a match still worth it with ticket prices what they are?
+  - P: Nothing on TV comes close to 40,000 people groaning at the same missed chance.
+    - P[+]: The noise when a goal goes in. You feel it in your chest.
+      - P[+]: Watching at home you see the goal. At the ground you feel it.
+  - P: I go twice a season now instead of every week. It's become a treat, not a habit.
+    - P: Which is sad, because it used to be the habit that made it special.
+  - P[-]: Forty quid for a seat with a pillar in front of it. The pub is better value and has a roof.
+- P: The best part of matchday is the walk to the ground, not the game.
+  - P[+]: Same pub, same chip shop, same people. The result is almost a bonus.
+  - P[-]: Speak for yourself. My team lost 4-0 last week and the walk home was the worst part.
+    - P: That walk home after a heavy defeat is a special kind of silence.
+
+**Football / VAR**
+- Q: Has VAR made football fairer, or just slower?
+  - P: Fairer in theory. In practice we wait three minutes to be told a toenail was offside.
+    - P[+]: Celebrating a goal now comes with a delay. You half-celebrate and wait.
+      - P[+]: The half-celebration is the saddest thing modern football invented.
+  - P: It's fixed the obvious howlers. People forget how bad some of those were.
+    - P[+]: Remember goals that crossed the line by a metre and weren't given? Never again.
+  - P[-]: The problem isn't the tech, it's that the people using it still disagree with each other.
+- I: Let fans in the stadium hear the VAR conversation, like rugby does.
+  - P[+]: Rugby does this so well. You understand the decision even if you hate it.
+  - P[-]: Football fans would boo every single sentence.
+
+**Football / Women's football**
+- P: Women's football is the most fun I've had watching sport in years.
+  - P[+]: Less diving, less moaning at the ref, and the crowds are brilliant.
+    - P[-]: Less diving for now. Wait until there's more money in it.
+      - P: That's the real question. Can it grow without picking up the men's game's bad habits?
+  - P: Took my daughter to a game. She came home wanting boots. That's the whole point.
+- Q: Should women's and men's footballers be paid the same?
+  - P: Pay should follow the money the game brings in. That's growing fast, so pay will too.
+  - P: Equal pay at international level, yes. They wear the same shirt.
+    - P[+]: Same badge, same anthem, same effort. Easy one.
+
+**Running / Parkrun**
+- P: Parkrun is the best free thing in the country.
+  - P[+]: Strangers clapping you at 9am on a Saturday. It does something to your soul.
+    - P[+]: The volunteers are the real heroes. Standing in the rain cheering for people they don't know.
+  - P: I walked my first one. Nobody cared. That's why I came back.
+    - P[+]: Last place gets the loudest cheer. I've never seen that anywhere else in sport.
+- Q: Why do so many runners say running is "therapy"?
+  - P: Because for 40 minutes your only problem is breathing.
+  - P: You can't scroll while running. That alone is therapy.
+  - P[-]: Running is torture that people have convinced themselves is therapy.
+    - P: The first 10 minutes are torture. Then something switches on.
+
+**Gym / Gym culture**
+- Q: Is filming yourself at the gym fine, or annoying?
+  - P: Annoying when they set the tripod up in the middle of the floor and glare at anyone near it.
+    - P[+]: I've had to wait for someone to finish their "content" before I could use a bench.
+  - P: Fine. Some people need the video to check their form.
+    - P[+]: Filming my squat fixed a problem my mates had been describing for months.
+- P: The gym is one of the few places where strangers help each other without being asked.
+  - P[+]: Someone spotted me on my first heavy bench. Never seen him again. Hero.
+  - P[-]: Unless you're new and nervous. Then it feels like everyone is watching.
+    - P: Nobody is watching. They're all looking at themselves in the mirror.
+
+**Olympics**
+- Q: Why do we suddenly care about sports we ignore for four years?
+  - P: Because the Olympics tells you a story. Someone trained their whole life for 10 seconds.
+    - P[+]: I cried at a rowing final. I don't know the rules of rowing.
+  - P: National pride. We'll watch anything with our flag in it.
+  - P: It's the only time you see the best in the world at something niche.
+- I: Every country should be allowed one made-up sport at each Olympics.
+  - P[+]: Britain would pick queueing and win gold every time.
+  - P: Competitive dog walking. I'd watch that.
+
+**Betting**
+- P: Betting adverts have taken over football and nobody seems bothered.
+  - P[+]: My nephew is 12 and can explain odds. That's not normal.
+  - P[-]: Adults can spend their money how they like. It's only a problem for a few.
+    - P: A few people with a problem is still a lot of people.
+      - P[+]: And the companies make most of their money from those few.
+- Q: Has betting ruined how people watch football?
+  - P: Some people care more about their accumulator than the result now.
+  - P: My mates cheer for random corners in games they don't care about. It's weird.
+
+## Music
+**Live music / Concert tickets**
+- Q: Are concert tickets just too expensive now?
+  - P: Paying £150 to watch someone on a big screen from the back of a stadium feels wrong.
+    - P[+]: Then the fees on top. A "service charge" for clicking a button.
+      - P[+]: The fees are what make me angry. Tell me the real price at the start.
+  - P: Small gigs are still cheap and often better. £12 for a band nobody's heard of.
+    - P[+]: Some of my best nights were bands I'd never heard of before I walked in.
+  - P[-]: Artists barely earn from streaming. Touring is how they pay rent now.
+- P: Dynamic pricing turned buying a ticket into a stock market.
+  - P[+]: Watching the price go up while you sit in the queue is a horror film.
+  - P[-]: Prices were always high, they just went to touts. At least now the artist gets it.
+
+**Live music / Phones at gigs**
+- Q: Should phones be banned at gigs?
+  - P: Yes. Watching a gig through the screen of the person in front of you is miserable.
+    - P[+]: The gigs where they lock your phone in a pouch are the best gigs I've been to.
+      - P[+]: Everyone dances more. Nobody is worried about looking silly on camera.
+  - P: One video for memories is fine. Filming the whole set is the problem.
+  - P[-]: It's my ticket and my memory. I'll film what I want.
+- P: I've never once rewatched a video I took at a concert.
+  - P[+]: Thousands of shaky videos of loud noise. My camera roll is full of them.
+  - P[-]: I watch mine all the time. They take me straight back.
+
+**Industry / Vinyl**
+- Q: Why are people buying vinyl again when everything is on streaming?
+  - P: Because owning something feels different from renting it.
+    - P[+]: A streaming library can vanish. My records can't.
+  - P: Putting a record on is a ritual. You listen to the whole album, not just the single.
+    - P[+]: You can't skip easily, so you actually hear the songs you'd normally skip.
+      - P: And sometimes track 7 becomes your favourite.
+  - P[-]: Half the people buying vinyl don't own a record player. It's decoration.
+    - P: Decoration that pays the artist more than a million streams. Fine by me.
+
+**Genres / Country**
+- Q: Why is country music suddenly everywhere?
+  - P: It's just storytelling with a guitar. People missed songs that are about something.
+  - P: TikTok. One viral line and suddenly everyone has a cowboy hat.
+  - P[-]: It's not suddenly everywhere. It's always been huge, just not in Britain.
+    - P[+]: Fair. It's the biggest genre in America and we pretended it didn't exist.
+- P: I swore I hated country. Turns out I just hated the stereotype.
+
+**Songwriting**
+- Q: What makes a song lyric hit you?
+  - P: When it says something you've felt but never put into words.
+    - P[+]: Like someone read your diary and set it to music.
+  - P: Simple words. The lyrics that destroy me are never the clever ones.
+    - P[+]: "I miss you" said plainly beats a page of metaphors.
+  - P: Timing. The right song at the wrong time is just a song.
+- I: Write one song lyric a day, even a bad one. You'd be surprised what's in there.
+  - P[+]: My notes app is full of half lines. Some of them are better than I remember.
+
+**Memory / Songs from school**
+- P: The music you hear at 15 stays with you forever, whether it's good or not.
+  - P[+]: I can't remember my own phone number but I know every word of a 2009 club song.
+    - P[+]: The brain stores useless lyrics instead of useful information. Every time.
+  - P[-]: My taste got much better after school. Thank god.
+- Q: Is it embarrassing to still love the music you liked as a teenager?
+  - P: No. Guilty pleasures don't exist. Just pleasures.
+  - P: A bit. But I'll still sing every word in the car.
+
+**Industry / AI covers**
+- Q: Are AI covers of famous voices harmless fun or a problem?
+  - P: Fun until someone uses a dead singer's voice to sell something.
+    - P[+]: A voice is part of who you are. It shouldn't be for anyone to use.
+  - P: Some of them are genuinely brilliant. I laughed for ages at one.
+  - P[-]: It's no different from impressionists, and they've existed forever.
+    - P: An impressionist can't make a thousand songs a day.
+
+## Science
+**Space / Moon**
+- Q: Why haven't we been back to the Moon in so long?
+  - P: Money. It was a race, and once it was won the funding dried up.
+    - P[+]: Nothing motivates spending like beating a rival.
+  - P: We're going back. It's just slower and more careful this time.
+  - P: There's nothing up there we urgently needed. Until now, with water ice.
+    - P: Water ice is the big one. Drinking water, air, and rocket fuel in one place.
+- P: Looking at the Moon and knowing people walked there still blows my mind.
+  - P[+]: With less computer power than a calculator.
+  - P[-]: Some people still think it was faked, which blows my mind more.
+
+**Space / Stargazing**
+- P: Most people have never seen a properly dark sky. That's a real loss.
+  - P[+]: Saw the Milky Way for the first time in my thirties, on a campsite in Wales. Stood there for an hour.
+    - P[+]: It's humbling. You feel tiny in the best possible way.
+  - P: Light pollution is a kind of pollution nobody talks about.
+- I: Turn off street lights after midnight in quiet areas. Save money and get the stars back.
+  - P[+]: Some towns already do this and nobody misses the lights.
+  - P[-]: Walking home in the dark doesn't feel safe for everyone.
+    - P: That's the real trade-off. Stars versus feeling safe. Not an easy one.
+
+**Biology / Sleep**
+- Q: Why do we still not fully understand why we sleep?
+  - P: We know what happens when we don't. Nobody can explain exactly why we do.
+  - P: The brain clears waste while you sleep. That's part of it.
+    - P[+]: Which explains why everything feels foggy after a bad night.
+- P: Sleep is the most underrated health advice there is.
+  - P[+]: Fixed my sleep, and my mood, diet and gym sessions all improved.
+    - P[+]: Everything is harder tired. Everything.
+  - P[-]: Tell that to new parents. It's advice for people with options.
+
+**Biology / The gut**
+- Q: Is your gut really your "second brain"?
+  - P: There are millions of nerve cells in your gut. It's not just a food tube.
+  - P: Gut feeling might be more literal than we thought.
+    - P[+]: Nervous stomach before an exam. That's the two talking.
+  - P[-]: It's become a wellness buzzword. Most of the products are nonsense.
+    - P[+]: The science is interesting. The £30 probiotic drinks are another story.
+
+**Environment / Rewilding**
+- P: Bringing back beavers is the most hopeful thing I've read about in years.
+  - P[+]: They build dams that stop flooding for free. Nature's engineers.
+  - P[-]: Farmers whose fields flood might not see it as hopeful.
+    - P: That's fair. It only works if people living there are part of it.
+- Q: Should we bring back animals that used to live here, like wolves or lynx?
+  - P: Lynx, yes. Wolves in a country this crowded feels like a stretch.
+  - P: Every ecosystem works better with its predators back.
+  - P[-]: Easy to support from a city. Harder if you keep sheep.
+
+**Environment / Plastic**
+- Q: Does recycling actually make a difference?
+  - P: Less than we're told. Using less is what matters.
+    - P[+]: Recycling made us feel fine about buying everything in plastic.
+  - P: It makes a difference when it's done properly. Most of ours isn't.
+- I: Supermarkets should have a refill aisle for the basics. Rice, pasta, soap.
+  - P[+]: My local one does. It's cheaper too.
+  - P[-]: Nobody has time to bring jars to the supermarket.
+    - P: Nobody had time to bring bags either, until the 10p charge.
+
+**Trust / Experts**
+- Q: Why do so many people distrust scientists?
+  - P: Science changes its mind as it learns. People hear that as "they got it wrong".
+    - P[+]: Changing your mind with new evidence is the whole point. It should build trust.
+  - P: Some advice was wrong and nobody apologised. That sticks.
+  - P: Most people don't distrust scientists. They distrust whoever is using the science.
+
+**Everyday / How things work**
+- Q: What's an everyday thing you've never understood how it works?
+  - P: How a plane that heavy stays up. I've had it explained. I still don't believe it.
+    - P[+]: Every take-off I quietly assume it's not going to work.
+  - P: Wi-Fi. Invisible information passing through walls. It's basically magic.
+  - P: How a fridge makes things cold by being warm at the back.
+- I: Every school should have a "how things work" lesson. Toasters, fridges, phones, planes.
+
+## Technology
+**Internet / Search engines**
+- Q: Is searching the internet getting worse?
+  - P: Half the results are adverts and the other half are written to rank, not to help.
+    - P[+]: I add "reddit" to every search now just to find a real person's opinion.
+      - P[+]: Everyone does this. That says everything.
+  - P: It's not worse, there's just much more junk to search through.
+  - P: Asking an AI is faster now, but I never know if it's made something up.
+- P: The internet used to feel like a library. Now it feels like a shopping centre.
+  - P[+]: Weird personal websites made by one person for fun. I miss those.
+
+**Internet / Online communities**
+- P: Small forums were the best bit of the internet.
+  - P[+]: A forum about one specific thing, run by people who loved it. No algorithm.
+    - P[+]: You knew the regulars. It felt like a pub.
+  - P: Group chats are the new forums. Just private and harder to find.
+- Q: Can you have real friends you've never met in person?
+  - P: Yes. Some of my closest friends I met through a gaming community.
+    - P[+]: Met one of them in person after eight years. It was like we'd always known each other.
+  - P[-]: You can be close, but there's something you only get from being in the same room.
+
+**Gadgets / Repair**
+- Q: Should we have the right to repair our own phones and laptops?
+  - P: Yes. If I bought it, I should be able to change the battery.
+    - P[+]: A dead battery shouldn't mean a dead phone.
+  - P: Glue and special screws are a choice, not a necessity.
+  - P[-]: Most people don't want to repair anything. They want it to work.
+    - P: Then let the corner shop repair it cheaply. That's the point.
+- P: The old Nokia lasted years. My new phone feels like it's designed to slow down.
+
+**AI / Learning**
+- Q: Should students be allowed to use AI for homework?
+  - P: Yes, like a calculator. Teach them to use it well instead of pretending it doesn't exist.
+    - P[+]: The kids who learn to use it well will be ahead of everyone.
+  - P: For checking, yes. For writing the whole thing, no. You don't learn anything.
+    - P[+]: The struggle is where learning happens. Skip it and you skip the lesson.
+  - P[-]: Homework was already pointless. AI just exposed it.
+- P: AI is the best tutor I've ever had, because it never gets bored of my questions.
+  - P[+]: I asked it to explain one thing five different ways. No teacher has time for that.
+  - P[-]: Until it confidently explains something wrong and you don't know enough to notice.
+
+**AI / Creativity**
+- Q: If an AI writes a beautiful poem, is it still art?
+  - P: Art is someone trying to tell you something. An AI isn't trying to tell you anything.
+    - P[+]: Knowing a human felt something is half of why art moves me.
+  - P: If it moves you, it moves you. Who made it matters less than we think.
+    - P[-]: I think it matters a lot. A love letter means less if a machine wrote it.
+  - P: The person who wrote the prompt is the artist. The AI is the brush.
+
+**Gaming / Indie games**
+- P: Some of the best games right now are made by one or two people.
+  - P[+]: Small games take risks big studios won't.
+    - P[+]: A £15 indie game has given me more joy than most £70 releases.
+  - P: Indie games feel like someone's personal project. You can feel the care.
+- Q: Do games need great graphics to be great?
+  - P: No. Some of the most loved games ever look like they were made in 1995.
+  - P: Graphics sell the first week. Gameplay keeps people for years.
+
+**Social media / Doomscrolling**
+- Q: Why can't I stop scrolling even when I'm not enjoying it?
+  - P: Because the next post might be good. That "might" is the hook.
+    - P[+]: Same trick as a slot machine. Pull the lever, maybe win.
+  - P: You're tired and scrolling takes zero effort. It's not about enjoying it.
+- I: Set a timer before you open the app. When it goes, put the phone face down.
+  - P[+]: Tried it. Five minutes on the timer felt like forever, which told me something.
+  - P[-]: I just snooze the timer.
+    - P: Everyone snoozes the timer. The trick is putting the phone in another room.
+
+**Privacy / Smart homes**
+- Q: Would you have a smart speaker in your bedroom?
+  - P: No. A microphone that's always on, next to my bed? No thanks.
+  - P: My phone is already listening. One more device doesn't change much.
+    - P[-]: That's the saddest argument. "I've already given up, so why not."
+      - P: Fair. Giving up on privacy is still giving it up.
+  - P: Mine sets alarms and plays rain sounds. I'm not that interesting to spy on.
+
+## Food
+**Eating out / Brunch**
+- Q: Is brunch the best meal or the most overpriced one?
+  - P: Overpriced. £16 for eggs on toast because it's after 11am.
+    - P[+]: The word "smashed" adds four pounds to anything.
+      - P[+]: Smashed avocado is just avocado that someone hit.
+  - P: Best meal. No alarm, no rush, and it's acceptable to have a drink at noon.
+  - P: It's not about the food. It's two hours with friends with nowhere to be.
+    - P[+]: That's what you're paying for. The table, not the eggs.
+
+**Eating out / Chain restaurants**
+- Q: Are chain restaurants underrated?
+  - P: You know exactly what you'll get. Sometimes that's all you want.
+    - P[+]: After a long day I don't want an adventure. I want the same burger as last time.
+  - P[-]: Every high street has the same ten chains. Towns are losing their character.
+    - P: Both true. Chains are comforting, and they're slowly making everywhere look the same.
+- P: A good local café is worth more to a neighbourhood than people realise.
+  - P[+]: The owner knows your name and your dog's name. That's community.
+
+**Cooking / Kitchen fails**
+- P: Everyone has one dish they confidently make badly.
+  - P[+]: Mine is rice. Twenty years of cooking and it's either crunchy or porridge.
+    - P[+]: Rice is the great humbler. Get a rice cooker and never think about it again.
+      - P[-]: A rice cooker for one food? My kitchen isn't that big.
+  - P: My mum's lasagne is famous in our family for being terrible. We love it anyway.
+- Q: Why does food taste better when someone else makes it?
+  - P: You didn't have to smell it for an hour first.
+  - P: No washing up waiting. That's half the flavour.
+  - P: Care is an ingredient. Someone made it for you.
+
+**Cooking / Spice levels**
+- Q: Is liking very spicy food a real taste or just showing off?
+  - P: It's real. After a while, food without heat tastes flat.
+    - P[+]: I put chilli on everything now. My friends think I've lost my taste buds.
+  - P: For some people it's a challenge, not a meal. Crying at a wing isn't fun.
+  - P[-]: Spicy is a feeling, not a flavour. Give me flavour.
+    - P: The best spicy food is both. Heat that comes with flavour, not instead of it.
+
+**Meals / Breakfast**
+- Q: Is breakfast really the most important meal of the day?
+  - P: That line was famously pushed by a cereal company.
+    - P[+]: Of course the cereal company thought breakfast was important.
+  - P: For me it is. Skip it and I'm a different, worse person by 11am.
+  - P[-]: I haven't eaten breakfast in years and I feel fine.
+- P: Cereal for dinner is one of adulthood's quiet freedoms.
+  - P[+]: Nobody can stop you. That's what being a grown-up means.
+
+**Habits / Snacking**
+- P: Nobody has ever opened a bag of crisps and eaten "a few".
+  - P[+]: The bag is one serving. It's always been one serving.
+  - P[-]: I can. I'm just a person with no joy in my life.
+    - P: Respect, and also, are you okay?
+- Q: Sweet or savoury when you need a snack?
+  - P: Savoury. Sweet makes me want more sweet.
+  - P: Sweet after dinner, savoury any other time.
+  - P: Both. Salted caramel exists for people like me.
+
+**Diets / Fasting**
+- Q: Is intermittent fasting a real health thing, or just skipping breakfast with a fancy name?
+  - P: Mostly it helps people eat less. Which works, but the timing isn't magic.
+    - P[+]: Any diet that makes you eat less works. The trick is one you can keep doing.
+  - P: It helped me stop snacking late at night. That alone made a difference.
+  - P[-]: It made me obsessed with the clock. Not a healthy relationship with food.
+    - P: That's the risk with any food rule. It can become the thing you think about all day.
+
+## Culture
+**Books / Book clubs**
+- P: Book clubs are 20% book and 80% wine and gossip.
+  - P[+]: And that's exactly why they work.
+    - P[+]: We once spent the whole night on one side character. Best night of the year.
+  - P[-]: Mine is very serious. We have notes. People get upset.
+- Q: Is it okay to give up on a book halfway through?
+  - P: Yes. Life is short and there are too many good books.
+    - P[+]: I used to finish everything out of guilt. Stopping changed reading for me.
+  - P: Give it 50 pages. If it hasn't grabbed you, let it go.
+  - P[-]: Some of my favourite books were slow for the first half.
+
+**Books / BookTok**
+- Q: Has BookTok been good for reading?
+  - P: Teenagers are queueing for books. That's a win however it happened.
+    - P[+]: Bookshops have whole tables for it. Sales are up.
+  - P: It's good, but it pushes the same twenty books over and over.
+    - P[+]: Every bookshop table looks the same now.
+  - P[-]: People buy books for the cover photo and never read them.
+    - P: Some of them will read them. That's still more readers.
+
+**Film / Cinema trips**
+- Q: Is going to the cinema still worth it?
+  - P: For big films, yes. Some things need a huge screen and loud sound.
+    - P[+]: Watched a space film on a laptop once. Felt like I'd cheated.
+  - P: Ticket, popcorn, drink. That's a takeaway and a month of streaming.
+  - P: The cinema is the only place I watch a film without checking my phone.
+    - P[+]: That's the real reason I go. Two hours where I can't escape.
+- P: People talking in the cinema should be removed by a trapdoor.
+  - P[+]: And people who check their phone with full brightness.
+
+**Film / Remakes and sequels**
+- Q: Why are there so many remakes and sequels?
+  - P: They're safer. A known name means a known audience.
+  - P: Films cost a fortune now. Nobody wants to gamble on an original.
+    - P[-]: The originals that do get made often beat the sequels.
+  - P: Audiences say they want originals and then go see the sequel.
+    - P[+]: We vote with our tickets, and we keep voting for part 4.
+
+**Language / Slang**
+- Q: Does slang make language richer or lazier?
+  - P: Richer. Every generation invents words for feelings the old words missed.
+    - P[+]: Half the words in Shakespeare were slang once.
+  - P: Some slang is brilliant. Some is just saying "very" in a new way.
+  - P[-]: I have no idea what my nephew is saying anymore.
+    - P: That's the point. Slang is partly there so adults don't understand.
+- P: Words travel from the internet into real speech faster than ever.
+
+**Society / Small talk**
+- Q: Is small talk pointless?
+  - P: Small talk is how you check whether someone is safe to have big talk with.
+    - P[+]: Nobody opens with their deepest fear. You start with the weather.
+  - P: I hate it, but I've made friends through it. So it works.
+  - P: The British weather conversation is a whole language. "Bit grey" can mean ten things.
+    - P[+]: "Could be worse" is the national motto.
+
+**Society / Loneliness**
+- P: Loneliness is one of the biggest problems nobody talks about.
+  - P[+]: You can be lonely with 500 contacts in your phone.
+    - P[+]: Being connected isn't the same as being known.
+  - P: Older people especially. Some go days without talking to anyone.
+- I: Every café should have a "chatter table" where sitting down means you're happy to talk to a stranger.
+  - P[+]: Some places already do this. Lovely idea.
+  - P[-]: Introverts would avoid that café forever.
+    - P: Fine, it's one table. Everyone else can sit wherever they like.
+
+**Art / Museums**
+- Q: Should museums be free?
+  - P: Yes. Culture shouldn't depend on your bank balance.
+    - P[+]: Free museums are one of the best things about this country.
+  - P: Free entry, but give if you can. That model works.
+- P: The best way to do a museum is to see three things properly, not 300 things quickly.
+  - P[+]: Sat in front of one painting for 20 minutes once. Saw things I'd never have noticed walking past.
+
+## Philosophy
+**Ethics / Animals**
+- Q: Is it wrong to eat animals if we don't need to?
+  - P: If we can live well without causing suffering, it's hard to argue we should cause it.
+    - P[-]: Humans have eaten meat forever. It's natural.
+      - P: Lots of things are natural. That doesn't make them right.
+  - P: Where the meat comes from matters more than whether you eat it.
+  - P: Most people already agree hurting animals is wrong. We just don't look at where dinner comes from.
+- P: We love some animals and eat others, and the line is mostly where we grew up.
+
+**Ethics / Charity**
+- Q: Is it better to give to people near you or to wherever your money helps most?
+  - P: Where it helps most. A child far away matters as much as one down the road.
+    - P[-]: In theory. But I can see the difference I make locally.
+  - P: Both. Local builds community, global saves more lives per pound.
+  - P: Time counts too. Not everyone has money, but most people have an hour.
+- P: Giving quietly feels better than giving loudly.
+  - P[-]: Giving loudly encourages others to give. Both have a place.
+
+**Existence / Purpose**
+- Q: Do we find our purpose, or make it?
+  - P: Make it. Waiting to "find" it is how people stay stuck.
+    - P[+]: Purpose is a verb. You do it into existence.
+  - P: Find it. Some things just call you, and you know.
+    - P[+]: I didn't choose to love teaching. It found me.
+  - P: Neither. Most people have several purposes over a lifetime.
+- P: Not knowing your purpose at 25 is normal. Nobody admits it.
+  - P[+]: Or 35. Or 45. It's a lie that everyone else has it sorted.
+
+**Mind / Identity**
+- Q: If you replaced every part of yourself bit by bit, would you still be you?
+  - P: Your body already does this. Most of your cells are newer than you think.
+    - P[+]: So I'm a ship of Theseus with anxiety.
+  - P: You're your memories and your habits, not your atoms.
+  - P: I'm not the same person I was at 15. Thankfully.
+    - P[+]: Same name, completely different person. That's growing up.
+
+**Thought experiments / Experience machine**
+- Q: Would you plug into a machine that gave you a perfect, happy fake life?
+  - P: No. I want my happiness to be real, even if it's smaller.
+    - P[+]: Knowing it's fake would ruin it, even if I forgot.
+  - P: Honestly, after this week? Tempting.
+  - P: How do we know we aren't already plugged in?
+    - P: That's the simulation question in a different hat.
+
+**Ethics / Honesty**
+- Q: Is brutal honesty a virtue or just an excuse to be rude?
+  - P: People who say "I'm just honest" are usually just unkind.
+    - P[+]: Honesty without care is just cruelty with a good excuse.
+  - P: Honest and kind aren't opposites. The skill is doing both.
+  - P[-]: Too many people are scared to say anything real. We need more honesty.
+- P: The truest friends are the ones who tell you when there's spinach in your teeth.
+
+**Schools / Buddhism**
+- P: "Everything is temporary" is the most comforting and most terrifying idea I know.
+  - P[+]: It means the bad times pass. And the good ones too.
+    - P[+]: Which is a reason to notice the good ones while they're here.
+- Q: Can you practise Buddhist ideas without being religious?
+  - P: Yes. Lots of people meditate without believing in anything.
+  - P[-]: Taking the calm bits and leaving the rest misses the point.
+    - P: Maybe. But if it makes someone kinder, the point isn't fully missed.
+
+## Money & Work
+**Work / Burnout**
+- Q: How do you know when it's burnout and not just a bad week?
+  - P: When the weekend doesn't fix it anymore.
+    - P[+]: When a holiday is just you dreading going back the entire time.
+  - P: When you stop caring about things you used to care about.
+  - P: When Sunday evening ruins Sunday afternoon.
+    - P[+]: The Sunday scaries start earlier every week.
+- P: Burnout isn't weakness. It's what happens when you carry too much for too long.
+  - P[+]: The most dedicated people burn out first.
+
+**Work / Hustle culture**
+- Q: Is hustle culture motivating or toxic?
+  - P: Toxic when it says rest is laziness.
+    - P[+]: The 5am-cold-plunge people are exhausting.
+      - P: Good for them. Just don't post about it.
+  - P: Motivating for a while. Then you realise you're grinding for someone else's dream.
+  - P[-]: Some people want to work hard and build something. That's fine too.
+- P: Working hard and working all the time aren't the same thing.
+
+**Work / Job interviews**
+- Q: What's the worst interview question?
+  - P: "Where do you see yourself in five years?" I don't know where I'll be next week.
+    - P[+]: The honest answer is "not here", and you can't say it.
+  - P: "What's your biggest weakness?" Nobody has ever answered it honestly.
+  - P: "Tell me about yourself." Where do I even start?
+- I: Interviews should tell you the salary upfront. Always.
+  - P[+]: Five rounds of interviews to find out the pay is too low. A waste of everyone's time.
+
+**Work / Bosses**
+- P: People don't leave jobs, they leave managers.
+  - P[+]: Had a great job with a terrible boss. Lasted eight months.
+    - P[+]: And a so-so job with a great boss. Stayed six years.
+  - P[-]: Sometimes they leave for money. Let's be honest.
+- Q: What makes a good manager?
+  - P: They take the blame and give away the credit.
+  - P: They trust you and don't hover.
+  - P: They remember you're a person with a life outside work.
+
+**Money / Cost of living**
+- P: The weekly food shop costs nearly double what it did a few years ago.
+  - P[+]: Same trolley, way bigger number at the till.
+    - P[+]: I've started noticing the packets getting smaller too.
+  - P: Supermarket own brands are mostly the same food. Switching saved me a lot.
+- Q: What's one money habit that actually helped you?
+  - P: Moving money to savings on payday, before I could spend it.
+  - P: Waiting 48 hours before buying anything non-essential over £30.
+    - P[+]: Most things I wanted on day one I'd forgotten by day three.
+  - P: Cooking at home on weeknights. Takeaways were my biggest leak.
+
+**Money / Talking about money**
+- Q: Should we talk openly about how much we earn?
+  - P: Yes. Secrecy only helps employers pay people less.
+    - P[+]: Found out a colleague doing the same job earned £6k more. Asked, and got a raise.
+  - P: With friends it can get awkward. With colleagues it's useful.
+  - P[-]: Some things are private. Money is one of them.
+    - P: Private is fine. Taboo is the problem.
+
+**Careers / Changing career**
+- Q: Is it too late to change career at 40?
+  - P: No. You've got 25 working years left. That's a whole career.
+    - P[+]: Retrained at 42. Best decision I've made.
+  - P: It's harder, but you bring experience that younger people don't have.
+  - P[-]: It's hard if you have a mortgage and kids. Easy advice to give.
+    - P: Fair. It's not too late, but it's not easy. Both true.
+
+**Careers / University**
+- Q: Is university still worth the debt?
+  - P: For some careers, yes. For others, an apprenticeship gets you further, faster.
+    - P[+]: My mate did an apprenticeship and earned while I got into debt. He's well ahead.
+  - P: It's not just about the job. Living away and meeting people changed me.
+  - P[-]: Too many people go because it's expected, not because they want to.
+
 ---
 
 ## Cross-topic bridges (for Your Map links)
