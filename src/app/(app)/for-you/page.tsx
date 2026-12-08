@@ -10,8 +10,10 @@ import { useUi } from "@/store/ui";
 import { AnswerBox } from "@/components/AnswerBox";
 import { AnswerSheet } from "@/components/AnswerSheet";
 import { ThoughtActions } from "@/components/ThoughtActions";
+import { dailyIdFor } from "@/lib/daily";
 import { buildFeed } from "@/lib/feed-items";
 import { ChainCard } from "@/components/feed/ChainCard";
+import { DailyCard } from "@/components/feed/DailyCard";
 import { SwipeCard } from "@/components/feed/SwipeCard";
 import { UndoToast } from "@/components/feed/UndoToast";
 import { TakeMeButton } from "@/components/feed/TakeMeButton";
@@ -20,10 +22,15 @@ import type { Contribution } from "@/lib/types";
 function useFeed(tab: "for-you" | "following") {
   const contributions = useContent((s) => s.contributions);
   const followed = useContent((s) => s.followedTopics);
+  const [dailyToday, setDaily] = useState<string>();
+  useEffect(() => {
+    // Read the clock after mount so the page can still be prerendered.
+    setDaily(dailyIdFor(Date.now())); // eslint-disable-line react-hooks/set-state-in-effect
+  }, []);
   return useMemo(() => {
     const isFollowed = (c: Contribution) => c.topicIds.some((t) => followed[t] || followed[rootOf(t)?.id ?? ""]);
-    return buildFeed(contributions, isFollowed, tab);
-  }, [contributions, followed, tab]);
+    return buildFeed(contributions, isFollowed, tab, dailyToday);
+  }, [contributions, followed, tab, dailyToday]);
 }
 
 function FeedCard({ thought }: { thought: Contribution }) {
@@ -170,7 +177,9 @@ export default function ForYouPage() {
           aria-label="Thought feed. Scroll for the next thought."
         >
           {feed.map((i) =>
-            i.kind === "thought" ? (
+            i.kind === "daily" ? (
+              <DailyCard key={i.key} prompt={i.prompt} />
+            ) : i.kind === "thought" ? (
               <FeedCard key={i.key} thought={i.thought} />
             ) : i.kind === "swipe" ? (
               <SwipeCard key={i.key} itemKey={i.key} target={i.target} parent={i.parent} />

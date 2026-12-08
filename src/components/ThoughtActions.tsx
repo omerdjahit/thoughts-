@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Bookmark, Compass, MessageCircle, ThumbsDown, ThumbsUp } from "lucide-react";
 import { useContent, useVoteCounts } from "@/store/content";
+import { ShareButton } from "./ShareButton";
 import { canVote, type Contribution } from "@/lib/types";
 
 const btn =
@@ -70,6 +71,7 @@ export function ThoughtActions({
       >
         <Bookmark size={16} aria-hidden fill={isSaved ? "currentColor" : "none"} /> {isSaved ? "Saved" : "Save"}
       </button>
+      <ShareButton thought={thought} className="text-white/85" />
       <Link href={`/explore#${thought.topicIds[thought.topicIds.length - 1]}`} className={`${btn} text-white/85`}>
         <Compass size={16} aria-hidden /> Explore
       </Link>
