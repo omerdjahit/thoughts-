@@ -35,6 +35,8 @@ export interface EngineCallbacks {
   onInteract?: () => void;
   /** the topic level being looked at changed (breadcrumb trail); null = overview */
   onTrail?: (topicId: string | null) => void;
+  /** long-press (or right-click) on a topic or thought: show its menu at this screen point */
+  onMenu?: (id: string, x: number, y: number) => void;
 }
 
 interface NodeView {
@@ -152,6 +154,9 @@ export class MapEngine {
   private pinch: { dist: number; mid: Point } | null = null;
   private dragged = false;
   private downAt = { x: 0, y: 0 };
+  private pressTimer: ReturnType<typeof setTimeout> | undefined;
+  /** a long-press just opened a menu, so the tap that ends it does nothing */
+  private longPressed = false;
   private lastMove = 0;
   private ripples: Ripple[] = [];
   private selected: string | null = null;
@@ -210,6 +215,7 @@ export class MapEngine {
     window.addEventListener("pointercancel", this.onPointerUp);
     canvas.addEventListener("wheel", this.onWheel, { passive: false });
     canvas.addEventListener("gesturestart", this.prevent as EventListener);
+    canvas.addEventListener("contextmenu", this.prevent as EventListener);
 
     // Start lighter on modest phones; the frame-rate watch takes it from there.
     const nav = navigator as Navigator & { deviceMemory?: number };
@@ -229,6 +235,8 @@ export class MapEngine {
     window.removeEventListener("pointercancel", this.onPointerUp);
     canvas.removeEventListener("wheel", this.onWheel);
     canvas.removeEventListener("gesturestart", this.prevent as EventListener);
+    canvas.removeEventListener("contextmenu", this.prevent as EventListener);
+    clearTimeout(this.pressTimer);
     this.app.destroy(true, { children: true });
     this.textures.destroy();
   }
@@ -236,13 +244,16 @@ export class MapEngine {
   // ---------------------------------------------------------------- public API
 
   /** Replace the whole graph (map mode or follows changed). */
-  setGraph(graph: MapGraph, camera: Camera | null, expanded: string[] = []) {
+  setGraph(graph: MapGraph, camera: Camera | null, expanded: string[] = [], keepTrail = false) {
+    const trail = keepTrail ? this.trailId : null;
     this.graph = graph;
     this.pendingCamera = camera;
     this.pendingExpanded = expanded;
     this.expanded.clear();
-    this.setTrail(null);
+    if (!keepTrail) this.setTrail(null);
     if (this.ready) this.rebuild();
+    // Same map reshaped (follows, hidden, favourites): stay at the same level if it's still there.
+    if (keepTrail) this.setTrail(trail && graph.nodes.has(trail) ? trail : null);
   }
 
   /**
@@ -473,7 +484,7 @@ export class MapEngine {
       n.kind === "root" ? (worldMode ? 68 : 46) : n.kind === "topic" ? (n.depth > 1 ? 24 : 28) : n.kind === "thought" ? 20 : n.kind === "more" ? 22 : 17;
     const wrap = n.kind === "thought" ? 220 : n.kind === "reply" ? 190 : 400;
     const label = new Text({
-      text: isTopic ? n.label : clip(n.label, 150),
+      text: isTopic ? (n.fav ? `★ ${n.label}` : n.label) : clip(n.label, 150),
       resolution: res,
       style: {
         fontFamily: isTopic ? this.opts.fonts.sans : this.opts.fonts.serif,
@@ -492,7 +503,7 @@ export class MapEngine {
     let eyebrow: Text | undefined;
     if (look.eyebrow) {
       eyebrow = new Text({
-        text: this.eyebrowText(n, look.eyebrow.text),
+        text: (n.fav ? "★ " : "") + this.eyebrowText(n, look.eyebrow.text),
         resolution: res,
         style: { fontFamily: this.opts.fonts.sans, fontSize: n.kind === "reply" ? 10 : 11, fontWeight: "600", fill: hexNum(look.eyebrow.color), letterSpacing: 2 },
       });
@@ -548,7 +559,33 @@ export class MapEngine {
       if (e.pointerType === "mouse") view.hoverTarget = 1;
     });
     c.on("pointerout", () => (view.hoverTarget = 0));
-    c.on("pointertap", () => !this.dragged && this.onNodeTap(view));
+    c.on("pointertap", () => {
+      if (this.longPressed) {
+        this.longPressed = false;
+        return;
+      }
+      if (!this.dragged) this.onNodeTap(view);
+    });
+    // Hold a bubble (or right-click it) for its menu: favourite, hide, focus.
+    const menuable = n.kind === "root" || n.kind === "topic" || n.kind === "thought";
+    if (menuable) {
+      c.on("pointerdown", (e: FederatedPointerEvent) => {
+        this.longPressed = false;
+        clearTimeout(this.pressTimer);
+        if (e.button === 2) return;
+        const { x, y } = e.global;
+        this.pressTimer = setTimeout(() => {
+          if (this.dragged || this.pointers.size !== 1) return;
+          this.longPressed = true;
+          navigator.vibrate?.(12);
+          this.cb.onMenu?.(n.id, x, y);
+        }, 480);
+      });
+      c.on("rightdown", (e: FederatedPointerEvent) => {
+        clearTimeout(this.pressTimer);
+        this.cb.onMenu?.(n.id, e.global.x, e.global.y);
+      });
+    }
 
     const rand = rng(seed);
     const view: NodeView = {
@@ -861,7 +898,7 @@ export class MapEngine {
       if (!v) continue;
       if (v.badge && (n.kind === "root" || n.kind === "topic")) v.badge.text = this.countLabel(n.id);
       const base = this.styleFor(n).eyebrow?.text;
-      if (v.eyebrow && base) v.eyebrow.text = this.eyebrowText(n, base);
+      if (v.eyebrow && base) v.eyebrow.text = (n.fav ? "★ " : "") + this.eyebrowText(n, base);
     }
   }
 
@@ -1166,6 +1203,7 @@ export class MapEngine {
   };
 
   private onPointerUp = (e: PointerEvent) => {
+    clearTimeout(this.pressTimer);
     if (!this.pointers.delete(e.pointerId)) return;
     if (this.pointers.size < 2) this.pinch = null;
     if (this.pointers.size === 1) {

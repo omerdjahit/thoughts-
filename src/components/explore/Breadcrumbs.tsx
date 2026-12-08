@@ -21,7 +21,7 @@ export function Breadcrumbs({
     if (!overviewHint) return null;
     return (
       <p className="pointer-events-none mt-2 flex items-center gap-1.5 rounded-full border border-ink-line bg-ink/60 px-3 py-1.5 text-xs text-muted backdrop-blur">
-        <Hand size={13} aria-hidden /> Tap a topic to explore it
+        <Hand size={13} aria-hidden /> Tap a topic to explore · hold one for options
       </p>
     );
   }

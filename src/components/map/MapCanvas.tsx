@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { SEED, voteTotals } from "@/lib/content";
 import { computeHeat } from "@/lib/heat";
 import { useContent } from "@/store/content";
+import { useMapShape } from "@/store/map-shape";
 import { useUi, type MapMode } from "@/store/ui";
 import { buildGraph } from "./engine/graph";
 import type { MapEngine } from "./engine/MapEngine";
@@ -21,10 +22,13 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
   const [ready, setReady] = useState(0);
   const shownMode = useRef<MapMode | null>(null);
   const shownFollows = useRef<Record<string, true> | null>(null);
+  const shownShape = useRef<object | null>(null);
   const pendingFocus = useRef<string | null>(null);
 
   const contributions = useContent((s) => s.contributions);
   const followed = useContent((s) => s.followedTopics);
+  const hidden = useMapShape((s) => s.hidden);
+  const favourites = useMapShape((s) => s.favourites);
   const selectedId = useUi((s) => s.selectedId);
 
   // Hot zones: read by the engine, recomputed (in the browser, since it depends on the time)
@@ -34,8 +38,9 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
   const heatRef = useRef<Map<string, number>>(new Map());
 
   const graph = useMemo(
-    () => buildGraph({ mode, topics: SEED.topics, topicLinks: SEED.topicLinks, contributions, followed }),
-    [mode, contributions, followed],
+    () =>
+      buildGraph({ mode, topics: SEED.topics, topicLinks: SEED.topicLinks, contributions, followed, hidden, favourites }),
+    [mode, contributions, followed, hidden, favourites],
   );
 
   // Create the engine once per mount; save the camera when leaving the tab.
@@ -63,6 +68,7 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
           onSelect: (id) => useUi.getState().setSelectedId(id),
           onInteract: () => useUi.getState().setMapHintSeen(),
           onTrail: (id) => useUi.getState().setTrail(id),
+          onMenu: (id, x, y) => useMapShape.getState().setMenu({ id, x, y }),
         },
         {
           fonts: { sans, serif },
@@ -100,7 +106,10 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
     const prev = shownMode.current;
     let camera = ui.cameras[mode] ?? null;
     if (prev && prev !== mode) ui.setCamera(prev, e.getCamera());
-    if (prev === mode && shownFollows.current === followed) {
+    const shape = [hidden, favourites];
+    const sameShape =
+      !!shownShape.current && (shownShape.current as unknown[])[0] === hidden && (shownShape.current as unknown[])[1] === favourites;
+    if (prev === mode && shownFollows.current === followed && sameShape) {
       // Same map, new thoughts or replies: add them in place without redrawing everything.
       e.mergeGraph(graph);
     } else {
@@ -110,16 +119,17 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
         camera = e.getCamera(); // same map, new follows: stay put
         expanded = e.getExpanded();
       }
-      e.setGraph(graph, camera, expanded);
+      e.setGraph(graph, camera, expanded, prev === mode);
     }
     shownMode.current = mode;
     shownFollows.current = followed;
+    shownShape.current = shape;
     if (pendingFocus.current && e.has(pendingFocus.current)) {
       const id = pendingFocus.current;
       pendingFocus.current = null;
       requestAnimationFrame(() => e.focus(id));
     }
-  }, [graph, mode, followed, ready]);
+  }, [graph, mode, followed, hidden, favourites, ready]);
 
   // Votes resize bubbles live, without rebuilding the map.
   useEffect(() => {

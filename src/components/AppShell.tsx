@@ -11,6 +11,7 @@ import { DemoDirector } from "./demo/DemoDirector";
 import { Onboarding } from "./onboarding/Onboarding";
 import { useContent } from "@/store/content";
 import { loadLocalProfile, useAccount } from "@/store/account";
+import { useMapShape } from "@/store/map-shape";
 import { useUi } from "@/store/ui";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -20,6 +21,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     useContent.persist.rehydrate();
+    useMapShape.persist.rehydrate();
     loadLocalProfile();
   }, []);
 

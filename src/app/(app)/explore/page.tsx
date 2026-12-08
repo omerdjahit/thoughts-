@@ -5,6 +5,7 @@ import { List, Map as MapIcon, Maximize2, Move, PenLine, Volume2, VolumeX, ZoomI
 import { Breadcrumbs } from "@/components/explore/Breadcrumbs";
 import { IntroTour, useTourDone } from "@/components/explore/IntroTour";
 import { LevelList } from "@/components/explore/LevelList";
+import { BubbleMenu, HiddenButton, HiddenToast } from "@/components/explore/MapShape";
 import { MapToggle } from "@/components/explore/MapToggle";
 import { ThoughtComposer } from "@/components/explore/ThoughtComposer";
 import { WorldList } from "@/components/explore/WorldList";
@@ -66,8 +67,12 @@ export default function ExplorePage() {
           </div>
         </div>
       ) : (
-        <MapCanvas mode={mode} panelOpen={!!selectedId} />
+        <>
+          <MapCanvas mode={mode} panelOpen={!!selectedId} />
+          <BubbleMenu />
+        </>
       )}
+      <HiddenToast />
       {selectedId && (
         <ThoughtPanel selectedId={selectedId} onClose={() => setSelectedId(null)} onPick={setSelectedId} />
       )}
@@ -107,6 +112,7 @@ export default function ExplorePage() {
             <span className="hidden sm:inline">Reset zoom</span>
           </button>
         )}
+        <HiddenButton className={`${control} px-3 py-2 text-xs`} />
         <button
           type="button"
           onClick={() => {

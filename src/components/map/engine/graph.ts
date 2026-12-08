@@ -26,6 +26,8 @@ export interface MapNode {
   deep: boolean;
   /** Beyond the busiest few at its level: waits behind the parent's "+N more" bubble. */
   extra?: boolean;
+  /** favourited: always shown at its level, marked with a star */
+  fav?: boolean;
 }
 
 export interface MapEdge {
@@ -48,9 +50,21 @@ interface BuildInput {
   topicLinks: TopicLink[];
   contributions: Contribution[];
   followed: Record<string, true>;
+  /** bubbles the person hid (with everything inside them) */
+  hidden?: Record<string, true>;
+  /** bubbles the person favourited */
+  favourites?: Record<string, true>;
 }
 
-export function buildGraph({ mode, topics, topicLinks, contributions, followed }: BuildInput): MapGraph {
+export function buildGraph({
+  mode,
+  topics,
+  topicLinks,
+  contributions,
+  followed,
+  hidden = {},
+  favourites = {},
+}: BuildInput): MapGraph {
   const nodes = new Map<string, MapNode>();
   const edges: MapEdge[] = [];
   const topicById = new Map(topics.map((t) => [t.id, t]));
@@ -78,7 +92,7 @@ export function buildGraph({ mode, topics, topicLinks, contributions, followed }
   const personal = mode === "yours" && followedRoots.length > 0;
   // Your Map with no follows: a diverse starter map, a couple of branches from every territory.
   const sampler = mode === "yours" && !personal;
-  const includedRoots = mode === "world" || sampler ? roots : followedRoots;
+  const includedRoots = (mode === "world" || sampler ? roots : followedRoots).filter((r) => !hidden[r.id]);
   const rootSet = new Set(includedRoots.map((r) => r.id));
 
   const rootThoughts = contributions.filter((c) => !c.parentId);
@@ -119,6 +133,7 @@ export function buildGraph({ mode, topics, topicLinks, contributions, followed }
       let subs = topics.filter(
         (t) =>
           t.parentId === pid &&
+          !hidden[t.id] &&
           (mode === "world" || hasContent(t.id)) &&
           (!personal || covered(t.id) || leadsToFollow(t.id)),
       );
@@ -133,6 +148,7 @@ export function buildGraph({ mode, topics, topicLinks, contributions, followed }
 
   // Thoughts attach to their most specific topic that is on this map.
   for (const c of rootThoughts) {
+    if (hidden[c.id] || c.topicIds.some((id) => hidden[id])) continue;
     const topicId = c.topicIds.find((id) => nodes.has(id));
     if (!topicId || !rootSet.has(rootOf(topicId).id)) continue;
     // On Your Map, a topic that is only the path to a followed subtopic doesn't bring its own thoughts.
@@ -169,6 +185,10 @@ export function buildGraph({ mode, topics, topicLinks, contributions, followed }
     pending = replies.filter((r) => !nodes.has(r.id) && nodes.has(r.parentId!));
   }
 
+  for (const id of Object.keys(favourites)) {
+    const n = nodes.get(id);
+    if (n) n.fav = true;
+  }
   simplify(nodes, edges);
   const layoutIds = [...nodes.values()].filter((n) => !n.deep).map((n) => n.id);
 
@@ -203,12 +223,18 @@ function simplify(nodes: Map<string, MapNode>, edges: MapEdge[]) {
     if (n.kind !== "root" && n.kind !== "topic") continue;
     const kids = n.children.map((id) => nodes.get(id)!).filter((c) => c.kind === "topic" || c.kind === "thought");
     if (kids.length <= LEVEL_LIMIT + 1) continue; // folding away a single bubble helps nobody
-    const rank = (list: MapNode[]) => [...list].sort((a, b) => act(b.id) - act(a.id) || (a.id < b.id ? -1 : 1));
+    // Favourites first, then the busiest.
+    const rank = (list: MapNode[]) =>
+      [...list].sort((a, b) => Number(!!b.fav) - Number(!!a.fav) || act(b.id) - act(a.id) || (a.id < b.id ? -1 : 1));
     const topics = rank(kids.filter((c) => c.kind === "topic"));
     const thoughts = rank(kids.filter((c) => c.kind === "thought"));
     // Mostly subtopics (they lead somewhere), plus the liveliest couple of thoughts.
     const keepThoughts = Math.min(thoughts.length, Math.max(2, LEVEL_LIMIT - topics.length));
-    const keep = new Set([...topics.slice(0, LEVEL_LIMIT - keepThoughts), ...thoughts.slice(0, keepThoughts)].map((k) => k.id));
+    const keep = new Set(
+      [...topics.slice(0, LEVEL_LIMIT - keepThoughts), ...thoughts.slice(0, keepThoughts), ...kids.filter((k) => k.fav)].map(
+        (k) => k.id,
+      ),
+    );
     const extras = kids.filter((k) => !keep.has(k.id));
     for (const k of extras) {
       k.extra = true;
