@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { ChevronRight, Hand, Layers, ZoomIn } from "lucide-react";
+import { ChevronRight, Flame, Hand, Layers, ZoomIn } from "lucide-react";
 
 const KEY = "thoughts-tour-done";
 const STEP_MS = 3400;
@@ -24,6 +24,12 @@ const STEPS = [
     title: "Tap a topic to go deeper",
     body: "Sport opens Football, then Leagues, then your club. The +N shows there's more.",
     color: "#34D399",
+  },
+  {
+    icon: Flame,
+    title: "Follow the glow",
+    body: "Brighter, sparking areas are where the debate is busiest.",
+    color: "#F472B6",
   },
 ];
 

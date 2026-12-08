@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SEED, voteTotals } from "@/lib/content";
+import { computeHeat } from "@/lib/heat";
 import { useContent } from "@/store/content";
 import { useUi, type MapMode } from "@/store/ui";
 import { buildGraph } from "./engine/graph";
@@ -25,6 +26,12 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
   const contributions = useContent((s) => s.contributions);
   const followed = useContent((s) => s.followedTopics);
   const selectedId = useUi((s) => s.selectedId);
+
+  // Hot zones: read by the engine, recomputed (in the browser, since it depends on the time)
+  // when thoughts, replies or votes change.
+  const myVotes = useContent((s) => s.myVotes);
+  const otherVotes = useContent((s) => s.otherVotes);
+  const heatRef = useRef<Map<string, number>>(new Map());
 
   const graph = useMemo(
     () => buildGraph({ mode, topics: SEED.topics, topicLinks: SEED.topicLinks, contributions, followed }),
@@ -63,6 +70,7 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
             const s = useContent.getState();
             return voteTotals(s.contributions.find((c) => c.id === id), s.myVotes[id], s.otherVotes[id]);
           },
+          heat: (id) => heatRef.current.get(id) ?? 0,
         },
       );
       engine.current = instance;
@@ -120,6 +128,13 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
       if (s.myVotes !== prev.myVotes || s.otherVotes !== prev.otherVotes) engine.current?.refreshSizes();
     });
   }, [ready]);
+
+  // Busy areas brighten (and quiet ones cool) as activity comes in.
+  useEffect(() => {
+    if (!ready) return;
+    heatRef.current = computeHeat({ contributions, votes: (c) => voteTotals(c, myVotes[c.id], otherVotes[c.id]) });
+    engine.current?.refreshHeat();
+  }, [contributions, myVotes, otherVotes, ready]);
 
   // Reset-zoom button.
   const resetToken = useUi((s) => s.resetToken);
