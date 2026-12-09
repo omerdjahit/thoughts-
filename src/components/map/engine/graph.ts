@@ -1,6 +1,9 @@
 import type { Contribution, Topic, TopicLink } from "@/lib/types";
 
-export type NodeKind = "root" | "topic" | "thought" | "reply";
+export type NodeKind = "root" | "topic" | "thought" | "reply" | "more";
+
+/** How many branches a level shows before the rest fold into a "+N more" bubble. */
+export const LEVEL_LIMIT = 6;
 export type MapMode = "world" | "yours";
 
 export interface MapNode {
@@ -21,6 +24,10 @@ export interface MapNode {
    * thoughts that live in them. Keeps the map uncluttered while allowing unlimited depth.
    */
   deep: boolean;
+  /** Beyond the busiest few at its level: waits behind the parent's "+N more" bubble. */
+  extra?: boolean;
+  /** favourited: always shown at its level, marked with a star */
+  fav?: boolean;
 }
 
 export interface MapEdge {
@@ -43,9 +50,21 @@ interface BuildInput {
   topicLinks: TopicLink[];
   contributions: Contribution[];
   followed: Record<string, true>;
+  /** bubbles the person hid (with everything inside them) */
+  hidden?: Record<string, true>;
+  /** bubbles the person favourited */
+  favourites?: Record<string, true>;
 }
 
-export function buildGraph({ mode, topics, topicLinks, contributions, followed }: BuildInput): MapGraph {
+export function buildGraph({
+  mode,
+  topics,
+  topicLinks,
+  contributions,
+  followed,
+  hidden = {},
+  favourites = {},
+}: BuildInput): MapGraph {
   const nodes = new Map<string, MapNode>();
   const edges: MapEdge[] = [];
   const topicById = new Map(topics.map((t) => [t.id, t]));
@@ -73,7 +92,7 @@ export function buildGraph({ mode, topics, topicLinks, contributions, followed }
   const personal = mode === "yours" && followedRoots.length > 0;
   // Your Map with no follows: a diverse starter map, a couple of branches from every territory.
   const sampler = mode === "yours" && !personal;
-  const includedRoots = mode === "world" || sampler ? roots : followedRoots;
+  const includedRoots = (mode === "world" || sampler ? roots : followedRoots).filter((r) => !hidden[r.id]);
   const rootSet = new Set(includedRoots.map((r) => r.id));
 
   const rootThoughts = contributions.filter((c) => !c.parentId);
@@ -92,7 +111,7 @@ export function buildGraph({ mode, topics, topicLinks, contributions, followed }
     const deep =
       n.kind === "reply" ||
       (n.kind === "topic" && n.depth >= 2) ||
-      (n.kind === "thought" && !!parent && (parent.deep || parent.depth >= 2));
+      (n.kind === "thought" && !!parent && (parent.deep || parent.depth >= 1));
     const node: MapNode = { ...n, children: [], deep };
     nodes.set(n.id, node);
     if (n.parentId) {
@@ -114,6 +133,7 @@ export function buildGraph({ mode, topics, topicLinks, contributions, followed }
       let subs = topics.filter(
         (t) =>
           t.parentId === pid &&
+          !hidden[t.id] &&
           (mode === "world" || hasContent(t.id)) &&
           (!personal || covered(t.id) || leadsToFollow(t.id)),
       );
@@ -128,6 +148,7 @@ export function buildGraph({ mode, topics, topicLinks, contributions, followed }
 
   // Thoughts attach to their most specific topic that is on this map.
   for (const c of rootThoughts) {
+    if (hidden[c.id] || c.topicIds.some((id) => hidden[id])) continue;
     const topicId = c.topicIds.find((id) => nodes.has(id));
     if (!topicId || !rootSet.has(rootOf(topicId).id)) continue;
     // On Your Map, a topic that is only the path to a followed subtopic doesn't bring its own thoughts.
@@ -144,8 +165,6 @@ export function buildGraph({ mode, topics, topicLinks, contributions, followed }
       contribution: c,
     });
   }
-
-  const layoutIds = [...nodes.values()].filter((n) => !n.deep).map((n) => n.id);
 
   // Replies: present in the graph, laid out only when their conversation is opened.
   const replies = contributions.filter((c) => c.parentId);
@@ -166,18 +185,93 @@ export function buildGraph({ mode, topics, topicLinks, contributions, followed }
     pending = replies.filter((r) => !nodes.has(r.id) && nodes.has(r.parentId!));
   }
 
+  for (const id of Object.keys(favourites)) {
+    const n = nodes.get(id);
+    if (n) n.fav = true;
+  }
+  simplify(nodes, edges);
+  const layoutIds = [...nodes.values()].filter((n) => !n.deep).map((n) => n.id);
+
   for (const l of topicLinks) {
-    if (nodes.has(l.source) && nodes.has(l.target)) edges.push({ from: l.source, to: l.target, kind: "bridge" });
+    if (nodes.has(l.source) && nodes.has(l.target) && !nodes.get(l.source)!.deep && !nodes.get(l.target)!.deep)
+      edges.push({ from: l.source, to: l.target, kind: "bridge" });
   }
 
   return { mode, nodes, layoutIds, edges };
 }
 
-/** Direct children revealed when a topic is expanded (deeper topics and their thoughts). */
+/**
+ * Keep every level calm: each topic shows its busiest few branches (subtopics first, then its
+ * liveliest thoughts) and folds the rest behind one "+N more" bubble.
+ */
+function simplify(nodes: Map<string, MapNode>, edges: MapEdge[]) {
+  // Activity: replies in a thought's conversation; for a topic, everything inside it.
+  const activity = new Map<string, number>();
+  const act = (id: string): number => {
+    if (activity.has(id)) return activity.get(id)!;
+    const n = nodes.get(id)!;
+    const v = (n.kind === "reply" || n.kind === "thought" ? 1 : 0) + n.children.reduce((s, c) => s + act(c), 0);
+    activity.set(id, v);
+    return v;
+  };
+  const markDeep = (id: string) => {
+    const n = nodes.get(id)!;
+    n.deep = true;
+    n.children.forEach(markDeep);
+  };
+  for (const n of [...nodes.values()]) {
+    if (n.kind !== "root" && n.kind !== "topic") continue;
+    const kids = n.children.map((id) => nodes.get(id)!).filter((c) => c.kind === "topic" || c.kind === "thought");
+    if (kids.length <= LEVEL_LIMIT + 1) continue; // folding away a single bubble helps nobody
+    // Favourites first, then the busiest.
+    const rank = (list: MapNode[]) =>
+      [...list].sort((a, b) => Number(!!b.fav) - Number(!!a.fav) || act(b.id) - act(a.id) || (a.id < b.id ? -1 : 1));
+    const topics = rank(kids.filter((c) => c.kind === "topic"));
+    const thoughts = rank(kids.filter((c) => c.kind === "thought"));
+    // Mostly subtopics (they lead somewhere), plus the liveliest couple of thoughts.
+    const keepThoughts = Math.min(thoughts.length, Math.max(2, LEVEL_LIMIT - topics.length));
+    const keep = new Set(
+      [...topics.slice(0, LEVEL_LIMIT - keepThoughts), ...thoughts.slice(0, keepThoughts), ...kids.filter((k) => k.fav)].map(
+        (k) => k.id,
+      ),
+    );
+    const extras = kids.filter((k) => !keep.has(k.id));
+    for (const k of extras) {
+      k.extra = true;
+      markDeep(k.id);
+    }
+    const more: MapNode = {
+      id: `${n.id}::more`,
+      kind: "more",
+      label: `+${extras.length} more`,
+      parentId: n.id,
+      rootTopicId: n.rootTopicId,
+      depth: n.depth + 1,
+      children: [],
+      deep: n.deep || (n.kind === "topic" && n.depth >= 1),
+    };
+    nodes.set(more.id, more);
+    n.children.push(more.id);
+    edges.push({ from: n.id, to: more.id, kind: "tree" });
+  }
+  // A subtopic's own branches open when you tap it.
+  for (const n of nodes.values()) {
+    if (n.parentId && nodes.get(n.parentId)!.deep && !n.deep) markDeep(n.id);
+  }
+}
+
+/** Direct children revealed when a topic is expanded (deeper topics, their thoughts and a "+N more"). */
 export function hiddenChildren(graph: MapGraph, topicId: string): MapNode[] {
   const n = graph.nodes.get(topicId);
   if (!n) return [];
-  return n.children.map((id) => graph.nodes.get(id)!).filter((c) => c.deep && c.kind !== "reply");
+  return n.children.map((id) => graph.nodes.get(id)!).filter((c) => c.deep && c.kind !== "reply" && !c.extra);
+}
+
+/** The branches folded behind a topic's "+N more" bubble. */
+export function extraChildren(graph: MapGraph, topicId: string): MapNode[] {
+  const n = graph.nodes.get(topicId);
+  if (!n) return [];
+  return n.children.map((id) => graph.nodes.get(id)!).filter((c) => c.extra);
 }
 
 /** Topic ancestors from the top territory down to (not including) the node. */

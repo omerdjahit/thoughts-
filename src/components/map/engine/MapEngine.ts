@@ -5,7 +5,7 @@ import { STANCE_TONE, TYPE_TONE } from "@/lib/type-style";
 import { activeTheme } from "@/lib/theme";
 import { TYPE_LABEL, canVote } from "@/lib/types";
 import type { MapGraph, MapNode } from "./graph";
-import { ancestors, conversationRoot, hiddenChildren } from "./graph";
+import { ancestors, conversationRoot, extraChildren, hiddenChildren } from "./graph";
 import { bloomPositions, layoutGraph, type Point } from "./layout";
 import { clamp, easeInOutCubic, hash, lerp, rng, smoothstep } from "./rng";
 
@@ -35,6 +35,8 @@ export interface EngineCallbacks {
   onInteract?: () => void;
   /** the topic level being looked at changed (breadcrumb trail); null = overview */
   onTrail?: (topicId: string | null) => void;
+  /** long-press (or right-click) on a topic or thought: show its menu at this screen point */
+  onMenu?: (id: string, x: number, y: number) => void;
 }
 
 interface NodeView {
@@ -68,12 +70,40 @@ interface NodeView {
   bloomDelay: number;
   /** created on demand; animates out from its parent */
   dynamic: boolean;
+  /** current float offset (p = resting glide position + float); edges ignore it */
+  fx: number;
+  fy: number;
   /** hot-zone glow behind the bubble (animated towards heatTarget) */
   heat: number;
   heatTarget: number;
   halo?: Sprite;
   /** sparks drifting off the busiest bubbles */
   embers?: Sprite[];
+}
+
+/**
+ * One connector, kept as its own Graphics so its curve is only rebuilt when an end
+ * actually moves (a branch opening, a bubble gliding aside). Fading it in or out is
+ * just an alpha change. Rebuilding every connector every frame was the main cause of lag.
+ */
+interface EdgeView {
+  g: Graphics;
+  pulse: Sprite | null;
+  /** what the curve was last built from */
+  ax: number;
+  ay: number;
+  bx: number;
+  by: number;
+  ra: number;
+  rb: number;
+  /** the built curve, for placing the travelling pulse */
+  sx: number;
+  sy: number;
+  cx: number;
+  cy: number;
+  ex: number;
+  ey: number;
+  width: number;
 }
 
 interface Ripple {
@@ -102,14 +132,22 @@ export class MapEngine {
   private world = new Container();
   private atmosphere = new Container();
   private dust = new Container();
-  private edgesG = new Graphics();
-  private pulsesG = new Graphics();
+  private edgesG = new Container();
+  private pulsesG = new Container();
   /** hot-zone glows, under every bubble so they never tint a neighbour's text */
   private heatLayer = new Container();
   private nodesLayer = new Container();
   private dynamicLayer = new Container();
   private fxG = new Graphics();
   private views = new Map<string, NodeView>();
+  private edgeViews = new Map<string, EdgeView>();
+  /** Focus mode: only this topic and everything inside it stays on the map */
+  private focusId: string | null = null;
+  private focusSet: Set<string> | null = null;
+  private calm = 0;
+  /** 0 = full effects; 1 and 2 trade sparkle for smoothness on slower devices */
+  private quality = 0;
+  private perf = { frames: 0, slow: 0, since: 0 };
   private graph: MapGraph | null = null;
   private pendingCamera: Camera | null = null;
   private cam: Camera = { x: 0, y: 0, scale: 0.5 };
@@ -120,6 +158,9 @@ export class MapEngine {
   private pinch: { dist: number; mid: Point } | null = null;
   private dragged = false;
   private downAt = { x: 0, y: 0 };
+  private pressTimer: ReturnType<typeof setTimeout> | undefined;
+  /** a long-press just opened a menu, so the tap that ends it does nothing */
+  private longPressed = false;
   private lastMove = 0;
   private ripples: Ripple[] = [];
   private selected: string | null = null;
@@ -179,7 +220,11 @@ export class MapEngine {
     window.addEventListener("pointercancel", this.onPointerUp);
     canvas.addEventListener("wheel", this.onWheel, { passive: false });
     canvas.addEventListener("gesturestart", this.prevent as EventListener);
+    canvas.addEventListener("contextmenu", this.prevent as EventListener);
 
+    // Start lighter on modest phones; the frame-rate watch takes it from there.
+    const nav = navigator as Navigator & { deviceMemory?: number };
+    if ((nav.deviceMemory && nav.deviceMemory <= 4) || (navigator.hardwareConcurrency || 8) <= 4) this.setQuality(1);
     this.app.ticker.add((t) => this.update(t.deltaMS));
     this.ready = true;
     if (this.graph) this.rebuild();
@@ -195,6 +240,8 @@ export class MapEngine {
     window.removeEventListener("pointercancel", this.onPointerUp);
     canvas.removeEventListener("wheel", this.onWheel);
     canvas.removeEventListener("gesturestart", this.prevent as EventListener);
+    canvas.removeEventListener("contextmenu", this.prevent as EventListener);
+    clearTimeout(this.pressTimer);
     this.app.destroy(true, { children: true });
     this.textures.destroy();
   }
@@ -202,13 +249,20 @@ export class MapEngine {
   // ---------------------------------------------------------------- public API
 
   /** Replace the whole graph (map mode or follows changed). */
-  setGraph(graph: MapGraph, camera: Camera | null, expanded: string[] = []) {
+  setGraph(graph: MapGraph, camera: Camera | null, expanded: string[] = [], keepTrail = false) {
+    const trail = keepTrail ? this.trailId : null;
     this.graph = graph;
     this.pendingCamera = camera;
     this.pendingExpanded = expanded;
     this.expanded.clear();
-    this.setTrail(null);
+    if (!keepTrail) this.setTrail(null);
     if (this.ready) this.rebuild();
+    // Same map reshaped (follows, hidden, favourites): stay at the same level if it's still there.
+    if (keepTrail) this.setTrail(trail && graph.nodes.has(trail) ? trail : null);
+    if (this.focusId) {
+      if (!graph.nodes.has(this.focusId)) this.focusId = null;
+      this.focusSet = this.focusId ? this.subtree(this.focusId) : null;
+    }
   }
 
   /**
@@ -222,14 +276,22 @@ export class MapEngine {
       return;
     }
     this.select(null);
-    for (const a of ancestors(g, id)) {
-      if (hiddenChildren(g, a).length && !this.expanded.has(a)) this.expandTopic(a, false);
-    }
+    this.revealPath(id);
     if (this.expanded.has(id)) this.collapseTopic(id, false);
     const v = this.views.get(id);
     if (!v) return;
     if (hiddenChildren(g, id).length) this.expandTopic(id);
     else this.focusTopic(v);
+  }
+
+  /**
+   * Coming back to the map (after another tab): show the level you were last on, if it's
+   * still on screen. Levels you only zoomed into aren't in the reopened set, so the
+   * restore alone would land one level too high.
+   */
+  restoreTrail(id: string | null) {
+    if (!id) return;
+    if (this.graph?.nodes.has(id) && this.views.has(id) && this.isShowing(id)) this.setTrail(id);
   }
 
   private trailId: string | null = null;
@@ -252,9 +314,11 @@ export class MapEngine {
   mergeGraph(graph: MapGraph) {
     const old = this.graph;
     this.graph = graph;
+    if (this.focusId) this.focusSet = graph.nodes.has(this.focusId) ? this.subtree(this.focusId) : null;
     if (!this.ready || !old) return;
     for (const n of graph.nodes.values()) {
       if (old.nodes.has(n.id) || this.views.has(n.id)) continue;
+      if (n.parentId) this.refreshCounts(n.parentId);
       const parentShowing = n.parentId ? this.isShowing(n.parentId) : false;
       if (n.kind === "reply") {
         if (this.openConversation && conversationRoot(graph, n.id) === this.openConversation) {
@@ -265,6 +329,39 @@ export class MapEngine {
         if (parentShowing) this.revealNodes(n.parentId!, [n], false);
       }
     }
+  }
+
+  /**
+   * Focus mode: a calm space for one topic. Everything outside it fades away and stops
+   * responding, the background quietens, and the topic opens up. null leaves focus.
+   */
+  setFocus(id: string | null) {
+    const g = this.graph;
+    if (!g) return;
+    if (id && !g.nodes.has(id)) id = null;
+    if (id === this.focusId) return;
+    this.focusId = id;
+    this.focusSet = id ? this.subtree(id) : null;
+    if (!id) return;
+    this.select(null);
+    this.revealPath(id);
+    if (hiddenChildren(g, id).length && !this.expanded.has(id)) this.expandTopic(id, false);
+    if (extraChildren(g, id).length) this.openMore(id, false);
+    const v = this.views.get(id);
+    if (v) this.focusTopic(v);
+  }
+
+  private subtree(id: string): Set<string> {
+    const g = this.graph!;
+    const out = new Set<string>();
+    const stack = [id];
+    while (stack.length) {
+      const cur = stack.pop()!;
+      if (out.has(cur)) continue;
+      out.add(cur);
+      stack.push(...(g.nodes.get(cur)?.children ?? []));
+    }
+    return out;
   }
 
   /** Activity changed: hot zones brighten or cool down smoothly. */
@@ -281,7 +378,7 @@ export class MapEngine {
   resetView() {
     this.select(null);
     // Tidy up: fold every opened level away, back to the first two levels.
-    for (const id of [...this.expanded]) if (this.expanded.has(id)) this.collapseTopic(id, false);
+    for (const id of [...this.expanded].reverse()) if (this.expanded.has(id)) this.collapseTopic(id, false);
     this.setTrail(null);
     const b = this.bounds;
     this.flyTo({ x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2 }, this.minScale(), 800);
@@ -296,7 +393,7 @@ export class MapEngine {
   static panelInsets(open: boolean) {
     if (!open) return { right: 0, bottom: 0 };
     const mobile = window.innerWidth < 768;
-    return { right: mobile ? 0 : 420, bottom: mobile ? window.innerHeight * 0.5 : 0 };
+    return { right: mobile ? 0 : 420, bottom: mobile ? window.innerHeight * 0.62 : 0 };
   }
 
   setInsets(right: number, bottom: number) {
@@ -323,12 +420,7 @@ export class MapEngine {
     const g = this.graph;
     const n = g?.nodes.get(id);
     if (!g || !n) return;
-    for (const a of ancestors(g, n.kind === "reply" ? conversationRoot(g, id) : id)) {
-      const an = g.nodes.get(a)!;
-      if ((an.kind === "topic" || an.kind === "root") && hiddenChildren(g, a).length && !this.expanded.has(a)) {
-        this.expandTopic(a, false);
-      }
-    }
+    this.revealPath(n.kind === "reply" ? conversationRoot(g, id) : id);
     if (n.kind === "thought" || n.kind === "reply") {
       this.select(id);
       return;
@@ -418,6 +510,7 @@ export class MapEngine {
   private styleFor(n: MapNode): { style: BubbleStyle; rim: string; eyebrow?: { text: string; color: string } } {
     const topic = topicStyle(n.rootTopicId);
     if (n.kind === "root" || n.kind === "topic") return { style: "topic", rim: topic.color };
+    if (n.kind === "more") return { style: "reply", rim: topic.color };
     const c = n.contribution!;
     if (n.kind === "reply" && c.stance) {
       const agree = c.stance === 1;
@@ -433,7 +526,7 @@ export class MapEngine {
 
   private makeView(n: MapNode, dynamic: boolean): NodeView {
     const topic = topicStyle(n.rootTopicId);
-    const isTopic = n.kind === "root" || n.kind === "topic";
+    const isTopic = n.kind === "root" || n.kind === "topic" || n.kind === "more";
     const seed = hash(n.id);
     const c = new Container();
     const look = this.styleFor(n);
@@ -441,10 +534,10 @@ export class MapEngine {
     const res = Math.min(window.devicePixelRatio || 1, 2);
 
     const fontSize =
-      n.kind === "root" ? (worldMode ? 68 : 46) : n.kind === "topic" ? (n.depth > 1 ? 24 : 28) : n.kind === "thought" ? 20 : 17;
+      n.kind === "root" ? (worldMode ? 68 : 46) : n.kind === "topic" ? (n.depth > 1 ? 24 : 28) : n.kind === "thought" ? 20 : n.kind === "more" ? 22 : 17;
     const wrap = n.kind === "thought" ? 220 : n.kind === "reply" ? 190 : 400;
     const label = new Text({
-      text: isTopic ? n.label : clip(n.label, 150),
+      text: isTopic ? (n.fav ? `★ ${n.label}` : n.label) : clip(n.label, 150),
       resolution: res,
       style: {
         fontFamily: isTopic ? this.opts.fonts.sans : this.opts.fonts.serif,
@@ -463,7 +556,7 @@ export class MapEngine {
     let eyebrow: Text | undefined;
     if (look.eyebrow) {
       eyebrow = new Text({
-        text: look.eyebrow.text,
+        text: (n.fav ? "★ " : "") + this.eyebrowText(n, look.eyebrow.text),
         resolution: res,
         style: { fontFamily: this.opts.fonts.sans, fontSize: n.kind === "reply" ? 10 : 11, fontWeight: "600", fill: hexNum(look.eyebrow.color), letterSpacing: 2 },
       });
@@ -473,12 +566,12 @@ export class MapEngine {
     // Topics with deeper branches show how many are waiting inside.
     let badge: Text | undefined;
     const g = this.graph;
-    const hidden = g && isTopic ? hiddenChildren(g, n.id).length : 0;
-    if (hidden) {
+    const count = g && isTopic && n.kind !== "more" ? this.countLabel(n.id) : "";
+    if (count) {
       badge = new Text({
-        text: `+${hidden}`,
+        text: count,
         resolution: res,
-        style: { fontFamily: this.opts.fonts.sans, fontSize: n.kind === "root" ? 22 : 15, fontWeight: "600", fill: 0xffffff, letterSpacing: 1 },
+        style: { fontFamily: this.opts.fonts.sans, fontSize: n.kind === "root" ? 20 : 14, fontWeight: "500", fill: 0xffffff, letterSpacing: 0.3 },
       });
       badge.anchor.set(0.5);
       badge.alpha = 0.75;
@@ -488,7 +581,9 @@ export class MapEngine {
     const textH = label.height + (eyebrow ? 24 : 0) + (badge ? 22 : 0);
     const textR = Math.hypot(label.width / 2, textH / 2);
     const r =
-      n.kind === "root"
+      n.kind === "more"
+        ? Math.max(66, textR + 20)
+        : n.kind === "root"
         ? Math.max(worldMode ? 230 : 170, textR + 40)
         : n.kind === "topic"
           ? Math.max(n.depth > 1 ? 84 : 98, textR + 28)
@@ -517,7 +612,33 @@ export class MapEngine {
       if (e.pointerType === "mouse") view.hoverTarget = 1;
     });
     c.on("pointerout", () => (view.hoverTarget = 0));
-    c.on("pointertap", () => !this.dragged && this.onNodeTap(view));
+    c.on("pointertap", () => {
+      if (this.longPressed) {
+        this.longPressed = false;
+        return;
+      }
+      if (!this.dragged) this.onNodeTap(view);
+    });
+    // Hold a bubble (or right-click it) for its menu: favourite, hide, focus.
+    const menuable = n.kind === "root" || n.kind === "topic" || n.kind === "thought";
+    if (menuable) {
+      c.on("pointerdown", (e: FederatedPointerEvent) => {
+        this.longPressed = false;
+        clearTimeout(this.pressTimer);
+        if (e.button === 2) return;
+        const { x, y } = e.global;
+        this.pressTimer = setTimeout(() => {
+          if (this.dragged || this.pointers.size !== 1) return;
+          this.longPressed = true;
+          navigator.vibrate?.(12);
+          this.cb.onMenu?.(n.id, x, y);
+        }, 480);
+      });
+      c.on("rightdown", (e: FederatedPointerEvent) => {
+        clearTimeout(this.pressTimer);
+        this.cb.onMenu?.(n.id, e.global.x, e.global.y);
+      });
+    }
 
     const rand = rng(seed);
     const view: NodeView = {
@@ -545,6 +666,8 @@ export class MapEngine {
       dynamic,
       heat: 0,
       heatTarget: 0,
+      fx: 0,
+      fy: 0,
     };
     view.size = view.sizeTarget = this.sizeFor(n);
     this.applyHeat(view, true);
@@ -601,6 +724,11 @@ export class MapEngine {
 
   private rebuild() {
     const g = this.graph!;
+    for (const ev of this.edgeViews.values()) {
+      ev.g.destroy();
+      ev.pulse?.destroy();
+    }
+    this.edgeViews.clear();
     for (const v of this.views.values()) {
       v.c.destroy({ children: true });
       v.halo?.destroy();
@@ -613,7 +741,7 @@ export class MapEngine {
     this.openConversation = null;
 
     // Big things underneath small things.
-    const order = { root: 0, topic: 1, thought: 2, reply: 3 } as const;
+    const order = { root: 0, topic: 1, more: 2, thought: 2, reply: 3 } as const;
     const base = g.layoutIds.map((id) => g.nodes.get(id)!).sort((a, b) => order[a.kind] - order[b.kind]);
     for (const n of base) {
       const v = this.makeView(n, false);
@@ -637,6 +765,10 @@ export class MapEngine {
     // looks at bubbles rather than the empty space where a branch used to be.
     for (const id of this.pendingExpanded) {
       const n = g.nodes.get(id);
+      if (n?.kind === "more") {
+        if (n.parentId && this.isShowing(n.parentId) && !this.expanded.has(id)) this.openMore(n.parentId, false, true);
+        continue;
+      }
       if (!n || this.expanded.has(id) || !this.views.has(id)) continue;
       if (n.parentId && n.deep && !this.expanded.has(n.parentId)) continue;
       this.expandTopic(id, false, true);
@@ -708,21 +840,119 @@ export class MapEngine {
     this.setTrail(id);
     this.revealNodes(id, kids, instant);
     const v = this.views.get(id)!;
-    this.setBadge(v, `−`);
+
     if (fly) this.flyToBranch(v, kids.map((k) => this.views.get(k.id)!));
     return kids.length;
   }
 
   private collapseTopic(id: string, updateTrail = true) {
+    const n = this.graph!.nodes.get(id);
+    if (n?.kind === "more") {
+      this.closeMore(n.parentId!);
+      return;
+    }
     this.expanded.delete(id);
-    if (updateTrail) this.setTrail(this.graph!.nodes.get(id)?.parentId ?? null);
+    if (updateTrail) this.setTrail(n?.parentId ?? null);
     this.hideBelow(id, false);
-    const v = this.views.get(id)!;
-    this.setBadge(v, `+${hiddenChildren(this.graph!, id).length}`);
   }
 
-  private setBadge(v: NodeView, text: string) {
-    if (v.badge) v.badge.text = text;
+  /** A topic's plain-English count, e.g. "12 thoughts" (real counts, everything inside it). */
+  private countLabel(id: string): string {
+    const g = this.graph;
+    if (!g) return "";
+    let thoughts = 0;
+    const stack = [id];
+    while (stack.length) {
+      const n = g.nodes.get(stack.pop()!);
+      if (!n) continue;
+      if (n.kind === "thought") thoughts++;
+      else if (n.kind === "root" || n.kind === "topic") stack.push(...n.children);
+    }
+    return thoughts ? `${thoughts} thought${thoughts === 1 ? "" : "s"}` : "";
+  }
+
+  /** A thought's small label: its type, and how many replies it has (real count). */
+  private eyebrowText(n: MapNode, base: string): string {
+    if (n.kind !== "thought" || !this.graph) return base;
+    let replies = 0;
+    const stack = [...n.children];
+    while (stack.length) {
+      const c = this.graph.nodes.get(stack.pop()!);
+      if (c?.kind !== "reply") continue;
+      replies++;
+      stack.push(...c.children);
+    }
+    return replies ? `${base} · ${replies} ${replies === 1 ? "REPLY" : "REPLIES"}` : base;
+  }
+
+  /** "+N more": the quieter branches of a level bloom out and the bubble steps aside. */
+  private openMore(parentId: string, fly = true, instant = false) {
+    const g = this.graph!;
+    const moreId = `${parentId}::more`;
+    const extras = extraChildren(g, parentId);
+    const parent = this.views.get(parentId);
+    if (!extras.length || !parent || this.expanded.has(moreId)) return;
+    this.expanded.add(moreId);
+    const mv = this.views.get(moreId);
+    if (mv) {
+      mv.dynamic = true;
+      mv.bloom = instant ? 0 : Math.max(mv.bloom, 0.999);
+      mv.bloomTarget = 0;
+      mv.bloomDelay = this.time;
+    }
+    this.setTrail(parentId);
+    this.revealNodes(parentId, extras, instant);
+    if (fly) this.flyToBranch(parent, extras.map((k) => this.views.get(k.id)!));
+  }
+
+  /** Fold a level's quieter branches back behind its "+N more". */
+  private closeMore(parentId: string) {
+    const moreId = `${parentId}::more`;
+    if (!this.expanded.has(moreId)) return;
+    this.expanded.delete(moreId);
+    const g = this.graph!;
+    for (const k of extraChildren(g, parentId)) {
+      const v = this.views.get(k.id);
+      if (v && v.bloomTarget > 0) {
+        v.bloomTarget = 0;
+        v.bloomDelay = this.time;
+      }
+      if (this.expanded.has(k.id)) this.collapseTopic(k.id, false);
+      this.hideBelow(k.id, false);
+    }
+    const mv = this.views.get(moreId);
+    if (mv && this.isShowing(parentId)) {
+      mv.bloomTarget = 1;
+      mv.bloomDelay = this.time;
+    }
+    this.settle(new Set(), new Set());
+  }
+
+  /** Make sure a node is on the map: open every level above it (and any "+N more" it sits behind). */
+  private revealPath(id: string) {
+    const g = this.graph!;
+    const chain = [...ancestors(g, id), id];
+    chain.forEach((a, i) => {
+      const an = g.nodes.get(a);
+      if (!an) return;
+      if (an.extra && an.parentId) this.openMore(an.parentId, false);
+      const last = i === chain.length - 1;
+      if (!last && (an.kind === "topic" || an.kind === "root") && hiddenChildren(g, a).length && !this.expanded.has(a)) {
+        this.expandTopic(a, false);
+      }
+    });
+  }
+
+  /** New content: update the counts on every bubble above it ("12 thoughts", "3 replies"). */
+  private refreshCounts(id: string) {
+    const g = this.graph!;
+    for (let n = g.nodes.get(id); n; n = n.parentId ? g.nodes.get(n.parentId) : undefined) {
+      const v = this.views.get(n.id);
+      if (!v) continue;
+      if (v.badge && (n.kind === "root" || n.kind === "topic")) v.badge.text = this.countLabel(n.id);
+      const base = this.styleFor(n).eyebrow?.text;
+      if (v.eyebrow && base) v.eyebrow.text = (n.fav ? "★ " : "") + this.eyebrowText(n, base);
+    }
   }
 
   /** Open a thought's whole conversation (all reply levels). Returns how many replies. */
@@ -855,7 +1085,7 @@ export class MapEngine {
       }
       if (n.kind !== "reply" && this.expanded.has(cid)) {
         this.expanded.delete(cid);
-        if (v) this.setBadge(v, `+${hiddenChildren(g, cid).length}`);
+
       }
       if (this.openConversation === cid) {
         this.openConversation = null;
@@ -879,9 +1109,13 @@ export class MapEngine {
       return;
     }
     this.select(null);
+    this.addRipple(v);
+    if (k === "more") {
+      this.openMore(v.node.parentId!);
+      return;
+    }
     const g = this.graph!;
     const hasHidden = hiddenChildren(g, v.node.id).length > 0;
-    this.addRipple(v);
     if (hasHidden && !this.expanded.has(v.node.id)) this.expandTopic(v.node.id);
     else if (hasHidden) this.collapseTopic(v.node.id);
     else this.focusTopic(v);
@@ -900,8 +1134,17 @@ export class MapEngine {
     const w = this.host.clientWidth;
     const h = this.host.clientHeight;
     const fit = Math.min(w / (b.maxX - b.minX + 160), h / (b.maxY - b.minY + 160));
-    const scale = clamp(fit, Math.max(this.minScale(), 0.3), 0.8);
-    this.flyTo({ x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2 }, scale, 750);
+    // When thoughts open, get close enough to read them, even if a few spill off the edge
+    // of a phone screen (drag to see them); otherwise the bubbles look empty.
+    const readable = kids.some((k) => k.node.kind === "thought") ? 0.48 : 0.3;
+    const scale = clamp(fit, Math.max(this.minScale(), readable), 0.8);
+    const center = { x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2 };
+    if (fit < readable) {
+      // Lean towards the topic itself so you can see where you are.
+      center.x = lerp(center.x, v.base.x, 0.35);
+      center.y = lerp(center.y, v.base.y, 0.35);
+    }
+    this.flyTo(center, scale, 750);
   }
 
   private addRipple(v: NodeView) {
@@ -1013,6 +1256,7 @@ export class MapEngine {
   };
 
   private onPointerUp = (e: PointerEvent) => {
+    clearTimeout(this.pressTimer);
     if (!this.pointers.delete(e.pointerId)) return;
     if (this.pointers.size < 2) this.pinch = null;
     if (this.pointers.size === 1) {
@@ -1065,6 +1309,7 @@ export class MapEngine {
   // ---------------------------------------------------------------- frame loop
 
   private update(dtMs: number) {
+    this.watchFrameRate(dtMs);
     const dt = Math.min(dtMs, 50);
     this.time += dt;
     const t = this.time;
@@ -1105,6 +1350,10 @@ export class MapEngine {
     this.world.scale.set(s);
     this.world.position.set(w / 2 - this.cam.x * s, h / 2 - this.cam.y * s);
 
+    // Focus mode quietens the background.
+    this.calm = lerp(this.calm, this.focusId ? 1 : 0, 1 - Math.pow(0.95, dt / 16.7));
+    this.atmosphere.alpha = 1 - 0.65 * this.calm;
+    this.dust.alpha = 1 - 0.8 * this.calm;
     for (const child of this.atmosphere.children) {
       const sp = child as Sprite & { seed: number };
       const drift = this.reduceMotion ? 0 : Math.sin(t * 0.00005 + sp.seed) * 120;
@@ -1130,10 +1379,11 @@ export class MapEngine {
     const settled = !this.fly && this.pointers.size === 0 && t - this.lastCameraChange > 300;
     if (settled) {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const want = clamp(Math.ceil(dpr * s * 1.15 * 2) / 2, 0.5, 4);
+      const want = clamp(Math.ceil(dpr * s * 1.15 * 2) / 2, 0.5, this.quality ? 2 : 3);
       if (!this.textRes || want / this.textRes > 1.4 || this.textRes / want > 1.8) this.textRes = want;
     }
-    let resBudget = 10;
+    // Re-rendering text is costly; spread it over frames so stopping a zoom never stutters.
+    let resBudget = this.quality ? 2 : 4;
 
     const spot = this.openConversation;
     const motion = this.reduceMotion ? 0 : 1;
@@ -1170,6 +1420,7 @@ export class MapEngine {
       if (n.kind === "thought") target = 0.55 + 0.45 * smoothstep(0.15, 0.35, s);
       const inConvo = !!spot && (n.id === spot || (n.kind === "reply" && conversationRoot(this.graph!, n.id) === spot));
       if (spot && !inConvo) target *= n.kind === "root" ? 0.55 : 0.3;
+      if (this.focusSet && !this.focusSet.has(n.id)) target = 0;
       v.alpha = lerp(v.alpha, target, 1 - Math.pow(0.82, dt / 16.7));
       // Hover only counts while the map is at rest, so bubbles sliding under a still
       // cursor (during a fly or drag) don't pulse.
@@ -1182,6 +1433,8 @@ export class MapEngine {
       const fy = Math.cos(t * 0.00038 * v.freq + v.phase * 1.7) * amp;
       const tx = v.base.x + fx;
       const ty = v.base.y + fy;
+      v.fx = fx;
+      v.fy = fy;
       if (v.dynamic && n.parentId) {
         const parent = this.views.get(n.parentId);
         const from = parent ? parent.p : v.p;
@@ -1214,6 +1467,7 @@ export class MapEngine {
       v.c.scale.set(pop * v.size * (1 + 0.02 * v.hover));
       v.c.alpha = v.alpha * (v.dynamic ? Math.min(1, v.bloom * 1.5) : 1);
       v.c.eventMode = v.c.alpha > 0.4 ? "static" : "none";
+      if (this.focusSet && !this.focusSet.has(n.id)) v.c.eventMode = "none";
 
       // Free-flowing shape: the bubble (not its text) slowly turns and stretches.
       const m = motion * (1 - this.stillness);
@@ -1245,7 +1499,7 @@ export class MapEngine {
         v.halo.scale.set(v.c.scale.x * spread * ((v.r * (1.45 + 0.35 * v.heat)) / 64) * (1 + 0.04 * (breath - 0.82) * motion));
         v.halo.visible = v.halo.alpha > 0.01;
       }
-      if (v.embers) {
+      if (v.embers && this.quality === 0) {
         // Each spark rises from the rim, drifts outward and fades, then starts again.
         const R = v.r * v.c.scale.x;
         const strength = smoothstep(0.55, 0.9, v.heat) * v.c.alpha;
@@ -1262,7 +1516,7 @@ export class MapEngine {
         });
       }
 
-      if (settled && resBudget > 0 && v.label.resolution !== this.textRes) {
+      if (settled && resBudget > 0 && v.label.alpha > 0.05 && v.label.resolution !== this.textRes) {
         v.label.resolution = this.textRes;
         if (v.eyebrow) v.eyebrow.resolution = this.textRes;
         resBudget--;
@@ -1274,65 +1528,148 @@ export class MapEngine {
   }
 
   private drawEdges(view: { minX: number; maxX: number; minY: number; maxY: number }) {
-    const g = this.edgesG;
-    const lineK = activeTheme().map.edgeLine;
-    const pg = this.pulsesG;
-    g.clear();
-    pg.clear();
     if (!this.graph) return;
+    const lineK = activeTheme().map.edgeLine;
     const t = this.time;
+    const s = this.cam.scale;
+    // How far an end may drift before its curve is rebuilt: under a pixel on screen,
+    // and hidden anyway because connectors start just inside each bubble.
+    const tol = Math.max(0.6, 0.8 / s);
+    const pulses = !this.reduceMotion && this.quality < 2 && !this.focusId;
     for (const e of this.graph.edges) {
+      const id = `${e.from}>${e.to}`;
+      let ev = this.edgeViews.get(id);
       const a = this.views.get(e.from);
       const b = this.views.get(e.to);
-      if (!a || !b || !a.c.visible || !b.c.visible) continue;
-      const vis = Math.min(a.c.alpha, b.c.alpha);
-      if (vis < 0.03) continue;
-      const minX = Math.min(a.p.x, b.p.x);
-      const maxX = Math.max(a.p.x, b.p.x);
-      const minY = Math.min(a.p.y, b.p.y);
-      const maxY = Math.max(a.p.y, b.p.y);
-      if (maxX < view.minX || minX > view.maxX || maxY < view.minY || minY > view.maxY) continue;
-
-      const dx = b.p.x - a.p.x;
-      const dy = b.p.y - a.p.y;
-      const len = Math.hypot(dx, dy) || 1;
-      const ux = dx / len;
-      const uy = dy / len;
-      const ra = a.r * a.c.scale.x * 0.95;
-      const rb = b.r * b.c.scale.x * 0.95;
-      if (len < ra + rb) continue;
-      const sx = a.p.x + ux * ra;
-      const sy = a.p.y + uy * ra;
-      const ex = b.p.x - ux * rb;
-      const ey = b.p.y - uy * rb;
-      const bend = (hash(e.from + e.to) % 2 ? 1 : -1) * len * (e.kind === "bridge" ? 0.22 : 0.14);
-      const cx = (sx + ex) / 2 - uy * bend;
-      const cy = (sy + ey) / 2 + ux * bend;
+      const vis = a && b ? Math.min(this.presence(a), this.presence(b)) : 0;
+      if (!a || !b || vis < 0.03) {
+        if (ev) {
+          ev.g.visible = false;
+          if (ev.pulse) ev.pulse.visible = false;
+        }
+        continue;
+      }
+      const ax = a.p.x - a.fx;
+      const ay = a.p.y - a.fy;
+      const bx = b.p.x - b.fx;
+      const by = b.p.y - b.fy;
+      const off =
+        Math.max(ax, bx) < view.minX || Math.min(ax, bx) > view.maxX || Math.max(ay, by) < view.minY || Math.min(ay, by) > view.maxY;
+      if (off) {
+        if (ev) {
+          ev.g.visible = false;
+          if (ev.pulse) ev.pulse.visible = false;
+        }
+        continue;
+      }
+      const ra = a.r * a.size * this.pop(a) * 0.9;
+      const rb = b.r * b.size * this.pop(b) * 0.9;
       const stance = b.node.contribution?.stance;
       const colorHex = stance === 1 ? STANCE_TONE.agree : stance === -1 ? STANCE_TONE.disagree : topicStyle(b.node.rootTopicId).color;
       const color = hexNum(colorHex);
-
-      if (e.kind === "bridge") {
-        for (let i = 1; i < 24; i++) {
-          const p = quad(sx, sy, cx, cy, ex, ey, i / 24);
-          g.circle(p.x, p.y, 2.6);
+      if (!ev) {
+        const g = new Graphics();
+        this.edgesG.addChild(g);
+        ev = { g, pulse: null, ax: NaN, ay: 0, bx: 0, by: 0, ra: 0, rb: 0, sx: 0, sy: 0, cx: 0, cy: 0, ex: 0, ey: 0, width: 0 };
+        this.edgeViews.set(id, ev);
+      }
+      const moved =
+        !(Math.abs(ev.ax - ax) < tol && Math.abs(ev.ay - ay) < tol && Math.abs(ev.bx - bx) < tol && Math.abs(ev.by - by) < tol) ||
+        Math.abs(ev.ra - ra) > tol ||
+        Math.abs(ev.rb - rb) > tol;
+      if (moved) {
+        Object.assign(ev, { ax, ay, bx, by, ra, rb });
+        const g = ev.g;
+        g.clear();
+        const dx = bx - ax;
+        const dy = by - ay;
+        const len = Math.hypot(dx, dy) || 1;
+        const ux = dx / len;
+        const uy = dy / len;
+        ev.width = 0;
+        if (len >= ra + rb) {
+          const sx = ax + ux * ra;
+          const sy = ay + uy * ra;
+          const ex = bx - ux * rb;
+          const ey = by - uy * rb;
+          const bend = (hash(e.from + e.to) % 2 ? 1 : -1) * len * (e.kind === "bridge" ? 0.22 : 0.14);
+          const cx = (sx + ex) / 2 - uy * bend;
+          const cy = (sy + ey) / 2 + ux * bend;
+          Object.assign(ev, { sx, sy, cx, cy, ex, ey });
+          if (e.kind === "bridge") {
+            for (let i = 1; i < 24; i++) {
+              const p = quad(sx, sy, cx, cy, ex, ey, i / 24);
+              g.circle(p.x, p.y, 2.6);
+            }
+            g.fill({ color: 0xc4b5fd, alpha: 0.28 });
+          } else {
+            const width = a.node.kind === "root" ? 5 : a.node.kind === "topic" ? 3.5 : 2.5;
+            ev.width = width;
+            if (this.quality < 2) g.moveTo(sx, sy).quadraticCurveTo(cx, cy, ex, ey).stroke({ width: width * 2.6, color, alpha: 0.12 * lineK, cap: "round" });
+            g.moveTo(sx, sy).quadraticCurveTo(cx, cy, ex, ey).stroke({ width, color, alpha: 0.65 * lineK, cap: "round" });
+          }
         }
-        g.fill({ color: 0xc4b5fd, alpha: 0.28 * vis });
-        continue;
       }
+      ev.g.visible = true;
+      ev.g.alpha = vis;
 
-      const width = a.node.kind === "root" ? 5 : a.node.kind === "topic" ? 3.5 : 2.5;
-      g.moveTo(sx, sy).quadraticCurveTo(cx, cy, ex, ey).stroke({ width: width * 2.6, color, alpha: 0.12 * lineK * vis, cap: "round" });
-      g.moveTo(sx, sy).quadraticCurveTo(cx, cy, ex, ey).stroke({ width, color, alpha: 0.65 * lineK * vis, cap: "round" });
-
-      if (!this.reduceMotion && vis > 0.3) {
+      // A soft light travels along each connector.
+      if (pulses && ev.width && vis > 0.3) {
+        if (!ev.pulse) {
+          ev.pulse = new Sprite(this.textures.glow("#FFFFFF"));
+          ev.pulse.anchor.set(0.5);
+          ev.pulse.tint = color;
+          ev.pulse.eventMode = "none";
+          this.pulsesG.addChild(ev.pulse);
+        }
         const phase = (((t * 0.0002 + (hash(e.to) % 1000) / 1000) % 1) + 1) % 1;
-        const p = quad(sx, sy, cx, cy, ex, ey, phase);
-        const fade = Math.sin(phase * Math.PI);
-        pg.circle(p.x, p.y, width * 2).fill({ color: 0xffffff, alpha: 0.14 * fade * vis });
-        pg.circle(p.x, p.y, width).fill({ color, alpha: 0.8 * fade * vis });
-      }
+        const p = quad(ev.sx, ev.sy, ev.cx, ev.cy, ev.ex, ev.ey, phase);
+        ev.pulse.position.set(p.x, p.y);
+        ev.pulse.scale.set((ev.width * 2.4) / 64);
+        ev.pulse.alpha = Math.sin(phase * Math.PI) * vis * 0.95;
+        ev.pulse.visible = true;
+      } else if (ev.pulse) ev.pulse.visible = false;
     }
+  }
+
+  /**
+   * Adaptive quality: if frames keep coming in slow, step down (sharpness, dust, sparks,
+   * travelling lights) so the map stays smooth. Never steps back up within a visit.
+   */
+  private watchFrameRate(dtMs: number) {
+    if (this.quality >= 2 || document.hidden) return;
+    const p = this.perf;
+    if (!p.since) p.since = this.time + 1500; // let the first paint and textures settle
+    if (this.time < p.since || dtMs > 250) return; // ignore start-up and tab switches
+    p.frames++;
+    if (dtMs > 26) p.slow++;
+    if (p.frames < 90) return;
+    if (p.slow / p.frames > 0.4) this.setQuality(this.quality + 1);
+    p.frames = p.slow = 0;
+    p.since = this.time + 600;
+  }
+
+  private setQuality(q: number) {
+    this.quality = q;
+    const dpr = window.devicePixelRatio || 1;
+    // Never below 1.5 on sharp screens: blurry text looks broken, and costs more than it saves.
+    this.app.renderer.resolution = Math.min(dpr, q === 0 ? 2 : 1.5);
+    this.dust.visible = q === 0;
+    this.atmosphere.children.forEach((c, i) => (c.visible = q === 0 || i % 2 === 0));
+    for (const v of this.views.values()) v.embers?.forEach((e) => (e.visible = false));
+    // Rebuild connectors without their soft outer glow on the lowest setting.
+    for (const ev of this.edgeViews.values()) ev.ax = NaN;
+    this.textRes = 0;
+  }
+
+  /** How present a bubble is right now (semantic zoom, focus dimming, blooming in or out). */
+  private presence(v: NodeView): number {
+    if (v.dynamic && v.bloom <= 0 && v.bloomTarget === 0) return 0;
+    return v.alpha * (v.dynamic ? Math.min(1, v.bloom * 1.5) : 1);
+  }
+
+  private pop(v: NodeView): number {
+    return v.dynamic ? 0.6 + 0.4 * easeOutCubic(v.bloom) : 1;
   }
 
   private drawFx() {

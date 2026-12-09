@@ -4,6 +4,9 @@ import { useState, useSyncExternalStore } from "react";
 import { List, Map as MapIcon, Maximize2, Move, PenLine, Volume2, VolumeX, ZoomIn } from "lucide-react";
 import { Breadcrumbs } from "@/components/explore/Breadcrumbs";
 import { IntroTour, useTourDone } from "@/components/explore/IntroTour";
+import { LevelList } from "@/components/explore/LevelList";
+import { BubbleMenu, HiddenButton, HiddenToast } from "@/components/explore/MapShape";
+import { FocusBar } from "@/components/explore/FocusBar";
 import { MapToggle } from "@/components/explore/MapToggle";
 import { ThoughtComposer } from "@/components/explore/ThoughtComposer";
 import { WorldList } from "@/components/explore/WorldList";
@@ -33,6 +36,16 @@ export default function ExplorePage() {
   const setSelectedId = useUi((s) => s.setSelectedId);
   const hintSeen = useUi((s) => s.mapHintSeen);
   const resetMap = useUi((s) => s.resetMap);
+  const trail = useUi((s) => s.trail);
+  const setTrail = useUi((s) => s.setTrail);
+  const jumpTo = useUi((s) => s.jumpTo);
+  const focus = useUi((s) => s.focus);
+  const setFocus = useUi((s) => s.setFocus);
+  // Map and list show the same level: switching to the map flies to where the list was.
+  const toggleList = () => {
+    if (listView && trail) jumpTo(trail);
+    setListView(!listView);
+  };
   const muted = useMuted();
   const demo = useDemo((s) => s.active);
   const [composing, setComposing] = useState(false);
@@ -51,16 +64,20 @@ export default function ExplorePage() {
   return (
     <div className="relative h-full overflow-hidden">
       {listView ? (
-        <div className="no-scrollbar h-full overflow-y-auto px-4 pt-16 pb-24 md:px-8">
-          <div className="mx-auto max-w-7xl">{mode === "world" ? <WorldList /> : <YourList />}</div>
+        <div className="no-scrollbar h-full overflow-y-auto px-4 pt-28 pb-24 md:px-8">
+          <div className="mx-auto max-w-7xl">
+            {trail ? <LevelList key={trail} topicId={trail} /> : mode === "world" ? <WorldList /> : <YourList />}
+          </div>
         </div>
       ) : (
         <>
           <MapCanvas mode={mode} panelOpen={!!selectedId} />
-          {selectedId && (
-            <ThoughtPanel selectedId={selectedId} onClose={() => setSelectedId(null)} onPick={setSelectedId} />
-          )}
+          <BubbleMenu onFocus={setFocus} />
         </>
+      )}
+      <HiddenToast />
+      {selectedId && (
+        <ThoughtPanel selectedId={selectedId} onClose={() => setSelectedId(null)} onPick={setSelectedId} />
       )}
 
       {/* Overlays float above the full canvas; the map is never split. */}
@@ -69,7 +86,7 @@ export default function ExplorePage() {
           <div className="pointer-events-auto w-full max-w-sm">
             <MapToggle />
           </div>
-          {!listView && <Breadcrumbs />}
+          {listView ? <Breadcrumbs onJump={setTrail} overviewHint={false} /> : focus ? <FocusBar /> : <Breadcrumbs />}
         </div>
       </div>
 
@@ -79,12 +96,12 @@ export default function ExplorePage() {
       >
         <button
           type="button"
-          onClick={() => setListView(!listView)}
+          onClick={toggleList}
           aria-label={listView ? "Map view" : "List view"}
           className={`${control} px-3 py-2 text-xs`}
         >
           {listView ? <MapIcon size={14} aria-hidden /> : <List size={14} aria-hidden />}
-          <span className="hidden sm:inline">{listView ? "Map view" : "List view"}</span>
+          <span>{listView ? "Map" : "List"}</span>
         </button>
         {!listView && (
           <button
@@ -98,6 +115,7 @@ export default function ExplorePage() {
             <span className="hidden sm:inline">Reset zoom</span>
           </button>
         )}
+        <HiddenButton className={`${control} px-3 py-2 text-xs`} />
         <button
           type="button"
           onClick={() => {
@@ -132,7 +150,7 @@ export default function ExplorePage() {
           className="pointer-events-none absolute bottom-20 left-1/2 z-10 flex -translate-x-1/2 animate-pulse items-center gap-4 rounded-full border border-white/10 bg-ink/70 px-4 py-2 text-xs whitespace-nowrap text-muted backdrop-blur"
         >
           <span className="flex items-center gap-1.5">
-            <Move size={14} /> Drag to explore
+            <Move size={14} /> Drag to look around
           </span>
           <span className="flex items-center gap-1.5">
             <ZoomIn size={14} /> Pinch or scroll to zoom

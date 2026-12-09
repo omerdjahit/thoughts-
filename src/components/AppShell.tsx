@@ -13,6 +13,7 @@ import { DemoDirector } from "./demo/DemoDirector";
 import { Onboarding } from "./onboarding/Onboarding";
 import { useContent } from "@/store/content";
 import { loadLocalProfile, useAccount } from "@/store/account";
+import { useMapShape } from "@/store/map-shape";
 import { useSocial } from "@/store/social";
 import { useBubbles } from "@/store/bubbles";
 import { useUi } from "@/store/ui";
@@ -24,6 +25,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     useContent.persist.rehydrate();
+    useMapShape.persist.rehydrate();
     useBubbles.persist.rehydrate();
     loadLocalProfile();
     // Mutes, blocks and reports hide things everywhere; reduce motion calms the whole app.
