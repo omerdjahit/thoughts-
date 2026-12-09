@@ -2,25 +2,18 @@
 
 import { RefreshCw } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { primaryTopic, rootOf } from "@/lib/content";
-import { TYPE_TONE } from "@/lib/type-style";
-import { TYPE_LABEL } from "@/lib/types";
+import { rootOf } from "@/lib/content";
 import { useFeedState } from "@/store/feed";
-import { isMine, useContent, useReplies } from "@/store/content";
+import { isMine, useContent } from "@/store/content";
 import { useUi } from "@/store/ui";
-import { AnswerBox } from "@/components/AnswerBox";
-import { QuoteEmbed } from "@/components/QuoteEmbed";
-import { AnswerSheet } from "@/components/AnswerSheet";
-import { ThoughtActions } from "@/components/ThoughtActions";
 import { dailyIdFor } from "@/lib/daily";
 import { buildFeed } from "@/lib/feed-items";
 import { ChainCard } from "@/components/feed/ChainCard";
 import { DailyCard } from "@/components/feed/DailyCard";
 import { SwipeCard } from "@/components/feed/SwipeCard";
 import { UndoToast } from "@/components/feed/UndoToast";
-import { TakeMeButton } from "@/components/feed/TakeMeButton";
+import { ThoughtScene } from "@/components/feed/ThoughtScene";
 import type { Contribution } from "@/lib/types";
-import { FeedSlot } from "@/components/feed/FeedSlot";
 
 function useFeed(tab: "for-you" | "following") {
   const contributions = useContent((s) => s.contributions);
@@ -45,72 +38,6 @@ function useFeed(tab: "for-you" | "following") {
 
 /** How many cards either side of the current one are kept built. */
 const WINDOW = 2;
-
-function FeedCard({ thought }: { thought: Contribution }) {
-  const topic = primaryTopic(thought);
-  const root = topic ? rootOf(topic.id) : undefined;
-  const topicLabel = topic && root && topic.id !== root.id ? `${root.name} · ${topic.name}` : (root?.name ?? "");
-  const replies = useReplies(thought.id);
-  const top = replies.find((r) => r.body.length <= 180) ?? replies[0];
-  const markAnswered = useFeedState((s) => s.markAnswered);
-  const [open, setOpen] = useState(false);
-  const [state, setState] = useState<"idle" | "sent" | "leaving">("idle");
-  const tone = TYPE_TONE[thought.type];
-
-  // Answered: light up, hold a beat, float away, then stay gone (also after a reload).
-  const onSent = () => {
-    setState("sent");
-    setTimeout(() => setState("leaving"), 900);
-    setTimeout(() => markAnswered(thought.id), 1650);
-  };
-
-  return (
-    <FeedSlot>
-      <div className="m-auto flex w-full max-w-md flex-col items-center gap-4 lg:max-w-3xl xl:max-w-4xl">
-        <div className={`w-full ${state === "idle" ? "card-float" : ""}`}>
-          <article
-            data-state={state}
-            className="feed-card flex w-full flex-col gap-5 p-6 sm:p-8 lg:p-12"
-            style={{ "--tone": tone } as React.CSSProperties}
-          >
-            <div>
-              <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold tracking-[0.14em] uppercase">
-                <span className="flex items-center gap-1.5" style={{ color: tone }}>
-                  <span className="size-1.5 rounded-full" style={{ background: tone }} aria-hidden />
-                  {TYPE_LABEL[thought.type]}
-                </span>
-                <span className="text-faint">{topicLabel}</span>
-              </p>
-              <p className="mt-3 text-xl leading-snug font-semibold sm:text-2xl lg:text-4xl">{thought.body}</p>
-              {thought.quoteId && <QuoteEmbed id={thought.quoteId} className="mt-4" />}
-            </div>
-            {top && (
-              <button
-                type="button"
-                onClick={() => setOpen(true)}
-                className="border-l-2 py-0.5 pl-3 text-left text-sm leading-snug text-white/70 hover:text-white"
-                style={{ borderColor: "color-mix(in oklab, var(--tone) 55%, transparent)" }}
-              >
-                <span className="line-clamp-2">&ldquo;{top.body}&rdquo;</span>
-                <span className="mt-0.5 block text-xs text-faint">
-                  {top.authorName ?? "Anonymous"}
-                  {replies.length > 1 ? ` · ${replies.length - 1} more` : ""}
-                </span>
-              </button>
-            )}
-            <AnswerBox thought={thought} onSent={onSent} disabled={state !== "idle"} />
-            {(state !== "idle" || !top) && (
-              <p className="text-sm text-muted">{state !== "idle" ? "Posted. Nice one." : "No replies yet. Be the first."}</p>
-            )}
-          </article>
-        </div>
-        <ThoughtActions thought={thought} hideVotes onDiscuss={() => setOpen(true)} />
-        <TakeMeButton thoughtId={thought.id} />
-        {open && <AnswerSheet thought={thought} onClose={() => setOpen(false)} />}
-      </div>
-    </FeedSlot>
-  );
-}
 
 export default function ForYouPage() {
   const tab = useUi((s) => s.feedTab);
@@ -177,17 +104,13 @@ export default function ForYouPage() {
     if (i !== feedIndex) setFeedIndex(i);
   };
 
+  const showDailyNudge =
+    tab === "for-you" && feed.some((i) => i.kind === "daily") && feed[feedIndex]?.kind !== "daily" && !dailyDone;
+
   return (
     <div className="relative flex h-full flex-col overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 hidden md:block" aria-hidden>
-        <span className="orb -top-10 left-[6%] size-72" style={{ "--orb": "var(--orb-1)" } as React.CSSProperties} />
-        <span className="orb top-[38%] right-[4%] size-96 [animation-delay:-5s]" style={{ "--orb": "var(--orb-2)" } as React.CSSProperties} />
-        <span className="orb bottom-[-4rem] left-[18%] size-56 [animation-delay:-9s]" style={{ "--orb": "var(--orb-3)" } as React.CSSProperties} />
-        <span className="orb top-[18%] left-[42%] size-32 [animation-delay:-3s]" style={{ "--orb": "var(--orb-4)" } as React.CSSProperties} />
-        <span className="orb right-[22%] bottom-[8%] size-40 [animation-delay:-7s]" style={{ "--orb": "var(--orb-5)" } as React.CSSProperties} />
-      </div>
-      <div className="relative flex items-center justify-center gap-2 px-4 pb-2">
-        <div role="tablist" aria-label="Feed" className="flex w-full max-w-sm rounded-full border border-ink-line p-1">
+      <div className="relative z-10 flex items-center gap-2 px-5 pb-1">
+        <div role="tablist" aria-label="Feed" className="flex items-center gap-5">
           {(["for-you", "following"] as const).map((t) => (
             <button
               key={t}
@@ -195,23 +118,33 @@ export default function ForYouPage() {
               type="button"
               aria-selected={tab === t}
               onClick={() => setTab(t)}
-              className={`flex-1 rounded-full py-1.5 text-sm ${
-                tab === t ? "bg-white/10 text-white" : "text-muted hover:text-white"
-              }`}
+              className={`feed-tab py-2 text-[17px] font-semibold transition-colors ${tab === t ? "text-white" : "text-white/45 hover:text-white/80"}`}
             >
               {t === "for-you" ? "For You" : "Following"}
             </button>
           ))}
         </div>
-        <button
-          type="button"
-          onClick={refresh}
-          aria-label="Refresh feed"
-          title="Fresh set of cards"
-          className="flex size-10 shrink-0 items-center justify-center rounded-full border border-ink-line text-muted hover:bg-white/5 hover:text-white"
-        >
-          <RefreshCw size={16} aria-hidden className={spin ? "animate-spin" : ""} />
-        </button>
+        <div className="ml-auto flex items-center gap-2">
+          {showDailyNudge && (
+            <button
+              type="button"
+              onClick={() => scroller.current?.scrollTo({ top: feed.findIndex((i) => i.kind === "daily") * scroller.current.clientHeight, behavior: "smooth" })}
+              className="daily-nudge flex h-9 items-center gap-2 rounded-full px-3.5 text-sm font-medium text-white"
+              aria-label="Go to today's question"
+            >
+              <span className="size-1.5 rounded-full bg-lavender shadow-[0_0_8px_#a78bfa]" aria-hidden /> Today
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={refresh}
+            aria-label="Refresh feed"
+            title="Fresh set of cards"
+            className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/6 text-white/70 ring-1 ring-white/10 hover:bg-white/12 hover:text-white"
+          >
+            <RefreshCw size={15} aria-hidden className={spin ? "animate-spin" : ""} />
+          </button>
+        </div>
       </div>
       {pull > 0 && (
         // Floats over the feed rather than pushing it down, so the feed's size never changes mid-swipe.
@@ -221,15 +154,6 @@ export default function ForYouPage() {
         >
           {pull >= 70 ? "Release to refresh" : "Pull to refresh"}
         </p>
-      )}
-      {tab === "for-you" && feed.some((i) => i.kind === "daily") && feed[feedIndex]?.kind !== "daily" && !dailyDone && (
-        <button
-          type="button"
-          onClick={() => scroller.current?.scrollTo({ top: feed.findIndex((i) => i.kind === "daily") * scroller.current.clientHeight, behavior: "smooth" })}
-          className="absolute top-[3.6rem] left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full border border-lavender/50 bg-lavender/15 px-4 py-1.5 text-sm text-white hover:bg-lavender/25"
-        >
-          <span className="size-1.5 rounded-full bg-lavender" aria-hidden /> Today&rsquo;s question is waiting
-        </button>
       )}
       {spin && (
         <p role="status" className="pointer-events-none absolute top-24 left-1/2 z-20 -translate-x-1/2 rounded-full border border-ink-line bg-[#101019]/90 px-4 py-1.5 text-sm text-white">
@@ -269,7 +193,7 @@ export default function ForYouPage() {
             ) : i.kind === "daily" ? (
               <DailyCard key={i.key} prompt={i.prompt} />
             ) : i.kind === "thought" ? (
-              <FeedCard key={i.key} thought={i.thought} />
+              <ThoughtScene key={i.key} thought={i.thought} />
             ) : i.kind === "swipe" ? (
               <SwipeCard key={i.key} itemKey={i.key} target={i.target} parent={i.parent} />
             ) : (

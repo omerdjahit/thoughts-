@@ -16,7 +16,8 @@ export function AnswerBox({ thought, onSent, disabled }: { thought: Contribution
   const vote = useContent((s) => s.vote);
   const myVote = useContent((s) => s.myVotes[thought.id]);
   const voteable = canVote(thought.type);
-  const [side, setSide] = useState<VoteValue | null>(null);
+  // Starts on the side you already voted, if any.
+  const [side, setSide] = useState<VoteValue | null>(myVote ?? null);
   const [draft, setDraftRaw] = useState(() => draftFor(thought.id));
   const setDraft = (t: string) => {
     setDraftRaw(t);
