@@ -190,9 +190,13 @@ export function buildGraph({
     if (n) n.fav = true;
   }
   simplify(nodes, edges);
+  // World Map overview is just the territories, packed close together: every branch
+  // (subtopics, thoughts, "+N more") waits until you tap its topic.
+  if (mode === "world") for (const n of nodes.values()) if (n.kind !== "root") n.deep = true;
   const layoutIds = [...nodes.values()].filter((n) => !n.deep).map((n) => n.id);
 
   for (const l of topicLinks) {
+    if (mode === "world") break; // no connecting lines on the overview
     if (nodes.has(l.source) && nodes.has(l.target) && !nodes.get(l.source)!.deep && !nodes.get(l.target)!.deep)
       edges.push({ from: l.source, to: l.target, kind: "bridge" });
   }

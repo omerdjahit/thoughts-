@@ -174,6 +174,9 @@ export class MapEngine {
   private textRes = 0;
   private stillness = 0;
   private interacted = false;
+  /** the last zoom was the person zooming out by hand (not a fly) */
+  private handZoomOut = false;
+  private lastZoomInput = 0;
   /** world-space box around everything showing; the camera stays inside it */
   private bounds = { minX: -1000, maxX: 1000, minY: -1000, maxY: 1000 };
 
@@ -377,11 +380,24 @@ export class MapEngine {
   /** Back to the full overview. */
   resetView() {
     this.select(null);
-    // Tidy up: fold every opened level away, back to the first two levels.
+    // Tidy up: fold every opened level away, back to the overview.
     for (const id of [...this.expanded].reverse()) if (this.expanded.has(id)) this.collapseTopic(id, false);
     this.setTrail(null);
+    const c = this.overviewCamera();
+    this.flyTo(c, c.scale, 800);
+  }
+
+  /** The whole map in view, framed in the space between the top and bottom controls. */
+  private overviewCamera(): Camera {
     const b = this.bounds;
-    this.flyTo({ x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2 }, this.minScale(), 800);
+    const f = this.frame();
+    const scale = this.minScale();
+    return { x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2 - (f.top - f.bottom) / 2 / scale, scale };
+  }
+
+  /** Screen space the floating controls cover (map toggle and breadcrumbs above, buttons below). */
+  private frame() {
+    return { top: 96, bottom: 84, side: 12 };
   }
 
   getCamera(): Camera {
@@ -750,7 +766,9 @@ export class MapEngine {
     }
 
     const radius = new Map([...this.views].map(([id, v]) => [id, v.r * v.size]));
-    const pos = layoutGraph(g, radius);
+    const f = this.frame();
+    const aspect = ((this.host.clientWidth || 1200) - f.side * 2) / Math.max(200, (this.host.clientHeight || 800) - f.top - f.bottom);
+    const pos = layoutGraph(g, radius, aspect);
     for (const [id, p] of pos) {
       const v = this.views.get(id)!;
       v.base = { ...p };
@@ -799,10 +817,7 @@ export class MapEngine {
     const w = this.host.clientWidth || 1200;
     const h = this.host.clientHeight || 800;
     const mobile = w < 700;
-    const b = this.bounds;
-    if (g.mode === "world") {
-      return { x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2, scale: this.minScale() * 1.1 };
-    }
+    if (g.mode === "world") return this.overviewCamera();
     // Your Map opens on the first interest cluster, with real thoughts readable straight away.
     const first = [...this.views.values()].find((v) => v.node.kind === "root");
     if (!first) return { x: 0, y: 0, scale: 0.6 };
@@ -996,7 +1011,8 @@ export class MapEngine {
     const away = grand ? Math.atan2(parent.base.y - grand.base.y, parent.base.x - grand.base.x) : rng(hash(parentId))() * Math.PI * 2;
     const views = kids.map((k) => this.ensureView(k));
     const n = views.length;
-    const span = Math.min(Math.PI * 1.4, 0.8 * Math.max(1, n));
+    // A territory opens all the way round; deeper levels fan away from where they came from.
+    const span = grand ? Math.min(Math.PI * 1.4, 0.8 * Math.max(1, n)) : n > 1 ? (Math.PI * 2 * (n - 1)) / n : 0;
     const pos = new Map<string, Point>();
     views.forEach((kv, i) => {
       const a = n > 1 ? away - span / 2 + (span / (n - 1)) * i : away;
@@ -1167,7 +1183,10 @@ export class MapEngine {
     const w = this.host.clientWidth || 1200;
     const h = this.host.clientHeight || 800;
     const b = this.bounds;
-    return Math.max(ABS_MIN_SCALE, Math.min(w / (b.maxX - b.minX), h / (b.maxY - b.minY)));
+    const f = this.frame();
+    const fw = Math.max(w * 0.6, w - f.side * 2);
+    const fh = Math.max(h * 0.6, h - f.top - f.bottom);
+    return Math.max(ABS_MIN_SCALE, Math.min(fw / (b.maxX - b.minX), fh / (b.maxY - b.minY)));
   }
 
   /** Keep the camera over the map so the screen never drifts into empty space. */
@@ -1177,8 +1196,13 @@ export class MapEngine {
     const b = this.bounds;
     const s = c.scale;
     const ax = (lo: number, hi: number, half: number, v: number, extra: number) => {
-      if (hi - lo <= half * 2) return (lo + hi) / 2;
-      return clamp(v, lo + half, hi - half + extra);
+      let a = lo + half;
+      let b = hi - half + extra;
+      // Map smaller than the screen (fully zoomed out): it can still slide around inside it.
+      if (a > b) [a, b] = [b, a];
+      // A little give past the edges, so a drag always moves the map.
+      const give = half * 0.35;
+      return clamp(v, a - give, b + give);
     };
     return {
       scale: s,
@@ -1188,6 +1212,7 @@ export class MapEngine {
   }
 
   private flyTo(center: Point, scale: number, dur: number) {
+    this.handZoomOut = false;
     const to = this.clampCamera({ x: center.x, y: center.y, scale: clamp(scale, this.minScale(), MAX_SCALE) });
     const travel = Math.hypot(to.x - this.cam.x, to.y - this.cam.y) * to.scale + Math.abs(Math.log(to.scale / this.cam.scale)) * 400;
     if (dur >= 400 && travel > 120) sound.whoosh(Math.min(0.9, dur / 1000 + 0.15));
@@ -1295,9 +1320,23 @@ export class MapEngine {
     const w = this.app.screen.width;
     const h = this.app.screen.height;
     const before = this.toWorld(screen);
+    if (factor !== 1) this.handZoomOut = factor < 1;
+    this.lastZoomInput = this.time;
     this.cam.scale = clamp(this.cam.scale * factor, this.minScale(), MAX_SCALE);
     this.cam.x = before.x - (screen.x - w / 2) / this.cam.scale;
     this.cam.y = before.y - (screen.y - h / 2) / this.cam.scale;
+  }
+
+  /**
+   * Zoomed all the way out by hand (pinch or scroll) with levels open: fold them away so the
+   * overview is just the topics again, and frame it.
+   */
+  private foldWhenZoomedOut(t: number) {
+    if (this.graph?.mode !== "world" || !this.expanded.size || this.fly || this.pointers.size) return;
+    if (this.selected || this.focusId || !this.handZoomOut) return;
+    // Wait until the pinch or scroll has really finished (scrolling on at the limit moves nothing).
+    if (t - this.lastCameraChange < 350 || t - this.lastZoomInput < 450 || this.cam.scale > this.minScale() * 1.04) return;
+    this.resetView();
   }
 
   private toWorld(s: Point): Point {
@@ -1338,6 +1377,8 @@ export class MapEngine {
       if (c.y !== this.cam.y) this.velocity.y = 0;
       this.cam = c;
     }
+
+    this.foldWhenZoomedOut(t);
 
     const moved =
       Math.hypot(this.cam.x - this.lastCam.x, this.cam.y - this.lastCam.y) * this.cam.scale +
