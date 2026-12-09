@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- plain Node script */
 // Retakes the app screenshots used on the landing page (public/landing/).
 // Start the app first (npm run dev), then: node scripts/landing-screenshots.cjs  (BASE=http://localhost:3123 to change port)
 const { chromium } = require('playwright');

@@ -60,7 +60,7 @@ export function ThoughtActions({
         className={`${btn} text-white/85`}
         disabled={!onDiscuss}
         onClick={onDiscuss}
-        title={onDiscuss ? undefined : "Conversations arrive in slice 3"}
+        title={onDiscuss ? undefined : "Open the thought to discuss it"}
       >
         <MessageCircle size={16} aria-hidden /> Discuss
       </button>

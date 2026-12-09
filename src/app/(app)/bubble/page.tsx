@@ -31,7 +31,8 @@ function useHashId() {
 
 /** One community bubble (/bubble#<id>): who it's for, its thoughts (newest first), and a box to post in it. */
 export default function BubblePage() {
-  const id = useHashId() ?? "";
+  const hashId = useHashId();
+  const id = hashId ?? "";
   const local = useBubbles((s) => s.local);
   const remote = useBubbles((s) => s.remote);
   const bubble = allBubbles({ local, remote }).find((b) => b.id === id);
@@ -42,7 +43,7 @@ export default function BubblePage() {
   );
   const [open, setOpen] = useState<Contribution | null>(null);
 
-  if (!id) return null;
+  if (hashId === null) return null; // still reading the address
   if (!bubble)
     return (
       <div className="mx-auto max-w-2xl px-5 pt-10 text-center">

@@ -5,7 +5,9 @@ import { topicStyle } from "@/lib/topic-style";
 import { useContent } from "@/store/content";
 import { coveredBy, touches } from "@/lib/follows";
 import { ThoughtActions } from "../ThoughtActions";
-import { TYPE_LABEL } from "@/lib/types";
+import { useState } from "react";
+import { AnswerSheet } from "../AnswerSheet";
+import { TYPE_LABEL, type Contribution } from "@/lib/types";
 
 /**
  * List view of Your Map: followed topics with real thoughts already attached,
@@ -17,6 +19,7 @@ export function YourList() {
   const followedRoots = rootTopics.filter((t) => touches(followed, t.id));
   const personal = followedRoots.length > 0;
   const roots = personal ? followedRoots : rootTopics;
+  const [open, setOpen] = useState<Contribution | null>(null);
 
   return (
     <div className="space-y-10">
@@ -69,13 +72,14 @@ export function YourList() {
                     </p>
                     <p className="mt-2 font-serif text-lg leading-snug font-medium">{c.body}</p>
                   </div>
-                  <ThoughtActions thought={c} compact />
+                  <ThoughtActions thought={c} compact onDiscuss={() => setOpen(c)} />
                 </article>
               ))}
             </div>
           </section>
         );
       })}
+      {open && <AnswerSheet thought={open} onClose={() => setOpen(null)} />}
     </div>
   );
 }
