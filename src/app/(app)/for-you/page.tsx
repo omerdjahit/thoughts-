@@ -42,6 +42,9 @@ function useFeed(tab: "for-you" | "following") {
   return [items, !!dailyToday] as const;
 }
 
+/** How many cards either side of the current one are kept built. */
+const WINDOW = 2;
+
 function FeedCard({ thought }: { thought: Contribution }) {
   const topic = primaryTopic(thought);
   const root = topic ? rootOf(topic.id) : undefined;
@@ -253,8 +256,12 @@ export default function ForYouPage() {
           className={`no-scrollbar relative min-h-0 flex-1 [overflow-anchor:none] snap-y snap-mandatory overflow-y-auto ${shuffle > 0 ? "feed-fresh" : ""}`}
           aria-label="Thought feed. Scroll for the next thought."
         >
-          {feed.map((i) =>
-            i.kind === "daily" ? (
+          {feed.map((i, n) =>
+            // Only the cards near the one on screen are built; the rest are empty, same-height slots.
+            // Building hundreds of cards at once made every swipe and tap lag on phones.
+            Math.abs(n - feedIndex) > WINDOW ? (
+              <div key={i.key} aria-hidden className="h-full snap-start snap-always" />
+            ) : i.kind === "daily" ? (
               <DailyCard key={i.key} prompt={i.prompt} />
             ) : i.kind === "thought" ? (
               <FeedCard key={i.key} thought={i.thought} />
