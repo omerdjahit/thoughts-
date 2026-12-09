@@ -5,6 +5,7 @@ import { SEED, voteTotals } from "@/lib/content";
 import { computeHeat } from "@/lib/heat";
 import { useContent } from "@/store/content";
 import { useMapShape } from "@/store/map-shape";
+import { useBubbles } from "@/store/bubbles";
 import { useUi, type MapMode } from "@/store/ui";
 import { buildGraph } from "./engine/graph";
 import type { MapEngine } from "./engine/MapEngine";
@@ -33,6 +34,8 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
   const hidden = useMapShape((s) => s.hidden);
   const favourites = useMapShape((s) => s.favourites);
   const selectedId = useUi((s) => s.selectedId);
+  // Community bubbles join the topic tree at runtime; rebuild when they change.
+  const bubblesVersion = useBubbles((s) => s.version);
 
   // Hot zones: read by the engine, recomputed (in the browser, since it depends on the time)
   // when thoughts, replies or votes change.
@@ -43,7 +46,8 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
   const graph = useMemo(
     () =>
       buildGraph({ mode, topics: SEED.topics, topicLinks: SEED.topicLinks, contributions, followed, hidden, favourites }),
-    [mode, contributions, followed, hidden, favourites],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [mode, contributions, followed, hidden, favourites, bubblesVersion],
   );
 
   // Create the engine once per mount; save the camera when leaving the tab.
@@ -219,6 +223,8 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
       ref={host}
       tabIndex={0}
       role="application"
+      aria-busy={!ready}
+      data-map-loading={ready ? undefined : ""}
       aria-roledescription="map"
       aria-label={`${mode === "world" ? "World Map" : "Your Map"}. Drag or use arrow keys to move, pinch, scroll or plus and minus to zoom. Switch to list view for a screen-reader friendly version.`}
       onKeyDown={(e) => engine.current?.key(e.nativeEvent)}

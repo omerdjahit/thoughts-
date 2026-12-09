@@ -2,7 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Send, X } from "lucide-react";
-import { useContent, useReplies } from "@/store/content";
+import { useShallow } from "zustand/react/shallow";
+import { authorLabel, useContent, useReplies } from "@/store/content";
+import { draftFor, saveDraft } from "@/store/social";
+import { sortReplies, type SortMode } from "@/lib/sort";
+import { ThoughtMenu } from "./ThoughtMenu";
+import { QuoteEmbed } from "./QuoteEmbed";
+import { SortPicker } from "./SortPicker";
 import { canVote, type Contribution, type VoteValue } from "@/lib/types";
 import { ThoughtMeta } from "./ThoughtMeta";
 
@@ -23,7 +29,13 @@ export function AnswerSheet({ thought, onClose }: { thought: Contribution; onClo
   const addReply = useContent((s) => s.addReply);
   const voteable = canVote(thought.type);
   const [filter, setFilter] = useState<Filter>("all");
-  const [draft, setDraft] = useState("");
+  const [draft, setDraftRaw] = useState(() => draftFor(thought.id));
+  const setDraft = (t: string) => {
+    setDraftRaw(t);
+    saveDraft(thought.id, t);
+  };
+  const [sort, setSort] = useState<SortMode>("best");
+  const votes = useContent(useShallow((s) => ({ myVotes: s.myVotes, otherVotes: s.otherVotes, contributions: s.contributions })));
   const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -33,7 +45,7 @@ export function AnswerSheet({ thought, onClose }: { thought: Contribution; onClo
   }, [onClose]);
 
   const count = (f: Filter) => (f === "all" ? replies.length : replies.filter((r) => r.stance === f).length);
-  const shown = filter === "all" || !voteable ? replies : replies.filter((r) => r.stance === filter);
+  const shown = sortReplies(filter === "all" || !voteable ? replies : replies.filter((r) => r.stance === filter), sort, votes);
   // The reply takes the side you're viewing; on "All" it's a plain reply.
   const stance: VoteValue | undefined = voteable && filter !== "all" ? filter : undefined;
 
@@ -64,10 +76,14 @@ export function AnswerSheet({ thought, onClose }: { thought: Contribution; onClo
               <ThoughtMeta thought={thought} />
               <p className="mt-1.5 line-clamp-3 text-base leading-snug font-semibold">{thought.body}</p>
             </div>
-            <button type="button" onClick={onClose} aria-label="Close" className="shrink-0 rounded-full p-1.5 text-muted hover:bg-white/8 hover:text-white">
-              <X size={20} />
-            </button>
+            <div className="flex shrink-0 items-center">
+              <ThoughtMenu thought={thought} />
+              <button type="button" onClick={onClose} aria-label="Close" className="rounded-full p-1.5 text-muted hover:bg-white/8 hover:text-white">
+                <X size={20} />
+              </button>
+            </div>
           </div>
+          {thought.quoteId && <QuoteEmbed id={thought.quoteId} className="mt-3" />}
           {voteable && (
             <div role="tablist" aria-label="Filter replies" className="mt-4 flex rounded-full border border-ink-line bg-ink/60 p-1">
               {FILTERS.map((f) => {
@@ -88,6 +104,11 @@ export function AnswerSheet({ thought, onClose }: { thought: Contribution; onClo
               })}
             </div>
           )}
+          {replies.length > 1 && (
+            <div className="mt-3 flex justify-end">
+              <SortPicker value={sort} onChange={setSort} />
+            </div>
+          )}
         </header>
 
         <div ref={listRef} className="no-scrollbar min-h-0 flex-1 space-y-3 overflow-y-auto px-5 pb-4">
@@ -102,15 +123,21 @@ export function AnswerSheet({ thought, onClose }: { thought: Contribution; onClo
           ) : (
             shown.map((r) => (
               <article key={r.id} className="rounded-2xl border border-ink-line bg-ink/50 px-4 py-3">
+                <div className="flex items-start justify-between gap-2">
                 <p className="flex items-center gap-2 text-xs font-semibold text-muted">
-                  {r.authorName ?? "Anonymous"}
+                  {authorLabel(r)}
+                  {r.editedAt && <span className="font-normal text-faint">edited</span>}
                   {r.stance && (
                     <span className={`rounded-full px-2 py-0.5 text-[10px] tracking-wide uppercase ${r.stance === 1 ? "bg-agree/10 text-agree" : "bg-disagree/10 text-disagree"}`}>
                       {r.stance === 1 ? "Agrees" : "Disagrees"}
                     </span>
                   )}
                 </p>
-                <p className="mt-1 text-[15px] leading-snug">{r.body}</p>
+                <ThoughtMenu thought={r} className="-mt-1.5 -mr-2" />
+                </div>
+                <p className={`mt-1 text-[15px] leading-snug ${r.deleted ? "text-faint italic" : ""}`}>
+                  {r.deleted ? "Deleted by its author." : r.body}
+                </p>
               </article>
             ))
           )}

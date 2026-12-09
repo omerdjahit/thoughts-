@@ -20,6 +20,20 @@ export function seededShuffle<T>(items: T[], seed = 7): T[] {
   return a;
 }
 
+const topRoot = (c: Contribution) => c.topicIds[c.topicIds.length - 1];
+
+/** Reorder so neighbours come from different topics where possible (keeps the rest of the order). */
+function spread(items: Contribution[]): Contribution[] {
+  const left = [...items];
+  const out: Contribution[] = [];
+  while (left.length) {
+    const last = out.length ? topRoot(out[out.length - 1]) : "";
+    const i = left.findIndex((c) => topRoot(c) !== last);
+    out.push(left.splice(i === -1 ? 0 : i, 1)[0]);
+  }
+  return out;
+}
+
 /** The longest run of replies down a conversation, from its root. */
 function longestChain(root: Contribution, kids: Map<string, Contribution[]>): Contribution[] {
   let best = [root];
@@ -47,12 +61,18 @@ export function buildFeed(
   dailyToday?: string,
   /** Bumped by the refresh button for a fresh order (0 = the usual order). */
   shuffle = 0,
+  /** Keys of cards already shown. They go to the back so a session never repeats until everything is seen. */
+  seen: Record<string, true> = {},
 ): FeedItem[] {
   const byId = new Map(contributions.map((c) => [c.id, c]));
   const kids = new Map<string, Contribution[]>();
   for (const c of contributions) if (c.parentId) kids.set(c.parentId, [...(kids.get(c.parentId) ?? []), c]);
 
-  const roots = seededShuffle(contributions.filter((c) => !c.parentId && !isDailyId(c.id)), 7 + shuffle * 101); // daily questions have their own card
+  // Unseen first (topics spread out), seen at the back.
+  const fresh = (items: Contribution[], keyOf: (c: Contribution) => string) =>
+    [...spread(items.filter((c) => !seen[keyOf(c)])), ...spread(items.filter((c) => seen[keyOf(c)]))];
+  const roots0 = seededShuffle(contributions.filter((c) => !c.parentId && !isDailyId(c.id)), 7 + shuffle * 101); // daily questions have their own card
+  const roots = fresh(roots0, (c) => c.id);
   const mine = roots.filter(isFollowed);
   let thoughts: Contribution[];
   if (tab === "following") thoughts = mine;
@@ -69,13 +89,15 @@ export function buildFeed(
 
   const inScope = (c: Contribution) => tab === "for-you" || isFollowed(c);
   // Arguments from the map: replies that can be agreed or disagreed with.
-  const swipes = seededShuffle(
-    contributions.filter((c) => c.parentId && canVote(c.type) && inScope(c)),
-    11 + shuffle * 101,
+  const swipes = fresh(
+    seededShuffle(contributions.filter((c) => c.parentId && canVote(c.type) && inScope(c)), 11 + shuffle * 101),
+    (c) => `s:${c.id}`,
   );
-  const chains = seededShuffle(roots.filter(inScope), 13 + shuffle * 101)
+  const chains = seededShuffle(roots0.filter(inScope), 13 + shuffle * 101)
     .map((r) => longestChain(r, kids))
-    .filter((p) => p.length >= 3);
+    .filter((p) => p.length >= 3)
+    .map((p) => p.slice(-5))
+    .sort((a, b) => Number(!!seen[`c:${a[0].id}`]) - Number(!!seen[`c:${b[0].id}`]));
 
   const out: FeedItem[] = [];
   const today = dailyToday ? byId.get(dailyToday) : undefined;
@@ -91,7 +113,7 @@ export function buildFeed(
       out.push({ kind: "swipe", key: `s:${target.id}`, target, parent: target.parentId ? byId.get(target.parentId) : undefined });
     }
     if ((i + 1) % 5 === 0 && ci < chains.length) {
-      const chain = chains[ci++].slice(-5);
+      const chain = chains[ci++];
       out.push({ kind: "chain", key: `c:${chain[0].id}`, chain });
     }
   });

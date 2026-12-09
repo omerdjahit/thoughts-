@@ -8,8 +8,10 @@ import { canVote, type Contribution, type ContributionType, type VoteValue } fro
 import { backendEnabled } from "@/lib/supabase";
 import * as backend from "@/lib/backend";
 import { toggleTopic } from "@/lib/follows";
+import { checkPost } from "@/lib/moderation";
 import { requireAccount, useAccount } from "./account";
 import { useNotice } from "./notice";
+import { authorKey, useSocial } from "./social";
 
 /**
  * The single shared content store. Every view (map, feed, activity) reads from
@@ -40,8 +42,25 @@ interface ContentState {
   setFollows: (next: Record<string, true>) => void;
   /** Returns false if the reply wasn't posted (empty, or the user needs to sign in first). */
   addReply: (parentId: string, body: string, stance?: VoteValue) => boolean;
-  /** Publish a new root thought; returns its id, or null if the user needs to sign in first. */
-  addThought: (input: { type: ContributionType; body: string; topicIds: string[] }) => string | null;
+  /** Publish a new root thought; returns its id, or null if it wasn't posted (sign-in needed, or a posting filter said no). */
+  addThought: (input: {
+    type: ContributionType;
+    body: string;
+    topicIds: string[];
+    /** quoting another thought */
+    quoteId?: string;
+    /** posting inside a community bubble */
+    bubbleId?: string;
+  }) => string | null;
+  /** Change your own thought or reply within the edit window. Returns false if not allowed. */
+  editContribution: (id: string, body: string) => boolean;
+  /** Delete your own thought or reply. With replies under it, it stays as "deleted" so the conversation survives. */
+  deleteContribution: (id: string) => void;
+  /** Re-apply mutes, blocks and reports (called when they change). */
+  refresh: () => void;
+  /** --- used by BackendSync for edits and deletes made elsewhere --- */
+  receiveUpdate: (c: Contribution) => void;
+  receiveDelete: (id: string) => void;
   /** --- used by BackendSync --- */
   setRemote: (remote: Contribution[]) => void;
   receive: (c: Contribution) => void;
@@ -75,16 +94,41 @@ export function authorLabel(c: Contribution): string {
   return isMine(c) ? "You" : (c.authorName ?? "Anonymous");
 }
 
+/** How long after posting you can still edit. */
+export const EDIT_WINDOW_MS = 15 * 60_000;
+
+export const canEdit = (c: Contribution, now = Date.now()) =>
+  isMine(c) && !c.deleted && now - Date.parse(c.createdAt ?? "0") < EDIT_WINDOW_MS;
+
+/** Hidden for this person: things they reported, and everything by people they muted or blocked. */
+function hiddenFor(c: Contribution): boolean {
+  const social = useSocial.getState();
+  if (social.reported[c.id]) return true;
+  if (isMine(c) || c.isSeed) return false;
+  const key = authorKey(c);
+  return !!social.muted[key] || !!social.blocked[key];
+}
+
+/** Seed, this device's posts and the shared database, without duplicates or hidden things. */
 const combine = (local: Contribution[], remote: Contribution[]) => {
   const seen = new Set<string>();
   const out: Contribution[] = [];
   for (const c of [...SEED.contributions, ...local, ...remote]) {
     if (seen.has(c.id)) continue;
     seen.add(c.id);
-    out.push(c);
+    if (!hiddenFor(c)) out.push(c);
   }
   return out;
 };
+
+/** Run the posting filters; shows the reason and returns false if the post should not go out. */
+function allowed(kind: "thought" | "reply", body: string, parentId: string | null): boolean {
+  const s = useContent.getState();
+  const mine = [...s.myReplies, ...s.remote].filter(isMine);
+  const problem = checkPost(kind, body, parentId, { mine, all: s.contributions, firstSeen: useSocial.getState().firstSeen });
+  if (problem) useNotice.getState().show(problem);
+  return !problem;
+}
 
 const fail = (what: string) => (error: unknown) => {
   console.error(what, error);
@@ -109,6 +153,7 @@ export const useContent = create<ContentState>()(
         const text = body.trim();
         if (!parent || !text) return false;
         if (!requireAccount("to reply")) return false;
+        if (!allowed("reply", text, parentId)) return false;
         const reply: Contribution = {
           id: newId(),
           type: "perspective",
@@ -119,13 +164,15 @@ export const useContent = create<ContentState>()(
           ...author(),
           createdAt: new Date().toISOString(),
           ...(stance && canVote(parent.type) ? { stance } : {}),
+          ...(parent.bubbleId ? { bubbleId: parent.bubbleId } : {}),
         };
         publish(reply);
         return true;
       },
 
-      addThought: ({ type, body, topicIds }) => {
+      addThought: ({ type, body, topicIds, quoteId, bubbleId }) => {
         if (!requireAccount("to post a thought")) return null;
+        if (!allowed("thought", body, null)) return null;
         const thought: Contribution = {
           id: newId(),
           type,
@@ -135,6 +182,8 @@ export const useContent = create<ContentState>()(
           topicIds,
           ...author(),
           createdAt: new Date().toISOString(),
+          ...(quoteId ? { quoteId } : {}),
+          ...(bubbleId ? { bubbleId } : {}),
         };
         publish(thought);
         return thought.id;
@@ -163,6 +212,7 @@ export const useContent = create<ContentState>()(
 
       toggleSave: (id) => {
         const on = !get().saved[id];
+        if (on && !requireAccount("to save thoughts")) return;
         const apply = (v: boolean) =>
           set((s) => {
             const saved = { ...s.saved };
@@ -192,13 +242,60 @@ export const useContent = create<ContentState>()(
         );
       },
 
+      editContribution: (id, body) => {
+        const c = get().contributions.find((x) => x.id === id);
+        const text = body.trim();
+        if (!c || !canEdit(c)) {
+          useNotice.getState().show("Thoughts can only be edited for 15 minutes after posting.");
+          return false;
+        }
+        if (text === c.body) return true;
+        const kind = c.parentId ? "reply" : "thought";
+        // Check the new wording, but don't count the post being edited as a duplicate.
+        const s0 = get();
+        const others = [...s0.myReplies, ...s0.remote].filter((x) => isMine(x) && x.id !== id && x.createdAt !== c.createdAt);
+        const problem = checkPost(kind, text, c.parentId, {
+          mine: others.map((x) => ({ ...x, createdAt: "1970-01-01T00:00:00Z" })), // no rate limit for edits
+          all: s0.contributions.filter((x) => x.id !== id),
+          firstSeen: useSocial.getState().firstSeen,
+        });
+        if (problem) {
+          useNotice.getState().show(problem);
+          return false;
+        }
+        const before = c.body;
+        const editedAt = new Date().toISOString();
+        const apply = (b: string, at?: string) => replaceEverywhere(id, (x) => ({ ...x, body: b, editedAt: at }));
+        apply(text, editedAt);
+        if (signedIn())
+          backend.editContribution(id, text).catch((e) => {
+            apply(before, c.editedAt);
+            fail("Your edit wasn't saved")(e);
+          });
+        return true;
+      },
+
+      deleteContribution: (id) => {
+        const c = get().contributions.find((x) => x.id === id);
+        if (!c || !isMine(c)) return;
+        const hasReplies = get().contributions.some((x) => x.parentId === id);
+        if (hasReplies) replaceEverywhere(id, (x) => ({ ...x, body: "", deleted: true }));
+        else removeEverywhere(id);
+        if (signedIn()) backend.deleteContribution(id).catch(fail("It wasn't deleted"));
+      },
+
+      refresh: () => set((s) => ({ contributions: combine(s.myReplies, s.remote) })),
+
+      receiveUpdate: (c) => replaceEverywhere(c.id, (x) => ({ ...x, ...c })),
+      receiveDelete: (id) => removeEverywhere(id),
+
       setRemote: (remote) => set((s) => ({ remote, contributions: combine(s.myReplies, remote) })),
 
       receive: (c) =>
         set((s) => {
-          if (s.contributions.some((x) => x.id === c.id)) return s;
+          if (s.remote.some((x) => x.id === c.id) || s.contributions.some((x) => x.id === c.id)) return s;
           const remote = [...s.remote, c];
-          return { remote, contributions: [...s.contributions, c] };
+          return { remote, contributions: hiddenFor(c) ? s.contributions : [...s.contributions, c] };
         }),
 
       setVoteCounts: (all) =>
@@ -250,6 +347,9 @@ export const useContent = create<ContentState>()(
 /** Add a new thought or reply now, then save it (to the database, or on this device). */
 function publish(c: Contribution) {
   const shared = signedIn();
+  // You hear about new replies in conversations you start or join.
+  const root = c.rootId ?? c.id;
+  if (!useSocial.getState().followedConvos[root]) useSocial.getState().toggleConvo(root);
   useContent.setState((s) =>
     shared
       ? { remote: [...s.remote, c], contributions: [...s.contributions, c] }
@@ -262,6 +362,20 @@ function publish(c: Contribution) {
       contributions: s.contributions.filter((x) => x.id !== c.id),
     }));
     fail(c.parentId ? "Your reply wasn't posted" : "Your thought wasn't posted")(e);
+  });
+}
+
+function replaceEverywhere(id: string, fn: (c: Contribution) => Contribution) {
+  useContent.setState((s) => {
+    const map = (list: Contribution[]) => list.map((x) => (x.id === id ? fn(x) : x));
+    return { myReplies: map(s.myReplies), remote: map(s.remote), contributions: map(s.contributions) };
+  });
+}
+
+function removeEverywhere(id: string) {
+  useContent.setState((s) => {
+    const keep = (list: Contribution[]) => list.filter((x) => x.id !== id);
+    return { myReplies: keep(s.myReplies), remote: keep(s.remote), contributions: keep(s.contributions) };
   });
 }
 

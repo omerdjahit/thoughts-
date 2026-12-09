@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 import { Bookmark, MessageCircle, SendHorizontal, ThumbsDown, ThumbsUp, X } from "lucide-react";
 import { sound } from "@/lib/sound";
 import { rootOf } from "@/lib/content";
@@ -9,6 +10,13 @@ import { canVote, type Contribution } from "@/lib/types";
 import { authorLabel, useContent, useVoteCounts } from "@/store/content";
 import { ShareButton } from "../ShareButton";
 import { ThoughtMeta } from "../ThoughtMeta";
+import { ThoughtMenu } from "../ThoughtMenu";
+import { QuoteEmbed } from "../QuoteEmbed";
+import { SortPicker } from "../SortPicker";
+import { sortReplies, type SortMode } from "@/lib/sort";
+import { draftFor, saveDraft } from "@/store/social";
+
+const SortContext = createContext<SortMode>("best");
 
 function Votes({ c, size = "md" }: { c: Contribution; size?: "sm" | "md" }) {
   const rawVote = useContent((s) => s.vote);
@@ -67,7 +75,15 @@ function ReplyTree({
   depth: number;
   onPick: (id: string) => void;
 }) {
-  const kids = all.filter((c) => c.parentId === parentId);
+  const sortMode = useContext(SortContext);
+  const votes = useContent(
+    useShallow((s) => ({ myVotes: s.myVotes, otherVotes: s.otherVotes, contributions: s.contributions })),
+  );
+  const kids = sortReplies(
+    all.filter((c) => c.parentId === parentId),
+    sortMode,
+    votes,
+  );
   if (!kids.length) return null;
   return (
     <ul className={depth > 0 ? "mt-1 ml-[11px] border-l border-white/10 pl-4" : "divide-y divide-white/6"}>
@@ -91,12 +107,20 @@ function ReplyTree({
                 {c.stance === 1 && <span className="font-semibold text-agree">Agrees</span>}
                 {c.stance === -1 && <span className="font-semibold text-disagree">Disagrees</span>}
                 {!c.stance && (
-                  <span className="font-semibold text-muted">{c.type === "question" ? "Asks" : depth === 0 && !c.stance ? "Answers" : "Replies"}</span>
+                  <span className="font-semibold text-muted">
+                    {c.type === "question" ? "Asks" : depth === 0 && !c.stance ? "Answers" : "Replies"}
+                  </span>
                 )}
                 {who && <span>· {who}</span>}
                 {when && <span>· {when}</span>}
+                {c.editedAt && <span>· edited</span>}
+                <ThoughtMenu thought={c} className="-my-1 ml-auto shrink-0" />
               </div>
-              <p className="mt-1 pl-[18px] font-serif text-[15px] leading-snug">{c.body}</p>
+              <p
+                className={`mt-1 pl-[18px] font-serif text-[15px] leading-snug ${c.deleted ? "text-faint italic" : ""}`}
+              >
+                {c.deleted ? "Deleted by its author." : c.body}
+              </p>
               <div className="mt-1 flex items-center gap-1 pl-2.5">
                 <button
                   type="button"
@@ -126,7 +150,17 @@ function ReplyBox({
   inputRef: React.RefObject<HTMLTextAreaElement | null>;
 }) {
   const addReply = useContent((s) => s.addReply);
-  const [text, setText] = useState("");
+  const [text, setTextRaw] = useState(() => draftFor(target.id));
+  const setText = (t: string) => {
+    setTextRaw(t);
+    saveDraft(target.id, t);
+  };
+  // Switching which bubble you reply to brings back that bubble's draft.
+  const [shownFor, setShownFor] = useState(target.id);
+  if (shownFor !== target.id) {
+    setShownFor(target.id);
+    setTextRaw(draftFor(target.id));
+  }
   const [stance, setStance] = useState<1 | -1 | undefined>(undefined);
   const votable = canVote(target.type);
   const send = () => {
@@ -219,6 +253,7 @@ export function ThoughtPanel({
   const scroller = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   const rootVotes = useVoteCounts(root?.id ?? "");
+  const [sort, setSort] = useState<SortMode>("best");
 
   const replies = useMemo(() => {
     if (!root) return [];
@@ -276,22 +311,26 @@ export function ThoughtPanel({
               {root.createdAt ? ` · ${ago(root.createdAt)}` : ""}
             </p>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close conversation"
-            className="-mr-1 self-start rounded-full p-1.5 text-muted hover:bg-white/8 hover:text-white"
-          >
-            <X size={18} />
-          </button>
+          <div className="-mr-1 flex shrink-0 items-center self-start">
+            <ThoughtMenu thought={root} />
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close conversation"
+              className="rounded-full p-1.5 text-muted hover:bg-white/8 hover:text-white"
+            >
+              <X size={18} />
+            </button>
+          </div>
         </div>
         <button
           type="button"
           onClick={() => onPick(root.id)}
-          className="mt-3 block text-left font-serif text-[22px] leading-snug font-medium"
+          className={`mt-3 block text-left font-serif text-[22px] leading-snug font-medium ${root.deleted ? "text-faint italic" : ""}`}
         >
-          {root.body}
+          {root.deleted ? "Deleted by its author." : root.body}
         </button>
+        {root.quoteId && <QuoteEmbed id={root.quoteId} className="mt-3" />}
         <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 border-b border-white/8 pb-3 text-sm text-muted">
           <span>
             <b className="font-semibold text-white">{count}</b> {count === 1 ? "reply" : "replies"}
@@ -331,17 +370,24 @@ export function ThoughtPanel({
           <ShareButton thought={root} className="text-white/80" label="" />
         </div>
 
+        {count > 1 && (
+          <div className="mt-3 flex justify-end">
+            <SortPicker value={sort} onChange={setSort} />
+          </div>
+        )}
         {count ? (
-          <ReplyTree
-            parentId={root.id}
-            all={replies}
-            highlight={selectedId}
-            depth={0}
-            onPick={(id) => {
-              onPick(id);
-              requestAnimationFrame(() => input.current?.focus({ preventScroll: true }));
-            }}
-          />
+          <SortContext.Provider value={sort}>
+            <ReplyTree
+              parentId={root.id}
+              all={replies}
+              highlight={selectedId}
+              depth={0}
+              onPick={(id) => {
+                onPick(id);
+                requestAnimationFrame(() => input.current?.focus({ preventScroll: true }));
+              }}
+            />
+          </SortContext.Provider>
         ) : (
           <p className="py-6 text-center text-sm text-muted">No replies yet. Start the conversation.</p>
         )}

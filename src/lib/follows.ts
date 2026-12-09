@@ -1,4 +1,4 @@
-import { SEED, topicsById } from "./content";
+import { SEED, onTopicsChange, topicsById } from "./content";
 
 /**
  * Following works at any level: a whole territory (Sport), or just a subtopic
@@ -7,7 +7,12 @@ import { SEED, topicsById } from "./content";
 export type Follows = Record<string, true>;
 
 const childrenOf = new Map<string, string[]>();
-for (const t of SEED.topics) if (t.parentId) childrenOf.set(t.parentId, [...(childrenOf.get(t.parentId) ?? []), t.id]);
+const index = () => {
+  childrenOf.clear();
+  for (const t of SEED.topics) if (t.parentId) childrenOf.set(t.parentId, [...(childrenOf.get(t.parentId) ?? []), t.id]);
+};
+index();
+onTopicsChange(index); // community bubbles join the tree at runtime
 
 export const subtopicIds = (id: string) => childrenOf.get(id) ?? [];
 

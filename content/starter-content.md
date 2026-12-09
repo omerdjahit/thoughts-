@@ -15,9 +15,9 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
 ## Psychology
 **Overthinking**
 - Q: Why do we replay embarrassing moments from years ago but forget yesterday's lunch?
-  - P: Our brains file social mistakes as survival threats. Being rejected by the group used to be genuinely dangerous.
+  - P: Our brains file social mistakes as survival threats. Being pushed out of the group used to mean you didn't survive the winter.
     - P[+]: This makes so much sense. My body reacts like I'm in danger when I remember saying "you too" to a waiter who said enjoy your meal.
-    - P[-]: Evolutionary explanations for everything feel a bit too neat to me tbh.
+    - P[-]: Evolutionary explanations for everything feel a bit too neat. You can explain anything with "cavemen".
   - P: Because embarrassment is the only memory that comes with a free re-live button.
     - Q: Does replaying them ever actually teach us anything?
       - P: Sometimes. I stopped interrupting people after cringing about it for about five years straight.
@@ -26,12 +26,12 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
 - P: Overthinking is just caring with nowhere to go.
   - P[-]: Or it's fear dressed up as preparation.
     - P[+]: Fear dressed up as preparation is exactly what my 3am brain is doing.
-  - P[+]: Saving this. I needed to hear it today honestly.
+  - P[+]: Then the fix isn't to stop caring. It's to give the caring a job.
   - P[-]: Bit generous. Sometimes overthinking is just a habit, not a sign you care.
 - Q: Is there a difference between overthinking and reflecting?
   - P: Reflecting ends with a decision. Overthinking just loops.
   - P: Reflecting looks back to learn. Overthinking looks back to punish.
-  - P: Honestly from the inside they feel identical until you notice you've been at it for an hour.
+  - P: From the inside they feel identical. The clock is the only way to tell.
 - I: Give your worries a 15 minute slot every day. Outside that slot, they have to wait.
   - P[+]: Tried this during exams and it actually worked. Weirdly the worries got bored.
   - P[-]: My worries do not respect scheduling.
@@ -43,7 +43,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - Q: Then is it possible to miss something you never actually felt at the time?
     - P: Yes. I miss uni and I was miserable for half of it.
     - P: That's the brain editing out the boring bits. It's a highlights reel.
-  - P[-]: I genuinely miss who I was. More curious, less careful.
+  - P[-]: No, I miss who I was. More curious, less careful.
 - Q: If you could delete one memory, would you still be you?
   - P: The memories that hurt most are often the ones holding the rest of you together.
   - P: I'd delete one and gladly be slightly different.
@@ -170,10 +170,10 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
 - I: Measure a week by what you remember, not what you finished.
   - P[+]: My most productive weeks are the ones I remember least. That says a lot.
   - P[-]: Some weeks the finished stuff is what pays the bills.
-- Q: Why does time speed up as we get older?
-  - P: Each year is a smaller slice of your total life. At 5, a year is 20% of everything.
-  - P: Fewer new experiences. Routine compresses time. Travel stretches it back out.
-  - P: Because adults don't have summer holidays. That's it. That's the whole reason.
+- Q: If you got one extra hour every day, what would you actually do with it?
+  - P: Be honest: scroll. I'd tell everyone I was reading, then scroll.
+  - P: Sleep. Nobody who says 'learn a language' has a toddler.
+  - P: If I wouldn't use the hour I already waste, a new one wouldn't change anything.
 - P: Being busy is not the same as being productive, and neither is the same as living.
   - P[+]: Read this at my desk at 7pm. Going home.
   - P[+]: Busy became a status symbol somewhere along the way.
@@ -195,9 +195,9 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
 - Q: Do we regret the things we did or the things we didn't do more?
   - P: Short term, what we did. Long term, always what we didn't.
   - P: The things I didn't say to my best friend before he moved. Still think about it.
-  - P: Honestly, I regret a few haircuts more than any missed opportunity.
+  - P: I regret a few haircuts more than any missed opportunity. Not everything has to be deep.
 - P: Regret is just proof you grew. The old you didn't know better.
-  - P[+]: Kinder way to look at it. I'll take it.
+  - P[+]: Cringing at old you is just new you having better taste.
   - P[-]: Sometimes the old you did know better and chose wrong anyway.
 
 ## Relationships
@@ -260,10 +260,10 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P[-]: In the UK in February? I'll take the dinner thanks.
 
 **Breakups**
-- Q: Can you stay friends with an ex?
-  - P: Only once neither of you secretly hopes for more.
-  - P: Yes, and she's one of my best friends now. Took three years though.
-  - P: Never managed it. The history is always in the room.
+- Q: Is it kinder to end things cleanly or let them fade?
+  - P: Cleanly. Fading is just a breakup where only one person knows it's happening.
+  - P: Got faded on once. Took me months to realise it was over. A text would've been kinder.
+  - P: Sometimes fading is mutual and nobody needs a big conversation about it.
 - P: Some relationships are meant to teach you, not keep you.
   - P[+]: My first relationship taught me what I'd never put up with again. Grateful for it now.
   - P[-]: That's what people say to feel better about wasted years.
@@ -311,7 +311,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P: Legacy. Some players lifted nothing and changed how the game is played.
 - Q: Should footballers speak out on social issues?
   - P: They have a platform. Using it for good is the least they can do.
-  - P: I just want them to play football tbh.
+  - P: They're 22 and got picked for their feet. Why do we expect them to have the answers?
   - P: Some of the best things footballers have done have been off the pitch.
 
 **Football / Rivalries**
@@ -331,7 +331,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P[-]: Sometimes you need a big push to break a plateau.
 - Q: Is the gym about health or appearance for most people?
   - P: Appearance gets them in the door. Health keeps them there.
-  - P: Honestly mostly mirrors. Including me.
+  - P: Mostly mirrors. Including me.
   - P: For me it's my mental health. Best therapy I can afford.
 - I: Walk every phone call. You'll hit 10,000 steps without trying.
   - P[+]: Started doing this at work. Colleagues now think I'm always outside.
@@ -392,7 +392,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
 **Industry / Streaming**
 - Q: Have streaming algorithms made music better or just more similar?
   - P: More similar. Songs are now written to survive the skip button.
-  - P: Never been easier to find something genuinely weird. You just have to look.
+  - P: Never been easier to find something properly weird. You just have to look past the homepage.
   - P: Intros are basically dead. Hook in the first 5 seconds or you're skipped.
 - P: An artist's best album is almost always the one before they got famous.
   - P[+]: Hunger makes better art than comfort.
@@ -408,7 +408,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P: Every protest I've been to had a song. That counts for something.
 - P: Every generation thinks the music was better in their day.
   - P[+]: My dad still thinks music died in 1979.
-  - P[-]: Some decades genuinely were better. I will not be taking questions.
+  - P[-]: Some decades really were better. I will not be taking questions.
 
 **Live music**
 - Q: Is filming at gigs ruining them?
@@ -426,12 +426,12 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - Q: Would finding life out there change how we treat life down here?
     - P: I'd like to think so. Realistically we'd argue about it on the internet for a week.
   - P: The silence is the scariest part. Either they're not there or they're hiding.
-- Q: Should we colonise Mars before we fix Earth?
-  - P: There is no "before". We can do both, and learning one helps the other.
-  - P: A backup planet is a terrible excuse to neglect the original.
-  - P: Mars is a desert with no air. Earth on its worst day is still nicer.
+- Q: Is space exploration worth the money while people on Earth go hungry?
+  - P: Sat-nav, weather forecasts and crop monitoring all came from looking up. It's not either-or.
+  - P: The money isn't what keeps people hungry. Politics is. Cancelling rockets wouldn't fix that.
+  - P: Hard to tell a food bank volunteer that a billionaire's rocket is for all of us.
 - P: Looking at the night sky is the quickest way to make your problems feel small.
-  - P[+]: Went camping away from city lights for the first time. Genuinely changed something in me.
+  - P[+]: Went camping away from city lights for the first time. Haven't looked at my phone the same way since.
   - P[-]: It makes me feel anxious and tiny, not calm.
 - Q: Would you go on a one-way trip to Mars?
   - P: No chance. I like trees too much.
@@ -461,7 +461,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P: Physics doesn't care what we feel, but we do. Feels like enough.
 - P: Consciousness is the biggest unsolved mystery in science.
   - P[+]: We can map the brain but not explain why it feels like anything.
-  - P[-]: Dark matter would like a word.
+  - P[-]: We don't know what 95% of the universe is made of. Consciousness has competition.
 
 **Environment**
 - Q: Is individual action on climate meaningful, or a distraction from systemic change?
@@ -496,7 +496,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P: Creativity needs wanting to say something. AI doesn't want anything.
   - P: As a designer, it's a great sketch partner and a terrible finisher.
 - Q: Will AI change education more than the internet did?
-  - P: It'll end homework as we know it. Good riddance honestly.
+  - P: It'll end homework as we know it. Good riddance.
   - P: A tutor for every kid that never gets tired. That's huge.
   - P: Teachers aren't just information. They're who notices you're struggling.
 - P: The most important skill in the next 10 years will be knowing what questions to ask.
@@ -520,7 +520,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
 - Q: Has modern life made us more connected or more alone?
   - P: More connected to strangers, less connected to neighbours.
   - P: Both at once. I talk to 50 people a day and feel seen by none.
-  - P: The groupchat with my uni friends is genuinely the best thing in my life.
+  - P: The group chat with my uni friends is the best thing in my life, and we live in four countries.
 - Q: Would you delete all your social media for £10,000?
   - P: In a heartbeat. I'd probably pay to delete it.
   - P: No. My small business lives on Instagram.
@@ -536,7 +536,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P: Depends who's holding the data. A government? A company? Big difference.
 - P: "I've got nothing to hide" only works until the rules change.
   - P[+]: History is full of people who had nothing to hide until suddenly they did.
-  - P[-]: I genuinely don't care if Google knows I buy too many trainers.
+  - P[-]: I really don't care if Google knows I buy too many trainers.
 
 **Future**
 - Q: Which job that exists today will sound strangest in 50 years?
@@ -591,10 +591,10 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P: You taste the dish without tasting the effort.
   - P: You didn't see how much butter went in.
   - P: No washing up waiting for you. That's flavour.
-- Q: Is breakfast really the most important meal of the day?
-  - P: That line was invented by a cereal company.
-  - P: For me, yes. I'm a monster without it.
-  - P: Coffee is my breakfast and I'm thriving. Mostly.
+- Q: Should kids be made to finish everything on their plate?
+  - P: I'm 40 and still can't leave food. That rule outlived its purpose by about 35 years.
+  - P: Make them try everything once. Finishing it is a different lesson, and not a great one.
+  - P: My nan lived through rationing. Wasting food is the one thing she can't forgive.
 
 **Health**
 - Q: Is there such a thing as a "bad" food, or only bad habits?
@@ -628,7 +628,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P: More. Online is where I found people like me when nobody at school got me.
 - P: You're allowed to outgrow the person everyone remembers you as.
   - P[+]: Going home for Christmas and being treated like I'm 16 again is exhausting.
-  - P[+]: Needed this. Changed a lot this year and some people don't like it.
+  - P[+]: Changed a lot this year. The people who liked the old me best were the ones who benefited from it.
 
 **Art**
 - Q: Does art need to be made by a human to matter?
@@ -665,7 +665,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P[-]: Doing the right thing in public still counts. It sets an example.
 - Q: Would you push a button that gave you £1 million but a stranger somewhere lost £1,000?
   - P: No. It'd ruin the money for me.
-  - P: Honestly? Probably yes. And I'd feel bad for a week.
+  - P: Probably yes, if I'm honest. And I'd feel bad for about a week.
   - P: The question is designed to make you feel bad either way.
 
 **Existence**
@@ -678,13 +678,13 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P: A good conversation matters while it's happening. That's enough.
 - P: We're all just making it up and hoping nobody notices.
   - P[+]: Met a CEO once. Absolutely winging it. Changed my life.
-  - P[-]: Some people genuinely know what they're doing. Like pilots, hopefully.
+  - P[-]: Some people really do know what they're doing. Pilots, hopefully.
 
 **Justice**
 - Q: Is a fair society one where everyone gets the same, or one where everyone gets what they need?
   - P: Same rules, different support. That's my best attempt.
   - P: What they need. Treating unequal situations equally isn't fair.
-  - P: Same. Once you decide what people "need", someone has to be in charge of that.
+  - P: Same for all. Once you decide what people "need", someone has to be in charge of that.
 - P: Prisons should focus on rehabilitation, not punishment.
   - P[+]: Norway does it and their reoffending rate is tiny.
   - P[-]: Victims deserve to see consequences too.
@@ -698,10 +698,10 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P[+]: Debate club made me do this. Changed my mind on two things.
   - P[-]: Some views don't deserve a fair hearing.
     - P[-]: Understanding a view isn't the same as agreeing with it.
-- Q: If you could live inside a perfect simulation of happiness, would you plug in?
-  - P: No. I'd rather have real problems than fake joy.
-  - P: How would you even know you're not already in one?
-  - P: After the week I've had? Plug me in.
+- Q: If you could know the answer to one big question, but never tell anyone, would you want to?
+  - P: Yes. Knowing matters more to me than being believed.
+  - P: No. A secret that size would eat me alive.
+  - P: Depends on the question. Is there an afterlife? I'd take it and smile at funerals.
 
 ## Money & Work
 **Work**
@@ -734,10 +734,10 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P: Taxes, pensions, credit scores. Should be a GCSE.
 
 **Careers / Ambition**
-- Q: Is hustle culture a path to success or a slow burnout?
-  - P: Hustle works in seasons. As a lifestyle, it breaks people.
-  - P: Burned out at 26. Nobody gave me a medal.
-  - P: Building something early does need long hours. Just don't make it your personality.
+- Q: Is ambition something you're born with, or something you catch from other people?
+  - P: Caught. Everyone ambitious I know had one person who believed in them early.
+  - P: Born. Same parents, same house. My brother wants a quiet life, I want everything.
+  - P: You catch it, and you can lose it too. Burned out at 26 and the ambition went with it.
 - I: Judge a job by how you feel on Sunday evening.
   - P[+]: Sunday dread was how I knew I had to leave my last job.
   - P[-]: Everyone gets Sunday dread. It's just the weekend ending.
@@ -768,7 +768,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
 **Football / Leagues / Premier League**
 - P: The Premier League is the best league in the world because of the money, not the football.
   - P[+]: Half the La Liga teams couldn't afford a Championship side's wage bill.
-  - P[-]: The money brought the best coaches. The football genuinely got better.
+  - P[-]: The money brought the best coaches. The football really did get better.
 - Q: Should the Premier League bring back winter breaks properly?
   - P: Players are exhausted by March. Yes.
   - P: Boxing Day football is sacred. Don't touch it.
@@ -791,7 +791,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
 **Football / Leagues / Premier League / Clubs / Liverpool**
 - P: Anfield on a European night is the best atmosphere in world football.
   - P[+]: Went once for a Champions League game. Hair on my arms stood up for 90 minutes.
-  - P[-]: Dortmund's Yellow Wall would like a word.
+  - P[-]: Stand on Dortmund's Yellow Wall once. Twenty-five thousand people on one terrace.
 - Q: Can any manager follow a legend and succeed?
   - P: It's the hardest job in football. The next guy is always compared.
   - P: Yes, if they don't try to copy the last one.
@@ -900,7 +900,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P: Every few years someone says it's back. It's always been here for the real fans.
 - P: Grime was the most British music ever made.
   - P[+]: Recorded in bedrooms in East London on pirate radio. Can't get more British.
-  - P[-]: Britpop would like a word.
+  - P[-]: More British than Britpop? Oasis fans will be in the comments.
 
 **Genres / Pop**
 - P: Pop music is harder to make well than people think.
@@ -929,7 +929,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
 - P: Afrobeats is the most exciting global sound right now.
   - P[+]: Every party I've been to this year has been Afrobeats by midnight.
   - P[+]: It's crossed over without losing what makes it special.
-  - P[-]: Amapiano is the more exciting sound, honestly.
+  - P[-]: Amapiano is the more exciting sound. Afrobeats is already the mainstream.
 
 **Genres / Classical**
 - Q: Why don't more young people listen to classical music?
@@ -1085,9 +1085,9 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
 
 ## Relationships
 **Love / Marriage**
-- Q: Is marriage still relevant?
+- Q: Would you still get married if it came with no legal or tax benefits?
   - P: It's a promise in front of everyone you love. That still matters.
-  - P: Lots of couples are committed without it. A paper doesn't make it real.
+  - P: Probably not, if I'm honest. The paperwork is half the reason people bother now.
 
 **Love / Marriage / Weddings**
 - P: Weddings have become a performance for Instagram instead of a celebration.
@@ -1109,7 +1109,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
 **Emotions / Anxiety / Social anxiety / Public speaking**
 - Q: Why is public speaking scarier than things that are actually dangerous?
   - P: Being judged by the group used to mean being kicked out of the group. Our brains still think that's death.
-  - P: I'd honestly rather do a bungee jump than a best man speech.
+  - P: I'd rather do a bungee jump than a best man speech, and I'm scared of heights.
   - P: The trick for me was realising nobody remembers your speech as much as you do.
 - I: Start every talk with a story, not a slide. Your nerves settle once people are listening.
   - P[+]: Tried this at work. First time I didn't shake.
@@ -1197,9 +1197,9 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
 - P: University teaches you more about living with people than about your degree.
   - P[+]: I learned more from fighting over the washing up than in any lecture.
   - P[-]: Speak for yourself, I'm a doctor now. The degree mattered.
-- Q: Is uni still worth the debt?
-  - P: For medicine, law, engineering, yes. For the rest, it depends what you do with it.
-  - P: The degree didn't get me the job. The people I met there did.
+- Q: If you went back to uni now, what would you do differently?
+  - P: Go to the lectures. I paid nine grand a year to sleep through them.
+  - P: Join more societies. The degree didn't get me the job. The people I met there did.
 
 **Growing up / First jobs**
 - P: Every first job should be in hospitality or retail. It teaches you how to treat people.
@@ -1243,7 +1243,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
 **Dating / Situationships**
 - P: A situationship is just a relationship where one person is waiting for the other to decide.
   - P[+]: Eight months of "let's not put a label on it". He's engaged now. To someone else.
-  - P[-]: Sometimes both people genuinely want it casual and that's fine.
+  - P[-]: Sometimes both people really do want it casual. Not every story has a villain.
 
 **Love / Marriage / Weddings / Guest etiquette**
 - Q: Is a child-free wedding rude?
@@ -1329,10 +1329,10 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P: Putting all humanity on one planet is risky. A backup makes sense.
 
 **Space / Aliens**
-- Q: Are we alone in the universe?
-  - P: Billions of galaxies. We'd have to be incredibly special for the answer to be yes.
-  - P: Probably not alone, but too far apart to ever meet. Which is somehow worse.
-  - P: If they're out there and haven't visited, maybe they've seen us and decided no.
+- Q: If we picked up a signal from aliens tomorrow, should we answer it?
+  - P: Not until we know who's asking. Every explorer in history was bad news for someone.
+  - P: It'd take centuries to get there and back. We'd be replying for our great-great-grandkids.
+  - P: Who gets to speak for all of Earth? We'd never agree on what to say.
 
 **Biology / Genetics / Gene editing**
 - P: Editing genes to prevent disease is fine. Editing them to choose eye colour is where it goes wrong.
@@ -1346,9 +1346,9 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P: Neither. With my luck I'd land in the middle of a plague.
 
 **Mind / Consciousness**
-- Q: Could a machine ever be conscious?
-  - P: If consciousness comes from physical stuff in brains, I don't see why not.
-  - P: It could act conscious. Whether anyone's home is a different question.
+- Q: If a machine told you it was in pain, would you believe it?
+  - P: I can't prove you're in pain either. I just take your word for it.
+  - P: Depends whether it was built to say that. A parrot can say it too.
 
 **Environment / Climate / Electric cars**
 - P: Electric cars are better, but they won't save us. Fewer cars will.
@@ -1440,7 +1440,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
 **Film / Superheroes / Marvel**
 - Q: Has the superhero era made films worse?
   - P: It's made cinemas only show one kind of film. That's the problem, not the films.
-  - P: Some of them are genuinely great. Snobbery about genre is old.
+  - P: Some of them are great films. Snobbery about genre is old.
   - P: Twenty years of the same story with different costumes. I'm tired.
 
 **Film / Superheroes / Marvel / Spider-Man**
@@ -1493,7 +1493,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
 
 **Schools / Stoicism / Marcus Aurelius / Meditations**
 - Q: Is Meditations actually useful, or just a book people quote on Instagram?
-  - P: Read it in a bad year. It genuinely helped. Short chapters, no fluff.
+  - P: Read it in a bad year. It actually helped. Short chapters, no fluff.
   - P: Both. The quotes are popular because they're good.
 
 **Schools / Utilitarianism**
@@ -1553,7 +1553,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
 **Work / Remote work**
 - Q: Is working from home better for everyone, or just for people with space?
   - P: In a studio flat, WFH means working from bed. Not great.
-  - P: Got two hours of my day back. I'm not going back.
+  - P: No commute means I eat breakfast with my kids. You can't put that on a spreadsheet.
   - P: Juniors learn by overhearing. Remote makes that much harder.
 
 **Work / Remote work / Four-day week**
@@ -1611,7 +1611,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
     - P[+]: My mum hates when people romanticise the 80s. She remembers the strikes.
 - P: Nostalgia is a business now. Every film is a remake and every brand is "retro".
   - P[+]: They're selling me my own childhood back at £40 a T-shirt.
-  - P[-]: Some things were genuinely good. Bringing them back isn't cynical.
+  - P[-]: Some things really were good. Bringing them back isn't cynical.
 
 **Memory / Nostalgia / Childhood TV**
 - Q: Was kids' TV actually better when you were young, or is that just nostalgia?
@@ -1619,7 +1619,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P: It was slower. Kids' TV now moves so fast it makes me dizzy.
     - P[+]: Watch an old episode of anything next to a new one. The pace is wild.
     - P[-]: Kids today have amazing shows. Bluey is better than anything I watched.
-      - P[+]: Bluey is better than most adult TV, honestly.
+      - P[+]: Bluey has made more grown men cry than any drama on telly.
 
 **Habits / Phones**
 - Q: Is it possible to have a healthy relationship with your phone?
@@ -1628,7 +1628,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P: Not really. They're designed by thousands of people paid to keep you on it.
   - P: Mine lives in another room after 10pm. Best sleep of my adult life.
 - I: Put your apps in folders on the second page. The extra swipe is just enough friction.
-  - P[+]: Tiny trick, huge difference.
+  - P[+]: Moved Instagram off my home screen. Opened it a third as often the first week.
   - P[-]: I just learned to swipe faster.
 
 **Happiness / Gratitude**
@@ -1653,7 +1653,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
     - P[+]: Same. Shower thoughts are the last place boredom survives.
   - P[-]: Boredom is fine for adults with interesting heads. For some people it's just misery.
 - Q: When was the last time you were properly bored?
-  - P: Honestly can't remember. That's a bit scary.
+  - P: Can't remember. That's a bit scary.
   - P: Airport with a dead phone. Ended up talking to a stranger for two hours. Lovely.
 
 **Emotions / Crying**
@@ -1678,7 +1678,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P: That I was kind. Not impressive. Kind.
     - P[+]: Went to a funeral last year. Nobody mentioned his job once. Just how he made people feel.
   - P: That I made them laugh.
-  - P: Honestly I'm not bothered. I'll be gone. I care how I treat them now.
+  - P: I'm not bothered. I'll be gone. I care how I treat them now.
 - P: You don't need to change the world. Changing a few lives is already a legacy.
   - P[+]: My old teacher has no idea she's the reason I went to uni.
     - I: Tell her. Send the message. People rarely know.
@@ -1750,7 +1750,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
     - P[+]: I sent a "thinking of you" text to an old friend. We're meeting next week after five years.
   - P: Fading is fine. Ghosting someone who was close is cruel.
 - P: Friendships don't end with a fight. They end with "we should catch up soon" and then nothing.
-  - P[+]: Painfully accurate.
+  - P[+]: "We should catch up soon" is the politest goodbye in the language.
   - P[-]: Real friends pick up where you left off even after years.
 
 **Friendship / Best friends**
@@ -1959,7 +1959,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
 - Q: Are AI covers of famous voices harmless fun or a problem?
   - P: Fun until someone uses a dead singer's voice to sell something.
     - P[+]: A voice is part of who you are. It shouldn't be for anyone to use.
-  - P: Some of them are genuinely brilliant. I laughed for ages at one.
+  - P: Some of them are brilliant. I laughed for ages at one.
   - P[-]: It's no different from impressionists, and they've existed forever.
     - P: An impressionist can't make a thousand songs a day.
 
@@ -2043,7 +2043,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
 - Q: Is searching the internet getting worse?
   - P: Half the results are adverts and the other half are written to rank, not to help.
     - P[+]: I add "reddit" to every search now just to find a real person's opinion.
-      - P[+]: Everyone does this. That says everything.
+      - P[+]: When people add the name of a forum to find the truth, the search engine has already lost.
   - P: It's not worse, there's just much more junk to search through.
   - P: Asking an AI is faster now, but I never know if it's made something up.
 - P: The internet used to feel like a library. Now it feels like a shopping centre.
@@ -2139,10 +2139,10 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
     - P[+]: Rice is the great humbler. Get a rice cooker and never think about it again.
       - P[-]: A rice cooker for one food? My kitchen isn't that big.
   - P: My mum's lasagne is famous in our family for being terrible. We love it anyway.
-- Q: Why does food taste better when someone else makes it?
-  - P: You didn't have to smell it for an hour first.
-  - P: No washing up waiting. That's half the flavour.
-  - P: Care is an ingredient. Someone made it for you.
+- Q: What's a cooking rule you were taught that turned out to be nonsense?
+  - P: Oil in the pasta water. It does nothing except make the sauce slide off.
+  - P: Searing meat to "seal in the juices". It browns it, which is good, but it seals nothing.
+  - P: That you can't refreeze anything. Cooked from frozen and refrozen is fine. My mum still won't believe me.
 
 **Cooking / Spice levels**
 - Q: Is liking very spicy food a real taste or just showing off?
@@ -2236,12 +2236,12 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
     - P[+]: "Could be worse" is the national motto.
 
 **Society / Loneliness**
-- P: Loneliness is one of the biggest problems nobody talks about.
-  - P[+]: You can be lonely with 500 contacts in your phone.
-    - P[+]: Being connected isn't the same as being known.
-  - P: Older people especially. Some go days without talking to anyone.
+- P: The cure for loneliness isn't being around people. It's being useful to someone.
+  - P[+]: My grandad started volunteering at a food bank after my nan died. It gave him a reason to put a shirt on.
+    - P[+]: Being needed is a different feeling from being liked. Both matter.
+  - P: Useful helps, but sometimes you just need someone to sit with you and not fix anything.
 - I: Every café should have a "chatter table" where sitting down means you're happy to talk to a stranger.
-  - P[+]: Some places already do this. Lovely idea.
+  - P[+]: My local café has one. I've met a retired engineer, a nurse and a man who restores clocks.
   - P[-]: Introverts would avoid that café forever.
     - P: Fine, it's one table. Everyone else can sit wherever they like.
 
@@ -2283,18 +2283,18 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P[+]: Or 35. Or 45. It's a lie that everyone else has it sorted.
 
 **Mind / Identity**
-- Q: If you replaced every part of yourself bit by bit, would you still be you?
-  - P: Your body already does this. Most of your cells are newer than you think.
-    - P[+]: So I'm a ship of Theseus with anxiety.
-  - P: You're your memories and your habits, not your atoms.
-  - P: I'm not the same person I was at 15. Thankfully.
-    - P[+]: Same name, completely different person. That's growing up.
+- Q: Is your personality something you have, or something other people bring out of you?
+  - P: I'm a different person with my mum, my mates and my boss. Which one is the real me?
+    - P[+]: All of them. You're the whole set, not one version.
+  - P: Something you have. The people around you just decide which bits come out.
+  - P: My best friend makes me funnier. I'm not sure that version of me exists without her.
+    - P[+]: That's the best test of a friendship. Who are you when you're with them?
 
 **Thought experiments / Experience machine**
 - Q: Would you plug into a machine that gave you a perfect, happy fake life?
   - P: No. I want my happiness to be real, even if it's smaller.
     - P[+]: Knowing it's fake would ruin it, even if I forgot.
-  - P: Honestly, after this week? Tempting.
+  - P: After this week? Tempting.
   - P: How do we know we aren't already plugged in?
     - P: That's the simulation question in a different hat.
 

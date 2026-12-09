@@ -54,3 +54,34 @@ export function rootOf(topicId: string): Topic | undefined {
 export function primaryTopic(c: Contribution): Topic | undefined {
   return topicsById.get(c.topicIds[0]);
 }
+
+/**
+ * Community bubbles (see store/bubbles.ts) join the topic tree at runtime as topics with
+ * ids like "bubble:<id>" under the territory they belong to, so the map, follows,
+ * breadcrumbs and search treat them like any other topic.
+ */
+const topicListeners = new Set<() => void>();
+
+export function registerTopics(extra: Topic[]) {
+  let changed = false;
+  for (const t of extra) {
+    const existing = topicsById.get(t.id);
+    if (existing) {
+      if (existing.name !== t.name) {
+        existing.name = t.name;
+        changed = true;
+      }
+      continue;
+    }
+    if (!topicsById.has(t.parentId ?? "")) continue; // its territory must exist
+    SEED.topics.push(t);
+    topicsById.set(t.id, t);
+    changed = true;
+  }
+  if (changed) topicListeners.forEach((fn) => fn());
+}
+
+export function onTopicsChange(fn: () => void): () => void {
+  topicListeners.add(fn);
+  return () => topicListeners.delete(fn);
+}

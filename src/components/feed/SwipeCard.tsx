@@ -9,6 +9,7 @@ import { TYPE_LABEL, type Contribution } from "@/lib/types";
 import { useContent } from "@/store/content";
 import { useFeedState } from "@/store/feed";
 import { TakeMeButton } from "./TakeMeButton";
+import { VoteResult } from "./VoteResult";
 
 const DRAG_COMMIT = 24; // sideways drag beyond this decides the side, whatever half you pressed
 const WHEEL_COMMIT = 90;
@@ -43,6 +44,8 @@ export function SwipeCard({
   // nx, ny: where the pointer is on the card, -1..1 from its centre.
   const [pose, setPose] = useState({ nx: 0, ny: 0, dx: 0, pressed: false, hover: false });
   const [gone, setGone] = useState<Side | 0>(0);
+  const [result, setResult] = useState<Side | 0>(0);
+  const undo = useFeedState((s) => s.undo);
 
   const topic = primaryTopic(target);
   const root = topic ? rootOf(topic.id) : undefined;
@@ -63,12 +66,22 @@ export function SwipeCard({
     navigator.vibrate?.(14);
     setLastSwipe({ key: itemKey, thoughtId: target.id, value: v, prev, at: Date.now() });
     setGone(v);
-    leaveTimer.current = setTimeout(() => markAnswered(itemKey), 420);
+    leaveTimer.current = setTimeout(() => setResult(v), 420);
   };
   useEffect(() => {
     commitRef.current = commit;
   });
   useEffect(() => () => clearTimeout(leaveTimer.current), []);
+  // "Bring back": the card returns to its voting state.
+  useEffect(() => {
+    if (undo?.key !== itemKey) return;
+    clearTimeout(leaveTimer.current);
+    /* eslint-disable react-hooks/set-state-in-effect */
+    setGone(0);
+    setResult(0);
+    setPose({ nx: 0, ny: 0, dx: 0, pressed: false, hover: false });
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, [undo, itemKey]);
 
   const locate = (e: React.PointerEvent) => {
     const r = card.current!.getBoundingClientRect();
@@ -172,6 +185,8 @@ export function SwipeCard({
     ? `translateX(${x}px) rotateZ(${x / 24}deg) rotateY(${gone * 25}deg)`
     : `translateX(${pose.dx * 0.9}px) rotateZ(${pose.dx / 40}deg) rotateY(${tiltY}deg) rotateX(${tiltX}deg) scale(${pose.pressed ? 0.965 : pose.hover ? 1.012 : 1})`;
   const settle = pose.pressed ? "transform 0.08s linear" : "transform 0.45s cubic-bezier(0.2, 1.3, 0.3, 1)";
+
+  if (result) return <VoteResult target={target} side={result} onNext={() => markAnswered(itemKey)} />;
 
   return (
     <div className="flex h-full snap-start snap-always overflow-y-auto px-4 py-3 sm:px-8">

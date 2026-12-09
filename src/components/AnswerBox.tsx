@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Send, ThumbsDown, ThumbsUp } from "lucide-react";
 import { LogoMark } from "./Logo";
 import { useContent } from "@/store/content";
+import { draftFor, saveDraft } from "@/store/social";
 import { canVote, type Contribution, type VoteValue } from "@/lib/types";
 
 /**
@@ -16,13 +17,18 @@ export function AnswerBox({ thought, onSent, disabled }: { thought: Contribution
   const myVote = useContent((s) => s.myVotes[thought.id]);
   const voteable = canVote(thought.type);
   const [side, setSide] = useState<VoteValue | null>(null);
-  const [draft, setDraft] = useState("");
+  const [draft, setDraftRaw] = useState(() => draftFor(thought.id));
+  const setDraft = (t: string) => {
+    setDraftRaw(t);
+    saveDraft(thought.id, t);
+  };
   const ready = !disabled && draft.trim().length > 0 && (!voteable || side !== null);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!ready) return;
     if (!addReply(thought.id, draft, side ?? undefined)) return;
+    saveDraft(thought.id, "");
     // Picking a side also records your vote on the thought, so there is one place to agree or disagree.
     if (side && myVote !== side) vote(thought.id, side);
     onSent();

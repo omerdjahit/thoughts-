@@ -158,7 +158,7 @@ export function buildGraph({
     add({
       id: c.id,
       kind: "thought",
-      label: c.body,
+      label: c.deleted ? "Deleted" : c.body,
       parentId: topicId,
       rootTopicId: rootOf(topicId).id,
       depth: nodes.get(topicId)!.depth + 1,
@@ -175,7 +175,7 @@ export function buildGraph({
       add({
         id: r.id,
         kind: "reply",
-        label: r.body,
+        label: r.deleted ? "Deleted" : r.body,
         parentId: parent.id,
         rootTopicId: parent.rootTopicId,
         depth: parent.depth + 1,

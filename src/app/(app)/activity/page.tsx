@@ -1,6 +1,12 @@
 "use client";
 
-import { Bell } from "lucide-react";
+import { useState } from "react";
+import Link from "next/link";
+import { Bell, CircleDot, Settings } from "lucide-react";
+import { useSocial } from "@/store/social";
+import { ThoughtMenu } from "@/components/ThoughtMenu";
+import { Notifications } from "@/components/activity/Notifications";
+import { SuggestedTopics } from "@/components/activity/SuggestedTopics";
 import { rootTopics } from "@/lib/content";
 import { topicStyle } from "@/lib/topic-style";
 import { useContent } from "@/store/content";
@@ -17,7 +23,11 @@ import { ThinkingProfile } from "@/components/activity/ThinkingProfile";
 export default function ActivityPage() {
   const contributions = useContent((s) => s.contributions);
   const saved = useContent((s) => s.saved);
-  const savedThoughts = contributions.filter((c) => saved[c.id]);
+  const hideProfile = useSocial((s) => s.settings.hideProfile);
+  const collections = useSocial((s) => s.collections);
+  const [collection, setCollection] = useState<string | null>(null);
+  const inCollection = collections.find((c) => c.id === collection);
+  const savedThoughts = contributions.filter((c) => saved[c.id] && (!inCollection || inCollection.ids.includes(c.id)));
   const { yours, joined, repliesFromOthers, myVotes } = useThreadActivity();
   const empty = yours.length === 0 && joined.length === 0;
 
@@ -39,7 +49,9 @@ export default function ActivityPage() {
           )}
         </section>
 
-        <ThinkingProfile />
+        <Notifications />
+
+        {!hideProfile && <ThinkingProfile />}
 
         {yours.length > 0 && (
           <section aria-labelledby="yours-title">
@@ -94,23 +106,57 @@ export default function ActivityPage() {
           </ul>
         </section>
 
+        <SuggestedTopics />
+
         <section aria-labelledby="saved-title">
           <h2 id="saved-title" className="text-lg font-bold">
             Saved thoughts
           </h2>
+          {collections.length > 0 && (
+            <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Collections">
+              {[{ id: null as string | null, name: "All saved", n: Object.keys(saved).length }, ...collections.map((c) => ({ id: c.id as string | null, name: c.name, n: c.ids.length }))].map((c) => (
+                <button
+                  key={c.id ?? "all"}
+                  type="button"
+                  role="radio"
+                  aria-checked={collection === c.id}
+                  onClick={() => setCollection(c.id)}
+                  className={`rounded-full border px-3 py-1.5 text-sm transition-colors ${
+                    collection === c.id ? "border-lavender bg-lavender/15 text-white" : "border-ink-line text-muted hover:text-white"
+                  }`}
+                >
+                  {c.name} <span className="text-faint">{c.n}</span>
+                </button>
+              ))}
+            </div>
+          )}
           {savedThoughts.length === 0 ? (
-            <p className="mt-2 text-muted">Tap Save on any thought to keep it here.</p>
+            <p className="mt-2 text-muted">
+              {inCollection ? "Nothing in this collection yet. Use ⋯ on a thought to add it." : "Tap Save on any thought to keep it here. Use ⋯ to sort them into collections."}
+            </p>
           ) : (
             <ul className="mt-3 space-y-2">
               {savedThoughts.map((c) => (
-                <li key={c.id} className="rounded-2xl bg-white/4 px-4 py-3">
-                  <ThoughtMeta thought={c} />
-                  <p className="mt-1">{c.body}</p>
+                <li key={c.id} className="flex items-start gap-2 rounded-2xl bg-white/4 px-4 py-3">
+                  <Link href={`/explore#${encodeURIComponent(c.id)}`} className="min-w-0 flex-1">
+                    <ThoughtMeta thought={c} />
+                    <p className="mt-1">{c.body}</p>
+                  </Link>
+                  <ThoughtMenu thought={c} className="-mr-2 shrink-0" />
                 </li>
               ))}
             </ul>
           )}
         </section>
+
+        <nav aria-label="More" className="flex flex-wrap gap-2 border-t border-ink-line pt-6">
+          <Link href="/bubbles" className="flex items-center gap-1.5 rounded-full border border-ink-line px-4 py-2 text-sm text-muted hover:text-white">
+            <CircleDot size={15} aria-hidden /> Community bubbles
+          </Link>
+          <Link href="/settings" className="flex items-center gap-1.5 rounded-full border border-ink-line px-4 py-2 text-sm text-muted hover:text-white">
+            <Settings size={15} aria-hidden /> Settings
+          </Link>
+        </nav>
       </div>
     </div>
   );

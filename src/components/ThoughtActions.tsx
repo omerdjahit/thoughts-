@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Bookmark, Compass, MessageCircle, ThumbsDown, ThumbsUp } from "lucide-react";
 import { useContent, useVoteCounts } from "@/store/content";
+import { ThoughtMenu } from "./ThoughtMenu";
 import { ShareButton } from "./ShareButton";
 import { canVote, type Contribution } from "@/lib/types";
 
@@ -75,6 +76,7 @@ export function ThoughtActions({
       <Link href={`/explore#${thought.topicIds[thought.topicIds.length - 1]}`} className={`${btn} text-white/85`}>
         <Compass size={16} aria-hidden /> Explore
       </Link>
+      <ThoughtMenu thought={thought} />
     </div>
   );
 }

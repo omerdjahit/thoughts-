@@ -20,7 +20,7 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, maxW: number): string
 }
 
 /** Draws a polished 1080x1350 image of a thought, all on the client. */
-export async function renderShareCard(thought: Contribution, topicLabel: string, author?: string): Promise<Blob> {
+export async function renderShareCard(thought: Contribution, topicLabel: string, author?: string, split?: { agree: number; disagree: number }): Promise<Blob> {
   const family = getComputedStyle(document.body).fontFamily || "sans-serif";
   try {
     await Promise.all([document.fonts.load(`600 40px ${family}`), document.fonts.load(`800 40px ${family}`)]);
@@ -83,7 +83,7 @@ export async function renderShareCard(thought: Contribution, topicLabel: string,
   // body, shrunk to fit
   const maxW = W - 180;
   const top = 410;
-  const bottom = H - 280;
+  const bottom = H - (split ? 440 : 280);
   let size = 84;
   let lines: string[] = [];
   for (; size >= 38; size -= 4) {
@@ -95,6 +95,28 @@ export async function renderShareCard(thought: Contribution, topicLabel: string,
   ctx.font = `700 ${size}px ${family}`;
   lines.forEach((l, i) => ctx.fillText(l, 90, top + size + i * size * 1.22));
 
+  // real vote split, only when there are votes
+  if (split && split.agree + split.disagree > 0) {
+    const total = split.agree + split.disagree;
+    const pct = Math.round((split.agree / total) * 100);
+    const y = H - 330;
+    const barW = W - 180;
+    ctx.fillStyle = "rgba(255,255,255,0.12)";
+    ctx.beginPath();
+    ctx.roundRect(90, y, barW, 28, 14);
+    ctx.fill();
+    ctx.fillStyle = "#6EE7B7";
+    ctx.beginPath();
+    ctx.roundRect(90, y, Math.max(28, (barW * pct) / 100), 28, 14);
+    ctx.fill();
+    ctx.font = `700 34px ${family}`;
+    ctx.fillStyle = "#6EE7B7";
+    ctx.fillText(`${pct}% agree`, 90, y + 80);
+    ctx.fillStyle = "#fda4af";
+    ctx.textAlign = "right";
+    ctx.fillText(`${100 - pct}% disagree`, 90 + barW, y + 80);
+    ctx.textAlign = "left";
+  }
   // footer
   ctx.fillStyle = "rgba(255,255,255,0.55)";
   ctx.font = `500 32px ${family}`;

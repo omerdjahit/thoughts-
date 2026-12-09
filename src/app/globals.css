@@ -7,7 +7,7 @@
   --color-lavender: #a78bfa;
   --color-lavender-deep: #7c3aed;
   --color-muted: #a1a1c2;
-  --color-faint: #6b6b8f;
+  --color-faint: #8686ab; /* 5.4:1 on ink, passes WCAG AA for small text */
   --color-agree: #6ee7b7;
   --color-disagree: #fda4af;
   --font-sans: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
@@ -78,6 +78,24 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-lavender);
   outline-offset: 2px;
+}
+
+/* Shown on the map while WebGL starts up (MapCanvas sets data-map-loading). */
+[data-map-loading]::after {
+  content: "Drawing the map…";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  animation: map-loading 1.6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes map-loading {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -335,4 +353,20 @@ body {
   .ob-line {
     animation: none;
   }
+}
+
+/* Settings > Reduce motion: everything settles instantly. */
+html[data-reduce-motion="1"] *,
+html[data-reduce-motion="1"] *::before,
+html[data-reduce-motion="1"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Today's question stands out from ordinary cards */
+.daily-glow {
+  border-color: color-mix(in oklab, #a78bfa 55%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in oklab, #a78bfa 25%, transparent), 0 0 60px -10px color-mix(in oklab, #a78bfa 45%, transparent);
 }
