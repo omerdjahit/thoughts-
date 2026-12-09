@@ -678,43 +678,85 @@ html[data-reduce-motion="1"] *::after {
 }
 
 /* ---------- For You ----------
-   One backdrop for the whole feed: a few soft bubbles in the map's colours that drift slowly
-   behind the cards and stay put as you swipe. Transforms only (each bubble is its own layer,
-   painted once), so it costs next to nothing on iPhone. */
-.feed-backdrop {
+   One calm backdrop for the whole feed, the same behind every card: a deep night sky with
+   fine star dust, a soft lavender light from above and the glowing rim of a planet on the
+   horizon. All static except a slow "breath" of the light (opacity only, one layer), so it
+   costs nothing while you swipe. */
+.feed-sky {
   position: absolute;
   inset: 0;
   pointer-events: none;
   overflow: hidden;
+  background:
+    radial-gradient(1.2px 1.2px at 12% 18%, rgb(255 255 255 / 0.55), transparent 60%),
+    radial-gradient(1px 1px at 78% 12%, rgb(255 255 255 / 0.45), transparent 60%),
+    radial-gradient(1.4px 1.4px at 62% 34%, rgb(255 255 255 / 0.35), transparent 60%),
+    radial-gradient(1px 1px at 28% 46%, rgb(255 255 255 / 0.3), transparent 60%),
+    radial-gradient(1.2px 1.2px at 88% 52%, rgb(255 255 255 / 0.4), transparent 60%),
+    radial-gradient(1px 1px at 8% 64%, rgb(255 255 255 / 0.3), transparent 60%),
+    radial-gradient(1.3px 1.3px at 46% 8%, rgb(255 255 255 / 0.5), transparent 60%),
+    radial-gradient(1px 1px at 36% 74%, rgb(255 255 255 / 0.25), transparent 60%),
+    radial-gradient(1px 1px at 70% 70%, rgb(255 255 255 / 0.25), transparent 60%),
+    radial-gradient(1.1px 1.1px at 94% 28%, rgb(255 255 255 / 0.35), transparent 60%),
+    linear-gradient(180deg, #15112a 0%, #100e1f 45%, #0c0b16 100%);
 }
-.fb {
+/* the planet's rim, low on the horizon */
+.feed-sky::after {
+  content: "";
   position: absolute;
+  left: 50%;
+  bottom: calc(9% - 190vw);
+  width: 190vw;
   aspect-ratio: 1;
+  transform: translateX(-50%);
   border-radius: 9999px;
-  opacity: 0.6;
-  will-change: transform;
-  background: radial-gradient(circle at 34% 28%, color-mix(in oklab, var(--c) 30%, transparent), color-mix(in oklab, var(--c) 7%, transparent) 62%, transparent 74%);
+  background: radial-gradient(closest-side, #0b0a14 96%, transparent);
   box-shadow:
-    inset 0 0 0 1.5px color-mix(in oklab, var(--c) 38%, transparent),
-    0 0 60px -12px color-mix(in oklab, var(--c) 40%, transparent);
-  animation: fb-drift var(--t) ease-in-out infinite alternate;
+    0 0 0 1.5px rgb(167 139 250 / 0.45),
+    0 -10px 60px -6px rgb(167 139 250 / 0.38),
+    0 -30px 140px -20px rgb(34 211 238 / 0.18);
 }
-@keyframes fb-drift {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(var(--dx), var(--dy), 0); }
+.feed-sky-glow {
+  position: absolute;
+  left: 50%;
+  top: -30%;
+  width: 150%;
+  height: 80%;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgb(124 58 237 / 0.32), rgb(124 58 237 / 0.08) 60%, transparent);
+  animation: sky-breathe 14s ease-in-out infinite alternate;
+  will-change: opacity;
 }
-.fb-1 { --c: #a78bfa; --t: 26s; --dx: 30px; --dy: 40px; width: 360px; left: -150px; top: 2%; }
-.fb-2 { --c: #22d3ee; --t: 21s; --dx: -26px; --dy: 34px; width: 230px; right: -90px; top: 24%; }
-.fb-3 { --c: #f472b6; --t: 30s; --dx: 36px; --dy: -30px; width: 300px; left: -110px; bottom: -40px; }
-.fb-4 { --c: #34d399; --t: 24s; --dx: -22px; --dy: -28px; width: 120px; right: 6%; bottom: 14%; opacity: 0.45; }
-.fb-5 { --c: #fbbf24; --t: 19s; --dx: 18px; --dy: 22px; width: 56px; right: 30%; top: 6%; opacity: 0.45; }
-@media (min-width: 1024px) {
-  .fb-1 { width: 620px; left: -160px; top: -8%; }
-  .fb-2 { width: 380px; right: 4%; top: 10%; }
-  .fb-3 { width: 460px; left: 18%; bottom: -200px; }
-  .fb-4 { width: 200px; right: 14%; bottom: 10%; }
-  .fb-5 { width: 90px; left: 30%; right: auto; top: 14%; }
+@keyframes sky-breathe {
+  from { opacity: 0.7; }
+  to { opacity: 1; }
 }
+@media (min-width: 768px) {
+  .feed-sky::after { bottom: calc(10% - 1600px); width: 1600px; }
+}
+
+/* Your topics, on the Following tab */
+.topic-chip {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2rem;
+  border-radius: 9999px;
+  padding: 0 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: rgb(255 255 255 / 0.8);
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+.topic-chip.is-on {
+  color: #12121c;
+  background: var(--c, #a78bfa);
+  box-shadow: 0 0 16px -4px var(--c, #a78bfa);
+}
+.topic-chip.is-on > span { background: #12121c !important; }
 
 /* Round actions under a thought */
 .dock-btn {
@@ -850,3 +892,21 @@ button:active > .dock-btn { transform: scale(0.92); }
   background: color-mix(in oklab, #a78bfa 18%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in oklab, #a78bfa 50%, transparent);
 }
+
+/* "Like it? Share it" right after a positive vote */
+.share-prompt {
+  display: flex;
+  width: 100%;
+  height: 3rem;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 9999px;
+  padding: 0 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #f5f3ff;
+  background: linear-gradient(100deg, color-mix(in oklab, #a78bfa 30%, transparent), color-mix(in oklab, #22d3ee 16%, transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, #a78bfa 60%, transparent), 0 0 26px -8px #a78bfa;
+  animation: sheet-up 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.share-prompt:active { transform: scale(0.98); }

@@ -8,7 +8,7 @@ import { ShareButton } from "@/components/ShareButton";
 import { useContent, useVoteCounts } from "@/store/content";
 import type { Contribution, VoteValue } from "@/lib/types";
 import { FeedSlot } from "./FeedSlot";
-import { topicOf } from "./scene";
+import { sides, topicOf } from "./scene";
 
 /** The best-argued reply on the other side: the opposing reply with the most agreement behind it. */
 function useBestOpposing(target: Contribution, mySide: VoteValue) {
@@ -47,12 +47,13 @@ export function VoteResult({ target, side, onNext }: { target: Contribution; sid
   const pct = total ? Math.round((agree / total) * 100) : 0;
   const tone = TYPE_TONE[target.type];
   const { color } = topicOf(target);
+  const words = sides(target.type);
 
   return (
     <FeedSlot>
       <div className="m-auto flex w-full max-w-md flex-col items-center gap-6 lg:max-w-2xl" style={{ "--aura": color, "--tone": tone } as React.CSSProperties}>
         <p className={`text-[11px] font-semibold tracking-[0.18em] uppercase ${side === 1 ? "text-agree" : "text-disagree"}`}>
-          You {side === 1 ? "agreed" : "disagreed"}
+          {target.type === "idea" ? `You said ${side === 1 ? "good" : "bad"} idea` : side === 1 ? "You agreed" : "You disagreed"}
         </p>
         <p className="text-center text-xl leading-snug font-semibold text-balance text-white/90">{target.body}</p>
 
@@ -62,14 +63,14 @@ export function VoteResult({ target, side, onNext }: { target: Contribution; sid
             <div className="flex items-end justify-between">
               <p className="text-agree">
                 <span className="block text-5xl font-semibold tracking-tight [text-shadow:0_0_24px_currentColor]">{pct}%</span>
-                <span className="text-sm">agree</span>
+                <span className="text-sm">{words.yesShort}</span>
               </p>
               <p className="text-right text-disagree">
                 <span className="block text-5xl font-semibold tracking-tight [text-shadow:0_0_24px_currentColor]">{100 - pct}%</span>
-                <span className="text-sm">disagree</span>
+                <span className="text-sm">{words.noShort}</span>
               </p>
             </div>
-            <div className="mt-3 flex h-2.5 w-full gap-1" role="img" aria-label={`${pct}% agree, ${100 - pct}% disagree`}>
+            <div className="mt-3 flex h-2.5 w-full gap-1" role="img" aria-label={`${pct}% ${words.yesShort}, ${100 - pct}% ${words.noShort}`}>
               {pct > 0 && <span className="split-bar rounded-full bg-agree text-agree" style={{ width: `${pct}%` }} />}
               {pct < 100 && <span className="split-bar rounded-full bg-disagree text-disagree" style={{ width: `${100 - pct}%`, transformOrigin: "right" }} />}
             </div>
@@ -82,14 +83,15 @@ export function VoteResult({ target, side, onNext }: { target: Contribution; sid
         {opposing && (
           <div className="reply-bubble w-full" style={{ "--aura": side === 1 ? "#FDA4AF" : "#6EE7B7" } as React.CSSProperties}>
             <p className={`text-[11px] font-semibold tracking-[0.14em] uppercase ${side === 1 ? "text-disagree" : "text-agree"}`}>
-              Opposite day · the best case for {side === 1 ? "disagreeing" : "agreeing"}
+              Opposite day · the best case for the other side
             </p>
             <p className="mt-2 text-[15px] leading-snug">{opposing.body}</p>
             <p className="mt-1 text-xs text-faint">{opposing.authorName ?? "Anonymous"}</p>
           </div>
         )}
+        {side === 1 && <ShareButton thought={target} split={total > 0 ? { agree, disagree } : undefined} prompt />}
         <div className="flex items-center gap-3">
-          <ShareButton thought={target} split={total > 0 ? { agree, disagree } : undefined} label="Share this take" className="ring-1 ring-white/12" />
+          {side !== 1 && <ShareButton thought={target} split={total > 0 ? { agree, disagree } : undefined} label="Share this take" className="ring-1 ring-white/12" />}
           <button type="button" onClick={onNext} className="flex items-center gap-1.5 rounded-full bg-white px-5 py-2 text-sm font-semibold text-[#12121c] hover:bg-white/90">
             Next <ArrowDown size={15} aria-hidden />
           </button>

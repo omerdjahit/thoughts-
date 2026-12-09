@@ -341,7 +341,7 @@ export function DemoDirector() {
         const el = feedEl();
         if (!el || !el.clientHeight) return null;
         const card = el.children[Math.round(el.scrollTop / el.clientHeight)];
-        return card?.querySelector<HTMLElement>('[aria-label^="Press the left half"]') ?? null;
+        return card?.querySelector<HTMLElement>("[data-swipe-card]") ?? null;
       };
       say({
         step: 6,
@@ -367,7 +367,7 @@ export function DemoDirector() {
           step: 6,
           icon: Play,
           title: "Quick-fire arguments",
-          body: "Real replies from the map, as cards. Swipe or press left to disagree, right to agree.",
+          body: "Real replies from the map, as cards. Throw left to disagree, right to agree.",
           color: "#FBBF24",
         });
         await wait(900);

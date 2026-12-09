@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Send, ThumbsDown, ThumbsUp } from "lucide-react";
+import { Lightbulb, LightbulbOff, Send, ThumbsDown, ThumbsUp } from "lucide-react";
 import { LogoMark } from "./Logo";
 import { useContent } from "@/store/content";
 import { draftFor, saveDraft } from "@/store/social";
@@ -16,6 +16,7 @@ export function AnswerBox({ thought, onSent, disabled }: { thought: Contribution
   const vote = useContent((s) => s.vote);
   const myVote = useContent((s) => s.myVotes[thought.id]);
   const voteable = canVote(thought.type);
+  const idea = thought.type === "idea";
   // Starts on the side you already voted, if any.
   const [side, setSide] = useState<VoteValue | null>(myVote ?? null);
   const [draft, setDraftRaw] = useState(() => draftFor(thought.id));
@@ -53,9 +54,9 @@ export function AnswerBox({ thought, onSent, disabled }: { thought: Contribution
       <div className="flex items-center justify-between gap-3">
         <LogoMark className="text-xl sm:text-2xl" />
         {voteable && (
-          <div role="group" aria-label="Your side" className="flex w-44 rounded-full border border-white/10 bg-black/30 p-0.5">
-            {sideBtn(1, "Agree", ThumbsUp, "bg-agree/20 text-agree")}
-            {sideBtn(-1, "Disagree", ThumbsDown, "bg-disagree/20 text-disagree")}
+          <div role="group" aria-label="Your side" className={`flex rounded-full border border-white/10 bg-black/30 p-0.5 ${idea ? "w-56" : "w-44"}`}>
+            {sideBtn(1, idea ? "Good idea" : "Agree", idea ? Lightbulb : ThumbsUp, "bg-agree/20 text-agree")}
+            {sideBtn(-1, idea ? "Bad idea" : "Disagree", idea ? LightbulbOff : ThumbsDown, "bg-disagree/20 text-disagree")}
           </div>
         )}
       </div>
@@ -74,7 +75,17 @@ export function AnswerBox({ thought, onSent, disabled }: { thought: Contribution
           rows={2}
           maxLength={500}
           placeholder={
-            !voteable ? "Your answer…" : side === 1 ? "Why do you agree?" : side === -1 ? "Why do you disagree?" : "Pick a side, then say why…"
+            !voteable
+              ? "Your answer…"
+              : side === 1
+                ? idea
+                  ? "Why is it a good idea?"
+                  : "Why do you agree?"
+                : side === -1
+                  ? idea
+                    ? "Why is it a bad idea?"
+                    : "Why do you disagree?"
+                  : "Pick a side, then say why…"
           }
           className="min-h-14 flex-1 resize-none rounded-2xl border border-white/10 bg-black/40 px-4 py-2.5 text-base text-white placeholder:text-white/40 tone-focus focus-visible:outline-none"
         />

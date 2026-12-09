@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Send, ThumbsDown, ThumbsUp } from "lucide-react";
+import { Send } from "lucide-react";
 import { TYPE_TONE } from "@/lib/type-style";
 import { TYPE_LABEL, canVote, type Contribution } from "@/lib/types";
 import { useContent } from "@/store/content";
@@ -9,7 +9,8 @@ import { useFeedState } from "@/store/feed";
 import { TakeMeButton } from "./TakeMeButton";
 import { VoteResult } from "./VoteResult";
 import { FeedSlot } from "./FeedSlot";
-import { topicOf } from "./scene";
+import { SwipeHint, sides, topicOf } from "./scene";
+import { sound } from "@/lib/sound";
 
 /**
  * A run of replies from a conversation. Read down the chain, then agree or disagree with
@@ -28,6 +29,8 @@ export function ChainCard({ itemKey, chain }: { itemKey: string; chain: Contribu
   const { root, color } = topicOf(first);
   const tone = TYPE_TONE[first.type];
   const voteable = canVote(last.type);
+  const words = sides(last.type);
+  const learn = useFeedState((s) => s.learn);
 
   const done = () => {
     setState("sent");
@@ -35,7 +38,12 @@ export function ChainCard({ itemKey, chain }: { itemKey: string; chain: Contribu
     setTimeout(() => markAnswered(itemKey), 1650);
   };
   const pick = (v: 1 | -1) => {
-    if (useContent.getState().myVotes[last.id] !== v && !vote(last.id, v)) return;
+    if (useContent.getState().myVotes[last.id] !== v) {
+      sound.unlock();
+      if (!vote(last.id, v)) return;
+      sound.knock(v === 1);
+      learn(last, "vote");
+    }
     setResult(v);
   };
   useEffect(() => {
@@ -44,6 +52,7 @@ export function ChainCard({ itemKey, chain }: { itemKey: string; chain: Contribu
   const send = (e: React.FormEvent) => {
     e.preventDefault();
     if (!draft.trim() || !addReply(last.id, draft)) return;
+    learn(last, "reply");
     done();
   };
 
@@ -91,6 +100,7 @@ export function ChainCard({ itemKey, chain }: { itemKey: string; chain: Contribu
               ))}
             </ol>
 
+            {voteable && <p className="-mb-1 text-sm text-white/70">What do you make of the last reply?</p>}
             {voteable && (
               <div className="flex gap-3">
                 <button
@@ -100,7 +110,7 @@ export function ChainCard({ itemKey, chain }: { itemKey: string; chain: Contribu
                   className="vote-btn"
                   style={{ "--v": "var(--color-disagree)" } as React.CSSProperties}
                 >
-                  <ThumbsDown size={16} aria-hidden /> Disagree
+                  <words.NoIcon size={16} aria-hidden /> {words.no}
                 </button>
                 <button
                   type="button"
@@ -109,7 +119,7 @@ export function ChainCard({ itemKey, chain }: { itemKey: string; chain: Contribu
                   className="vote-btn"
                   style={{ "--v": "var(--color-agree)" } as React.CSSProperties}
                 >
-                  <ThumbsUp size={16} aria-hidden /> Agree
+                  <words.YesIcon size={16} aria-hidden /> {words.yes}
                 </button>
               </div>
             )}
@@ -144,6 +154,7 @@ export function ChainCard({ itemKey, chain }: { itemKey: string; chain: Contribu
           </article>
         </div>
         <TakeMeButton thoughtId={first.id} />
+        <SwipeHint />
       </div>
     </FeedSlot>
   );

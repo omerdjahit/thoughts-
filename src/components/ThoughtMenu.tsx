@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   BellOff,
   BellRing,
+  EyeOff,
   Ban,
   Flag,
   FolderPlus,
@@ -27,7 +28,16 @@ export const shareLink = (id: string) => `${window.location.origin}/explore#${en
  * The ⋯ menu on any thought or reply: copy link, follow the conversation, quote,
  * add to a collection, and edit/delete (yours) or report/mute/block (other people's).
  */
-export function ThoughtMenu({ thought, className = "" }: { thought: Contribution; className?: string }) {
+export function ThoughtMenu({
+  thought,
+  className = "",
+  seeLess,
+}: {
+  thought: Contribution;
+  className?: string;
+  /** For You: "See less of <topic>" at the top of the menu. */
+  seeLess?: { label: string; run: () => void };
+}) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const openSheet = useSheet((s) => s.open);
@@ -90,6 +100,7 @@ export function ThoughtMenu({ thought, className = "" }: { thought: Contribution
           className="absolute right-0 z-40 mt-1 w-56 rounded-2xl border border-ink-line bg-ink-raised/98 p-1.5 shadow-2xl backdrop-blur-xl"
           onClick={(e) => e.stopPropagation()}
         >
+          {seeLess && item(seeLess.label, EyeOff, seeLess.run)}
           {item("Copy link", Link2, async () => {
             try {
               await navigator.clipboard.writeText(shareLink(thought.id));

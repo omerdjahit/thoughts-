@@ -1,13 +1,17 @@
 "use client";
 
-import { RefreshCw } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { rootOf } from "@/lib/content";
+import { Plus, RefreshCw, Undo2 } from "lucide-react";
+import Link from "next/link";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { primaryTopic, rootOf, topicsById } from "@/lib/content";
+import { coveredBy, lineage } from "@/lib/follows";
+import { topicStyle } from "@/lib/topic-style";
 import { useFeedState } from "@/store/feed";
 import { isMine, useContent } from "@/store/content";
 import { useUi } from "@/store/ui";
 import { dailyIdFor } from "@/lib/daily";
-import { buildFeed } from "@/lib/feed-items";
+import { buildFeed, type FeedItem } from "@/lib/feed-items";
+import { FeedActions } from "@/components/feed/scene";
 import { ChainCard } from "@/components/feed/ChainCard";
 import { DailyCard } from "@/components/feed/DailyCard";
 import { SwipeCard } from "@/components/feed/SwipeCard";
@@ -15,7 +19,12 @@ import { UndoToast } from "@/components/feed/UndoToast";
 import { ThoughtScene } from "@/components/feed/ThoughtScene";
 import type { Contribution } from "@/lib/types";
 
-function useFeed(tab: "for-you" | "following") {
+/** The thought a feed card is about (for learning and "See less"). */
+function thoughtOf(i: FeedItem): Contribution | undefined {
+  return i.kind === "thought" ? i.thought : i.kind === "swipe" ? i.target : i.kind === "chain" ? i.chain[0] : undefined;
+}
+
+function useFeed(tab: "for-you" | "following", topicFilter: string | null) {
   const contributions = useContent((s) => s.contributions);
   const followed = useContent((s) => s.followedTopics);
   const [dailyToday, setDaily] = useState<string>();
@@ -26,13 +35,20 @@ function useFeed(tab: "for-you" | "following") {
   const shuffle = useFeedState((s) => s.shuffle);
   const hydrated = useFeedState((s) => s.hydrated);
   // What had been seen when this feed was dealt. Frozen until the next refresh, so cards never jump while you read.
-  const seen = useMemo(() => (hydrated ? useFeedState.getState().seen : {}), [hydrated, shuffle, tab]); // eslint-disable-line react-hooks/exhaustive-deps
+  const seen = useMemo(() => (hydrated ? useFeedState.getState().seen : {}), [hydrated, shuffle, tab, topicFilter]); // eslint-disable-line react-hooks/exhaustive-deps
+  // What the feed has learned about you, frozen the same way: it shapes the next deal, never the cards in front of you.
+  const taste = useMemo(() => {
+    const s = useFeedState.getState();
+    return hydrated ? { affinity: s.affinity, seeLess: s.seeLess } : { affinity: {}, seeLess: {} };
+  }, [hydrated, shuffle, tab, topicFilter]); // eslint-disable-line react-hooks/exhaustive-deps
   const items = useMemo(() => {
     // Wait for the clock so today's question is in place before anything is shown (nothing gets inserted above).
     if (!dailyToday) return [];
-    const isFollowed = (c: Contribution) => c.topicIds.some((t) => followed[t] || followed[rootOf(t)?.id ?? ""]);
-    return buildFeed(contributions, isFollowed, tab, dailyToday, shuffle, seen);
-  }, [contributions, followed, tab, dailyToday, shuffle, seen]);
+    // Following one topic: only that topic. Otherwise: anything you follow (a topic covers what's inside it).
+    const scope: Record<string, true> = topicFilter ? { [topicFilter]: true } : followed;
+    const isFollowed = (c: Contribution) => c.topicIds.some((t) => coveredBy(scope, t));
+    return buildFeed(contributions, isFollowed, tab, dailyToday, shuffle, seen, taste);
+  }, [contributions, followed, tab, topicFilter, dailyToday, shuffle, seen, taste]);
   return [items, !!dailyToday] as const;
 }
 
@@ -62,14 +78,64 @@ export default function ForYouPage() {
   useEffect(() => {
     void useFeedState.persist.rehydrate();
   }, []);
-  const [allFeed, ready] = useFeed(tab);
-  const feed = useMemo(() => (hydrated ? allFeed.filter((i) => !answered[i.key]) : []), [allFeed, answered, hydrated]);
+  const [topicFilter, setTopicFilter] = useState<string | null>(null);
+  const followed = useContent((s) => s.followedTopics);
+  const followedList = useMemo(
+    () => Object.keys(followed).map((id) => topicsById.get(id)).filter((t) => !!t).sort((a, b) => a!.name.localeCompare(b!.name)) as NonNullable<ReturnType<typeof topicsById.get>>[],
+    [followed],
+  );
+  const pickFilter = (id: string | null) => {
+    setTopicFilter(id);
+    setFeedIndex(0);
+  };
+  const [allFeed, ready] = useFeed(tab, tab === "following" ? topicFilter : null);
+  const dismissed = useFeedState((s) => s.dismissed);
+  const feed = useMemo(
+    () => (hydrated ? allFeed.filter((i) => !answered[i.key] && !dismissed[i.key]) : []),
+    [allFeed, answered, dismissed, hydrated],
+  );
   const scroller = useRef<HTMLDivElement>(null);
   const markSeen = useFeedState((s) => s.markSeen);
   // The card on screen counts as seen.
   useEffect(() => {
     if (hydrated && feed[feedIndex]) markSeen(feed[feedIndex].key);
   }, [hydrated, feed, feedIndex, markSeen]);
+
+  // Learn from time spent: lingering on a card is interest, flicking straight past is a soft "not this".
+  const learn = useFeedState((s) => s.learn);
+  const setSwiped = useFeedState((s) => s.setSwiped);
+  const onCard = useRef<{ key: string; at: number; thought?: Contribution } | null>(null);
+  useEffect(() => {
+    const item = feed[feedIndex];
+    const prev = onCard.current;
+    if (prev && prev.key !== item?.key) {
+      const dt = Date.now() - prev.at;
+      const t = prev.thought;
+      if (t) {
+        const acted = useContent.getState().myVotes[t.id] !== undefined;
+        if (dt > 7000) learn(t, "linger");
+        else if (dt < 1500 && !acted) learn(t, "skip");
+      }
+      setSwiped();
+    }
+    if (item && prev?.key !== item.key) onCard.current = { key: item.key, at: Date.now(), thought: thoughtOf(item) };
+  }, [feed, feedIndex, learn, setSwiped]);
+
+  // "See less of this topic": the card goes, and so do the next cards from that topic.
+  const seeLessOf = useFeedState((s) => s.seeLessOf);
+  const seeLess = useCallback(
+    (t: Contribution) => {
+      const topic = primaryTopic(t);
+      if (!topic) return;
+      const ahead = feed.slice(feedIndex).filter((i) => {
+        const c = thoughtOf(i);
+        return c && lineage(c.topicIds[0]).includes(topic.id);
+      });
+      seeLessOf(topic.id, topic.name, ahead.map((i) => i.key));
+    },
+    [feed, feedIndex, seeLessOf],
+  );
+  const actions = useMemo(() => ({ seeLess }), [seeLess]);
   const contributions = useContent((s) => s.contributions);
   const dailyItem = feed.find((i) => i.kind === "daily");
   const dailyDone =
@@ -109,13 +175,9 @@ export default function ForYouPage() {
 
   return (
     <div className="relative flex h-full flex-col overflow-hidden">
-      {/* One backdrop for the whole feed: it stays put while the cards swipe past. */}
-      <div aria-hidden className="feed-backdrop">
-        <span className="fb fb-1" />
-        <span className="fb fb-2" />
-        <span className="fb fb-3" />
-        <span className="fb fb-4" />
-        <span className="fb fb-5" />
+      {/* One calm backdrop for the whole feed: it stays put while the cards swipe past. */}
+      <div aria-hidden className="feed-sky">
+        <span className="feed-sky-glow" />
       </div>
       <div className="relative z-10 flex items-center gap-2 px-5 pb-1">
         <div role="tablist" aria-label="Feed" className="flex items-center gap-5">
@@ -129,6 +191,7 @@ export default function ForYouPage() {
               className={`feed-tab py-2 text-[17px] font-semibold transition-colors ${tab === t ? "text-white" : "text-white/45 hover:text-white/80"}`}
             >
               {t === "for-you" ? "For You" : "Following"}
+              {t === "following" && followedList.length > 0 && <span className="ml-1.5 text-xs font-medium text-white/40">{followedList.length}</span>}
             </button>
           ))}
         </div>
@@ -154,6 +217,33 @@ export default function ForYouPage() {
           </button>
         </div>
       </div>
+      {tab === "following" && (
+        // Your topics, right there: tap one to see only that topic.
+        <div className="no-scrollbar relative z-10 flex shrink-0 items-center gap-2 overflow-x-auto px-5 pt-1 pb-2" role="toolbar" aria-label="Your topics">
+          <button type="button" onClick={() => pickFilter(null)} aria-pressed={!topicFilter} className={`topic-chip ${!topicFilter ? "is-on" : ""}`}>
+            All your topics
+          </button>
+          {followedList.map((t) => {
+            const color = topicStyle(rootOf(t.id)?.id).color;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => pickFilter(topicFilter === t.id ? null : t.id)}
+                aria-pressed={topicFilter === t.id}
+                className={`topic-chip ${topicFilter === t.id ? "is-on" : ""}`}
+                style={{ "--c": color } as React.CSSProperties}
+              >
+                <span className="size-2 rounded-full" style={{ background: color }} aria-hidden />
+                {t.name}
+              </button>
+            );
+          })}
+          <Link href="/explore" className="topic-chip text-white/60">
+            <Plus size={13} aria-hidden /> Find topics
+          </Link>
+        </div>
+      )}
       {pull > 0 && (
         // Floats over the feed rather than pushing it down, so the feed's size never changes mid-swipe.
         <p
@@ -169,12 +259,15 @@ export default function ForYouPage() {
         </p>
       )}
       <UndoToast />
+      <SeeLessToast />
       {!hydrated || !ready ? null : feed.length === 0 ? (
         <div className="relative mx-auto mt-16 max-w-xs text-center text-muted">
           <p>
             {allFeed.length > 0
               ? "You've answered everything in this feed. Come back later, or explore the map."
-              : "Follow a few topics on World Map and their thoughts will show up here."}
+              : topicFilter
+                ? "Nothing new in this topic yet. Try All your topics."
+                : "Follow a few topics on World Map and their thoughts will show up here."}
           </p>
           {allFeed.length > 0 && (
             <button type="button" onClick={resetFeed} className="mt-4 rounded-full border border-ink-line px-4 py-2 text-sm text-white hover:bg-white/5">
@@ -184,7 +277,7 @@ export default function ForYouPage() {
         </div>
       ) : (
         <div
-          key={shuffle}
+          key={`${shuffle}-${tab}-${topicFilter ?? ""}`}
           ref={scroller}
           onScroll={onScroll}
           onTouchStart={onTouchStart}
@@ -194,6 +287,7 @@ export default function ForYouPage() {
           data-feed
           aria-label="Thought feed. Scroll for the next thought."
         >
+          <FeedActions.Provider value={actions}>
           {feed.map((i, n) =>
             // Only the cards near the one on screen are built; the rest are empty, same-height slots.
             // Building hundreds of cards at once made every swipe and tap lag on phones.
@@ -209,8 +303,35 @@ export default function ForYouPage() {
               <ChainCard key={i.key} itemKey={i.key} chain={i.chain} />
             ),
           )}
+          </FeedActions.Provider>
         </div>
       )}
+    </div>
+  );
+}
+
+/** "Seeing less of Overthinking · Undo" */
+function SeeLessToast() {
+  const last = useFeedState((s) => s.lastSeeLess);
+  const undo = useFeedState((s) => s.undoSeeLess);
+  const [shown, setShown] = useState<number | null>(null);
+  useEffect(() => {
+    if (!last) return;
+    setShown(last.at); // eslint-disable-line react-hooks/set-state-in-effect
+    const t = setTimeout(() => setShown(null), 5000);
+    return () => clearTimeout(t);
+  }, [last]);
+  if (!last || shown !== last.at) return null;
+  return (
+    <div className="pointer-events-none fixed inset-x-0 bottom-[calc(var(--dock-space)+1rem)] z-40 flex justify-center px-4 md:bottom-8">
+      <div role="status" className="pointer-events-auto flex animate-[sheet-up_0.25s_ease-out] items-center gap-3 rounded-full border border-white/10 bg-ink-raised/95 py-2 pr-2 pl-5 text-sm shadow-xl">
+        <span>
+          You&rsquo;ll see less of <b>{last.name}</b>
+        </span>
+        <button type="button" onClick={undo} className="flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 font-semibold hover:bg-white/20">
+          <Undo2 size={15} aria-hidden /> Undo
+        </button>
+      </div>
     </div>
   );
 }

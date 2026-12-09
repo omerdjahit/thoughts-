@@ -9,7 +9,7 @@ import { dailyStreak } from "@/lib/streak";
 import { isMine, useContent, useReplies } from "@/store/content";
 import type { Contribution } from "@/lib/types";
 import { FeedSlot } from "./FeedSlot";
-import { DockButton, thoughtSize } from "./scene";
+import { DockButton, SwipeHint, thoughtSize } from "./scene";
 
 const LAVENDER = "#A78BFA";
 
@@ -77,6 +77,7 @@ export function DailyCard({ prompt }: { prompt: Contribution }) {
           <button type="button" onClick={() => setComposing(true)} className="compose-pill compose-glow">
             <span className="flex-1">
               Your answer<span className="text-lavender">?</span>
+              <span className="ml-1.5 text-xs text-white/35">optional</span>
             </span>
             <span className="flex size-9 items-center justify-center rounded-full bg-lavender text-[#12121c]">
               <PenLine size={16} aria-hidden />
@@ -101,6 +102,7 @@ export function DailyCard({ prompt }: { prompt: Contribution }) {
           </DockButton>
           <ShareButton thought={prompt} dock />
         </div>
+        <SwipeHint />
         {open && <AnswerSheet thought={prompt} onClose={() => setOpen(false)} />}
       </div>
     </FeedSlot>
