@@ -48,8 +48,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       >
         Skip to content
       </a>
-      <header className="relative z-20 flex items-center justify-between gap-4 px-5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 md:px-8">
-        <Logo className="text-2xl" />
+      <header className="relative z-20 flex items-center justify-between gap-4 px-5 pt-[max(0.5rem,env(safe-area-inset-top))] pb-1.5 md:px-8 md:pt-[max(0.75rem,env(safe-area-inset-top))] md:pb-3">
+        <Logo className="text-xl md:text-2xl" />
         <TopTabs />
         <div className="flex items-center gap-1">
           <Link
