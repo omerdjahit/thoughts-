@@ -8,6 +8,7 @@ import { ShareButton } from "@/components/ShareButton";
 import { useContent, useVoteCounts } from "@/store/content";
 import type { Contribution, VoteValue } from "@/lib/types";
 import { FeedSlot } from "./FeedSlot";
+import { Aura, topicOf } from "./scene";
 
 /** The best-argued reply on the other side: the opposing reply with the most agreement behind it. */
 function useBestOpposing(target: Contribution, mySide: VoteValue) {
@@ -45,46 +46,51 @@ export function VoteResult({ target, side, onNext }: { target: Contribution; sid
   const total = agree + disagree;
   const pct = total ? Math.round((agree / total) * 100) : 0;
   const tone = TYPE_TONE[target.type];
+  const { color } = topicOf(target);
 
   return (
-    <FeedSlot>
-      <div className="m-auto flex w-full max-w-md flex-col items-center gap-4 lg:max-w-2xl">
-        <article className="feed-card flex w-full flex-col gap-5 p-6 sm:p-8" data-state="live" style={{ "--tone": tone } as React.CSSProperties}>
-          <p className="text-[11px] font-semibold tracking-[0.14em] text-faint uppercase">
-            You <span className={side === 1 ? "text-agree" : "text-disagree"}>{side === 1 ? "agreed" : "disagreed"}</span>
-          </p>
-          <p className="text-lg leading-snug font-semibold">{target.body}</p>
+    <FeedSlot aura={<Aura color={side === 1 ? "#6EE7B7" : "#FDA4AF"} accent={color} />}>
+      <div className="m-auto flex w-full max-w-md flex-col items-center gap-6 lg:max-w-2xl" style={{ "--aura": color, "--tone": tone } as React.CSSProperties}>
+        <p className={`text-[11px] font-semibold tracking-[0.18em] uppercase ${side === 1 ? "text-agree" : "text-disagree"}`}>
+          You {side === 1 ? "agreed" : "disagreed"}
+        </p>
+        <p className="text-center text-xl leading-snug font-semibold text-balance text-white/90">{target.body}</p>
 
-          {total > 0 && (
-            <div>
-              <p className="mb-2 text-sm text-white/80">What everyone thinks</p>
-              <div className="flex h-3 w-full overflow-hidden rounded-full bg-white/10" role="img" aria-label={`${pct}% agree, ${100 - pct}% disagree`}>
-                <span className="bg-agree transition-[width] duration-700" style={{ width: `${pct}%` }} />
-                <span className="bg-disagree" style={{ width: `${100 - pct}%` }} />
-              </div>
-              <p className="mt-2 flex justify-between text-sm">
-                <span className="text-agree">{pct}% agree</span>
-                <span className="text-disagree">{100 - pct}% disagree</span>
+        {total > 0 && (
+          <div className="w-full">
+            <p className="mb-3 text-center text-sm text-white/60">What everyone thinks</p>
+            <div className="flex items-end justify-between">
+              <p className="text-agree">
+                <span className="block text-5xl font-semibold tracking-tight [text-shadow:0_0_24px_currentColor]">{pct}%</span>
+                <span className="text-sm">agree</span>
               </p>
-              <p className="mt-1 text-xs text-faint">
-                {total} {total === 1 ? "vote" : "votes"}
+              <p className="text-right text-disagree">
+                <span className="block text-5xl font-semibold tracking-tight [text-shadow:0_0_24px_currentColor]">{100 - pct}%</span>
+                <span className="text-sm">disagree</span>
               </p>
             </div>
-          )}
-
-          {opposing && (
-            <div className="rounded-2xl border border-ink-line p-4">
-              <p className="text-[11px] font-semibold tracking-[0.14em] text-faint uppercase">
-                Opposite day: the best case for {side === 1 ? "disagreeing" : "agreeing"}
-              </p>
-              <p className="mt-2 text-[15px] leading-snug">&ldquo;{opposing.body}&rdquo;</p>
-              <p className="mt-1 text-xs text-faint">{opposing.authorName ?? "Anonymous"}</p>
+            <div className="mt-3 flex h-2.5 w-full gap-1" role="img" aria-label={`${pct}% agree, ${100 - pct}% disagree`}>
+              {pct > 0 && <span className="split-bar rounded-full bg-agree text-agree" style={{ width: `${pct}%` }} />}
+              {pct < 100 && <span className="split-bar rounded-full bg-disagree text-disagree" style={{ width: `${100 - pct}%`, transformOrigin: "right" }} />}
             </div>
-          )}
-        </article>
-        <div className="flex items-center gap-2">
-          <ShareButton thought={target} split={total > 0 ? { agree, disagree } : undefined} label="Share this take" />
-          <button type="button" onClick={onNext} className="flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold hover:bg-white/20">
+            <p className="mt-2 text-center text-xs text-faint">
+              {total} {total === 1 ? "vote" : "votes"}
+            </p>
+          </div>
+        )}
+
+        {opposing && (
+          <div className="reply-bubble w-full" style={{ "--aura": side === 1 ? "#FDA4AF" : "#6EE7B7" } as React.CSSProperties}>
+            <p className={`text-[11px] font-semibold tracking-[0.14em] uppercase ${side === 1 ? "text-disagree" : "text-agree"}`}>
+              Opposite day · the best case for {side === 1 ? "disagreeing" : "agreeing"}
+            </p>
+            <p className="mt-2 text-[15px] leading-snug">{opposing.body}</p>
+            <p className="mt-1 text-xs text-faint">{opposing.authorName ?? "Anonymous"}</p>
+          </div>
+        )}
+        <div className="flex items-center gap-3">
+          <ShareButton thought={target} split={total > 0 ? { agree, disagree } : undefined} label="Share this take" className="ring-1 ring-white/12" />
+          <button type="button" onClick={onNext} className="flex items-center gap-1.5 rounded-full bg-white px-5 py-2 text-sm font-semibold text-[#12121c] hover:bg-white/90">
             Next <ArrowDown size={15} aria-hidden />
           </button>
         </div>

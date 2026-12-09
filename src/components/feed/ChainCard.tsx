@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { Send, ThumbsDown, ThumbsUp } from "lucide-react";
-import { primaryTopic, rootOf } from "@/lib/content";
 import { TYPE_TONE } from "@/lib/type-style";
 import { TYPE_LABEL, canVote, type Contribution } from "@/lib/types";
 import { useContent } from "@/store/content";
@@ -10,6 +9,7 @@ import { useFeedState } from "@/store/feed";
 import { TakeMeButton } from "./TakeMeButton";
 import { VoteResult } from "./VoteResult";
 import { FeedSlot } from "./FeedSlot";
+import { Aura, topicOf } from "./scene";
 
 /**
  * A run of replies from a conversation. Read down the chain, then agree or disagree with
@@ -25,8 +25,7 @@ export function ChainCard({ itemKey, chain }: { itemKey: string; chain: Contribu
   const undo = useFeedState((s) => s.undo);
   const last = chain[chain.length - 1];
   const first = chain[0];
-  const topic = primaryTopic(first);
-  const root = topic ? rootOf(topic.id) : undefined;
+  const { root, color } = topicOf(first);
   const tone = TYPE_TONE[first.type];
   const voteable = canVote(last.type);
 
@@ -51,16 +50,17 @@ export function ChainCard({ itemKey, chain }: { itemKey: string; chain: Contribu
   if (result) return <VoteResult target={last} side={result} onNext={() => markAnswered(itemKey)} />;
 
   return (
-    <FeedSlot>
+    <FeedSlot aura={<Aura color={color} accent={tone} />}>
       <div className="m-auto flex w-full max-w-md flex-col items-center gap-4 lg:max-w-3xl">
         <div className={`w-full ${state === "idle" ? "card-float" : ""}`}>
           <article
             data-state={state}
-            className="feed-card flex w-full flex-col gap-4 p-6 sm:p-8 lg:p-10"
-            style={{ "--tone": tone } as React.CSSProperties}
+            className="scene-card flex w-full flex-col gap-4 p-6 sm:p-8 lg:p-10"
+            style={{ "--tone": tone, "--aura": color } as React.CSSProperties}
           >
-            <p className="text-[11px] font-semibold tracking-[0.14em] text-faint uppercase">
-              A conversation{root ? ` · ${root.name}` : ""}
+            <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] text-white/60 uppercase">
+              <span className="size-2 rounded-full" style={{ background: color, boxShadow: `0 0 10px ${color}` }} aria-hidden />
+              A conversation{root ? <span style={{ color }}>· {root.name}</span> : null}
             </p>
 
             <ol className="space-y-0">
@@ -68,16 +68,22 @@ export function ChainCard({ itemKey, chain }: { itemKey: string; chain: Contribu
                 <li key={m.id} className="relative pl-6">
                   <span
                     aria-hidden
-                    className="absolute top-2 left-0 size-2 rounded-full"
-                    style={{ background: TYPE_TONE[m.type] }}
+                    className="absolute top-1.5 left-0 size-2.5 rounded-full"
+                    style={{ background: TYPE_TONE[m.type], boxShadow: `0 0 10px ${TYPE_TONE[m.type]}` }}
                   />
-                  {i < chain.length - 1 && <span aria-hidden className="absolute top-4 bottom-0 left-[3px] w-px bg-white/15" />}
+                  {i < chain.length - 1 && (
+                    <span
+                      aria-hidden
+                      className="absolute top-5 bottom-1 left-[4.5px] w-px"
+                      style={{ background: `linear-gradient(${TYPE_TONE[m.type]}, ${TYPE_TONE[chain[i + 1].type]})`, opacity: 0.5 }}
+                    />
+                  )}
                   <div className="pb-4">
                     <p className="text-xs text-faint">
                       {m.authorName ?? "Anonymous"} · {TYPE_LABEL[m.type]}
                       {m.stance ? ` · ${m.stance === 1 ? "agrees" : "disagrees"}` : ""}
                     </p>
-                    <p className={i === chain.length - 1 ? "text-lg leading-snug font-semibold" : "text-[15px] leading-snug text-white/80"}>
+                    <p className={i === chain.length - 1 ? "text-xl leading-snug font-semibold text-balance" : "text-[15px] leading-snug text-white/75"}>
                       {m.body}
                     </p>
                   </div>
@@ -91,7 +97,8 @@ export function ChainCard({ itemKey, chain }: { itemKey: string; chain: Contribu
                   type="button"
                   disabled={state !== "idle"}
                   onClick={() => pick(-1)}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-full border border-disagree/40 py-2 text-sm font-semibold text-disagree transition-colors hover:bg-disagree/10 disabled:opacity-40"
+                  className="vote-btn"
+                  style={{ "--v": "var(--color-disagree)" } as React.CSSProperties}
                 >
                   <ThumbsDown size={16} aria-hidden /> Disagree
                 </button>
@@ -99,7 +106,8 @@ export function ChainCard({ itemKey, chain }: { itemKey: string; chain: Contribu
                   type="button"
                   disabled={state !== "idle"}
                   onClick={() => pick(1)}
-                  className="flex flex-1 items-center justify-center gap-2 rounded-full border border-agree/40 py-2 text-sm font-semibold text-agree transition-colors hover:bg-agree/10 disabled:opacity-40"
+                  className="vote-btn"
+                  style={{ "--v": "var(--color-agree)" } as React.CSSProperties}
                 >
                   <ThumbsUp size={16} aria-hidden /> Agree
                 </button>
@@ -118,10 +126,10 @@ export function ChainCard({ itemKey, chain }: { itemKey: string; chain: Contribu
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && !e.shiftKey) send(e);
                 }}
-                rows={2}
+                rows={1}
                 maxLength={500}
-                placeholder="Or add your own input…"
-                className="tone-focus min-h-14 flex-1 resize-none rounded-2xl border border-white/10 bg-black/40 px-4 py-2.5 text-base text-white placeholder:text-white/40 focus-visible:outline-none"
+                placeholder="Or add your own thoughts…"
+                className="tone-focus min-h-12 flex-1 resize-none rounded-3xl border border-white/10 bg-white/5 px-5 py-3 text-base text-white placeholder:text-white/40 focus-visible:outline-none"
               />
               <button
                 type="submit"
