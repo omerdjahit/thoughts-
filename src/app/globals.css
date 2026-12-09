@@ -351,11 +351,137 @@ body {
     stroke-dashoffset: 0;
   }
 }
+/* Interest picker: bubbles pop in, tick with a little bounce, and a bubble you add grows with upvotes.
+   Only transform and opacity animate, so it stays smooth on phones. */
+.ob-orb-in {
+  animation: ob-orb-in 0.42s cubic-bezier(0.2, 0.9, 0.25, 1.2) both;
+}
+.ob-orb {
+  transition:
+    transform 0.22s cubic-bezier(0.2, 0.9, 0.25, 1.3),
+    background 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.ob-orb[aria-pressed="true"] {
+  transform: scale(1.07);
+}
+.ob-orb:active {
+  transform: scale(0.94);
+}
+.ob-tick {
+  animation: ob-orb-in 0.3s cubic-bezier(0.2, 0.9, 0.25, 1.4) both;
+}
+.ob-grow {
+  animation: ob-grow 2.4s cubic-bezier(0.3, 0.8, 0.3, 1) both;
+}
+.ob-grown {
+  transform: scale(1.18);
+}
+.ob-plus {
+  opacity: 0;
+  animation: ob-plus 1.1s ease-out both;
+}
+.ob-sheet {
+  animation: sheet-up 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.ob-toast {
+  animation: ob-drop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes ob-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}
+.ob-slide {
+  animation: ob-slide 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.ob-grow-svg {
+  animation: ob-grow-svg 2.6s cubic-bezier(0.3, 0.8, 0.3, 1) 0.2s infinite;
+}
+.ob-plus-svg {
+  opacity: 0;
+  animation: ob-plus 2.6s ease-out infinite;
+}
+@keyframes ob-orb-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ob-grow {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  14% {
+    opacity: 1;
+    transform: scale(0.85);
+  }
+  30% {
+    transform: scale(0.92);
+  }
+  46% {
+    transform: scale(1);
+  }
+  62% {
+    transform: scale(1.07);
+  }
+  78% {
+    transform: scale(1.13);
+  }
+  100% {
+    transform: scale(1.18);
+  }
+}
+@keyframes ob-grow-svg {
+  0% {
+    transform: scale(0.55);
+  }
+  70%,
+  100% {
+    transform: scale(1.15);
+  }
+}
+@keyframes ob-plus {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.8);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-46px);
+  }
+}
+@keyframes ob-slide {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .onboard-screen > div,
   .onboard-card,
   .ob-pop,
-  .ob-line {
+  .ob-line,
+  .ob-orb-in,
+  .ob-tick,
+  .ob-grow,
+  .ob-toast,
+  .ob-sheet,
+  .ob-slide,
+  .ob-grow-svg {
     animation: none;
   }
 }

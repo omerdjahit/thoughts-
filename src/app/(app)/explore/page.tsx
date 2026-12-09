@@ -28,6 +28,19 @@ function useMuted() {
   );
 }
 
+/** Phone-width screens, where the conversation panel is a sheet covering most of the map. */
+function usePhone() {
+  return useSyncExternalStore(
+    (cb) => {
+      const m = window.matchMedia("(max-width: 767px)");
+      m.addEventListener("change", cb);
+      return () => m.removeEventListener("change", cb);
+    },
+    () => window.matchMedia("(max-width: 767px)").matches,
+    () => false,
+  );
+}
+
 export default function ExplorePage() {
   const mode = useUi((s) => s.mapMode);
   const listView = useUi((s) => s.listView);
@@ -51,6 +64,9 @@ export default function ExplorePage() {
   const [composing, setComposing] = useState(false);
   // The investor demo narrates the map itself: keep the first-visit tour and hints out of its way.
   const tourDone = useTourDone() || demo;
+  // During the demo on a phone, keep the conversation sheet closed so you can watch the map bloom.
+  const phone = usePhone();
+  const showPanel = !!selectedId && !(demo && phone);
 
   const onPublished = (id: string) => {
     setComposing(false);
@@ -71,12 +87,12 @@ export default function ExplorePage() {
         </div>
       ) : (
         <>
-          <MapCanvas mode={mode} panelOpen={!!selectedId} />
+          <MapCanvas mode={mode} panelOpen={showPanel} />
           <BubbleMenu onFocus={setFocus} />
         </>
       )}
       <HiddenToast />
-      {selectedId && (
+      {showPanel && selectedId && (
         <ThoughtPanel selectedId={selectedId} onClose={() => setSelectedId(null)} onPick={setSelectedId} />
       )}
 

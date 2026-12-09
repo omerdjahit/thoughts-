@@ -2,7 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowRight, Compass, Heart, Layers, MessagesSquare, Play, RotateCcw, Sparkles, TrendingUp, X } from "lucide-react";
+import {
+  ArrowRight,
+  Compass,
+  Heart,
+  Layers,
+  MessagesSquare,
+  Play,
+  RotateCcw,
+  Sparkles,
+  TrendingUp,
+  X,
+} from "lucide-react";
 import { SEED, topicsById } from "@/lib/content";
 import { sound } from "@/lib/sound";
 import { canVote, type Contribution } from "@/lib/types";
@@ -14,7 +25,7 @@ import { useUi } from "@/store/ui";
 import { Logo } from "@/components/Logo";
 
 /** Roughly how long the tour lasts, for the progress bar. Steps below add up to about this. */
-const TOTAL_MS = 63_000;
+const TOTAL_MS = 69_500;
 
 interface Caption {
   step: number;
@@ -30,22 +41,37 @@ class Cancelled extends Error {}
 /** The deepest branch under a territory, e.g. Sport › Football › Leagues › Premier League › Clubs › Arsenal. */
 function deepestPath(rootId: string): string[] {
   const kids = new Map<string, string[]>();
-  for (const t of SEED.topics) if (t.parentId) kids.set(t.parentId, [...(kids.get(t.parentId) ?? []), t.id]);
+  for (const t of SEED.topics)
+    if (t.parentId)
+      kids.set(t.parentId, [...(kids.get(t.parentId) ?? []), t.id]);
   const walk = (id: string): string[] => {
-    const best = (kids.get(id) ?? []).map(walk).sort((a, b) => b.length - a.length)[0] ?? [];
+    const best =
+      (kids.get(id) ?? []).map(walk).sort((a, b) => b.length - a.length)[0] ??
+      [];
     return [id, ...best];
   };
   return walk(rootId);
 }
 
 /** A lively conversation to show off: a votable thought with lots of replies, ideally on the branch we just visited. */
-function pickConversation(all: Contribution[], path: string[]): Contribution | undefined {
+function pickConversation(
+  all: Contribution[],
+  path: string[],
+): Contribution | undefined {
   const replies = new Map<string, number>();
-  for (const c of all) if (c.rootId) replies.set(c.rootId, (replies.get(c.rootId) ?? 0) + 1);
+  for (const c of all)
+    if (c.rootId) replies.set(c.rootId, (replies.get(c.rootId) ?? 0) + 1);
   const onPath = new Set(path);
   return all
-    .filter((c) => !c.parentId && canVote(c.type) && (replies.get(c.id) ?? 0) >= 2)
-    .map((c) => ({ c, score: (replies.get(c.id) ?? 0) + (c.topicIds.some((t) => onPath.has(t)) ? 4 : 0) }))
+    .filter(
+      (c) => !c.parentId && canVote(c.type) && (replies.get(c.id) ?? 0) >= 2,
+    )
+    .map((c) => ({
+      c,
+      score:
+        (replies.get(c.id) ?? 0) +
+        (c.topicIds.some((t) => onPath.has(t)) ? 4 : 0),
+    }))
     .sort((a, b) => b.score - a.score)[0]?.c;
 }
 
@@ -92,8 +118,16 @@ export function DemoDirector() {
 
     // What to put back afterwards.
     const ui = useUi.getState();
-    const before = { mode: ui.mapMode, listView: ui.listView, feedTab: ui.feedTab, feedIndex: ui.feedIndex };
-    let boosted: { id: string; prev: { agree: number; disagree: number } | undefined } | null = null;
+    const before = {
+      mode: ui.mapMode,
+      listView: ui.listView,
+      feedTab: ui.feedTab,
+      feedIndex: ui.feedIndex,
+    };
+    let boosted: {
+      id: string;
+      prev: { agree: number; disagree: number } | undefined;
+    } | null = null;
     const restoreVotes = () => {
       if (!boosted) return;
       const { id, prev } = boosted;
@@ -119,9 +153,12 @@ export function DemoDirector() {
       map().setListView(false);
       map().setSelectedId(null);
       map().setMapMode("world");
-      const rootId = topicsById.has("sport") ? "sport" : SEED.topics.find((t) => !t.parentId)!.id;
+      const rootId = topicsById.has("sport")
+        ? "sport"
+        : SEED.topics.find((t) => !t.parentId)!.id;
       const path = deepestPath(rootId);
-      const opener = SEED.topics.find((t) => !t.parentId && t.id !== rootId)?.id ?? rootId;
+      const opener =
+        SEED.topics.find((t) => !t.parentId && t.id !== rootId)?.id ?? rootId;
       await wait(900);
       map().jumpTo(opener);
       await wait(1300);
@@ -135,14 +172,38 @@ export function DemoDirector() {
       map().resetMap();
       await wait(5200);
 
-      // 2. Drill-down, level by level.
+      // 2a. A quick flash of what's out there: Money, then Football, then Psychology.
+      const flash = ["money-and-work", "sport--football", "psychology"].filter(
+        (id) => topicsById.has(id),
+      );
+      for (const id of flash) {
+        say({
+          step: 2,
+          icon: Layers,
+          title: "Something for everyone",
+          body: `${topicsById.get(id)!.name}…`,
+          color: "#34D399",
+        });
+        map().jumpTo(id);
+        await wait(2000);
+      }
+      if (flash.length) {
+        map().resetMap();
+        await wait(900);
+      }
+
+      // 2b. Drill-down, level by level.
       const names = path.map((id) => topicsById.get(id)?.name ?? id);
       for (let i = 0; i < path.length; i++) {
         say({
           step: 2,
           icon: Layers,
           title: "Go as deep as you like",
-          body: names.slice(0, i + 1).join(" › ") + (i < path.length - 1 ? " ›" : ". Tap any topic and its next level blooms out."),
+          body:
+            names.slice(0, i + 1).join(" › ") +
+            (i < path.length - 1
+              ? " ›"
+              : ". Tap any topic and its next level blooms out."),
           color: "#34D399",
         });
         map().jumpTo(path[i]);
@@ -168,7 +229,13 @@ export function DemoDirector() {
         const base = prev ?? { agree: 0, disagree: 0 };
         const setExtra = (agree: number, disagree: number) =>
           useContent.setState((s) => ({
-            otherVotes: { ...s.otherVotes, [convo.id]: { agree: base.agree + agree, disagree: base.disagree + disagree } },
+            otherVotes: {
+              ...s.otherVotes,
+              [convo.id]: {
+                agree: base.agree + agree,
+                disagree: base.disagree + disagree,
+              },
+            },
           }));
         say({
           step: 4,
@@ -213,7 +280,9 @@ export function DemoDirector() {
         color: "#A78BFA",
       });
       await wait(4200);
-      const swipe = document.querySelector<HTMLElement>('[aria-label^="Press the left half"]');
+      const swipe = document.querySelector<HTMLElement>(
+        '[aria-label^="Press the left half"]',
+      );
       if (swipe) {
         swipe.scrollIntoView({ behavior: "smooth", block: "center" });
         say({
@@ -256,7 +325,9 @@ export function DemoDirector() {
         color: "#A78BFA",
       });
       await wait(700);
-      document.getElementById("profile")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document
+        .getElementById("profile")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
       await wait(6800);
 
       setCaption(null);
@@ -270,7 +341,9 @@ export function DemoDirector() {
     return () => {
       cancelled = true;
       timers.forEach(clearTimeout);
-      document.querySelectorAll(".demo-tilt").forEach((el) => el.classList.remove("demo-tilt"));
+      document
+        .querySelectorAll(".demo-tilt")
+        .forEach((el) => el.classList.remove("demo-tilt"));
       restoreVotes();
       const s = useUi.getState();
       s.setSelectedId(null);
@@ -278,7 +351,8 @@ export function DemoDirector() {
       if (s.feedTab !== before.feedTab) s.setFeedTab(before.feedTab);
       s.setFeedIndex(before.feedIndex);
       if (s.mapMode !== before.mode) s.setMapMode(before.mode);
-      if (window.location.hash) history.replaceState(null, "", window.location.pathname);
+      if (window.location.hash)
+        history.replaceState(null, "", window.location.pathname);
       setCaption(null);
     };
   }, [active, run, finish]);
@@ -309,12 +383,17 @@ export function DemoDirector() {
 
   if (ended)
     return (
-      <div className="demo-end fixed inset-0 z-[80] flex items-center justify-center bg-ink/80 p-6 backdrop-blur-md" role="dialog" aria-label="Demo finished">
+      <div
+        className="demo-end fixed inset-0 z-[80] flex items-center justify-center bg-ink/80 p-6 backdrop-blur-md"
+        role="dialog"
+        aria-label="Demo finished"
+      >
         <div className="flex max-w-sm flex-col items-center text-center">
           <Logo className="text-5xl" />
           <p className="mt-4 text-xl font-semibold">Ideas over identities.</p>
           <p className="mt-2 text-sm leading-relaxed text-muted">
-            A living map of what people think, where the best thought wins, not the biggest name.
+            A living map of what people think, where the best thought wins, not
+            the biggest name.
           </p>
           <div className="mt-8 flex w-full flex-col gap-3 sm:flex-row">
             <button
@@ -340,23 +419,41 @@ export function DemoDirector() {
   return (
     <div className="fixed inset-0 z-[80]" aria-live="polite">
       {/* The demo drives the app; this layer stops stray taps from knocking it off course. */}
-      <div className="absolute inset-0" onPointerDown={(e) => e.preventDefault()} />
-      <div className="pointer-events-none absolute inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] flex justify-center px-3 md:right-auto md:bottom-6 md:left-6 md:justify-start md:px-0">
+      <div
+        className="absolute inset-0"
+        onPointerDown={(e) => e.preventDefault()}
+      />
+      {/* On phones the callout is a slim strip, so the map behind it stays in view. */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] flex justify-center px-3 md:right-auto md:bottom-6 md:left-6 md:justify-start md:px-0">
         <section
           key={run}
-          className="tour-card pointer-events-auto w-full max-w-md rounded-3xl border border-white/10 bg-ink/85 p-4 shadow-2xl backdrop-blur-xl"
-          style={{ "--tour": caption?.color ?? "#A78BFA" } as React.CSSProperties}
+          className="tour-card pointer-events-auto w-full max-w-md rounded-2xl border border-white/10 bg-ink/75 px-3 py-2.5 shadow-2xl backdrop-blur-xl md:rounded-3xl md:bg-ink/85 md:p-4"
+          style={
+            { "--tour": caption?.color ?? "#A78BFA" } as React.CSSProperties
+          }
         >
           <div className="flex items-start gap-3">
-            <div key={caption?.title} className="tour-orb grid size-11 shrink-0 place-items-center rounded-full">
+            <div
+              key={caption?.title}
+              className="tour-orb hidden size-11 shrink-0 place-items-center rounded-full md:grid"
+            >
               <Icon size={18} aria-hidden />
             </div>
-            <div key={`${caption?.title}-${caption?.body}`} className="tour-text min-w-0 flex-1">
-              <p className="text-[11px] font-semibold tracking-[0.14em] text-faint uppercase">
+            <div
+              key={`${caption?.title}-${caption?.body}`}
+              className="tour-text min-w-0 flex-1"
+            >
+              <p className="text-[10px] font-semibold tracking-[0.14em] text-faint uppercase md:text-[11px]">
                 Demo · {caption ? `${caption.step} of ${STEPS}` : "starting"}
               </p>
-              <p className="mt-0.5 font-semibold">{caption?.title ?? "Getting the map ready…"}</p>
-              {caption && <p className="mt-1 text-sm leading-snug text-muted">{caption.body}</p>}
+              <p className="text-sm leading-snug font-semibold md:mt-0.5 md:text-base">
+                {caption?.title ?? "Getting the map ready…"}
+              </p>
+              {caption && (
+                <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-muted md:mt-1 md:line-clamp-none md:text-sm">
+                  {caption.body}
+                </p>
+              )}
             </div>
             <button
               type="button"
@@ -367,8 +464,15 @@ export function DemoDirector() {
               <X size={16} />
             </button>
           </div>
-          <div className="mt-3 h-1 overflow-hidden rounded-full bg-white/8" aria-hidden>
-            <div key={run} className="tour-progress h-full rounded-full bg-lavender" style={{ animationDuration: `${TOTAL_MS}ms` }} />
+          <div
+            className="mt-2 h-0.5 overflow-hidden rounded-full bg-white/8 md:mt-3 md:h-1"
+            aria-hidden
+          >
+            <div
+              key={run}
+              className="tour-progress h-full rounded-full bg-lavender"
+              style={{ animationDuration: `${TOTAL_MS}ms` }}
+            />
           </div>
         </section>
       </div>
