@@ -6,25 +6,14 @@ import { TYPE_TONE } from "@/lib/type-style";
 import { TYPE_LABEL, type Contribution } from "@/lib/types";
 
 /**
- * Shared pieces of the For You "scene" look: every stop in the feed sits inside a soft,
- * glowing bubble in its topic's colour, the way the territories glow on the map.
- * Everything here is static gradients (no blur, no animation), so swiping stays smooth on phones.
+ * Shared pieces of the For You "scene" look. The glowing backdrop is one layer for the whole
+ * feed (FeedBackdrop), so it stays put as you swipe; each card carries its topic colour as an accent.
  */
 
 export function topicOf(thought: Contribution) {
   const topic = primaryTopic(thought);
   const root = topic ? rootOf(topic.id) : undefined;
   return { topic, root, color: topicStyle(root?.id).color, deep: topicStyle(root?.id).deep };
-}
-
-/** The glowing backdrop of one feed stop. `color` is the main bubble, `accent` the small satellite. */
-export function Aura({ color, accent }: { color: string; accent?: string }) {
-  return (
-    <div aria-hidden className="aura" style={{ "--aura": color, "--aura-2": accent ?? color } as React.CSSProperties}>
-      <span className="aura-bubble" />
-      <span className="aura-moon" />
-    </div>
-  );
 }
 
 /** Topic and type, as a little glowing breadcrumb. */

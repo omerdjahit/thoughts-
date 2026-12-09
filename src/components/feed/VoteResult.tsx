@@ -8,7 +8,7 @@ import { ShareButton } from "@/components/ShareButton";
 import { useContent, useVoteCounts } from "@/store/content";
 import type { Contribution, VoteValue } from "@/lib/types";
 import { FeedSlot } from "./FeedSlot";
-import { Aura, topicOf } from "./scene";
+import { topicOf } from "./scene";
 
 /** The best-argued reply on the other side: the opposing reply with the most agreement behind it. */
 function useBestOpposing(target: Contribution, mySide: VoteValue) {
@@ -49,7 +49,7 @@ export function VoteResult({ target, side, onNext }: { target: Contribution; sid
   const { color } = topicOf(target);
 
   return (
-    <FeedSlot aura={<Aura color={side === 1 ? "#6EE7B7" : "#FDA4AF"} accent={color} />}>
+    <FeedSlot>
       <div className="m-auto flex w-full max-w-md flex-col items-center gap-6 lg:max-w-2xl" style={{ "--aura": color, "--tone": tone } as React.CSSProperties}>
         <p className={`text-[11px] font-semibold tracking-[0.18em] uppercase ${side === 1 ? "text-agree" : "text-disagree"}`}>
           You {side === 1 ? "agreed" : "disagreed"}

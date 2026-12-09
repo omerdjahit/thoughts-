@@ -13,7 +13,7 @@ import { QuoteEmbed } from "@/components/QuoteEmbed";
 import { ShareButton } from "@/components/ShareButton";
 import { ThoughtMenu } from "@/components/ThoughtMenu";
 import { FeedSlot } from "./FeedSlot";
-import { Aura, DockButton, SceneMeta, thoughtSize, topicOf } from "./scene";
+import { DockButton, SceneMeta, thoughtSize, topicOf } from "./scene";
 
 /**
  * One thought, full screen: big poster-style text inside a glowing bubble in its topic's
@@ -51,7 +51,7 @@ export function ThoughtScene({ thought }: { thought: Contribution }) {
   const pct = total ? Math.round((agree / total) * 100) : 0;
 
   return (
-    <FeedSlot aura={<Aura color={color} accent={tone} />}>
+    <FeedSlot>
       <div
         data-state={state}
         className={`flex w-full max-w-md flex-col gap-6 lg:max-w-3xl ${state === "leaving" ? "scene-leaving" : ""}`}

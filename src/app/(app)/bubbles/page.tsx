@@ -23,7 +23,7 @@ export default function BubblesPage() {
   const [creating, setCreating] = useState(false);
 
   return (
-    <div className="no-scrollbar h-full overflow-y-auto px-5 pt-3 pb-16 md:px-8">
+    <div className="no-scrollbar pb-dock h-full overflow-y-auto px-5 pt-3 pb-16 md:px-8">
       <div className="mx-auto max-w-2xl space-y-10">
         <section className="profile-card relative overflow-hidden rounded-3xl border border-ink-line p-6 sm:p-8">
           <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-lavender uppercase">

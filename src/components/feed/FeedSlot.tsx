@@ -7,7 +7,7 @@ import { useLayoutEffect, useRef, useState } from "react";
  * phones it shrinks to fit instead. (A card that scrolled inside the feed caught the swipe
  * on iPhone, so the feed seemed stuck until you swiped again.)
  */
-export function FeedSlot({ children, aura }: { children: React.ReactNode; aura?: React.ReactNode }) {
+export function FeedSlot({ children }: { children: React.ReactNode }) {
   const slot = useRef<HTMLDivElement>(null);
   const inner = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
@@ -31,9 +31,7 @@ export function FeedSlot({ children, aura }: { children: React.ReactNode; aura?:
   }, []);
 
   return (
-    <div ref={slot} className="relative flex h-full snap-start snap-always overflow-hidden px-5 py-3 sm:px-8">
-      {/* The glow sits behind the content and never scales with it. */}
-      {aura}
+    <div ref={slot} className="feed-slot relative flex h-full snap-start snap-always overflow-hidden px-5 py-3 sm:px-8">
       <div
         ref={inner}
         className="relative m-auto flex w-full shrink-0 justify-center"

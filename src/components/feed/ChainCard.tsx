@@ -9,7 +9,7 @@ import { useFeedState } from "@/store/feed";
 import { TakeMeButton } from "./TakeMeButton";
 import { VoteResult } from "./VoteResult";
 import { FeedSlot } from "./FeedSlot";
-import { Aura, topicOf } from "./scene";
+import { topicOf } from "./scene";
 
 /**
  * A run of replies from a conversation. Read down the chain, then agree or disagree with
@@ -50,7 +50,7 @@ export function ChainCard({ itemKey, chain }: { itemKey: string; chain: Contribu
   if (result) return <VoteResult target={last} side={result} onNext={() => markAnswered(itemKey)} />;
 
   return (
-    <FeedSlot aura={<Aura color={color} accent={tone} />}>
+    <FeedSlot>
       <div className="m-auto flex w-full max-w-md flex-col items-center gap-4 lg:max-w-3xl">
         <div className={`w-full ${state === "idle" ? "card-float" : ""}`}>
           <article

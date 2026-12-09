@@ -68,14 +68,68 @@ body {
   padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
 
-/* Phones: the tab bar floats over the map, so map controls sit this far up. */
-.explore-page {
-  --bottom-nav: 0px;
+/* Phones: the tab bar is a small dock floating over every page. --dock-space is the room it
+   takes at the bottom, so content and map controls can sit just above it. */
+:root {
+  --dock-bottom: max(0.6rem, calc(env(safe-area-inset-bottom) - 0.4rem));
+  --dock-space: 0px;
 }
 @media (max-width: 767px) {
-  .explore-page {
-    --bottom-nav: calc(53px + max(0.5rem, env(safe-area-inset-bottom)));
+  :root {
+    --dock-space: calc(3.25rem + var(--dock-bottom) + 0.5rem);
   }
+  /* Scrolling pages: room at the end so the last item clears the dock. */
+  .pb-dock {
+    padding-bottom: calc(var(--dock-space) + 1rem);
+  }
+  /* For You: each card centres in the space above the dock. */
+  .feed-slot {
+    padding-bottom: var(--dock-space);
+  }
+}
+.explore-page {
+  --bottom-nav: var(--dock-space);
+}
+
+.dock {
+  position: absolute;
+  left: 50%;
+  bottom: var(--dock-bottom);
+  z-index: 30;
+  height: 3.25rem;
+  display: flex;
+  align-items: center;
+  padding: 0 0.3rem;
+  border-radius: 9999px;
+  background: rgb(18 18 30 / 0.78);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.09),
+    0 10px 30px -8px rgb(0 0 0 / 0.7),
+    0 0 30px -12px rgb(167 139 250 / 0.5);
+  transform: translateX(-50%);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease;
+}
+.dock[data-hidden] {
+  transform: translate(-50%, calc(100% + var(--dock-bottom) + 0.5rem));
+  opacity: 0;
+}
+.dock-tab {
+  display: flex;
+  height: 2.65rem;
+  min-width: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 9999px;
+  padding: 0 0.85rem;
+  color: rgb(255 255 255 / 0.6);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.dock-tab.is-active {
+  color: #fff;
+  padding: 0 1rem 0 0.85rem;
+  background: linear-gradient(135deg, #7c3aed, #a78bfa);
+  box-shadow: 0 0 18px -4px #a78bfa;
 }
 
 .no-scrollbar {
@@ -605,49 +659,43 @@ html[data-reduce-motion="1"] *::after {
   }
 }
 
-/* ---------- For You scenes ----------
-   Each stop in the feed sits inside a huge, soft bubble in its topic's colour, like a
-   territory on the map seen from inside. Static gradients only: no blur, no animation,
-   nothing that repaints while you swipe. --aura is the topic colour, --aura-2 an accent. */
-.aura {
+/* ---------- For You ----------
+   One backdrop for the whole feed: a few soft bubbles in the map's colours that drift slowly
+   behind the cards and stay put as you swipe. Transforms only (each bubble is its own layer,
+   painted once), so it costs next to nothing on iPhone. */
+.feed-backdrop {
   position: absolute;
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  background:
-    radial-gradient(80% 40% at 50% 0%, color-mix(in oklab, var(--aura) 14%, transparent), transparent 70%),
-    radial-gradient(70% 30% at 50% 100%, color-mix(in oklab, var(--aura-2) 10%, transparent), transparent 70%);
 }
-.aura-bubble {
+.fb {
   position: absolute;
-  left: 50%;
-  top: 47%;
-  width: min(140vw, 1000px);
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  border-radius: 9999px;
-  background: radial-gradient(circle at 34% 26%, color-mix(in oklab, var(--aura) 20%, transparent), color-mix(in oklab, var(--aura) 5%, transparent) 55%, transparent 74%);
-  box-shadow:
-    inset 0 0 0 1.5px color-mix(in oklab, var(--aura) 30%, transparent),
-    inset 0 0 70px color-mix(in oklab, var(--aura) 16%, transparent),
-    0 0 90px -10px color-mix(in oklab, var(--aura) 28%, transparent);
-}
-.aura-moon {
-  position: absolute;
-  right: -46px;
-  top: -30px;
-  width: 130px;
   aspect-ratio: 1;
   border-radius: 9999px;
-  background: radial-gradient(circle at 35% 30%, color-mix(in oklab, var(--aura-2) 34%, transparent), color-mix(in oklab, var(--aura-2) 8%, transparent) 70%);
+  opacity: 0.6;
+  will-change: transform;
+  background: radial-gradient(circle at 34% 28%, color-mix(in oklab, var(--c) 30%, transparent), color-mix(in oklab, var(--c) 7%, transparent) 62%, transparent 74%);
   box-shadow:
-    inset 0 0 0 1.5px color-mix(in oklab, var(--aura-2) 55%, transparent),
-    0 0 40px -6px color-mix(in oklab, var(--aura-2) 45%, transparent);
-  opacity: 0.55;
+    inset 0 0 0 1.5px color-mix(in oklab, var(--c) 38%, transparent),
+    0 0 60px -12px color-mix(in oklab, var(--c) 40%, transparent);
+  animation: fb-drift var(--t) ease-in-out infinite alternate;
 }
+@keyframes fb-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(var(--dx), var(--dy), 0); }
+}
+.fb-1 { --c: #a78bfa; --t: 26s; --dx: 30px; --dy: 40px; width: 360px; left: -150px; top: 2%; }
+.fb-2 { --c: #22d3ee; --t: 21s; --dx: -26px; --dy: 34px; width: 230px; right: -90px; top: 24%; }
+.fb-3 { --c: #f472b6; --t: 30s; --dx: 36px; --dy: -30px; width: 300px; left: -110px; bottom: -40px; }
+.fb-4 { --c: #34d399; --t: 24s; --dx: -22px; --dy: -28px; width: 120px; right: 6%; bottom: 14%; opacity: 0.45; }
+.fb-5 { --c: #fbbf24; --t: 19s; --dx: 18px; --dy: 22px; width: 56px; right: 30%; top: 6%; opacity: 0.45; }
 @media (min-width: 1024px) {
-  .aura-bubble { width: min(80vw, 1100px); }
-  .aura-moon { right: 10%; top: 8%; width: 150px; }
+  .fb-1 { width: 620px; left: -160px; top: -8%; }
+  .fb-2 { width: 380px; right: 4%; top: 10%; }
+  .fb-3 { width: 460px; left: 18%; bottom: -200px; }
+  .fb-4 { width: 200px; right: 14%; bottom: 10%; }
+  .fb-5 { width: 90px; left: 30%; right: auto; top: 14%; }
 }
 
 /* Round actions under a thought */
