@@ -68,6 +68,16 @@ body {
   padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
 
+/* Phones: the tab bar floats over the map, so map controls sit this far up. */
+.explore-page {
+  --bottom-nav: 0px;
+}
+@media (max-width: 767px) {
+  .explore-page {
+    --bottom-nav: calc(53px + max(0.5rem, env(safe-area-inset-bottom)));
+  }
+}
+
 .no-scrollbar {
   scrollbar-width: none;
 }

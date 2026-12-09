@@ -293,7 +293,7 @@ export function ThoughtPanel({
   return (
     <aside
       aria-label="Conversation"
-      className="absolute inset-x-0 bottom-0 z-20 flex max-h-[62dvh] flex-col rounded-t-3xl border-t border-white/10 bg-ink-raised/95 backdrop-blur-xl md:inset-x-auto md:top-3 md:right-3 md:bottom-3 md:max-h-none md:w-[400px] md:rounded-3xl md:border"
+      className="absolute inset-x-0 bottom-[var(--bottom-nav,0px)] z-20 flex max-h-[62dvh] flex-col rounded-t-3xl border-t border-white/10 bg-ink-raised/95 backdrop-blur-xl md:inset-x-auto md:top-3 md:right-3 md:bottom-3 md:max-h-none md:w-[400px] md:rounded-3xl md:border"
       style={{ boxShadow: `0 0 60px -20px ${color}` }}
     >
       <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-white/20 md:hidden" aria-hidden />
@@ -455,7 +455,7 @@ export function ThoughtPeek({
   return (
     <aside
       aria-label="Thought preview"
-      className="absolute inset-x-3 bottom-3 z-20 rounded-3xl border border-white/10 bg-ink-raised/95 p-4 backdrop-blur-xl md:inset-x-auto md:right-4 md:bottom-4 md:w-[380px]"
+      className="absolute inset-x-3 bottom-[calc(var(--bottom-nav,0px)+0.75rem)] z-20 rounded-3xl border border-white/10 bg-ink-raised/95 p-4 backdrop-blur-xl md:inset-x-auto md:right-4 md:bottom-4 md:w-[380px]"
       style={{ boxShadow: `0 0 50px -18px ${color}` }}
     >
       <div className="flex items-start gap-2">
@@ -508,7 +508,7 @@ export function ThreadPill({ selectedId, onThread, onClose }: { selectedId: stri
   const color = topicStyle(rootOf(root.topicIds[0])?.id).color;
   return (
     <div
-      className="absolute bottom-4 left-1/2 z-20 flex max-w-[calc(100%-2rem)] -translate-x-1/2 items-center gap-1 rounded-full border border-white/10 bg-ink-raised/95 p-1 backdrop-blur-xl"
+      className="absolute bottom-[calc(var(--bottom-nav,0px)+1rem)] left-1/2 z-20 flex max-w-[calc(100%-2rem)] -translate-x-1/2 items-center gap-1 rounded-full border border-white/10 bg-ink-raised/95 p-1 backdrop-blur-xl"
       style={{ boxShadow: `0 0 30px -10px ${color}` }}
     >
       <button

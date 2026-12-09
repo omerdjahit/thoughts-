@@ -413,7 +413,7 @@ export class MapEngine {
   private frame() {
     // Phones: map toggle (with the filter chip) and breadcrumbs. Larger screens add the filter row.
     const phone = (this.host.clientWidth || 1200) < 768;
-    return { top: phone ? 84 : 132, bottom: 84, side: 12 };
+    return { top: phone ? 84 : 132, bottom: 84 + overMapNavHeight(), side: 12 };
   }
 
   getCamera(): Camera {
@@ -424,11 +424,12 @@ export class MapEngine {
   /** Space the conversation panel covers: a side panel on desktop, a bottom sheet on phones. */
   static panelInsets(view: "none" | "peek" | "thread" | "map") {
     const mobile = window.innerWidth < 768;
-    if (view === "none") return { right: 0, bottom: 0 };
+    const nav = overMapNavHeight();
+    if (view === "none") return { right: 0, bottom: nav };
     // The preview card and the "back to thread" pill sit along the bottom.
-    if (view === "peek") return { right: 0, bottom: mobile ? 250 : 200 };
-    if (view === "map") return { right: 0, bottom: 90 };
-    return { right: mobile ? 0 : 420, bottom: mobile ? window.innerHeight * 0.62 : 0 };
+    if (view === "peek") return { right: 0, bottom: nav + (mobile ? 250 : 200) };
+    if (view === "map") return { right: 0, bottom: nav + 90 };
+    return { right: mobile ? 0 : 420, bottom: mobile ? nav + window.innerHeight * 0.62 : 0 };
   }
 
   setInsets(right: number, bottom: number) {
@@ -1776,6 +1777,13 @@ export class MapEngine {
       }
     }
   }
+}
+
+/** Phones: the tab bar floats over the bottom of the map. How tall it is (0 when it doesn't). */
+function overMapNavHeight(): number {
+  if (typeof document === "undefined") return 0;
+  const nav = document.querySelector<HTMLElement>("nav[data-over-map]");
+  return nav && nav.offsetParent !== null ? nav.offsetHeight : 0;
 }
 
 function quad(x0: number, y0: number, cx: number, cy: number, x1: number, y1: number, t: number): Point {
