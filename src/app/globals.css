@@ -121,8 +121,11 @@ body {
   }
 }
 
-.card-float {
-  animation: card-bob 10s ease-in-out infinite;
+/* The gentle bob is for mouse screens only: on phones a card that never stops moving makes scrolling heavier. */
+@media (hover: hover) and (pointer: fine) {
+  .card-float {
+    animation: card-bob 10s ease-in-out infinite;
+  }
 }
 
 @keyframes card-bob {
@@ -184,8 +187,10 @@ body {
     filter 0.7s ease,
     box-shadow 0.7s ease;
 }
-.feed-card[data-state="idle"] {
-  filter: saturate(0.92);
+@media (hover: hover) and (pointer: fine) {
+  .feed-card[data-state="idle"] {
+    filter: saturate(0.92);
+  }
 }
 .feed-card[data-state="idle"]:focus-within {
   filter: saturate(0.8) brightness(1);
@@ -369,4 +374,13 @@ html[data-reduce-motion="1"] *::after {
 .daily-glow {
   border-color: color-mix(in oklab, #a78bfa 55%, transparent);
   box-shadow: 0 0 0 1px color-mix(in oklab, #a78bfa 25%, transparent), 0 0 60px -10px color-mix(in oklab, #a78bfa 45%, transparent);
+}
+
+/* Phones: frosted-glass blur is redrawn every frame over the moving map and feed, which is the
+   main cause of lag on iPhone. The panels are already nearly opaque, so drop the blur there. */
+@media (pointer: coarse) {
+  [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
 }
