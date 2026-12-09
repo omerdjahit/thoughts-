@@ -594,3 +594,183 @@ html[data-reduce-motion="1"] *::after {
     gap: 0.9rem !important;
   }
 }
+
+/* ---------- For You scenes ----------
+   Each stop in the feed sits inside a huge, soft bubble in its topic's colour, like a
+   territory on the map seen from inside. Static gradients only: no blur, no animation,
+   nothing that repaints while you swipe. --aura is the topic colour, --aura-2 an accent. */
+.aura {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(80% 40% at 50% 0%, color-mix(in oklab, var(--aura) 14%, transparent), transparent 70%),
+    radial-gradient(70% 30% at 50% 100%, color-mix(in oklab, var(--aura-2) 10%, transparent), transparent 70%);
+}
+.aura-bubble {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: min(140vw, 1000px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  background: radial-gradient(circle at 34% 26%, color-mix(in oklab, var(--aura) 20%, transparent), color-mix(in oklab, var(--aura) 5%, transparent) 55%, transparent 74%);
+  box-shadow:
+    inset 0 0 0 1.5px color-mix(in oklab, var(--aura) 30%, transparent),
+    inset 0 0 70px color-mix(in oklab, var(--aura) 16%, transparent),
+    0 0 90px -10px color-mix(in oklab, var(--aura) 28%, transparent);
+}
+.aura-moon {
+  position: absolute;
+  right: -46px;
+  top: -30px;
+  width: 130px;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, color-mix(in oklab, var(--aura-2) 34%, transparent), color-mix(in oklab, var(--aura-2) 8%, transparent) 70%);
+  box-shadow:
+    inset 0 0 0 1.5px color-mix(in oklab, var(--aura-2) 55%, transparent),
+    0 0 40px -6px color-mix(in oklab, var(--aura-2) 45%, transparent);
+  opacity: 0.55;
+}
+@media (min-width: 1024px) {
+  .aura-bubble { width: min(80vw, 1100px); }
+  .aura-moon { right: 10%; top: 8%; width: 150px; }
+}
+
+/* Round actions under a thought */
+.dock-btn {
+  display: flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+button:hover > .dock-btn { background: rgb(255 255 255 / 0.12); }
+button:active > .dock-btn { transform: scale(0.92); }
+[aria-pressed="true"] > .dock-btn {
+  background: color-mix(in oklab, currentColor 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, currentColor 55%, transparent), 0 0 18px -4px currentColor;
+}
+
+/* Agree / Disagree: two big pills that light up in their colour once picked. */
+.vote-btn {
+  display: flex;
+  flex: 1;
+  height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--v);
+  background: color-mix(in oklab, var(--v) 7%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--v) 35%, transparent);
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+.vote-btn:hover { background: color-mix(in oklab, var(--v) 14%, transparent); }
+.vote-btn:active { transform: scale(0.97); }
+.vote-btn[aria-pressed="true"] {
+  color: #0f0f1a;
+  background: var(--v);
+  box-shadow: 0 0 28px -4px var(--v);
+}
+.vote-btn:disabled { opacity: 0.4; }
+
+/* "Your thoughts?" opener */
+.compose-pill {
+  display: flex;
+  width: 100%;
+  height: 3.25rem;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 9999px;
+  padding: 0 0.6rem 0 1.25rem;
+  text-align: left;
+  color: rgb(255 255 255 / 0.55);
+  background: rgb(255 255 255 / 0.05);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  transition: background 0.2s ease;
+}
+.compose-pill:hover { background: rgb(255 255 255 / 0.09); color: #fff; }
+
+/* The best reply, shown as a small glass bubble */
+.reply-bubble {
+  position: relative;
+  border-radius: 1.4rem;
+  border-top-left-radius: 0.4rem;
+  padding: 0.8rem 1rem;
+  text-align: left;
+  background: rgb(255 255 255 / 0.05);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--aura) 28%, rgb(255 255 255 / 0.06));
+}
+
+/* A physical card (quick-fire, conversation, results) floating inside the scene. */
+.scene-card {
+  border-radius: 2rem;
+  background:
+    radial-gradient(90% 60% at 20% 0%, color-mix(in oklab, var(--aura) 18%, transparent), transparent 70%),
+    linear-gradient(165deg, #191930, #10101d 75%);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--aura) 45%, transparent),
+    0 0 50px -12px color-mix(in oklab, var(--aura) 55%, transparent),
+    0 30px 60px -30px rgb(0 0 0 / 0.7);
+}
+
+/* Answered: the scene's content lifts away */
+.scene-leaving { animation: float-away 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+
+@media (max-height: 760px) {
+  .vote-btn, .compose-pill { height: 2.9rem; }
+  .dock-btn { width: 2.5rem; height: 2.5rem; }
+}
+.reply-bubble.mirror {
+  border-top-left-radius: 1.4rem;
+  border-top-right-radius: 0.4rem;
+}
+.daily-chip {
+  border-radius: 9999px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ede9fe;
+  background: color-mix(in oklab, #a78bfa 22%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, #a78bfa 60%, transparent), 0 0 24px -4px #a78bfa;
+}
+.compose-glow {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, #a78bfa 45%, transparent), 0 0 30px -10px #a78bfa;
+}
+/* The vote split grows in once, after you vote (a one-off, not a loop). */
+@keyframes split-grow { from { transform: scaleX(0); } }
+.split-bar {
+  transform-origin: left;
+  animation: split-grow 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: 0 0 14px -2px currentColor;
+}
+.scene-card[data-state="leaving"] { animation: float-away 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+/* For You / Following: plain words, the active one underlined with a little glow. */
+.feed-tab { position: relative; }
+.feed-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: 0.15rem;
+  height: 3px;
+  border-radius: 9999px;
+  background: #a78bfa;
+  box-shadow: 0 0 10px #a78bfa;
+}
+.daily-nudge {
+  background: color-mix(in oklab, #a78bfa 18%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, #a78bfa 50%, transparent);
+}

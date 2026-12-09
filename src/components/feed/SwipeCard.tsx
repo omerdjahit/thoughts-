@@ -2,15 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ThumbsDown, ThumbsUp } from "lucide-react";
-import { primaryTopic, rootOf } from "@/lib/content";
 import { sound } from "@/lib/sound";
 import { TYPE_TONE } from "@/lib/type-style";
-import { TYPE_LABEL, type Contribution } from "@/lib/types";
+import type { Contribution } from "@/lib/types";
 import { useContent } from "@/store/content";
 import { useFeedState } from "@/store/feed";
 import { TakeMeButton } from "./TakeMeButton";
 import { VoteResult } from "./VoteResult";
 import { FeedSlot } from "./FeedSlot";
+import { Aura, SceneMeta, thoughtSize, topicOf } from "./scene";
 
 const DRAG_COMMIT = 24; // sideways drag beyond this decides the side, whatever half you pressed
 const WHEEL_COMMIT = 90;
@@ -48,8 +48,7 @@ export function SwipeCard({
   const [result, setResult] = useState<Side | 0>(0);
   const undo = useFeedState((s) => s.undo);
 
-  const topic = primaryTopic(target);
-  const root = topic ? rootOf(topic.id) : undefined;
+  const { color } = topicOf(target);
   const tone = TYPE_TONE[target.type];
 
   /** Which way a release would vote right now. */
@@ -190,8 +189,9 @@ export function SwipeCard({
   if (result) return <VoteResult target={target} side={result} onNext={() => markAnswered(itemKey)} />;
 
   return (
-    <FeedSlot>
-      <div className="m-auto flex w-full max-w-md flex-col items-center gap-5 lg:max-w-2xl">
+    <FeedSlot aura={<Aura color={color} accent={tone} />}>
+      <div className="m-auto flex w-full max-w-md flex-col items-center gap-6 lg:max-w-2xl">
+        <p className="text-[11px] font-semibold tracking-[0.18em] text-white/55 uppercase">Quick fire · agree or disagree?</p>
         <div className="w-full" style={{ perspective: "1100px" }}>
           <article
             ref={card}
@@ -203,9 +203,10 @@ export function SwipeCard({
             onPointerCancel={() => release(true)}
             onPointerLeave={() => !press.current && setPose({ nx: 0, ny: 0, dx: 0, pressed: false, hover: false })}
             data-state="live"
-            className="feed-card relative w-full cursor-pointer touch-pan-y overscroll-x-contain select-none overflow-hidden p-6 sm:p-8 lg:p-10"
+            className="scene-card relative w-full cursor-pointer touch-pan-y overscroll-x-contain select-none overflow-hidden p-6 sm:p-8 lg:p-10"
             style={{
               "--tone": tone,
+              "--aura": color,
               transform,
               transformStyle: "preserve-3d",
               opacity: gone ? 0 : 1,
@@ -262,44 +263,30 @@ export function SwipeCard({
             </span>
 
             <div className="relative">
-              <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold tracking-[0.14em] uppercase">
-                <span className="flex items-center gap-1.5" style={{ color: tone }}>
-                  <span className="size-1.5 rounded-full" style={{ background: tone }} aria-hidden />
-                  {TYPE_LABEL[target.type]}
-                </span>
-                <span className="text-faint">{root?.name}</span>
-              </p>
+              <div className="mt-7">
+                <SceneMeta thought={target} />
+              </div>
               {parent && (
                 <p className="mt-4 line-clamp-2 border-l-2 border-white/15 pl-3 text-sm leading-snug text-muted">
                   <span className="text-faint">Replying to: </span>
                   {parent.body}
                 </p>
               )}
-              <p className="mt-4 text-xl leading-snug font-semibold sm:text-2xl lg:text-3xl">{target.body}</p>
+              <p className={`mt-4 font-semibold tracking-[-0.01em] text-balance ${thoughtSize(target.body, true)}`}>{target.body}</p>
               <p className="mt-4 text-xs text-faint">{target.authorName ?? "Anonymous"}</p>
             </div>
           </article>
         </div>
 
-        <div className="flex items-center gap-5">
-          <button
-            type="button"
-            onClick={() => commit(-1)}
-            aria-label="Disagree"
-            className="flex size-14 items-center justify-center rounded-full border border-disagree/40 text-disagree transition-colors hover:bg-disagree/10"
-          >
-            <ThumbsDown size={22} aria-hidden />
+        <div className="flex w-full gap-3">
+          <button type="button" onClick={() => commit(-1)} className="vote-btn" style={{ "--v": "var(--color-disagree)" } as React.CSSProperties}>
+            <ThumbsDown size={18} aria-hidden /> Disagree
           </button>
-          <p className="max-w-40 text-center text-xs leading-snug text-faint">Press the left or right half, or swipe</p>
-          <button
-            type="button"
-            onClick={() => commit(1)}
-            aria-label="Agree"
-            className="flex size-14 items-center justify-center rounded-full border border-agree/40 text-agree transition-colors hover:bg-agree/10"
-          >
-            <ThumbsUp size={22} aria-hidden />
+          <button type="button" onClick={() => commit(1)} className="vote-btn" style={{ "--v": "var(--color-agree)" } as React.CSSProperties}>
+            <ThumbsUp size={18} aria-hidden /> Agree
           </button>
         </div>
+        <p className="-mt-3 text-center text-xs text-faint">or swipe the card, or press its left or right half</p>
         <TakeMeButton thoughtId={target.id} />
       </div>
     </FeedSlot>

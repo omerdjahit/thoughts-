@@ -8,7 +8,20 @@ import { authorLabel } from "@/store/content";
 import type { Contribution } from "@/lib/types";
 
 /** One tap: makes a Neon image of the thought and shares it, or lets you download it. */
-export function ShareButton({ thought, className = "", label = "Share", split }: { thought: Contribution; className?: string; label?: string; split?: { agree: number; disagree: number } }) {
+export function ShareButton({
+  thought,
+  className = "",
+  label = "Share",
+  split,
+  dock = false,
+}: {
+  thought: Contribution;
+  className?: string;
+  label?: string;
+  split?: { agree: number; disagree: number };
+  /** The round For You style: icon in a circle with a tiny caption. */
+  dock?: boolean;
+}) {
   const [busy, setBusy] = useState(false);
   const [preview, setPreview] = useState<{ blob: Blob; url: string } | null>(null);
 
@@ -52,14 +65,29 @@ export function ShareButton({ thought, className = "", label = "Share", split }:
 
   return (
     <>
-      <button
-        type="button"
-        onClick={onClick}
-        disabled={busy}
-        className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-white/85 transition-colors hover:bg-white/8 disabled:opacity-50 ${className}`}
-      >
-        <Share2 size={16} aria-hidden /> {busy ? "Making…" : label}
-      </button>
+      {dock ? (
+        <button
+          type="button"
+          onClick={onClick}
+          disabled={busy}
+          aria-label={label}
+          className={`flex flex-col items-center gap-1 text-[11px] text-white/70 disabled:opacity-50 ${className}`}
+        >
+          <span className="dock-btn">
+            <Share2 size={18} aria-hidden />
+          </span>
+          <span className="leading-none">{busy ? "Making…" : "Share"}</span>
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={onClick}
+          disabled={busy}
+          className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-white/85 transition-colors hover:bg-white/8 disabled:opacity-50 ${className}`}
+        >
+          <Share2 size={16} aria-hidden /> {busy ? "Making…" : label}
+        </button>
+      )}
       {preview && (
         <div role="dialog" aria-label="Share this thought" className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClick={() => setPreview(null)}>
           <div className="flex max-h-full w-full max-w-sm flex-col items-center gap-3 rounded-2xl border border-ink-line bg-[#101019] p-4" onClick={(e) => e.stopPropagation()}>
