@@ -2,15 +2,7 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  ChevronRight,
-  Plus,
-  Wand2,
-  X,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronRight, Plus, Wand2, X } from "lucide-react";
 import { rootTopics, topicsById } from "@/lib/content";
 import { lineage } from "@/lib/follows";
 import {
@@ -67,13 +59,7 @@ function initialPicks(): Picked {
  * you want. "Add your own" drops a new bubble on the branch and shows it growing with
  * upvotes: a little lesson in how the map works. That bubble stays on this device.
  */
-export function InterestPicker({
-  onFigure,
-  onDone,
-}: {
-  onFigure: () => void;
-  onDone: () => void;
-}) {
+export function InterestPicker({ onFigure, onDone }: { onFigure: () => void; onDone: () => void }) {
   const [picked, setPicked] = useState<Picked>(initialPicks);
   const [step, setStep] = useState<"roots" | "branches">("roots");
   const [rootIdx, setRootIdx] = useState(0);
@@ -148,16 +134,10 @@ function RootStep({
       sub="Pick as many as you want. Next, each one opens up so you can go deeper."
       footer={
         <>
-          <button
-            type="button"
-            disabled={!count}
-            onClick={onNext}
-            className={primaryBtn}
-          >
+          <button type="button" disabled={!count} onClick={onNext} className={primaryBtn}>
             {count ? (
               <>
-                Next <span className="opacity-70">· {count} picked</span>{" "}
-                <ArrowRight size={16} aria-hidden />
+                Next <span className="opacity-70">· {count} picked</span> <ArrowRight size={16} aria-hidden />
               </>
             ) : (
               "Tick at least one"
@@ -212,10 +192,7 @@ function RootStep({
 
 function Tick() {
   return (
-    <span
-      className="ob-tick absolute -top-0.5 -right-0.5 grid size-6 place-items-center rounded-full bg-white text-ink shadow"
-      aria-hidden
-    >
+    <span className="ob-tick absolute -top-0.5 -right-0.5 grid size-6 place-items-center rounded-full bg-white text-ink shadow" aria-hidden>
       <Check size={14} strokeWidth={3} />
     </span>
   );
@@ -223,10 +200,7 @@ function Tick() {
 
 /* ------------------------------------------------------------------ step 2 */
 
-type Item =
-  | { kind: "topic"; id: string; name: string; more: number }
-  | { kind: "custom"; name: string }
-  | { kind: "add" };
+type Item = { kind: "topic"; id: string; name: string; more: number } | { kind: "custom"; name: string } | { kind: "add" };
 
 const MAX_CUSTOM = 3;
 
@@ -250,9 +224,7 @@ function BranchStep({
   const [focus, setFocus] = useState(rootId);
   const [adding, setAdding] = useState(false);
   const [growing, setGrowing] = useState<string | null>(null);
-  const [toast, setToast] = useState<{ title: string; body: string } | null>(
-    null,
-  );
+  const [toast, setToast] = useState<{ title: string; body: string } | null>(null);
   const [hinted, setHinted] = useState(false);
   const custom = useOnboarding((s) => s.custom);
   const addCustom = useOnboarding((s) => s.addCustom);
@@ -332,19 +304,11 @@ function BranchStep({
 
   return (
     <PickerShell
-      title={
-        focus === rootId
-          ? `What about ${focusTopic?.name}?`
-          : `Deeper into ${focusTopic?.name}`
-      }
+      title={focus === rootId ? `What about ${focusTopic?.name}?` : `Deeper into ${focusTopic?.name}`}
       sub={status}
       top={
         roots.length > 1 && (
-          <div
-            className="mb-4 flex gap-1.5 overflow-x-auto pb-1"
-            role="tablist"
-            aria-label="Your topics"
-          >
+          <div className="mb-4 flex gap-1.5 overflow-x-auto pb-1" role="tablist" aria-label="Your topics">
             {roots.map((id) => {
               const on = id === rootId;
               const c = topicStyle(id).color;
@@ -358,9 +322,7 @@ function BranchStep({
                   className="shrink-0 rounded-full border px-3 py-1 text-xs font-semibold transition-colors"
                   style={{
                     borderColor: on ? c : "var(--color-ink-line)",
-                    background: on
-                      ? `color-mix(in oklab, ${c} 22%, transparent)`
-                      : "transparent",
+                    background: on ? `color-mix(in oklab, ${c} 22%, transparent)` : "transparent",
                     color: on ? "white" : "var(--color-muted)",
                   }}
                 >
@@ -388,27 +350,16 @@ function BranchStep({
       }
     >
       {path.length > 1 && (
-        <nav
-          aria-label="Where you are"
-          className="-mt-1 mb-1 flex flex-wrap items-center gap-1 text-sm"
-        >
+        <nav aria-label="Where you are" className="-mt-1 mb-1 flex flex-wrap items-center gap-1 text-sm">
           {path.map((id, i) => (
             <span key={id} className="flex items-center gap-1">
-              {i > 0 && (
-                <ChevronRight size={13} className="text-faint" aria-hidden />
-              )}
+              {i > 0 && <ChevronRight size={13} className="text-faint" aria-hidden />}
               {i < path.length - 1 ? (
-                <button
-                  type="button"
-                  onClick={() => setFocus(id)}
-                  className="text-lavender hover:underline"
-                >
+                <button type="button" onClick={() => setFocus(id)} className="text-lavender hover:underline">
                   {topicsById.get(id)?.name}
                 </button>
               ) : (
-                <span className="font-semibold">
-                  {topicsById.get(id)?.name}
-                </span>
+                <span className="font-semibold">{topicsById.get(id)?.name}</span>
               )}
             </span>
           ))}
@@ -437,15 +388,8 @@ function BranchStep({
             }}
           >
             <p className="font-semibold">{toast.title}</p>
-            <p className="mt-0.5 text-sm leading-snug text-muted">
-              {toast.body}
-            </p>
-            <button
-              type="button"
-              onClick={() => setToast(null)}
-              aria-label="Dismiss"
-              className="absolute top-3 right-3 p-1 text-faint"
-            >
+            <p className="mt-0.5 text-sm leading-snug text-muted">{toast.body}</p>
+            <button type="button" onClick={() => setToast(null)} aria-label="Dismiss" className="absolute top-3 right-3 p-1 text-faint">
               <X size={16} aria-hidden />
             </button>
           </div>,
@@ -453,16 +397,7 @@ function BranchStep({
         )}
 
       {adding &&
-        createPortal(
-          <AddSheet
-            rootId={rootId}
-            focus={focus}
-            color={color}
-            onAdd={add}
-            onClose={() => setAdding(false)}
-          />,
-          document.body,
-        )}
+        createPortal(<AddSheet rootId={rootId} focus={focus} color={color} onAdd={add} onClose={() => setAdding(false)} />, document.body)}
     </PickerShell>
   );
 }
@@ -478,13 +413,7 @@ interface Spot {
 /** Bubbles around a centre, in units of the ring's width (the ring is 4:3 tall). */
 function layout(n: number): { center: Spot; spots: Spot[] } {
   const cy = 2 / 3;
-  const around = (
-    count: number,
-    rx: number,
-    ry: number,
-    d: number,
-    offset: number,
-  ): Spot[] =>
+  const around = (count: number, rx: number, ry: number, d: number, offset: number): Spot[] =>
     Array.from({ length: count }, (_, i) => {
       const a = -Math.PI / 2 + offset + (i / count) * Math.PI * 2;
       return { x: 0.5 + Math.cos(a) * rx, y: cy + Math.sin(a) * ry, d };
@@ -498,10 +427,7 @@ function layout(n: number): { center: Spot; spots: Spot[] } {
   const outer = n - inner;
   return {
     center: { x: 0.5, y: cy, d: 0.25 },
-    spots: [
-      ...around(inner, 0.245, 0.3, 0.165, Math.PI / inner),
-      ...around(outer, 0.42, 0.54, 0.15, 0),
-    ],
+    spots: [...around(inner, 0.245, 0.3, 0.165, Math.PI / inner), ...around(outer, 0.42, 0.54, 0.15, 0)],
   };
 }
 
@@ -550,15 +476,10 @@ function Ring({
     >
       {W > 0 && (
         <>
-          <svg
-            className="absolute inset-0 size-full"
-            viewBox={`0 0 1 ${4 / 3}`}
-            aria-hidden
-          >
+          <svg className="absolute inset-0 size-full" viewBox={`0 0 1 ${4 / 3}`} aria-hidden>
             {spots.map((s, i) => {
               const it = items[i];
-              const lit =
-                it.kind === "custom" || (it.kind === "topic" && picked[it.id]);
+              const lit = it.kind === "custom" || (it.kind === "topic" && picked[it.id]);
               return (
                 <line
                   key={i}
@@ -569,9 +490,7 @@ function Ring({
                   stroke={color}
                   strokeOpacity={lit ? 0.75 : 0.22}
                   strokeWidth={lit ? 0.006 : 0.004}
-                  strokeDasharray={
-                    it.kind === "add" ? "0.012 0.012" : undefined
-                  }
+                  strokeDasharray={it.kind === "add" ? "0.012 0.012" : undefined}
                 />
               );
             })}
@@ -592,12 +511,7 @@ function Ring({
           {items.map((it, i) => {
             const s = spots[i];
             const px = s.d * W;
-            const label =
-              it.kind === "topic" || it.kind === "custom"
-                ? it.name
-                : px < 72
-                  ? "Add"
-                  : "Add your own";
+            const label = it.kind === "topic" || it.kind === "custom" ? it.name : px < 72 ? "Add" : "Add your own";
             const fontSize = fitFont(label, px);
             const delay = 60 + i * 28;
             if (it.kind === "add")
@@ -653,9 +567,7 @@ function Ring({
                   className="ob-orb relative grid size-full place-items-center rounded-full p-1.5 text-center leading-tight font-semibold"
                   style={{ ...orb(color, on), fontSize }}
                 >
-                  <span className="line-clamp-3 break-words hyphens-auto">
-                    {it.name}
-                  </span>
+                  <span className="line-clamp-3 break-words hyphens-auto">{it.name}</span>
                   {on && <Tick />}
                 </button>
                 {on && it.more > 0 && (
@@ -685,17 +597,7 @@ function fitFont(label: string, px: number): number {
   return Math.max(9.5, Math.min(14, px * 0.17, (px - 10) / (0.56 * longest)));
 }
 
-function Positioned({
-  spot,
-  W,
-  delay,
-  children,
-}: {
-  spot: Spot;
-  W: number;
-  delay?: number;
-  children: React.ReactNode;
-}) {
+function Positioned({ spot, W, delay, children }: { spot: Spot; W: number; delay?: number; children: React.ReactNode }) {
   const d = spot.d * W;
   return (
     <div
@@ -756,9 +658,7 @@ function AddSheet({
     .map((t) => t.name);
   const q = text.trim().toLowerCase();
   const pool = [...new Set([...examplesFor(rootId), ...deeper])];
-  const options = (
-    q ? pool.filter((s) => s.toLowerCase().includes(q)) : pool
-  ).slice(0, 12);
+  const options = (q ? pool.filter((s) => s.toLowerCase().includes(q)) : pool).slice(0, 12);
   const prompt = ADD_PROMPT[rootId] ?? "Add something niche";
 
   useEffect(() => {
@@ -769,10 +669,7 @@ function AddSheet({
   }, [onClose]);
 
   return (
-    <div
-      className="fixed inset-0 z-[90] flex items-end justify-center bg-ink/70 md:items-center"
-      onClick={onClose}
-    >
+    <div className="fixed inset-0 z-[90] flex items-end justify-center bg-ink/70 md:items-center" onClick={onClose}>
       <form
         role="dialog"
         aria-label={prompt}
@@ -785,19 +682,11 @@ function AddSheet({
       >
         <div className="flex items-start justify-between gap-3">
           <p className="font-semibold">{prompt}</p>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close"
-            className="-mt-1 -mr-1 p-1 text-faint"
-          >
+          <button type="button" onClick={onClose} aria-label="Close" className="-mt-1 -mr-1 p-1 text-faint">
             <X size={18} aria-hidden />
           </button>
         </div>
-        <p className="mt-0.5 text-sm text-muted">
-          It goes on your {topicsById.get(focus)?.name} branch. Pick one below
-          or type anything.
-        </p>
+        <p className="mt-0.5 text-sm text-muted">It goes on your {topicsById.get(focus)?.name} branch. Pick one below or type anything.</p>
         <div className="mt-3 flex gap-2">
           <input
             ref={inputRef}
@@ -819,10 +708,7 @@ function AddSheet({
           </button>
         </div>
         {options.length > 0 && (
-          <ul
-            className="mt-3 flex max-h-32 flex-wrap gap-1.5 overflow-y-auto"
-            aria-label="Suggestions"
-          >
+          <ul className="mt-3 flex max-h-32 flex-wrap gap-1.5 overflow-y-auto" aria-label="Suggestions">
             {options.map((o) => (
               <li key={o}>
                 <button
@@ -857,17 +743,10 @@ function PickerShell({
   children: React.ReactNode;
 }) {
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={title}
-      className="onboard-screen fixed inset-0 z-[85] overflow-y-auto bg-ink"
-    >
+    <div role="dialog" aria-modal="true" aria-label={title} className="onboard-screen fixed inset-0 z-[85] overflow-y-auto bg-ink">
       <div className="mx-auto flex min-h-full w-full max-w-xl flex-col px-4 pt-[max(1.5rem,env(safe-area-inset-top))] pb-40">
         {top}
-        <h1 className="text-2xl leading-tight font-bold sm:text-3xl">
-          {title}
-        </h1>
+        <h1 className="text-2xl leading-tight font-bold sm:text-3xl">{title}</h1>
         <p className="mt-1 mb-4 text-sm text-muted">{sub}</p>
         {children}
       </div>

@@ -47,19 +47,13 @@ export const useOnboarding = create<OnboardingState>()(
       custom: [],
       addCustom: (parentId, name) =>
         set((st) =>
-          st.custom.some(
-            (c) =>
-              c.parentId === parentId &&
-              c.name.toLowerCase() === name.toLowerCase(),
-          )
+          st.custom.some((c) => c.parentId === parentId && c.name.toLowerCase() === name.toLowerCase())
             ? st
             : { custom: [...st.custom, { parentId, name }] },
         ),
       removeCustom: (parentId, name) =>
         set((st) => ({
-          custom: st.custom.filter(
-            (c) => !(c.parentId === parentId && c.name === name),
-          ),
+          custom: st.custom.filter((c) => !(c.parentId === parentId && c.name === name)),
         })),
       setStage: (stage) => set({ stage }),
       signal: (id, s) => set((st) => ({ signals: { ...st.signals, [id]: s } })),

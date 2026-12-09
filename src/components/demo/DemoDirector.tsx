@@ -2,18 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import {
-  ArrowRight,
-  Compass,
-  Heart,
-  Layers,
-  MessagesSquare,
-  Play,
-  RotateCcw,
-  Sparkles,
-  TrendingUp,
-  X,
-} from "lucide-react";
+import { ArrowRight, Compass, Heart, Layers, MessagesSquare, Play, RotateCcw, Sparkles, TrendingUp, X } from "lucide-react";
 import { SEED, topicsById } from "@/lib/content";
 import { sound } from "@/lib/sound";
 import { canVote, type Contribution } from "@/lib/types";
@@ -25,7 +14,7 @@ import { useUi } from "@/store/ui";
 import { Logo } from "@/components/Logo";
 
 /** Roughly how long the tour lasts, for the progress bar. Steps below add up to about this. */
-const TOTAL_MS = 69_500;
+const TOTAL_MS = 78_000;
 
 interface Caption {
   step: number;
@@ -35,42 +24,43 @@ interface Caption {
   color: string;
 }
 
+interface Scene {
+  title: string;
+  icon: typeof Compass;
+  color: string;
+}
+
+/** A pretend fingertip over the feed: swiping up, or pressing left then right on a quick-fire card. */
+interface Finger {
+  kind: "up" | "sides";
+  rect: DOMRect;
+  n: number;
+}
+
 const STEPS = 7;
 class Cancelled extends Error {}
 
 /** The deepest branch under a territory, e.g. Sport › Football › Leagues › Premier League › Clubs › Arsenal. */
 function deepestPath(rootId: string): string[] {
   const kids = new Map<string, string[]>();
-  for (const t of SEED.topics)
-    if (t.parentId)
-      kids.set(t.parentId, [...(kids.get(t.parentId) ?? []), t.id]);
+  for (const t of SEED.topics) if (t.parentId) kids.set(t.parentId, [...(kids.get(t.parentId) ?? []), t.id]);
   const walk = (id: string): string[] => {
-    const best =
-      (kids.get(id) ?? []).map(walk).sort((a, b) => b.length - a.length)[0] ??
-      [];
+    const best = (kids.get(id) ?? []).map(walk).sort((a, b) => b.length - a.length)[0] ?? [];
     return [id, ...best];
   };
   return walk(rootId);
 }
 
 /** A lively conversation to show off: a votable thought with lots of replies, ideally on the branch we just visited. */
-function pickConversation(
-  all: Contribution[],
-  path: string[],
-): Contribution | undefined {
+function pickConversation(all: Contribution[], path: string[]): Contribution | undefined {
   const replies = new Map<string, number>();
-  for (const c of all)
-    if (c.rootId) replies.set(c.rootId, (replies.get(c.rootId) ?? 0) + 1);
+  for (const c of all) if (c.rootId) replies.set(c.rootId, (replies.get(c.rootId) ?? 0) + 1);
   const onPath = new Set(path);
   return all
-    .filter(
-      (c) => !c.parentId && canVote(c.type) && (replies.get(c.id) ?? 0) >= 2,
-    )
+    .filter((c) => !c.parentId && canVote(c.type) && (replies.get(c.id) ?? 0) >= 2)
     .map((c) => ({
       c,
-      score:
-        (replies.get(c.id) ?? 0) +
-        (c.topicIds.some((t) => onPath.has(t)) ? 4 : 0),
+      score: (replies.get(c.id) ?? 0) + (c.topicIds.some((t) => onPath.has(t)) ? 4 : 0),
     }))
     .sort((a, b) => b.score - a.score)[0]?.c;
 }
@@ -95,6 +85,8 @@ export function DemoDirector() {
     pathRef.current = pathname;
   });
   const [caption, setCaption] = useState<Caption | null>(null);
+  const [scene, setScene] = useState<Scene | null>(null);
+  const [finger, setFinger] = useState<Finger | null>(null);
   const ended = useDemo((s) => s.ended);
   const finish = useDemo((s) => s.finish);
   const onboardingStage = useOnboarding((s) => s.stage);
@@ -144,6 +136,36 @@ export function DemoDirector() {
     useAccount.getState().closeSheet();
     useUi.getState().setSearchOpen(false);
 
+    /** Smoothly scroll the feed to `to`, with snapping paused so it glides like a real swipe. */
+    const glide = (el: HTMLElement, to: number, ms: number) =>
+      new Promise<void>((resolve) => {
+        const from = el.scrollTop;
+        const t0 = performance.now();
+        el.style.scrollSnapType = "none";
+        const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+        const step = (now: number) => {
+          const t = Math.min(1, (now - t0) / ms);
+          el.scrollTop = from + (to - from) * ease(t);
+          if (t < 1 && !cancelled) requestAnimationFrame(step);
+          else {
+            el.style.scrollSnapType = "";
+            resolve();
+          }
+        };
+        requestAnimationFrame(step);
+      });
+
+    /** Fade to a title card, change page behind it, then fade back in: no jump cut between screens. */
+    const sceneChange = async (s: Scene, change: () => void) => {
+      setCaption(null);
+      setScene(s);
+      await wait(420);
+      change();
+      await wait(950);
+      setScene(null);
+      await wait(350);
+    };
+
     const script = async () => {
       const say = (c: Caption) => setCaption(c);
       const map = useUi.getState;
@@ -153,12 +175,9 @@ export function DemoDirector() {
       map().setListView(false);
       map().setSelectedId(null);
       map().setMapMode("world");
-      const rootId = topicsById.has("sport")
-        ? "sport"
-        : SEED.topics.find((t) => !t.parentId)!.id;
+      const rootId = topicsById.has("sport") ? "sport" : SEED.topics.find((t) => !t.parentId)!.id;
       const path = deepestPath(rootId);
-      const opener =
-        SEED.topics.find((t) => !t.parentId && t.id !== rootId)?.id ?? rootId;
+      const opener = SEED.topics.find((t) => !t.parentId && t.id !== rootId)?.id ?? rootId;
       await wait(900);
       map().jumpTo(opener);
       await wait(1300);
@@ -173,9 +192,7 @@ export function DemoDirector() {
       await wait(5200);
 
       // 2a. A quick flash of what's out there: Money, then Football, then Psychology.
-      const flash = ["money-and-work", "sport--football", "psychology"].filter(
-        (id) => topicsById.has(id),
-      );
+      const flash = ["money-and-work", "sport--football", "psychology"].filter((id) => topicsById.has(id));
       for (const id of flash) {
         say({
           step: 2,
@@ -199,11 +216,7 @@ export function DemoDirector() {
           step: 2,
           icon: Layers,
           title: "Go as deep as you like",
-          body:
-            names.slice(0, i + 1).join(" › ") +
-            (i < path.length - 1
-              ? " ›"
-              : ". Tap any topic and its next level blooms out."),
+          body: names.slice(0, i + 1).join(" › ") + (i < path.length - 1 ? " ›" : ". Tap any topic and its next level blooms out."),
           color: "#34D399",
         });
         map().jumpTo(path[i]);
@@ -267,43 +280,73 @@ export function DemoDirector() {
         restoreVotes();
       }
 
-      // 5. For You: one thought at a time, and a quick-fire swipe card.
+      // 5. For You: a scene change, then swipe through a couple of cards to a quick-fire card.
       map().setSelectedId(null);
       history.replaceState(null, "", window.location.pathname);
-      map().setFeedTab("for-you");
-      go("/for-you");
+      await sceneChange({ title: "For You", icon: Play, color: "#A78BFA" }, () => {
+        map().setFeedTab("for-you");
+        map().setFeedIndex(0);
+        go("/for-you");
+      });
       say({
         step: 5,
         icon: Play,
         title: "For You, one thought at a time",
-        body: "A calm feed of questions, perspectives and ideas from the topics you follow. Answer in a line, or keep scrolling.",
+        body: "A calm feed of questions, perspectives and ideas from the topics you follow. No endless timeline.",
         color: "#A78BFA",
       });
-      await wait(4200);
-      const swipe = document.querySelector<HTMLElement>(
-        '[aria-label^="Press the left half"]',
-      );
+      await wait(3000);
+      const feedEl = () => document.querySelector<HTMLElement>('[aria-label^="Thought feed"]');
+      const swipeHere = () => {
+        const el = feedEl();
+        if (!el || !el.clientHeight) return null;
+        const card = el.children[Math.round(el.scrollTop / el.clientHeight)];
+        return card?.querySelector<HTMLElement>('[aria-label^="Press the left half"]') ?? null;
+      };
+      say({
+        step: 5,
+        icon: Play,
+        title: "Swipe up for the next thought",
+        body: "Answer in a line if it grabs you, or swipe on. What you answer shapes what comes next.",
+        color: "#A78BFA",
+      });
+      await wait(900);
+      for (let k = 0; k < 4 && !swipeHere(); k++) {
+        const el = feedEl();
+        if (!el) break;
+        setFinger({ kind: "up", rect: el.getBoundingClientRect(), n: k });
+        await wait(180);
+        await glide(el, (Math.round(el.scrollTop / el.clientHeight) + 1) * el.clientHeight, 650);
+        await wait(250);
+        setFinger(null);
+        await wait(k === 0 ? 1500 : 1100);
+      }
+      const swipe = swipeHere();
       if (swipe) {
-        swipe.scrollIntoView({ behavior: "smooth", block: "center" });
         say({
           step: 5,
           icon: Play,
           title: "Quick-fire arguments",
-          body: "Real replies from the map, as cards. Press left to disagree, right to agree.",
+          body: "Real replies from the map, as cards. Swipe or press left to disagree, right to agree.",
           color: "#FBBF24",
         });
         await wait(900);
+        setFinger({ kind: "sides", rect: swipe.getBoundingClientRect(), n: 0 });
         swipe.classList.add("demo-tilt");
-        await wait(3600);
+        await wait(3500);
         swipe.classList.remove("demo-tilt");
+        setFinger(null);
+        await wait(400);
       } else {
-        await wait(2000);
+        await wait(1200);
       }
 
       // 6. Follow what you care about: whole topics or just the parts you love.
-      go("/explore");
-      map().setListView(false);
-      map().setMapMode("yours");
+      await sceneChange({ title: "Your Map", icon: Heart, color: "#F472B6" }, () => {
+        go("/explore");
+        map().setListView(false);
+        map().setMapMode("yours");
+      });
       say({
         step: 6,
         icon: Heart,
@@ -316,7 +359,7 @@ export function DemoDirector() {
       await wait(5600);
 
       // 7. The private thinking profile (a labelled sample during the demo).
-      go("/activity");
+      await sceneChange({ title: "Your thinking profile", icon: Sparkles, color: "#A78BFA" }, () => go("/activity"));
       say({
         step: 7,
         icon: Sparkles,
@@ -325,9 +368,7 @@ export function DemoDirector() {
         color: "#A78BFA",
       });
       await wait(700);
-      document
-        .getElementById("profile")
-        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("profile")?.scrollIntoView({ behavior: "smooth", block: "start" });
       await wait(6800);
 
       setCaption(null);
@@ -341,9 +382,7 @@ export function DemoDirector() {
     return () => {
       cancelled = true;
       timers.forEach(clearTimeout);
-      document
-        .querySelectorAll(".demo-tilt")
-        .forEach((el) => el.classList.remove("demo-tilt"));
+      document.querySelectorAll(".demo-tilt").forEach((el) => el.classList.remove("demo-tilt"));
       restoreVotes();
       const s = useUi.getState();
       s.setSelectedId(null);
@@ -351,8 +390,7 @@ export function DemoDirector() {
       if (s.feedTab !== before.feedTab) s.setFeedTab(before.feedTab);
       s.setFeedIndex(before.feedIndex);
       if (s.mapMode !== before.mode) s.setMapMode(before.mode);
-      if (window.location.hash)
-        history.replaceState(null, "", window.location.pathname);
+      if (window.location.hash) history.replaceState(null, "", window.location.pathname);
       setCaption(null);
     };
   }, [active, run, finish]);
@@ -392,8 +430,7 @@ export function DemoDirector() {
           <Logo className="text-5xl" />
           <p className="mt-4 text-xl font-semibold">Ideas over identities.</p>
           <p className="mt-2 text-sm leading-relaxed text-muted">
-            A living map of what people think, where the best thought wins, not
-            the biggest name.
+            A living map of what people think, where the best thought wins, not the biggest name.
           </p>
           <div className="mt-8 flex w-full flex-col gap-3 sm:flex-row">
             <button
@@ -419,63 +456,99 @@ export function DemoDirector() {
   return (
     <div className="fixed inset-0 z-[80]" aria-live="polite">
       {/* The demo drives the app; this layer stops stray taps from knocking it off course. */}
-      <div
-        className="absolute inset-0"
-        onPointerDown={(e) => e.preventDefault()}
-      />
-      {/* On phones the callout is a slim strip, so the map behind it stays in view. */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] flex justify-center px-3 md:right-auto md:bottom-6 md:left-6 md:justify-start md:px-0">
-        <section
-          key={run}
-          className="tour-card pointer-events-auto w-full max-w-md rounded-2xl border border-white/10 bg-ink/75 px-3 py-2.5 shadow-2xl backdrop-blur-xl md:rounded-3xl md:bg-ink/85 md:p-4"
-          style={
-            { "--tour": caption?.color ?? "#A78BFA" } as React.CSSProperties
-          }
-        >
-          <div className="flex items-start gap-3">
-            <div
-              key={caption?.title}
-              className="tour-orb hidden size-11 shrink-0 place-items-center rounded-full md:grid"
-            >
-              <Icon size={18} aria-hidden />
-            </div>
-            <div
-              key={`${caption?.title}-${caption?.body}`}
-              className="tour-text min-w-0 flex-1"
-            >
-              <p className="text-[10px] font-semibold tracking-[0.14em] text-faint uppercase md:text-[11px]">
-                Demo · {caption ? `${caption.step} of ${STEPS}` : "starting"}
-              </p>
-              <p className="text-sm leading-snug font-semibold md:mt-0.5 md:text-base">
-                {caption?.title ?? "Getting the map ready…"}
-              </p>
-              {caption && (
-                <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-muted md:mt-1 md:line-clamp-none md:text-sm">
-                  {caption.body}
-                </p>
-              )}
-            </div>
-            <button
-              type="button"
-              onClick={exit}
-              aria-label="Exit demo"
-              className="-mt-1 -mr-1 rounded-full p-1.5 text-muted hover:bg-white/8 hover:text-white"
-            >
-              <X size={16} />
-            </button>
-          </div>
-          <div
-            className="mt-2 h-0.5 overflow-hidden rounded-full bg-white/8 md:mt-3 md:h-1"
-            aria-hidden
+      <div className="absolute inset-0" onPointerDown={(e) => e.preventDefault()} />
+      <SceneVeil scene={scene} />
+      {finger && <FingerHint finger={finger} />}
+      {/* On phones the callout is a slim strip, so the map behind it stays in view. Hidden during a scene change. */}
+      {(caption || !scene) && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] flex justify-center px-3 md:right-auto md:bottom-6 md:left-6 md:justify-start md:px-0">
+          <section
+            key={run}
+            className="tour-card pointer-events-auto w-full max-w-md rounded-2xl border border-white/10 bg-ink/75 px-3 py-2.5 shadow-2xl backdrop-blur-xl md:rounded-3xl md:bg-ink/85 md:p-4"
+            style={{ "--tour": caption?.color ?? "#A78BFA" } as React.CSSProperties}
           >
-            <div
-              key={run}
-              className="tour-progress h-full rounded-full bg-lavender"
-              style={{ animationDuration: `${TOTAL_MS}ms` }}
-            />
+            <div className="flex items-start gap-3">
+              <div key={caption?.title} className="tour-orb hidden size-11 shrink-0 place-items-center rounded-full md:grid">
+                <Icon size={18} aria-hidden />
+              </div>
+              <div key={`${caption?.title}-${caption?.body}`} className="tour-text min-w-0 flex-1">
+                <p className="text-[10px] font-semibold tracking-[0.14em] text-faint uppercase md:text-[11px]">
+                  Demo · {caption ? `${caption.step} of ${STEPS}` : "starting"}
+                </p>
+                <p className="text-sm leading-snug font-semibold md:mt-0.5 md:text-base">{caption?.title ?? "Getting the map ready…"}</p>
+                {caption && (
+                  <p className="mt-0.5 line-clamp-2 text-xs leading-snug text-muted md:mt-1 md:line-clamp-none md:text-sm">
+                    {caption.body}
+                  </p>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={exit}
+                aria-label="Exit demo"
+                className="-mt-1 -mr-1 rounded-full p-1.5 text-muted hover:bg-white/8 hover:text-white"
+              >
+                <X size={16} />
+              </button>
+            </div>
+            <div className="mt-2 h-0.5 overflow-hidden rounded-full bg-white/8 md:mt-3 md:h-1" aria-hidden>
+              <div key={run} className="tour-progress h-full rounded-full bg-lavender" style={{ animationDuration: `${TOTAL_MS}ms` }} />
+            </div>
+          </section>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** The title card between screens. Always mounted while the demo runs, so it can fade both ways. */
+function SceneVeil({ scene }: { scene: Scene | null }) {
+  const [last, setLast] = useState<Scene | null>(scene);
+  if (scene && scene !== last) setLast(scene);
+  const shown = scene ?? last;
+  const Icon = shown?.icon ?? Compass;
+  return (
+    <div
+      aria-hidden={!scene}
+      className={`demo-veil pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-ink ${scene ? "opacity-100" : "opacity-0"}`}
+      style={{ "--tour": shown?.color ?? "#A78BFA" } as React.CSSProperties}
+    >
+      {shown && (
+        <div key={shown.title} className="demo-veil-title flex flex-col items-center gap-4">
+          <div className="tour-orb grid size-16 place-items-center rounded-full">
+            <Icon size={26} aria-hidden />
           </div>
-        </section>
-      </div>
+          <p className="text-2xl font-bold">{shown.title}</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function FingerHint({ finger }: { finger: Finger }) {
+  const { rect, kind, n } = finger;
+  return (
+    <div
+      key={`${kind}-${n}`}
+      aria-hidden
+      className="pointer-events-none absolute"
+      style={{
+        left: rect.left,
+        top: rect.top,
+        width: rect.width,
+        height: rect.height,
+      }}
+    >
+      <span
+        className={`demo-finger absolute size-12 rounded-full ${kind === "up" ? "demo-finger-up" : "demo-finger-sides"}`}
+        style={
+          {
+            left: "50%",
+            top: kind === "up" ? "72%" : "50%",
+            "--w": `${rect.width}px`,
+          } as React.CSSProperties
+        }
+      />
     </div>
   );
 }

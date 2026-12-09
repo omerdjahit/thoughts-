@@ -286,6 +286,82 @@ body {
 .demo-end {
   animation: tour-fade 0.6s ease;
 }
+/* Demo scene changes: a title card fades in over the old screen and out over the new one. */
+.demo-veil {
+  transition: opacity 0.4s ease;
+}
+.demo-veil-title {
+  animation: demo-veil-title 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes demo-veil-title {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  40% {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* A pretend fingertip: swipes up the feed, or presses left then right on a quick-fire card. */
+.demo-finger {
+  margin: -1.5rem 0 0 -1.5rem;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.85) 0 38%, rgb(255 255 255 / 0.25) 40% 100%);
+  box-shadow: 0 0 24px rgb(255 255 255 / 0.35);
+  opacity: 0;
+}
+.demo-finger-up {
+  animation: demo-finger-up 1.05s cubic-bezier(0.45, 0, 0.25, 1) both;
+}
+.demo-finger-sides {
+  animation: demo-finger-sides 3.4s cubic-bezier(0.45, 0, 0.25, 1) both;
+}
+@keyframes demo-finger-up {
+  0% {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+  15% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-220px) scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-260px) scale(0.9);
+  }
+}
+@keyframes demo-finger-sides {
+  0% {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+  10% {
+    opacity: 1;
+    transform: none;
+  }
+  22%,
+  38% {
+    opacity: 1;
+    transform: translateX(calc(var(--w) * -0.28)) scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: none;
+  }
+  66%,
+  84% {
+    opacity: 1;
+    transform: translateX(calc(var(--w) * 0.28)) scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(calc(var(--w) * 0.28));
+  }
+}
 /* The demo leans a quick-fire card one way, then the other, as if pressed. */
 .demo-tilt {
   animation: demo-tilt 3.4s cubic-bezier(0.45, 0, 0.25, 1);
