@@ -25,6 +25,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="ambient flex h-dvh flex-col overflow-hidden">
+      <a
+        href="#main"
+        className="sr-only z-50 rounded-full bg-lavender-deep px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:px-4 focus:py-2"
+      >
+        Skip to content
+      </a>
       <header className="relative z-20 flex items-center justify-between gap-4 px-5 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 md:px-8">
         <Logo className="text-2xl" />
         <TopTabs />
@@ -54,7 +60,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </button>
         </div>
       </header>
-      <main className="relative z-10 min-h-0 flex-1">{children}</main>
+      <main id="main" tabIndex={-1} className="relative z-10 min-h-0 flex-1 outline-none">{children}</main>
       <BottomTabs />
       <SearchOverlay />
       <AccountSheet />

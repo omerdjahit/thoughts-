@@ -181,6 +181,8 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
       ref={host}
       tabIndex={0}
       role="application"
+      aria-busy={!ready}
+      data-map-loading={ready ? undefined : ""}
       aria-roledescription="map"
       aria-label={`${mode === "world" ? "World Map" : "Your Map"}. Drag or use arrow keys to move, pinch, scroll or plus and minus to zoom. Switch to list view for a screen-reader friendly version.`}
       onKeyDown={(e) => engine.current?.key(e.nativeEvent)}

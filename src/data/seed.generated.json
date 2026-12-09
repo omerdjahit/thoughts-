@@ -1890,7 +1890,7 @@
     {
       "id": "t2",
       "type": "perspective",
-      "body": "Our brains file social mistakes as survival threats. Being rejected by the group used to be genuinely dangerous.",
+      "body": "Our brains file social mistakes as survival threats. Being pushed out of the group used to mean you didn't survive the winter.",
       "parentId": "t1",
       "rootId": "t1",
       "topicIds": [
@@ -1900,8 +1900,8 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 12,
-        "disagree": 2
+        "agree": 59,
+        "disagree": 7
       }
     },
     {
@@ -1925,7 +1925,7 @@
     {
       "id": "t4",
       "type": "perspective",
-      "body": "Evolutionary explanations for everything feel a bit too neat to me tbh.",
+      "body": "Evolutionary explanations for everything feel a bit too neat. You can explain anything with \"cavemen\".",
       "parentId": "t2",
       "rootId": "t1",
       "topicIds": [
@@ -1936,8 +1936,8 @@
       "isSeed": true,
       "stance": -1,
       "seedVotes": {
-        "agree": 2,
-        "disagree": 3
+        "agree": 14,
+        "disagree": 15
       }
     },
     {
@@ -2077,7 +2077,7 @@
     {
       "id": "t13",
       "type": "perspective",
-      "body": "Saving this. I needed to hear it today honestly.",
+      "body": "Then the fix isn't to stop caring. It's to give the caring a job.",
       "parentId": "t10",
       "rootId": "t10",
       "topicIds": [
@@ -2088,8 +2088,8 @@
       "isSeed": true,
       "stance": 1,
       "seedVotes": {
-        "agree": 1,
-        "disagree": 1
+        "agree": 24,
+        "disagree": 28
       }
     },
     {
@@ -2160,7 +2160,7 @@
     {
       "id": "t18",
       "type": "perspective",
-      "body": "Honestly from the inside they feel identical until you notice you've been at it for an hour.",
+      "body": "From the inside they feel identical. The clock is the only way to tell.",
       "parentId": "t15",
       "rootId": "t15",
       "topicIds": [
@@ -2170,8 +2170,8 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 34,
-        "disagree": 42
+        "agree": 6,
+        "disagree": 4
       }
     },
     {
@@ -2330,7 +2330,7 @@
     {
       "id": "t28",
       "type": "perspective",
-      "body": "I genuinely miss who I was. More curious, less careful.",
+      "body": "No, I miss who I was. More curious, less careful.",
       "parentId": "t23",
       "rootId": "t23",
       "topicIds": [
@@ -2341,8 +2341,8 @@
       "isSeed": true,
       "stance": -1,
       "seedVotes": {
-        "agree": 22,
-        "disagree": 23
+        "agree": 0,
+        "disagree": 2
       }
     },
     {
@@ -4189,7 +4189,7 @@
     {
       "id": "t138",
       "type": "question",
-      "body": "Why does time speed up as we get older?",
+      "body": "If you got one extra hour every day, what would you actually do with it?",
       "parentId": null,
       "rootId": null,
       "topicIds": [
@@ -4202,7 +4202,7 @@
     {
       "id": "t139",
       "type": "perspective",
-      "body": "Each year is a smaller slice of your total life. At 5, a year is 20% of everything.",
+      "body": "Be honest: scroll. I'd tell everyone I was reading, then scroll.",
       "parentId": "t138",
       "rootId": "t138",
       "topicIds": [
@@ -4212,14 +4212,14 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 18,
-        "disagree": 32
+        "agree": 7,
+        "disagree": 9
       }
     },
     {
       "id": "t140",
       "type": "perspective",
-      "body": "Fewer new experiences. Routine compresses time. Travel stretches it back out.",
+      "body": "Sleep. Nobody who says 'learn a language' has a toddler.",
       "parentId": "t138",
       "rootId": "t138",
       "topicIds": [
@@ -4229,14 +4229,14 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 17,
-        "disagree": 5
+        "agree": 80,
+        "disagree": 16
       }
     },
     {
       "id": "t141",
       "type": "perspective",
-      "body": "Because adults don't have summer holidays. That's it. That's the whole reason.",
+      "body": "If I wouldn't use the hour I already waste, a new one wouldn't change anything.",
       "parentId": "t138",
       "rootId": "t138",
       "topicIds": [
@@ -4246,8 +4246,8 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 25,
-        "disagree": 9
+        "agree": 1,
+        "disagree": 3
       }
     },
     {
@@ -4534,7 +4534,7 @@
     {
       "id": "t159",
       "type": "perspective",
-      "body": "Honestly, I regret a few haircuts more than any missed opportunity.",
+      "body": "I regret a few haircuts more than any missed opportunity. Not everything has to be deep.",
       "parentId": "t156",
       "rootId": "t156",
       "topicIds": [
@@ -4544,8 +4544,8 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 11,
-        "disagree": 9
+        "agree": 15,
+        "disagree": 35
       }
     },
     {
@@ -4568,7 +4568,7 @@
     {
       "id": "t161",
       "type": "perspective",
-      "body": "Kinder way to look at it. I'll take it.",
+      "body": "Cringing at old you is just new you having better taste.",
       "parentId": "t160",
       "rootId": "t160",
       "topicIds": [
@@ -4579,8 +4579,8 @@
       "isSeed": true,
       "stance": 1,
       "seedVotes": {
-        "agree": 18,
-        "disagree": 4
+        "agree": 16,
+        "disagree": 11
       }
     },
     {
@@ -5453,7 +5453,7 @@
     {
       "id": "t213",
       "type": "question",
-      "body": "Can you stay friends with an ex?",
+      "body": "Is it kinder to end things cleanly or let them fade?",
       "parentId": null,
       "rootId": null,
       "topicIds": [
@@ -5466,7 +5466,7 @@
     {
       "id": "t214",
       "type": "perspective",
-      "body": "Only once neither of you secretly hopes for more.",
+      "body": "Cleanly. Fading is just a breakup where only one person knows it's happening.",
       "parentId": "t213",
       "rootId": "t213",
       "topicIds": [
@@ -5476,14 +5476,14 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 7,
-        "disagree": 4
+        "agree": 6,
+        "disagree": 9
       }
     },
     {
       "id": "t215",
       "type": "perspective",
-      "body": "Yes, and she's one of my best friends now. Took three years though.",
+      "body": "Got faded on once. Took me months to realise it was over. A text would've been kinder.",
       "parentId": "t213",
       "rootId": "t213",
       "topicIds": [
@@ -5493,14 +5493,14 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 88,
-        "disagree": 24
+        "agree": 1,
+        "disagree": 1
       }
     },
     {
       "id": "t216",
       "type": "perspective",
-      "body": "Never managed it. The history is always in the room.",
+      "body": "Sometimes fading is mutual and nobody needs a big conversation about it.",
       "parentId": "t213",
       "rootId": "t213",
       "topicIds": [
@@ -5510,8 +5510,8 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 5,
-        "disagree": 6
+        "agree": 10,
+        "disagree": 1
       }
     },
     {
@@ -6202,7 +6202,7 @@
     {
       "id": "t257",
       "type": "perspective",
-      "body": "I just want them to play football tbh.",
+      "body": "They're 22 and got picked for their feet. Why do we expect them to have the answers?",
       "parentId": "t255",
       "rootId": "t255",
       "topicIds": [
@@ -6213,7 +6213,7 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 4,
+        "agree": 2,
         "disagree": 2
       }
     },
@@ -6474,7 +6474,7 @@
     {
       "id": "t273",
       "type": "perspective",
-      "body": "Honestly mostly mirrors. Including me.",
+      "body": "Mostly mirrors. Including me.",
       "parentId": "t271",
       "rootId": "t271",
       "topicIds": [
@@ -6484,8 +6484,8 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 17,
-        "disagree": 2
+        "agree": 4,
+        "disagree": 3
       }
     },
     {
@@ -7271,7 +7271,7 @@
     {
       "id": "t321",
       "type": "perspective",
-      "body": "Never been easier to find something genuinely weird. You just have to look.",
+      "body": "Never been easier to find something properly weird. You just have to look past the homepage.",
       "parentId": "t319",
       "rootId": "t319",
       "topicIds": [
@@ -7282,8 +7282,8 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 57,
-        "disagree": 74
+        "agree": 4,
+        "disagree": 1
       }
     },
     {
@@ -7513,7 +7513,7 @@
     {
       "id": "t335",
       "type": "perspective",
-      "body": "Some decades genuinely were better. I will not be taking questions.",
+      "body": "Some decades really were better. I will not be taking questions.",
       "parentId": "t333",
       "rootId": "t333",
       "topicIds": [
@@ -7524,8 +7524,8 @@
       "isSeed": true,
       "stance": -1,
       "seedVotes": {
-        "agree": 30,
-        "disagree": 15
+        "agree": 10,
+        "disagree": 35
       }
     },
     {
@@ -7725,7 +7725,7 @@
     {
       "id": "t348",
       "type": "question",
-      "body": "Should we colonise Mars before we fix Earth?",
+      "body": "Is space exploration worth the money while people on Earth go hungry?",
       "parentId": null,
       "rootId": null,
       "topicIds": [
@@ -7738,7 +7738,7 @@
     {
       "id": "t349",
       "type": "perspective",
-      "body": "There is no \"before\". We can do both, and learning one helps the other.",
+      "body": "Sat-nav, weather forecasts and crop monitoring all came from looking up. It's not either-or.",
       "parentId": "t348",
       "rootId": "t348",
       "topicIds": [
@@ -7748,14 +7748,14 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 52,
-        "disagree": 11
+        "agree": 2,
+        "disagree": 0
       }
     },
     {
       "id": "t350",
       "type": "perspective",
-      "body": "A backup planet is a terrible excuse to neglect the original.",
+      "body": "The money isn't what keeps people hungry. Politics is. Cancelling rockets wouldn't fix that.",
       "parentId": "t348",
       "rootId": "t348",
       "topicIds": [
@@ -7765,14 +7765,14 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 12,
-        "disagree": 38
+        "agree": 44,
+        "disagree": 64
       }
     },
     {
       "id": "t351",
       "type": "perspective",
-      "body": "Mars is a desert with no air. Earth on its worst day is still nicer.",
+      "body": "Hard to tell a food bank volunteer that a billionaire's rocket is for all of us.",
       "parentId": "t348",
       "rootId": "t348",
       "topicIds": [
@@ -7782,8 +7782,8 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 1,
-        "disagree": 1
+        "agree": 53,
+        "disagree": 35
       }
     },
     {
@@ -7806,7 +7806,7 @@
     {
       "id": "t353",
       "type": "perspective",
-      "body": "Went camping away from city lights for the first time. Genuinely changed something in me.",
+      "body": "Went camping away from city lights for the first time. Haven't looked at my phone the same way since.",
       "parentId": "t352",
       "rootId": "t352",
       "topicIds": [
@@ -7817,8 +7817,8 @@
       "isSeed": true,
       "stance": 1,
       "seedVotes": {
-        "agree": 5,
-        "disagree": 16
+        "agree": 37,
+        "disagree": 37
       }
     },
     {
@@ -8243,7 +8243,7 @@
     {
       "id": "t379",
       "type": "perspective",
-      "body": "Dark matter would like a word.",
+      "body": "We don't know what 95% of the universe is made of. Consciousness has competition.",
       "parentId": "t377",
       "rootId": "t377",
       "topicIds": [
@@ -8254,8 +8254,8 @@
       "isSeed": true,
       "stance": -1,
       "seedVotes": {
-        "agree": 1,
-        "disagree": 4
+        "agree": 2,
+        "disagree": 1
       }
     },
     {
@@ -8702,7 +8702,7 @@
     {
       "id": "t407",
       "type": "perspective",
-      "body": "It'll end homework as we know it. Good riddance honestly.",
+      "body": "It'll end homework as we know it. Good riddance.",
       "parentId": "t406",
       "rootId": "t406",
       "topicIds": [
@@ -8712,8 +8712,8 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 6,
-        "disagree": 1
+        "agree": 1,
+        "disagree": 4
       }
     },
     {
@@ -9049,7 +9049,7 @@
     {
       "id": "t427",
       "type": "perspective",
-      "body": "The groupchat with my uni friends is genuinely the best thing in my life.",
+      "body": "The group chat with my uni friends is the best thing in my life, and we live in four countries.",
       "parentId": "t424",
       "rootId": "t424",
       "topicIds": [
@@ -9059,8 +9059,8 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 1,
-        "disagree": 1
+        "agree": 23,
+        "disagree": 21
       }
     },
     {
@@ -9282,7 +9282,7 @@
     {
       "id": "t441",
       "type": "perspective",
-      "body": "I genuinely don't care if Google knows I buy too many trainers.",
+      "body": "I really don't care if Google knows I buy too many trainers.",
       "parentId": "t439",
       "rootId": "t439",
       "topicIds": [
@@ -9293,8 +9293,8 @@
       "isSeed": true,
       "stance": -1,
       "seedVotes": {
-        "agree": 8,
-        "disagree": 10
+        "agree": 3,
+        "disagree": 13
       }
     },
     {
@@ -10013,7 +10013,7 @@
     {
       "id": "t485",
       "type": "question",
-      "body": "Is breakfast really the most important meal of the day?",
+      "body": "Should kids be made to finish everything on their plate?",
       "parentId": null,
       "rootId": null,
       "topicIds": [
@@ -10026,7 +10026,7 @@
     {
       "id": "t486",
       "type": "perspective",
-      "body": "That line was invented by a cereal company.",
+      "body": "I'm 40 and still can't leave food. That rule outlived its purpose by about 35 years.",
       "parentId": "t485",
       "rootId": "t485",
       "topicIds": [
@@ -10036,14 +10036,14 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 4,
-        "disagree": 2
+        "agree": 24,
+        "disagree": 51
       }
     },
     {
       "id": "t487",
       "type": "perspective",
-      "body": "For me, yes. I'm a monster without it.",
+      "body": "Make them try everything once. Finishing it is a different lesson, and not a great one.",
       "parentId": "t485",
       "rootId": "t485",
       "topicIds": [
@@ -10053,14 +10053,14 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 67,
-        "disagree": 54
+        "agree": 16,
+        "disagree": 63
       }
     },
     {
       "id": "t488",
       "type": "perspective",
-      "body": "Coffee is my breakfast and I'm thriving. Mostly.",
+      "body": "My nan lived through rationing. Wasting food is the one thing she can't forgive.",
       "parentId": "t485",
       "rootId": "t485",
       "topicIds": [
@@ -10070,8 +10070,8 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 93,
-        "disagree": 6
+        "agree": 5,
+        "disagree": 1
       }
     },
     {
@@ -10504,7 +10504,7 @@
     {
       "id": "t515",
       "type": "perspective",
-      "body": "Needed this. Changed a lot this year and some people don't like it.",
+      "body": "Changed a lot this year. The people who liked the old me best were the ones who benefited from it.",
       "parentId": "t513",
       "rootId": "t513",
       "topicIds": [
@@ -10515,8 +10515,8 @@
       "isSeed": true,
       "stance": 1,
       "seedVotes": {
-        "agree": 3,
-        "disagree": 2
+        "agree": 47,
+        "disagree": 54
       }
     },
     {
@@ -10963,7 +10963,7 @@
     {
       "id": "t543",
       "type": "perspective",
-      "body": "Honestly? Probably yes. And I'd feel bad for a week.",
+      "body": "Probably yes, if I'm honest. And I'd feel bad for about a week.",
       "parentId": "t541",
       "rootId": "t541",
       "topicIds": [
@@ -10973,8 +10973,8 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 26,
-        "disagree": 13
+        "agree": 51,
+        "disagree": 62
       }
     },
     {
@@ -11143,7 +11143,7 @@
     {
       "id": "t554",
       "type": "perspective",
-      "body": "Some people genuinely know what they're doing. Like pilots, hopefully.",
+      "body": "Some people really do know what they're doing. Pilots, hopefully.",
       "parentId": "t552",
       "rootId": "t552",
       "topicIds": [
@@ -11154,8 +11154,8 @@
       "isSeed": true,
       "stance": -1,
       "seedVotes": {
-        "agree": 36,
-        "disagree": 9
+        "agree": 5,
+        "disagree": 4
       }
     },
     {
@@ -11208,7 +11208,7 @@
     {
       "id": "t558",
       "type": "perspective",
-      "body": "Same. Once you decide what people \"need\", someone has to be in charge of that.",
+      "body": "Same for all. Once you decide what people \"need\", someone has to be in charge of that.",
       "parentId": "t555",
       "rootId": "t555",
       "topicIds": [
@@ -11218,8 +11218,8 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 2,
-        "disagree": 1
+        "agree": 47,
+        "disagree": 95
       }
     },
     {
@@ -11409,7 +11409,7 @@
     {
       "id": "t570",
       "type": "question",
-      "body": "If you could live inside a perfect simulation of happiness, would you plug in?",
+      "body": "If you could know the answer to one big question, but never tell anyone, would you want to?",
       "parentId": null,
       "rootId": null,
       "topicIds": [
@@ -11422,7 +11422,7 @@
     {
       "id": "t571",
       "type": "perspective",
-      "body": "No. I'd rather have real problems than fake joy.",
+      "body": "Yes. Knowing matters more to me than being believed.",
       "parentId": "t570",
       "rootId": "t570",
       "topicIds": [
@@ -11432,14 +11432,31 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 100,
-        "disagree": 30
+        "agree": 33,
+        "disagree": 61
       }
     },
     {
       "id": "t572",
       "type": "perspective",
-      "body": "How would you even know you're not already in one?",
+      "body": "No. A secret that size would eat me alive.",
+      "parentId": "t570",
+      "rootId": "t570",
+      "topicIds": [
+        "philosophy--thought-experiments",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 6,
+        "disagree": 6
+      }
+    },
+    {
+      "id": "t573",
+      "type": "perspective",
+      "body": "Depends on the question. Is there an afterlife? I'd take it and smile at funerals.",
       "parentId": "t570",
       "rootId": "t570",
       "topicIds": [
@@ -11451,23 +11468,6 @@
       "seedVotes": {
         "agree": 1,
         "disagree": 1
-      }
-    },
-    {
-      "id": "t573",
-      "type": "perspective",
-      "body": "After the week I've had? Plug me in.",
-      "parentId": "t570",
-      "rootId": "t570",
-      "topicIds": [
-        "philosophy--thought-experiments",
-        "philosophy"
-      ],
-      "authorName": "Thoughts Team",
-      "isSeed": true,
-      "seedVotes": {
-        "agree": 16,
-        "disagree": 54
       }
     },
     {
@@ -11888,7 +11888,7 @@
     {
       "id": "t599",
       "type": "question",
-      "body": "Is hustle culture a path to success or a slow burnout?",
+      "body": "Is ambition something you're born with, or something you catch from other people?",
       "parentId": null,
       "rootId": null,
       "topicIds": [
@@ -11902,7 +11902,7 @@
     {
       "id": "t600",
       "type": "perspective",
-      "body": "Hustle works in seasons. As a lifestyle, it breaks people.",
+      "body": "Caught. Everyone ambitious I know had one person who believed in them early.",
       "parentId": "t599",
       "rootId": "t599",
       "topicIds": [
@@ -11913,14 +11913,14 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 7,
-        "disagree": 22
+        "agree": 25,
+        "disagree": 35
       }
     },
     {
       "id": "t601",
       "type": "perspective",
-      "body": "Burned out at 26. Nobody gave me a medal.",
+      "body": "Born. Same parents, same house. My brother wants a quiet life, I want everything.",
       "parentId": "t599",
       "rootId": "t599",
       "topicIds": [
@@ -11931,14 +11931,14 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 20,
-        "disagree": 3
+        "agree": 3,
+        "disagree": 9
       }
     },
     {
       "id": "t602",
       "type": "perspective",
-      "body": "Building something early does need long hours. Just don't make it your personality.",
+      "body": "You catch it, and you can lose it too. Burned out at 26 and the ambition went with it.",
       "parentId": "t599",
       "rootId": "t599",
       "topicIds": [
@@ -11949,8 +11949,8 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 5,
-        "disagree": 3
+        "agree": 2,
+        "disagree": 1
       }
     },
     {
@@ -12350,7 +12350,7 @@
     {
       "id": "t626",
       "type": "perspective",
-      "body": "The money brought the best coaches. The football genuinely got better.",
+      "body": "The money brought the best coaches. The football really did get better.",
       "parentId": "t624",
       "rootId": "t624",
       "topicIds": [
@@ -12363,7 +12363,7 @@
       "isSeed": true,
       "stance": -1,
       "seedVotes": {
-        "agree": 18,
+        "agree": 50,
         "disagree": 9
       }
     },
@@ -12687,7 +12687,7 @@
     {
       "id": "t643",
       "type": "perspective",
-      "body": "Dortmund's Yellow Wall would like a word.",
+      "body": "Stand on Dortmund's Yellow Wall once. Twenty-five thousand people on one terrace.",
       "parentId": "t641",
       "rootId": "t641",
       "topicIds": [
@@ -12702,8 +12702,8 @@
       "isSeed": true,
       "stance": -1,
       "seedVotes": {
-        "agree": 2,
-        "disagree": 3
+        "agree": 108,
+        "disagree": 23
       }
     },
     {
@@ -14085,7 +14085,7 @@
     {
       "id": "t717",
       "type": "perspective",
-      "body": "Britpop would like a word.",
+      "body": "More British than Britpop? Oasis fans will be in the comments.",
       "parentId": "t715",
       "rootId": "t715",
       "topicIds": [
@@ -14099,8 +14099,8 @@
       "isSeed": true,
       "stance": -1,
       "seedVotes": {
-        "agree": 21,
-        "disagree": 82
+        "agree": 3,
+        "disagree": 2
       }
     },
     {
@@ -14430,7 +14430,7 @@
     {
       "id": "t736",
       "type": "perspective",
-      "body": "Amapiano is the more exciting sound, honestly.",
+      "body": "Amapiano is the more exciting sound. Afrobeats is already the mainstream.",
       "parentId": "t733",
       "rootId": "t733",
       "topicIds": [
@@ -14442,8 +14442,8 @@
       "isSeed": true,
       "stance": -1,
       "seedVotes": {
-        "agree": 30,
-        "disagree": 37
+        "agree": 9,
+        "disagree": 2
       }
     },
     {
@@ -16147,7 +16147,7 @@
     {
       "id": "t832",
       "type": "question",
-      "body": "Is marriage still relevant?",
+      "body": "Would you still get married if it came with no legal or tax benefits?",
       "parentId": null,
       "rootId": null,
       "topicIds": [
@@ -16179,7 +16179,7 @@
     {
       "id": "t834",
       "type": "perspective",
-      "body": "Lots of couples are committed without it. A paper doesn't make it real.",
+      "body": "Probably not, if I'm honest. The paperwork is half the reason people bother now.",
       "parentId": "t832",
       "rootId": "t832",
       "topicIds": [
@@ -16190,8 +16190,8 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 64,
-        "disagree": 46
+        "agree": 51,
+        "disagree": 12
       }
     },
     {
@@ -16419,7 +16419,7 @@
     {
       "id": "t847",
       "type": "perspective",
-      "body": "I'd honestly rather do a bungee jump than a best man speech.",
+      "body": "I'd rather do a bungee jump than a best man speech, and I'm scared of heights.",
       "parentId": "t845",
       "rootId": "t845",
       "topicIds": [
@@ -16432,8 +16432,8 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 26,
-        "disagree": 8
+        "agree": 5,
+        "disagree": 1
       }
     },
     {
@@ -17520,7 +17520,7 @@
     {
       "id": "t906",
       "type": "question",
-      "body": "Is uni still worth the debt?",
+      "body": "If you went back to uni now, what would you do differently?",
       "parentId": null,
       "rootId": null,
       "topicIds": [
@@ -17535,7 +17535,7 @@
     {
       "id": "t907",
       "type": "perspective",
-      "body": "For medicine, law, engineering, yes. For the rest, it depends what you do with it.",
+      "body": "Go to the lectures. I paid nine grand a year to sleep through them.",
       "parentId": "t906",
       "rootId": "t906",
       "topicIds": [
@@ -17547,14 +17547,14 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 17,
-        "disagree": 17
+        "agree": 26,
+        "disagree": 12
       }
     },
     {
       "id": "t908",
       "type": "perspective",
-      "body": "The degree didn't get me the job. The people I met there did.",
+      "body": "Join more societies. The degree didn't get me the job. The people I met there did.",
       "parentId": "t906",
       "rootId": "t906",
       "topicIds": [
@@ -17566,8 +17566,8 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 52,
-        "disagree": 47
+        "agree": 33,
+        "disagree": 21
       }
     },
     {
@@ -18080,7 +18080,7 @@
     {
       "id": "t937",
       "type": "perspective",
-      "body": "Sometimes both people genuinely want it casual and that's fine.",
+      "body": "Sometimes both people really do want it casual. Not every story has a villain.",
       "parentId": "t935",
       "rootId": "t935",
       "topicIds": [
@@ -18092,8 +18092,8 @@
       "isSeed": true,
       "stance": -1,
       "seedVotes": {
-        "agree": 10,
-        "disagree": 26
+        "agree": 25,
+        "disagree": 18
       }
     },
     {
@@ -19010,7 +19010,7 @@
     {
       "id": "t988",
       "type": "question",
-      "body": "Are we alone in the universe?",
+      "body": "If we picked up a signal from aliens tomorrow, should we answer it?",
       "parentId": null,
       "rootId": null,
       "topicIds": [
@@ -19024,7 +19024,7 @@
     {
       "id": "t989",
       "type": "perspective",
-      "body": "Billions of galaxies. We'd have to be incredibly special for the answer to be yes.",
+      "body": "Not until we know who's asking. Every explorer in history was bad news for someone.",
       "parentId": "t988",
       "rootId": "t988",
       "topicIds": [
@@ -19035,14 +19035,14 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 107,
-        "disagree": 9
+        "agree": 42,
+        "disagree": 10
       }
     },
     {
       "id": "t990",
       "type": "perspective",
-      "body": "Probably not alone, but too far apart to ever meet. Which is somehow worse.",
+      "body": "It'd take centuries to get there and back. We'd be replying for our great-great-grandkids.",
       "parentId": "t988",
       "rootId": "t988",
       "topicIds": [
@@ -19053,14 +19053,14 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 10,
-        "disagree": 4
+        "agree": 24,
+        "disagree": 21
       }
     },
     {
       "id": "t991",
       "type": "perspective",
-      "body": "If they're out there and haven't visited, maybe they've seen us and decided no.",
+      "body": "Who gets to speak for all of Earth? We'd never agree on what to say.",
       "parentId": "t988",
       "rootId": "t988",
       "topicIds": [
@@ -19071,8 +19071,8 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 13,
-        "disagree": 4
+        "agree": 1,
+        "disagree": 2
       }
     },
     {
@@ -19205,7 +19205,7 @@
     {
       "id": "t999",
       "type": "question",
-      "body": "Could a machine ever be conscious?",
+      "body": "If a machine told you it was in pain, would you believe it?",
       "parentId": null,
       "rootId": null,
       "topicIds": [
@@ -19219,7 +19219,7 @@
     {
       "id": "t1000",
       "type": "perspective",
-      "body": "If consciousness comes from physical stuff in brains, I don't see why not.",
+      "body": "I can't prove you're in pain either. I just take your word for it.",
       "parentId": "t999",
       "rootId": "t999",
       "topicIds": [
@@ -19230,14 +19230,14 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 11,
-        "disagree": 46
+        "agree": 7,
+        "disagree": 31
       }
     },
     {
       "id": "t1001",
       "type": "perspective",
-      "body": "It could act conscious. Whether anyone's home is a different question.",
+      "body": "Depends whether it was built to say that. A parrot can say it too.",
       "parentId": "t999",
       "rootId": "t999",
       "topicIds": [
@@ -19248,8 +19248,8 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 53,
-        "disagree": 72
+        "agree": 21,
+        "disagree": 100
       }
     },
     {
@@ -20260,7 +20260,7 @@
     {
       "id": "t1056",
       "type": "perspective",
-      "body": "Some of them are genuinely great. Snobbery about genre is old.",
+      "body": "Some of them are great films. Snobbery about genre is old.",
       "parentId": "t1054",
       "rootId": "t1054",
       "topicIds": [
@@ -20272,8 +20272,8 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 62,
-        "disagree": 57
+        "agree": 8,
+        "disagree": 19
       }
     },
     {
@@ -20854,7 +20854,7 @@
     {
       "id": "t1088",
       "type": "perspective",
-      "body": "Read it in a bad year. It genuinely helped. Short chapters, no fluff.",
+      "body": "Read it in a bad year. It actually helped. Short chapters, no fluff.",
       "parentId": "t1087",
       "rootId": "t1087",
       "topicIds": [
@@ -20867,8 +20867,8 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 94,
-        "disagree": 13
+        "agree": 3,
+        "disagree": 1
       }
     },
     {
@@ -21520,7 +21520,7 @@
     {
       "id": "t1125",
       "type": "perspective",
-      "body": "Got two hours of my day back. I'm not going back.",
+      "body": "No commute means I eat breakfast with my kids. You can't put that on a spreadsheet.",
       "parentId": "t1123",
       "rootId": "t1123",
       "topicIds": [
@@ -21531,8 +21531,8 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 1,
-        "disagree": 2
+        "agree": 8,
+        "disagree": 3
       }
     },
     {
@@ -22306,7 +22306,7 @@
     {
       "id": "t1168",
       "type": "perspective",
-      "body": "Some things were genuinely good. Bringing them back isn't cynical.",
+      "body": "Some things really were good. Bringing them back isn't cynical.",
       "parentId": "t1166",
       "rootId": "t1166",
       "topicIds": [
@@ -22318,8 +22318,8 @@
       "isSeed": true,
       "stance": -1,
       "seedVotes": {
-        "agree": 5,
-        "disagree": 11
+        "agree": 13,
+        "disagree": 17
       }
     },
     {
@@ -22418,7 +22418,7 @@
     {
       "id": "t1174",
       "type": "perspective",
-      "body": "Bluey is better than most adult TV, honestly.",
+      "body": "Bluey has made more grown men cry than any drama on telly.",
       "parentId": "t1173",
       "rootId": "t1169",
       "topicIds": [
@@ -22431,8 +22431,8 @@
       "isSeed": true,
       "stance": 1,
       "seedVotes": {
-        "agree": 2,
-        "disagree": 0
+        "agree": 9,
+        "disagree": 2
       }
     },
     {
@@ -22543,7 +22543,7 @@
     {
       "id": "t1181",
       "type": "perspective",
-      "body": "Tiny trick, huge difference.",
+      "body": "Moved Instagram off my home screen. Opened it a third as often the first week.",
       "parentId": "t1180",
       "rootId": "t1180",
       "topicIds": [
@@ -22555,8 +22555,8 @@
       "isSeed": true,
       "stance": 1,
       "seedVotes": {
-        "agree": 3,
-        "disagree": 4
+        "agree": 0,
+        "disagree": 2
       }
     },
     {
@@ -22881,7 +22881,7 @@
     {
       "id": "t1200",
       "type": "perspective",
-      "body": "Honestly can't remember. That's a bit scary.",
+      "body": "Can't remember. That's a bit scary.",
       "parentId": "t1199",
       "rootId": "t1199",
       "topicIds": [
@@ -22892,7 +22892,7 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 1,
+        "agree": 4,
         "disagree": 1
       }
     },
@@ -23198,7 +23198,7 @@
     {
       "id": "t1218",
       "type": "perspective",
-      "body": "Honestly I'm not bothered. I'll be gone. I care how I treat them now.",
+      "body": "I'm not bothered. I'll be gone. I care how I treat them now.",
       "parentId": "t1214",
       "rootId": "t1214",
       "topicIds": [
@@ -23209,7 +23209,7 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 29,
+        "agree": 1,
         "disagree": 2
       }
     },
@@ -24186,7 +24186,7 @@
     {
       "id": "t1273",
       "type": "perspective",
-      "body": "Painfully accurate.",
+      "body": "\"We should catch up soon\" is the politest goodbye in the language.",
       "parentId": "t1272",
       "rootId": "t1272",
       "topicIds": [
@@ -24198,8 +24198,8 @@
       "isSeed": true,
       "stance": 1,
       "seedVotes": {
-        "agree": 27,
-        "disagree": 75
+        "agree": 1,
+        "disagree": 2
       }
     },
     {
@@ -27056,7 +27056,7 @@
     {
       "id": "t1434",
       "type": "perspective",
-      "body": "Some of them are genuinely brilliant. I laughed for ages at one.",
+      "body": "Some of them are brilliant. I laughed for ages at one.",
       "parentId": "t1431",
       "rootId": "t1431",
       "topicIds": [
@@ -27067,8 +27067,8 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 19,
-        "disagree": 4
+        "agree": 3,
+        "disagree": 8
       }
     },
     {
@@ -28200,7 +28200,7 @@
     {
       "id": "t1498",
       "type": "perspective",
-      "body": "Everyone does this. That says everything.",
+      "body": "When people add the name of a forum to find the truth, the search engine has already lost.",
       "parentId": "t1497",
       "rootId": "t1495",
       "topicIds": [
@@ -28212,8 +28212,8 @@
       "isSeed": true,
       "stance": 1,
       "seedVotes": {
-        "agree": 91,
-        "disagree": 7
+        "agree": 1,
+        "disagree": 3
       }
     },
     {
@@ -29544,7 +29544,7 @@
     {
       "id": "t1573",
       "type": "question",
-      "body": "Why does food taste better when someone else makes it?",
+      "body": "What's a cooking rule you were taught that turned out to be nonsense?",
       "parentId": null,
       "rootId": null,
       "topicIds": [
@@ -29558,7 +29558,7 @@
     {
       "id": "t1574",
       "type": "perspective",
-      "body": "You didn't have to smell it for an hour first.",
+      "body": "Oil in the pasta water. It does nothing except make the sauce slide off.",
       "parentId": "t1573",
       "rootId": "t1573",
       "topicIds": [
@@ -29569,14 +29569,14 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 1,
-        "disagree": 1
+        "agree": 40,
+        "disagree": 2
       }
     },
     {
       "id": "t1575",
       "type": "perspective",
-      "body": "No washing up waiting. That's half the flavour.",
+      "body": "Searing meat to \"seal in the juices\". It browns it, which is good, but it seals nothing.",
       "parentId": "t1573",
       "rootId": "t1573",
       "topicIds": [
@@ -29587,14 +29587,14 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 5,
-        "disagree": 1
+        "agree": 17,
+        "disagree": 7
       }
     },
     {
       "id": "t1576",
       "type": "perspective",
-      "body": "Care is an ingredient. Someone made it for you.",
+      "body": "That you can't refreeze anything. Cooked from frozen and refrozen is fine. My mum still won't believe me.",
       "parentId": "t1573",
       "rootId": "t1573",
       "topicIds": [
@@ -29605,8 +29605,8 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 7,
-        "disagree": 30
+        "agree": 52,
+        "disagree": 52
       }
     },
     {
@@ -30858,7 +30858,7 @@
     {
       "id": "t1647",
       "type": "perspective",
-      "body": "Loneliness is one of the biggest problems nobody talks about.",
+      "body": "The cure for loneliness isn't being around people. It's being useful to someone.",
       "parentId": null,
       "rootId": null,
       "topicIds": [
@@ -30869,14 +30869,14 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 11,
-        "disagree": 5
+        "agree": 33,
+        "disagree": 80
       }
     },
     {
       "id": "t1648",
       "type": "perspective",
-      "body": "You can be lonely with 500 contacts in your phone.",
+      "body": "My grandad started volunteering at a food bank after my nan died. It gave him a reason to put a shirt on.",
       "parentId": "t1647",
       "rootId": "t1647",
       "topicIds": [
@@ -30888,14 +30888,14 @@
       "isSeed": true,
       "stance": 1,
       "seedVotes": {
-        "agree": 17,
-        "disagree": 16
+        "agree": 2,
+        "disagree": 2
       }
     },
     {
       "id": "t1649",
       "type": "perspective",
-      "body": "Being connected isn't the same as being known.",
+      "body": "Being needed is a different feeling from being liked. Both matter.",
       "parentId": "t1648",
       "rootId": "t1647",
       "topicIds": [
@@ -30907,14 +30907,14 @@
       "isSeed": true,
       "stance": 1,
       "seedVotes": {
-        "agree": 24,
-        "disagree": 7
+        "agree": 7,
+        "disagree": 14
       }
     },
     {
       "id": "t1650",
       "type": "perspective",
-      "body": "Older people especially. Some go days without talking to anyone.",
+      "body": "Useful helps, but sometimes you just need someone to sit with you and not fix anything.",
       "parentId": "t1647",
       "rootId": "t1647",
       "topicIds": [
@@ -30925,8 +30925,8 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 2,
-        "disagree": 0
+        "agree": 1,
+        "disagree": 1
       }
     },
     {
@@ -30950,7 +30950,7 @@
     {
       "id": "t1652",
       "type": "perspective",
-      "body": "Some places already do this. Lovely idea.",
+      "body": "My local café has one. I've met a retired engineer, a nurse and a man who restores clocks.",
       "parentId": "t1651",
       "rootId": "t1651",
       "topicIds": [
@@ -30962,8 +30962,8 @@
       "isSeed": true,
       "stance": 1,
       "seedVotes": {
-        "agree": 106,
-        "disagree": 27
+        "agree": 2,
+        "disagree": 0
       }
     },
     {
@@ -31502,7 +31502,7 @@
     {
       "id": "t1683",
       "type": "question",
-      "body": "If you replaced every part of yourself bit by bit, would you still be you?",
+      "body": "Is your personality something you have, or something other people bring out of you?",
       "parentId": null,
       "rootId": null,
       "topicIds": [
@@ -31516,7 +31516,7 @@
     {
       "id": "t1684",
       "type": "perspective",
-      "body": "Your body already does this. Most of your cells are newer than you think.",
+      "body": "I'm a different person with my mum, my mates and my boss. Which one is the real me?",
       "parentId": "t1683",
       "rootId": "t1683",
       "topicIds": [
@@ -31527,14 +31527,14 @@
       "authorName": "Thoughts Team",
       "isSeed": true,
       "seedVotes": {
-        "agree": 2,
-        "disagree": 1
+        "agree": 27,
+        "disagree": 75
       }
     },
     {
       "id": "t1685",
       "type": "perspective",
-      "body": "So I'm a ship of Theseus with anxiety.",
+      "body": "All of them. You're the whole set, not one version.",
       "parentId": "t1684",
       "rootId": "t1683",
       "topicIds": [
@@ -31546,32 +31546,14 @@
       "isSeed": true,
       "stance": 1,
       "seedVotes": {
-        "agree": 6,
-        "disagree": 4
+        "agree": 8,
+        "disagree": 28
       }
     },
     {
       "id": "t1686",
       "type": "perspective",
-      "body": "You're your memories and your habits, not your atoms.",
-      "parentId": "t1683",
-      "rootId": "t1683",
-      "topicIds": [
-        "philosophy--mind--identity",
-        "philosophy--mind",
-        "philosophy"
-      ],
-      "authorName": "Thoughts Team",
-      "isSeed": true,
-      "seedVotes": {
-        "agree": 61,
-        "disagree": 19
-      }
-    },
-    {
-      "id": "t1687",
-      "type": "perspective",
-      "body": "I'm not the same person I was at 15. Thankfully.",
+      "body": "Something you have. The people around you just decide which bits come out.",
       "parentId": "t1683",
       "rootId": "t1683",
       "topicIds": [
@@ -31583,13 +31565,31 @@
       "isSeed": true,
       "seedVotes": {
         "agree": 79,
-        "disagree": 11
+        "disagree": 47
+      }
+    },
+    {
+      "id": "t1687",
+      "type": "perspective",
+      "body": "My best friend makes me funnier. I'm not sure that version of me exists without her.",
+      "parentId": "t1683",
+      "rootId": "t1683",
+      "topicIds": [
+        "philosophy--mind--identity",
+        "philosophy--mind",
+        "philosophy"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 9,
+        "disagree": 38
       }
     },
     {
       "id": "t1688",
       "type": "perspective",
-      "body": "Same name, completely different person. That's growing up.",
+      "body": "That's the best test of a friendship. Who are you when you're with them?",
       "parentId": "t1687",
       "rootId": "t1683",
       "topicIds": [
@@ -31601,8 +31601,8 @@
       "isSeed": true,
       "stance": 1,
       "seedVotes": {
-        "agree": 10,
-        "disagree": 4
+        "agree": 22,
+        "disagree": 33
       }
     },
     {
@@ -31659,7 +31659,7 @@
     {
       "id": "t1692",
       "type": "perspective",
-      "body": "Honestly, after this week? Tempting.",
+      "body": "After this week? Tempting.",
       "parentId": "t1689",
       "rootId": "t1689",
       "topicIds": [
@@ -31671,7 +31671,7 @@
       "isSeed": true,
       "seedVotes": {
         "agree": 1,
-        "disagree": 3
+        "disagree": 1
       }
     },
     {
