@@ -25,7 +25,10 @@ Next.js (App Router) + TypeScript + Tailwind v4, Zustand for client state. Deplo
 Accounts/shared data: Supabase (free tier), optional. `lib/supabase.ts` (client, `backendEnabled`), `lib/backend.ts` (all DB calls),
 `lib/auth.ts`, `store/account.ts` (`requireAccount`), `components/BackendSync.tsx` (loads, live updates, vote totals),
 `components/AccountSheet.tsx`. First-visit journey: `components/onboarding/Onboarding.tsx` (+ `store/onboarding.ts`, `lib/onboarding.ts`);
-follows at any topic level via `lib/follows.ts`. Schema + RLS in `supabase/setup.sql`. Store actions update instantly and write in the background.
+follows at any topic level via `lib/follows.ts`. Posting filters: `lib/moderation.ts`. Per-person prefs (mutes, blocks, reports,
+followed conversations, drafts, collections, settings): `store/social.ts`. Community bubbles: `store/bubbles.ts` (topics `bubble:<id>`
+registered at runtime via `registerTopics`), pages `/bubbles` and `/bubble#<id>`. The ⋯ menu is `ThoughtMenu` + `ThoughtSheets`.
+Notifications/suggestions: `lib/notifications.ts`. Dynamic routes break prerendering here (cacheComponents): use hash params. Schema + RLS in `supabase/setup.sql`. Store actions update instantly and write in the background.
 
 Landing (`/`, `src/app/page.tsx` + `components/landing/`): marketing page with a waitlist and referrals
 (`lib/waitlist.ts`, `supabase/waitlist.sql`, steps in `docs/waitlist-setup.md`). Installable app: `app/manifest.ts`,

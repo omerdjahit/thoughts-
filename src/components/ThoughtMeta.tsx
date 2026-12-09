@@ -15,6 +15,8 @@ export function ThoughtMeta({ thought }: { thought: Contribution }) {
       {(thought.authorId || thought.authorName === "You") && (
         <span className="font-medium tracking-normal text-faint normal-case">by {authorLabel(thought)}</span>
       )}
+      {thought.editedAt && <span className="font-medium tracking-normal text-faint normal-case">· edited</span>}
+      {thought.bubbleId && <span className="font-medium tracking-normal text-faint normal-case">· bubble</span>}
       {SHOW_SEED_LABEL && thought.isSeed && (
         <span className="rounded-full bg-white/8 px-2 py-0.5 text-[10px] tracking-wider text-faint normal-case">
           Starter thought

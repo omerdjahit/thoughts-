@@ -9,6 +9,7 @@ import { useFeedState } from "@/store/feed";
 import { isMine, useContent, useReplies } from "@/store/content";
 import { useUi } from "@/store/ui";
 import { AnswerBox } from "@/components/AnswerBox";
+import { QuoteEmbed } from "@/components/QuoteEmbed";
 import { AnswerSheet } from "@/components/AnswerSheet";
 import { ThoughtActions } from "@/components/ThoughtActions";
 import { dailyIdFor } from "@/lib/daily";
@@ -77,6 +78,7 @@ function FeedCard({ thought }: { thought: Contribution }) {
                 <span className="text-faint">{topicLabel}</span>
               </p>
               <p className="mt-3 text-xl leading-snug font-semibold sm:text-2xl lg:text-4xl">{thought.body}</p>
+              {thought.quoteId && <QuoteEmbed id={thought.quoteId} className="mt-4" />}
             </div>
             {top && (
               <button

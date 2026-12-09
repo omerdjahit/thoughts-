@@ -355,6 +355,16 @@ body {
   }
 }
 
+/* Settings > Reduce motion: everything settles instantly. */
+html[data-reduce-motion="1"] *,
+html[data-reduce-motion="1"] *::before,
+html[data-reduce-motion="1"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
 /* Today's question stands out from ordinary cards */
 .daily-glow {
   border-color: color-mix(in oklab, #a78bfa 55%, transparent);
