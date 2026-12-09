@@ -3,6 +3,9 @@
 import { create } from "zustand";
 
 export type MapMode = "world" | "yours";
+export type ThoughtType = "question" | "perspective" | "idea";
+/** How an open conversation shows: a small preview card, the full thread, or just the map. */
+export type PanelView = "peek" | "thread" | "map";
 
 export interface CameraState {
   x: number;
@@ -22,6 +25,11 @@ interface UiState {
   setExpanded: (m: MapMode, ids: string[]) => void;
   /** thought or reply open on the map */
   selectedId: string | null;
+  panelView: PanelView;
+  setPanelView: (v: PanelView) => void;
+  /** map filter: only thoughts of this type (null = all) */
+  typeFilter: ThoughtType | null;
+  setTypeFilter: (t: ThoughtType | null) => void;
   listView: boolean;
   mapHintSeen: boolean;
   /** bumped by the reset-zoom button */
@@ -58,6 +66,10 @@ export const useUi = create<UiState>()((set) => ({
   expanded: {},
   setExpanded: (m, ids) => set((s) => ({ expanded: { ...s.expanded, [m]: ids } })),
   selectedId: null,
+  panelView: "peek",
+  setPanelView: (panelView) => set({ panelView }),
+  typeFilter: null,
+  setTypeFilter: (typeFilter) => set({ typeFilter }),
   listView: false,
   mapHintSeen: false,
   resetToken: 0,
@@ -67,7 +79,8 @@ export const useUi = create<UiState>()((set) => ({
   jumpTo: (id) => set((s) => ({ jump: { id, n: s.jump.n + 1 }, selectedId: null })),
   resetMap: () => set((s) => ({ resetToken: s.resetToken + 1, selectedId: null, focus: null })),
   setCamera: (m, c) => set((s) => ({ cameras: { ...s.cameras, [m]: c } })),
-  setSelectedId: (selectedId) => set({ selectedId }),
+  // A newly opened conversation starts as a small preview, so the map stays in view.
+  setSelectedId: (selectedId) => set((s) => ({ selectedId, panelView: selectedId && s.selectedId ? s.panelView : "peek" })),
   setListView: (listView) => set({ listView }),
   setMapHintSeen: () => set({ mapHintSeen: true }),
   feedIndex: 0,

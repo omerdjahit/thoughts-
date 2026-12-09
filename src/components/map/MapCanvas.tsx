@@ -17,7 +17,7 @@ let handledJump = 0;
  * Mounts the WebGL map and keeps it in sync with the shared stores:
  * the graph (mode + follows), each map's camera, and the open conversation.
  */
-export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boolean }) {
+export function MapCanvas({ mode, panel }: { mode: MapMode; panel: "none" | "peek" | "thread" | "map" }) {
   const host = useRef<HTMLDivElement>(null);
   const engine = useRef<MapEngine | null>(null);
   // Bumped each time a new engine finishes starting. Next keeps this page alive (hidden) when
@@ -180,10 +180,16 @@ export function MapCanvas({ mode, panelOpen }: { mode: MapMode; panelOpen: boole
   useEffect(() => {
     const e = engine.current;
     if (!ready || !e) return;
-    const inset = (e.constructor as typeof MapEngine).panelInsets(panelOpen);
+    const inset = (e.constructor as typeof MapEngine).panelInsets(panel);
     e.setInsets(inset.right, inset.bottom);
     e.select(selectedId);
-  }, [selectedId, panelOpen, ready]);
+  }, [selectedId, panel, ready]);
+
+  // Questions / Ideas / Perspectives filter.
+  const typeFilter = useUi((s) => s.typeFilter);
+  useEffect(() => {
+    if (ready) engine.current?.setTypeFilter(typeFilter);
+  }, [typeFilter, ready, graph]);
 
   // Deep links: /explore#<topic-or-thought-id> flies there (used by "Explore" buttons and shares),
   // and so does "show on map" from search.

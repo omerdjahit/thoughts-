@@ -176,6 +176,8 @@ export class MapEngine {
   private interacted = false;
   /** the last zoom was the person zooming out by hand (not a fly) */
   private handZoomOut = false;
+  /** show only thoughts of this type (null: every type) */
+  private typeFilter: string | null = null;
   private lastZoomInput = 0;
   /** world-space box around everything showing; the camera stays inside it */
   private bounds = { minX: -1000, maxX: 1000, minY: -1000, maxY: 1000 };
@@ -367,6 +369,18 @@ export class MapEngine {
     return out;
   }
 
+  /** Show only one type of thought (question, idea, perspective), or all of them (null). */
+  setTypeFilter(type: string | null) {
+    this.typeFilter = type;
+    const g = this.graph;
+    const root = this.selected && g ? g.nodes.get(conversationRoot(g, this.selected)) : undefined;
+    if (type && root && this.filteredOut(root)) this.select(null);
+  }
+
+  private filteredOut(n: MapNode) {
+    return !!this.typeFilter && n.kind === "thought" && !!n.contribution && n.contribution.type !== this.typeFilter;
+  }
+
   /** Activity changed: hot zones brighten or cool down smoothly. */
   refreshHeat() {
     for (const v of this.views.values()) this.applyHeat(v, false);
@@ -397,7 +411,7 @@ export class MapEngine {
 
   /** Screen space the floating controls cover (map toggle and breadcrumbs above, buttons below). */
   private frame() {
-    return { top: 96, bottom: 84, side: 12 };
+    return { top: 132, bottom: 84, side: 12 };
   }
 
   getCamera(): Camera {
@@ -406,9 +420,12 @@ export class MapEngine {
 
   /** Screen space covered by UI (side panel / bottom sheet), so focus lands in the visible part. */
   /** Space the conversation panel covers: a side panel on desktop, a bottom sheet on phones. */
-  static panelInsets(open: boolean) {
-    if (!open) return { right: 0, bottom: 0 };
+  static panelInsets(view: "none" | "peek" | "thread" | "map") {
     const mobile = window.innerWidth < 768;
+    if (view === "none") return { right: 0, bottom: 0 };
+    // The preview card and the "back to thread" pill sit along the bottom.
+    if (view === "peek") return { right: 0, bottom: mobile ? 250 : 200 };
+    if (view === "map") return { right: 0, bottom: 90 };
     return { right: mobile ? 0 : 420, bottom: mobile ? window.innerHeight * 0.62 : 0 };
   }
 
@@ -453,6 +470,7 @@ export class MapEngine {
     const g = this.graph;
     this.selected = id;
     const convo = id && g ? conversationRoot(g, id) : null;
+    const opening = !!convo && convo !== this.openConversation;
     if (convo !== this.openConversation) {
       if (this.openConversation) this.hideBelow(this.openConversation, true);
       this.openConversation = convo;
@@ -468,10 +486,29 @@ export class MapEngine {
         this.addRipple(v);
         // The conversation panel is about to open: aim for the space beside it from the start,
         // so the camera never has to change course mid-flight (that read as a jolt).
-        this.insets = MapEngine.panelInsets(true);
-        // A comfortable reading zoom with room for the replies around it.
-        const s = this.host.clientWidth < 700 ? 0.75 : 0.9;
-        this.flyTo(this.centerFor(v.base, s), s, 650);
+        this.insets = MapEngine.panelInsets("peek");
+        if (opening) {
+          // Frame the whole conversation (the thought and its replies) above the preview card.
+          const vs = [...this.views.values()].filter(
+            (x) => x.bloomTarget > 0 && (x.node.id === convo || (x.node.kind === "reply" && conversationRoot(g!, x.node.id) === convo)),
+          );
+          const b = bounds(vs.map((x) => ({ x: x.base.x, y: x.base.y, r: x.r * x.sizeTarget })));
+          const f = this.frame();
+          const w = (this.host.clientWidth || 1200) - this.insets.right - f.side * 2;
+          const h = (this.host.clientHeight || 800) - this.insets.bottom - f.top;
+          const fit = Math.min(w / (b.maxX - b.minX + 60), h / (b.maxY - b.minY + 60));
+          const phone = this.host.clientWidth < 700;
+          // Close enough to read the replies; a big conversation spills past the edges (drag to see it).
+          const readable = phone ? 0.5 : 0.55;
+          const s = clamp(fit, readable, phone ? 0.75 : 0.9);
+          const mid = { x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2 };
+          const k = fit < readable ? 0.45 : 0;
+          const at = { x: lerp(mid.x, v.base.x, k), y: lerp(mid.y, v.base.y, k) };
+          this.flyTo(this.centerFor(at, s), s, 650);
+        } else {
+          const s = Math.max(this.targetScale(), 0.45);
+          this.flyTo(this.centerFor(v.base, s), s, 500);
+        }
       }
     }
     this.cb.onSelect(id);
@@ -1175,7 +1212,9 @@ export class MapEngine {
 
   /** Camera centre that puts a world point in the middle of the unobstructed area. */
   private centerFor(p: Point, scale: number): Point {
-    return { x: p.x + this.insets.right / 2 / scale, y: p.y + this.insets.bottom / 2 / scale };
+    // The floating controls along the top cover a strip too.
+    const top = this.frame().top;
+    return { x: p.x + this.insets.right / 2 / scale, y: p.y + (this.insets.bottom - top) / 2 / scale };
   }
 
   /** Furthest zoom-out: the whole map fits on screen, and no further. */
@@ -1462,6 +1501,7 @@ export class MapEngine {
       const inConvo = !!spot && (n.id === spot || (n.kind === "reply" && conversationRoot(this.graph!, n.id) === spot));
       if (spot && !inConvo) target *= n.kind === "root" ? 0.55 : 0.3;
       if (this.focusSet && !this.focusSet.has(n.id)) target = 0;
+      if (this.filteredOut(n)) target = 0;
       v.alpha = lerp(v.alpha, target, 1 - Math.pow(0.82, dt / 16.7));
       // Hover only counts while the map is at rest, so bubbles sliding under a still
       // cursor (during a fly or drag) don't pulse.
