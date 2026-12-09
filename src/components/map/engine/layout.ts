@@ -16,7 +16,7 @@ const GAP = { root: 110, topic: 80, thought: 60 } as const;
  * 3. a collision pass so bubbles never overlap.
  * The same graph always produces the same positions.
  */
-export function layoutGraph(graph: MapGraph, radius: Map<string, number>): Map<string, Point> {
+export function layoutGraph(graph: MapGraph, radius: Map<string, number>, aspect = 1.5): Map<string, Point> {
   const pos = new Map<string, Point>();
   const ids = graph.layoutIds;
   const nodes = graph.nodes;
@@ -34,13 +34,18 @@ export function layoutGraph(graph: MapGraph, radius: Map<string, number>): Map<s
   };
 
   const roots = ids.filter((id) => nodes.get(id)!.kind === "root");
-  const spacing = graph.mode === "world" ? 1500 : 1300;
+  // World Map lays out only the territories (branches open on tap), so they can sit close
+  // together, shaped to the screen: taller on a phone, wider on a laptop.
+  const rootsOnly = roots.length === ids.length;
+  const meanR = roots.reduce((sum, id) => sum + r(id), 0) / Math.max(1, roots.length);
+  const spacing = rootsOnly ? meanR * 1.35 : graph.mode === "world" ? 1500 : 1300;
+  const stretch = rootsOnly ? Math.sqrt(Math.min(2, Math.max(0.5, aspect))) : 1;
   roots.forEach((id, i) => {
     const rand = rng(hash(id));
     // Golden-angle spiral gives an even, organic spread with no grid feel.
     const a = i * 2.39996 + (rand() - 0.5) * 0.4;
     const d = i === 0 ? 0 : Math.sqrt(i) * spacing * (0.92 + rand() * 0.16);
-    pos.set(id, { x: Math.cos(a) * d, y: Math.sin(a) * d * 0.82 });
+    pos.set(id, rootsOnly ? { x: Math.cos(a) * d * stretch, y: (Math.sin(a) * d) / stretch } : { x: Math.cos(a) * d, y: Math.sin(a) * d * 0.82 });
   });
 
   const place = (id: string, centerAngle: number, span: number) => {
@@ -68,12 +73,12 @@ export function layoutGraph(graph: MapGraph, radius: Map<string, number>): Map<s
   };
   for (const id of roots) place(id, rng(hash(id))() * Math.PI * 2, Math.PI * 2);
 
-  relax(ids, pos, r, graph);
+  relax(ids, pos, r, graph, rootsOnly ? 36 : 70);
   return pos;
 }
 
 /** Push overlapping bubbles apart while gently keeping tree edges short. */
-function relax(ids: string[], pos: Map<string, Point>, r: (id: string) => number, graph: MapGraph) {
+function relax(ids: string[], pos: Map<string, Point>, r: (id: string) => number, graph: MapGraph, PAD: number) {
   const pts = ids.map((id) => pos.get(id)!);
   const rad = ids.map(r);
   const mass = ids.map((id) => {
@@ -86,7 +91,6 @@ function relax(ids: string[], pos: Map<string, Point>, r: (id: string) => number
     .map((e) => [index.get(e.from)!, index.get(e.to)!] as const);
   const rest = treeEdges.map(([a, b]) => Math.hypot(pts[a].x - pts[b].x, pts[a].y - pts[b].y));
 
-  const PAD = 70;
   for (let iter = 0; iter < 260; iter++) {
     let moved = 0;
     for (let i = 0; i < pts.length; i++) {
