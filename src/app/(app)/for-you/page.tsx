@@ -6,7 +6,7 @@ import { primaryTopic, rootOf } from "@/lib/content";
 import { TYPE_TONE } from "@/lib/type-style";
 import { TYPE_LABEL } from "@/lib/types";
 import { useFeedState } from "@/store/feed";
-import { useContent, useReplies } from "@/store/content";
+import { isMine, useContent, useReplies } from "@/store/content";
 import { useUi } from "@/store/ui";
 import { AnswerBox } from "@/components/AnswerBox";
 import { QuoteEmbed } from "@/components/QuoteEmbed";
@@ -30,10 +30,16 @@ function useFeed(tab: "for-you" | "following") {
     setDaily(dailyIdFor(Date.now())); // eslint-disable-line react-hooks/set-state-in-effect
   }, []);
   const shuffle = useFeedState((s) => s.shuffle);
-  return useMemo(() => {
+  const hydrated = useFeedState((s) => s.hydrated);
+  // What had been seen when this feed was dealt. Frozen until the next refresh, so cards never jump while you read.
+  const seen = useMemo(() => (hydrated ? useFeedState.getState().seen : {}), [hydrated, shuffle, tab]); // eslint-disable-line react-hooks/exhaustive-deps
+  const items = useMemo(() => {
+    // Wait for the clock so today's question is in place before anything is shown (nothing gets inserted above).
+    if (!dailyToday) return [];
     const isFollowed = (c: Contribution) => c.topicIds.some((t) => followed[t] || followed[rootOf(t)?.id ?? ""]);
-    return buildFeed(contributions, isFollowed, tab, dailyToday, shuffle);
-  }, [contributions, followed, tab, dailyToday, shuffle]);
+    return buildFeed(contributions, isFollowed, tab, dailyToday, shuffle, seen);
+  }, [contributions, followed, tab, dailyToday, shuffle, seen]);
+  return [items, !!dailyToday] as const;
 }
 
 function FeedCard({ thought }: { thought: Contribution }) {
@@ -125,9 +131,18 @@ export default function ForYouPage() {
   useEffect(() => {
     void useFeedState.persist.rehydrate();
   }, []);
-  const allFeed = useFeed(tab);
+  const [allFeed, ready] = useFeed(tab);
   const feed = useMemo(() => (hydrated ? allFeed.filter((i) => !answered[i.key]) : []), [allFeed, answered, hydrated]);
   const scroller = useRef<HTMLDivElement>(null);
+  const markSeen = useFeedState((s) => s.markSeen);
+  // The card on screen counts as seen.
+  useEffect(() => {
+    if (hydrated && feed[feedIndex]) markSeen(feed[feedIndex].key);
+  }, [hydrated, feed, feedIndex, markSeen]);
+  const contributions = useContent((s) => s.contributions);
+  const dailyItem = feed.find((i) => i.kind === "daily");
+  const dailyDone =
+    !dailyItem || dailyItem.kind !== "daily" || contributions.some((c) => c.parentId === dailyItem.prompt.id && isMine(c));
 
   // Restore the feed position when coming back to this tab.
   useEffect(() => {
@@ -199,13 +214,22 @@ export default function ForYouPage() {
           {pull >= 70 ? "Release to refresh" : "Pull to refresh"}
         </p>
       )}
+      {tab === "for-you" && feed.some((i) => i.kind === "daily") && feed[feedIndex]?.kind !== "daily" && !dailyDone && (
+        <button
+          type="button"
+          onClick={() => scroller.current?.scrollTo({ top: feed.findIndex((i) => i.kind === "daily") * scroller.current.clientHeight, behavior: "smooth" })}
+          className="absolute top-[3.6rem] left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full border border-lavender/50 bg-lavender/15 px-4 py-1.5 text-sm text-white hover:bg-lavender/25"
+        >
+          <span className="size-1.5 rounded-full bg-lavender" aria-hidden /> Today&rsquo;s question is waiting
+        </button>
+      )}
       {spin && (
         <p role="status" className="pointer-events-none absolute top-24 left-1/2 z-20 -translate-x-1/2 rounded-full border border-ink-line bg-[#101019]/90 px-4 py-1.5 text-sm text-white">
           Fresh set of cards
         </p>
       )}
       <UndoToast />
-      {!hydrated ? null : feed.length === 0 ? (
+      {!hydrated || !ready ? null : feed.length === 0 ? (
         <div className="relative mx-auto mt-16 max-w-xs text-center text-muted">
           <p>
             {allFeed.length > 0
@@ -226,7 +250,7 @@ export default function ForYouPage() {
           onTouchStart={onTouchStart}
           onTouchMove={onTouchMove}
           onTouchEnd={onTouchEnd}
-          className={`no-scrollbar relative min-h-0 flex-1 snap-y snap-mandatory overflow-y-auto ${shuffle > 0 ? "feed-fresh" : ""}`}
+          className={`no-scrollbar relative min-h-0 flex-1 [overflow-anchor:none] snap-y snap-mandatory overflow-y-auto ${shuffle > 0 ? "feed-fresh" : ""}`}
           aria-label="Thought feed. Scroll for the next thought."
         >
           {feed.map((i) =>

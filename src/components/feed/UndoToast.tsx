@@ -12,6 +12,7 @@ export function UndoToast() {
   const last = useFeedState((s) => s.lastSwipe);
   const setLast = useFeedState((s) => s.setLastSwipe);
   const unmark = useFeedState((s) => s.unmark);
+  const requestUndo = useFeedState((s) => s.requestUndo);
   const vote = useContent((s) => s.vote);
 
   useEffect(() => {
@@ -29,6 +30,7 @@ export function UndoToast() {
       if (cur === last.value) vote(last.thoughtId, last.value);
     } else if (cur !== last.prev) vote(last.thoughtId, last.prev);
     unmark(last.key);
+    requestUndo(last.key);
     setLast(null);
   };
 

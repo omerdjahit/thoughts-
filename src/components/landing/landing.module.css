@@ -1,0 +1,121 @@
+/* Landing page only. Neon theme: glowing topic bubbles drifting on the near-black base. */
+
+.page {
+  background:
+    radial-gradient(70% 45% at 20% 0%, rgb(124 58 237 / 0.35), transparent 70%),
+    radial-gradient(50% 40% at 95% 30%, rgb(236 72 153 / 0.14), transparent 70%),
+    radial-gradient(60% 40% at 0% 70%, rgb(34 211 238 / 0.08), transparent 70%),
+    #101019;
+}
+
+/* A glowing topic bubble, coloured by --c (light) and --d (deep). */
+.bubble {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 9999px;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.1;
+  background:
+    radial-gradient(80% 70% at 35% 25%, color-mix(in oklab, var(--c) 85%, white), transparent 70%),
+    radial-gradient(100% 100% at 50% 60%, var(--c), var(--d));
+  box-shadow:
+    0 0 40px -4px color-mix(in oklab, var(--c) 80%, transparent),
+    0 0 90px -10px color-mix(in oklab, var(--c) 60%, transparent),
+    inset 0 0 18px rgb(255 255 255 / 0.25);
+  text-shadow: 0 1px 8px rgb(0 0 0 / 0.35);
+  animation: drift 9s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* A dark-glass thought with a glowing rim in its topic colour. */
+.glass {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 9999px;
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.2;
+  background: radial-gradient(90% 80% at 35% 25%, rgb(255 255 255 / 0.06), transparent 60%),
+    color-mix(in oklab, var(--c) 14%, #12121f);
+  border: 1.5px solid color-mix(in oklab, var(--c) 85%, white);
+  box-shadow:
+    0 0 28px -4px color-mix(in oklab, var(--c) 75%, transparent),
+    inset 0 0 22px -6px color-mix(in oklab, var(--c) 60%, transparent);
+  animation: drift 11s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.link {
+  position: absolute;
+  height: 2px;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--c) 70%, transparent), transparent);
+  opacity: 0.6;
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(4px, -8px) scale(1.02);
+  }
+  66% {
+    transform: translate(-5px, 5px) scale(0.99);
+  }
+}
+
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.phone {
+  border-radius: 2.6rem;
+  padding: 0.55rem;
+  background: linear-gradient(160deg, #3a3a55, #15151f 40%, #2a2a3d);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.08),
+    0 40px 80px -30px rgb(0 0 0 / 0.8),
+    0 0 120px -30px rgb(167 139 250 / 0.55);
+}
+
+.phone > div {
+  border-radius: 2.15rem;
+  overflow: hidden;
+  background: #101019;
+}
+
+.gradientText {
+  background: linear-gradient(100deg, #fff 30%, #c4b5fd 60%, #a78bfa 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble,
+  .glass,
+  .rise {
+    animation: none;
+  }
+}

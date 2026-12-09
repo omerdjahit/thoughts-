@@ -30,6 +30,11 @@ followed conversations, drafts, collections, settings): `store/social.ts`. Commu
 registered at runtime via `registerTopics`), pages `/bubbles` and `/bubble#<id>`. The ⋯ menu is `ThoughtMenu` + `ThoughtSheets`.
 Notifications/suggestions: `lib/notifications.ts`. Dynamic routes break prerendering here (cacheComponents): use hash params. Schema + RLS in `supabase/setup.sql`. Store actions update instantly and write in the background.
 
+Landing (`/`, `src/app/page.tsx` + `components/landing/`): marketing page with a waitlist and referrals
+(`lib/waitlist.ts`, `supabase/waitlist.sql`, steps in `docs/waitlist-setup.md`). Installable app: `app/manifest.ts`,
+icons and iPhone launch screens in `public/brand/` (from `scripts/make-brand-images.mjs`), `components/Splash.tsx`.
+Landing screenshots: `scripts/landing-screenshots.cjs`.
+
 Map: PixiJS v8 (WebGL), in `src/components/map/engine/` (pure TS, no React):
 - `graph.ts` builds the World Map / Your Map graph from the store; `layout.ts` is a deterministic organic layout;
   `textures.ts` draws the bubble textures; `MapEngine.ts` owns camera, gestures, semantic zoom, effects and reply bloom.
