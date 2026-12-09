@@ -124,6 +124,24 @@ body {
 }
 .feed-fresh { animation: feed-fresh 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
 
+/* Phones: the thread rises into the middle of the screen, and drops away when closed. */
+@keyframes thread-pop {
+  from { opacity: 0; transform: translateY(48px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes thread-drop {
+  to { opacity: 0; transform: translateY(64px) scale(0.97); }
+}
+@keyframes thread-dim {
+  from { opacity: 0; }
+}
+@media (max-width: 767px) {
+  .thread-pop { animation: thread-pop 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .thread-drop { animation: thread-drop 0.22s ease-in forwards; }
+  .thread-dim { animation: thread-dim 0.3s ease-out; }
+  .thread-undim { animation: thread-dim 0.22s ease-in reverse forwards; }
+}
+
 @keyframes sheet-up {
   from {
     transform: translateY(40px);
