@@ -114,7 +114,7 @@ export function HiddenToast() {
 
   if (!last) return null;
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-20 z-30 flex justify-center px-4">
+    <div className="pointer-events-none absolute inset-x-0 bottom-[calc(var(--bottom-nav,0px)+5rem)] z-30 flex justify-center px-4">
       <div
         role="status"
         className="pointer-events-auto flex max-w-full animate-[sheet-up_0.25s_ease-out] items-center gap-3 rounded-full border border-white/10 bg-ink-raised/95 py-2 pr-2 pl-5 text-sm shadow-xl backdrop-blur"

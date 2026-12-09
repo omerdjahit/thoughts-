@@ -54,10 +54,18 @@ export function TopTabs() {
 /** Mobile: bottom navigation, kept clear of the home indicator. */
 export function BottomTabs() {
   const isActive = useActive();
+  // On the map the bar floats over it, see-through, so the map runs to the bottom of the screen.
+  // A soft fade (no blur: that's costly on phones) keeps the labels readable.
+  const overMap = usePathname().startsWith("/explore");
   return (
     <nav
       aria-label="Primary"
-      className="safe-bottom md:hidden border-t border-ink-line/60 bg-ink/90 backdrop-blur-md"
+      data-over-map={overMap ? "" : undefined}
+      className={`safe-bottom md:hidden ${
+        overMap
+          ? "pointer-events-none absolute inset-x-0 bottom-0 z-30 bg-gradient-to-t from-ink/80 via-ink/50 to-transparent [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]"
+          : "border-t border-ink-line/60 bg-ink/90 backdrop-blur-md"
+      }`}
     >
       <ul className="grid grid-cols-3">
         {TABS.map(({ href, label, Icon }) => {
@@ -67,8 +75,8 @@ export function BottomTabs() {
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex flex-col items-center gap-1 pt-2.5 pb-1 text-[11px] ${
-                  active ? "text-lavender" : "text-faint"
+                className={`pointer-events-auto flex flex-col items-center gap-1 pt-2.5 pb-1 text-[11px] ${
+                  active ? "text-lavender" : overMap ? "text-white/75" : "text-faint"
                 }`}
               >
                 <span className="relative">

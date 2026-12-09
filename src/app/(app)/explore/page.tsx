@@ -19,7 +19,7 @@ import { useDemo } from "@/store/demo";
 import { useUi } from "@/store/ui";
 
 const control =
-  "pointer-events-auto flex items-center gap-2 rounded-full border border-ink-line bg-ink/80 text-muted backdrop-blur transition-colors hover:text-white";
+  "pointer-events-auto flex items-center gap-2 rounded-full border border-ink-line bg-ink/55 text-white/75 backdrop-blur transition-colors hover:text-white md:bg-ink/80 md:text-muted";
 
 function useMuted() {
   return useSyncExternalStore(
@@ -83,9 +83,9 @@ export default function ExplorePage() {
   };
 
   return (
-    <div className="relative h-full overflow-hidden">
+    <div className="explore-page relative h-full overflow-hidden">
       {listView ? (
-        <div className="no-scrollbar h-full overflow-y-auto px-4 pt-28 pb-24 md:px-8">
+        <div className="no-scrollbar h-full overflow-y-auto px-4 pt-28 pb-[calc(var(--bottom-nav)+6rem)] md:px-8">
           <div className="mx-auto max-w-7xl">
             {trail ? <LevelList key={trail} topicId={trail} /> : mode === "world" ? <WorldList /> : <YourList />}
           </div>
@@ -141,7 +141,7 @@ export default function ExplorePage() {
 
       {/* Bottom-left: view controls. Hidden on phones while a conversation sheet is open. */}
       <div
-        className={`pointer-events-none absolute bottom-4 left-4 z-10 flex gap-2 ${selectedId && !listView ? "hidden md:flex" : "flex"}`}
+        className={`pointer-events-none absolute bottom-[calc(var(--bottom-nav)+1rem)] left-4 z-10 flex gap-2 ${selectedId && !listView ? "hidden md:flex" : "flex"}`}
       >
         <button
           type="button"
@@ -183,7 +183,7 @@ export default function ExplorePage() {
       <button
         type="button"
         onClick={() => setComposing(true)}
-        className={`absolute right-4 bottom-4 z-10 items-center gap-2 rounded-full bg-lavender-deep px-5 py-3 text-sm font-semibold shadow-[0_0_30px_-6px_#a78bfa] transition-transform hover:scale-105 active:scale-95 ${
+        className={`absolute right-4 bottom-[calc(var(--bottom-nav)+1rem)] z-10 items-center gap-2 rounded-full bg-lavender-deep px-5 py-3 text-sm font-semibold shadow-[0_0_30px_-6px_#a78bfa] transition-transform hover:scale-105 active:scale-95 ${
           selectedId && !listView ? "hidden" : "flex"
         }`}
       >
@@ -196,7 +196,7 @@ export default function ExplorePage() {
       {!listView && tourDone && !hintSeen && !selectedId && !demo && (
         <div
           aria-hidden
-          className="pointer-events-none absolute bottom-20 left-1/2 z-10 flex -translate-x-1/2 animate-pulse items-center gap-4 rounded-full border border-white/10 bg-ink/70 px-4 py-2 text-xs whitespace-nowrap text-muted backdrop-blur"
+          className="pointer-events-none absolute bottom-[calc(var(--bottom-nav)+5rem)] left-1/2 z-10 flex -translate-x-1/2 animate-pulse items-center gap-4 rounded-full border border-white/10 bg-ink/70 px-4 py-2 text-xs whitespace-nowrap text-muted backdrop-blur"
         >
           <span className="flex items-center gap-1.5">
             <Move size={14} /> Drag to look around

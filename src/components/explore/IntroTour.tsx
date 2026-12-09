@@ -80,7 +80,7 @@ export function IntroTour() {
   const last = step === STEPS.length - 1;
 
   return (
-    <div className="pointer-events-none absolute inset-x-0 bottom-20 z-20 flex justify-center px-4 md:bottom-24">
+    <div className="pointer-events-none absolute inset-x-0 bottom-[calc(var(--bottom-nav,0px)+5rem)] z-20 flex justify-center px-4 md:bottom-24">
       <section
         role="dialog"
         aria-label="Welcome to thoughts?"
