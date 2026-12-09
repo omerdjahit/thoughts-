@@ -13,7 +13,7 @@ import { WorldList } from "@/components/explore/WorldList";
 import { YourList } from "@/components/explore/YourList";
 import { MapCanvas } from "@/components/map/MapCanvas";
 import { ThoughtPanel, ThoughtPeek, ThreadPill } from "@/components/map/ThoughtPanel";
-import { TypeFilter } from "@/components/explore/TypeFilter";
+import { TypeFilter, TypeFilterChip } from "@/components/explore/TypeFilter";
 import { sound } from "@/lib/sound";
 import { useDemo } from "@/store/demo";
 import { useUi } from "@/store/ui";
@@ -120,11 +120,22 @@ export default function ExplorePage() {
       {/* Overlays float above the full canvas; the map is never split. */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-center px-4 pt-1">
         <div className="flex w-full max-w-xl flex-col items-center">
-          <div className="pointer-events-auto w-full max-w-sm">
-            <MapToggle />
+          <div className="flex w-full max-w-sm items-stretch gap-1.5">
+            <div className="pointer-events-auto min-w-0 flex-1">
+              <MapToggle />
+            </div>
+            {!listView && (
+              <div className="flex md:hidden">
+                <TypeFilterChip />
+              </div>
+            )}
           </div>
           {listView ? <Breadcrumbs onJump={setTrail} overviewHint={false} /> : focus ? <FocusBar /> : <Breadcrumbs />}
-          {!listView && <TypeFilter />}
+          {!listView && (
+            <div className="hidden md:block">
+              <TypeFilter />
+            </div>
+          )}
         </div>
       </div>
 

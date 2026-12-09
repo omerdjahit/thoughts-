@@ -411,7 +411,9 @@ export class MapEngine {
 
   /** Screen space the floating controls cover (map toggle and breadcrumbs above, buttons below). */
   private frame() {
-    return { top: 132, bottom: 84, side: 12 };
+    // Phones: map toggle (with the filter chip) and breadcrumbs. Larger screens add the filter row.
+    const phone = (this.host.clientWidth || 1200) < 768;
+    return { top: phone ? 84 : 132, bottom: 84, side: 12 };
   }
 
   getCamera(): Camera {

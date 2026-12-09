@@ -15,7 +15,7 @@ export function MapToggle() {
     <div
       role="tablist"
       aria-label="Map"
-      className="flex w-full max-w-sm rounded-full border border-ink-line bg-ink/70 p-1 backdrop-blur"
+      className="flex w-full max-w-sm rounded-full border border-ink-line bg-ink/70 p-0.5 backdrop-blur md:p-1"
     >
       {MODES.map((m) => (
         <button
@@ -24,7 +24,7 @@ export function MapToggle() {
           type="button"
           aria-selected={mode === m.id}
           onClick={() => setMode(m.id)}
-          className={`flex-1 rounded-full py-1.5 text-sm transition-colors ${
+          className={`flex-1 rounded-full py-1 text-xs transition-colors md:py-1.5 md:text-sm ${
             mode === m.id ? "bg-lavender-deep text-white shadow-[0_0_18px_-4px_#7c3aed]" : "text-muted hover:text-white"
           }`}
         >
