@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Send, ThumbsDown, ThumbsUp } from "lucide-react";
 import { primaryTopic, rootOf } from "@/lib/content";
 import { TYPE_TONE } from "@/lib/type-style";
@@ -8,6 +8,7 @@ import { TYPE_LABEL, canVote, type Contribution } from "@/lib/types";
 import { useContent } from "@/store/content";
 import { useFeedState } from "@/store/feed";
 import { TakeMeButton } from "./TakeMeButton";
+import { VoteResult } from "./VoteResult";
 
 /**
  * A run of replies from a conversation. Read down the chain, then agree or disagree with
@@ -19,6 +20,8 @@ export function ChainCard({ itemKey, chain }: { itemKey: string; chain: Contribu
   const markAnswered = useFeedState((s) => s.markAnswered);
   const [state, setState] = useState<"idle" | "sent" | "leaving">("idle");
   const [draft, setDraft] = useState("");
+  const [result, setResult] = useState<1 | -1 | 0>(0);
+  const undo = useFeedState((s) => s.undo);
   const last = chain[chain.length - 1];
   const first = chain[0];
   const topic = primaryTopic(first);
@@ -33,13 +36,18 @@ export function ChainCard({ itemKey, chain }: { itemKey: string; chain: Contribu
   };
   const pick = (v: 1 | -1) => {
     if (useContent.getState().myVotes[last.id] !== v && !vote(last.id, v)) return;
-    done();
+    setResult(v);
   };
+  useEffect(() => {
+    if (undo?.key === itemKey) setResult(0); // eslint-disable-line react-hooks/set-state-in-effect
+  }, [undo, itemKey]);
   const send = (e: React.FormEvent) => {
     e.preventDefault();
     if (!draft.trim() || !addReply(last.id, draft)) return;
     done();
   };
+
+  if (result) return <VoteResult target={last} side={result} onNext={() => markAnswered(itemKey)} />;
 
   return (
     <div className="flex h-full snap-start snap-always overflow-y-auto px-4 py-3 sm:px-8">

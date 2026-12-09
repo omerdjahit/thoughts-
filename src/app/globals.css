@@ -354,3 +354,9 @@ body {
     animation: none;
   }
 }
+
+/* Today's question stands out from ordinary cards */
+.daily-glow {
+  border-color: color-mix(in oklab, #a78bfa 55%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in oklab, #a78bfa 25%, transparent), 0 0 60px -10px color-mix(in oklab, #a78bfa 45%, transparent);
+}
