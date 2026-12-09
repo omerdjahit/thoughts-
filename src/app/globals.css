@@ -586,3 +586,11 @@ html[data-reduce-motion="1"] *::after {
     backdrop-filter: none !important;
   }
 }
+
+/* Shorter phones: tighter cards, so the feed needs to shrink them less to fit. */
+@media (max-height: 760px) {
+  .feed-card {
+    padding: 1.15rem 1.25rem !important;
+    gap: 0.9rem !important;
+  }
+}

@@ -10,6 +10,7 @@ import { useContent } from "@/store/content";
 import { useFeedState } from "@/store/feed";
 import { TakeMeButton } from "./TakeMeButton";
 import { VoteResult } from "./VoteResult";
+import { FeedSlot } from "./FeedSlot";
 
 const DRAG_COMMIT = 24; // sideways drag beyond this decides the side, whatever half you pressed
 const WHEEL_COMMIT = 90;
@@ -117,9 +118,9 @@ export function SwipeCard({
     press.current = null;
     if (!start) return;
     const p = pose;
-    // A mostly-vertical move is the page scrolling, not a vote.
-    const scrolled = Math.abs(p.dx) < 10 && cancelled;
-    if (cancelled && scrolled) {
+    // Cancelled means the browser took the touch to scroll the feed: never a vote, even if
+    // the finger drifted sideways on the way.
+    if (cancelled) {
       setPose({ nx: 0, ny: 0, dx: 0, pressed: false, hover: false });
       return;
     }
@@ -189,7 +190,7 @@ export function SwipeCard({
   if (result) return <VoteResult target={target} side={result} onNext={() => markAnswered(itemKey)} />;
 
   return (
-    <div className="flex h-full snap-start snap-always overflow-y-auto px-4 py-3 sm:px-8">
+    <FeedSlot>
       <div className="m-auto flex w-full max-w-md flex-col items-center gap-5 lg:max-w-2xl">
         <div className="w-full" style={{ perspective: "1100px" }}>
           <article
@@ -301,6 +302,6 @@ export function SwipeCard({
         </div>
         <TakeMeButton thoughtId={target.id} />
       </div>
-    </div>
+    </FeedSlot>
   );
 }
