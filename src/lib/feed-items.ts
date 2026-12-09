@@ -22,6 +22,36 @@ export function seededShuffle<T>(items: T[], seed = 7): T[] {
 
 const topRoot = (c: Contribution) => c.topicIds[c.topicIds.length - 1];
 
+/** What the feed has learned about you (see store/feed.ts). */
+export interface Taste {
+  /** topic id → how much you like it */
+  affinity: Record<string, number>;
+  /** topic ids you asked to see less of */
+  seeLess: Record<string, number>;
+}
+
+/** A small, stable 0..1 number per id, so ranking has some variety without cards jumping. */
+function hash01(text: string, salt: number) {
+  let h = 2166136261 ^ salt;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+  return ((h >>> 0) % 10000) / 10000;
+}
+
+const muted = (c: Contribution, taste: Taste) => c.topicIds.some((t) => taste.seeLess[t]);
+
+/** How likely you are to want this: topics you engage with rise, plus a little variety. */
+function score(c: Contribution, taste: Taste, salt: number) {
+  const sub = c.topicIds[0];
+  const root = topRoot(c);
+  const like = (taste.affinity[sub] ?? 0) + (root !== sub ? (taste.affinity[root] ?? 0) * 0.5 : 0);
+  return like + hash01(c.id, salt) * 6;
+}
+
+function rank(items: Contribution[], taste: Taste, salt: number) {
+  const s = new Map(items.map((c) => [c.id, score(c, taste, salt)]));
+  return [...items].sort((a, b) => s.get(b.id)! - s.get(a.id)!);
+}
+
 /** Reorder so neighbours come from different topics where possible (keeps the rest of the order). */
 function spread(items: Contribution[]): Contribution[] {
   const left = [...items];
@@ -45,8 +75,9 @@ function longestChain(root: Contribution, kids: Map<string, Contribution[]>): Co
 }
 
 /**
- * For You blends followed topics with discovery (roughly 2 followed : 1 other for now;
- * proper ranking comes in Phase 3). Following shows only followed topics.
+ * For You blends followed topics with discovery (roughly 2 followed : 1 other). Within each,
+ * cards are ranked by what you've engaged with (votes, replies, saves, time spent, skips),
+ * and topics you asked to see less of sink to the back. Following shows only followed topics.
  *
  * Between thoughts it mixes in quick "swipe" cards (an argument from the map you can
  * agree or disagree with) and, now and then, a "chain" of replies. The list is built from
@@ -63,14 +94,23 @@ export function buildFeed(
   shuffle = 0,
   /** Keys of cards already shown. They go to the back so a session never repeats until everything is seen. */
   seen: Record<string, true> = {},
+  /** Learned likes and "see less" topics. Topics you see less of go right to the back. */
+  taste: Taste = { affinity: {}, seeLess: {} },
 ): FeedItem[] {
   const byId = new Map(contributions.map((c) => [c.id, c]));
   const kids = new Map<string, Contribution[]>();
   for (const c of contributions) if (c.parentId) kids.set(c.parentId, [...(kids.get(c.parentId) ?? []), c]);
 
-  // Unseen first (topics spread out), seen at the back.
-  const fresh = (items: Contribution[], keyOf: (c: Contribution) => string) =>
-    [...spread(items.filter((c) => !seen[keyOf(c)])), ...spread(items.filter((c) => seen[keyOf(c)]))];
+  // Unseen first, best matches leading (topics spread out), then seen ones, then "see less" topics.
+  const salt = 31 + shuffle * 101;
+  const fresh = (items: Contribution[], keyOf: (c: Contribution) => string) => {
+    const ok = items.filter((c) => !muted(c, taste));
+    return [
+      ...spread(rank(ok.filter((c) => !seen[keyOf(c)]), taste, salt)),
+      ...spread(rank(ok.filter((c) => seen[keyOf(c)]), taste, salt)),
+      ...items.filter((c) => muted(c, taste)),
+    ];
+  };
   const roots0 = seededShuffle(contributions.filter((c) => !c.parentId && !isDailyId(c.id)), 7 + shuffle * 101); // daily questions have their own card
   const roots = fresh(roots0, (c) => c.id);
   const mine = roots.filter(isFollowed);
@@ -93,7 +133,7 @@ export function buildFeed(
     seededShuffle(contributions.filter((c) => c.parentId && canVote(c.type) && inScope(c)), 11 + shuffle * 101),
     (c) => `s:${c.id}`,
   );
-  const chains = seededShuffle(roots0.filter(inScope), 13 + shuffle * 101)
+  const chains = rank(seededShuffle(roots0.filter((c) => inScope(c) && !muted(c, taste)), 13 + shuffle * 101), taste, salt)
     .map((r) => longestChain(r, kids))
     .filter((p) => p.length >= 3)
     .map((p) => p.slice(-5))

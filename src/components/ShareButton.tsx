@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Download, Share2, X } from "lucide-react";
+import { Download, Share2, Sparkles, X } from "lucide-react";
 import { primaryTopic, rootOf } from "@/lib/content";
 import { renderShareCard } from "@/lib/share-card";
 import { authorLabel } from "@/store/content";
@@ -14,6 +14,7 @@ export function ShareButton({
   label = "Share",
   split,
   dock = false,
+  prompt = false,
 }: {
   thought: Contribution;
   className?: string;
@@ -21,6 +22,8 @@ export function ShareButton({
   split?: { agree: number; disagree: number };
   /** The round For You style: icon in a circle with a tiny caption. */
   dock?: boolean;
+  /** A glowing "Share it" invitation, shown right after you agree or call it a good idea. */
+  prompt?: boolean;
 }) {
   const [busy, setBusy] = useState(false);
   const [preview, setPreview] = useState<{ blob: Blob; url: string } | null>(null);
@@ -30,8 +33,12 @@ export function ShareButton({
   const make = async () => {
     const topic = primaryTopic(thought);
     const root = topic ? rootOf(topic.id) : undefined;
-    const topicLabel = topic && root && topic.id !== root.id ? `${root.name} · ${topic.name}` : (root?.name ?? "");
-    return renderShareCard(thought, topicLabel, authorLabel(thought), split);
+    return renderShareCard(
+      thought,
+      { rootId: root?.id, root: root?.name, sub: topic && root && topic.id !== root.id ? topic.name : undefined },
+      authorLabel(thought),
+      split,
+    );
   };
 
   const onClick = async () => {
@@ -65,7 +72,13 @@ export function ShareButton({
 
   return (
     <>
-      {dock ? (
+      {prompt ? (
+        <button type="button" onClick={onClick} disabled={busy} className={`share-prompt ${className}`}>
+          <Sparkles size={16} aria-hidden />
+          <span className="flex-1 text-left">{busy ? "Making your poster…" : "Like it? Share it as a poster"}</span>
+          <Share2 size={16} aria-hidden />
+        </button>
+      ) : dock ? (
         <button
           type="button"
           onClick={onClick}

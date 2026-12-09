@@ -8,7 +8,8 @@
  * - chime: replies blooming out, a rising pentatonic run
  * - whoosh: the camera flying somewhere
  * - roam: a quiet airy wind whose volume follows how fast you move the map
- * - vote / publish: small confirmations
+ * - knock / vote: a soft hollow tap when you take a side
+ * - publish: a small confirmation
  */
 const MUTE_KEY = "thoughts-muted";
 const PENTATONIC = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51];
@@ -164,16 +165,40 @@ class Sound {
     this.windFilter!.frequency.setTargetAtTime(350 + v * 900, t, 0.1);
   }
 
-  vote(agree: boolean) {
+  /**
+   * A soft, hollow knock, like tapping a wooden bowl: a warm low note with a short woody
+   * overtone and no echo. Agree / good idea knocks a little higher than disagree.
+   */
+  knock(up: boolean) {
     if (!this.ready()) return;
-    const t = this.ctx!.currentTime;
-    if (agree) {
-      this.tone(659.25, t, 0.25, 0.12);
-      this.tone(987.77, t + 0.07, 0.35, 0.1);
-    } else {
-      this.tone(493.88, t, 0.25, 0.12);
-      this.tone(369.99, t + 0.07, 0.35, 0.1);
-    }
+    const ctx = this.ctx!;
+    const t = ctx.currentTime;
+    const f = up ? 392 : 311.13; // G4 / E♭4
+    const out = ctx.createBiquadFilter();
+    out.type = "lowpass";
+    out.frequency.value = 2200;
+    out.connect(this.master);
+    const voice = (freq: number, peak: number, dur: number, drop: number) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(freq * (1 + drop), t);
+      o.frequency.exponentialRampToValueAtTime(freq, t + 0.05);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(peak, t + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g);
+      g.connect(out);
+      o.start(t);
+      o.stop(t + dur + 0.05);
+    };
+    voice(f, 0.32, 0.42, 0.04); // the body of the bowl
+    voice(f * 2.76, 0.07, 0.12, 0.02); // the woody overtone that makes it sound hollow
+    voice(f / 2, 0.08, 0.3, 0); // a little warmth underneath
+  }
+
+  vote(agree: boolean) {
+    this.knock(agree);
   }
 
   /** Publishing: a bright rising arpeggio. */
