@@ -72,6 +72,8 @@ export default function ExplorePage() {
   const setPanelView = useUi((s) => s.setPanelView);
   // In list view there's no map to stay on: the full thread shows.
   const view = !showPanel ? "none" : listView ? "thread" : panelView;
+  // Phones: the thread pops up over the map, so the map's own controls get out of the way.
+  const threadUp = phone && !listView && view === "thread";
 
   const onPublished = (id: string) => {
     setComposing(false);
@@ -103,6 +105,7 @@ export default function ExplorePage() {
           onClose={() => setSelectedId(null)}
           onPick={setSelectedId}
           onMap={listView ? undefined : () => setPanelView("map")}
+          popup={!listView}
         />
       )}
       {selectedId && view === "peek" && (
@@ -118,7 +121,13 @@ export default function ExplorePage() {
       )}
 
       {/* Overlays float above the full canvas; the map is never split. */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-center px-4 pt-1">
+      {/* On phones they step aside while a thread is open, and come back when it closes. */}
+      <div
+        inert={threadUp}
+        className={`pointer-events-none absolute inset-x-0 top-0 z-10 flex justify-center px-4 pt-1 transition-[opacity,transform] duration-300 ${
+          threadUp ? "-translate-y-4 opacity-0" : ""
+        }`}
+      >
         <div className="flex w-full max-w-xl flex-col items-center">
           <div className="flex w-full max-w-sm items-stretch gap-1.5">
             <div className="pointer-events-auto min-w-0 flex-1">

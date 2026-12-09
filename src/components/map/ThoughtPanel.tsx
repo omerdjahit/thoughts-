@@ -240,12 +240,15 @@ export function ThoughtPanel({
   onClose,
   onPick,
   onMap,
+  popup = false,
 }: {
   selectedId: string;
   onClose: () => void;
   onPick: (id: string) => void;
   /** tuck the thread away and look at the map (the conversation stays open there) */
   onMap?: () => void;
+  /** phones: show as a pop-up in the middle of the screen rather than a bottom sheet */
+  popup?: boolean;
 }) {
   const contributions = useContent((s) => s.contributions);
   const toggleSave = useContent((s) => s.toggleSave);
@@ -257,6 +260,15 @@ export function ThoughtPanel({
   const input = useRef<HTMLTextAreaElement>(null);
   const rootVotes = useVoteCounts(root?.id ?? "");
   const [sort, setSort] = useState<SortMode>("best");
+  // Pop-up: let it drop away before it's gone.
+  const [leaving, setLeaving] = useState(false);
+  const leave = (then: () => void) => {
+    if (!popup || leaving || !window.matchMedia("(max-width: 767px)").matches) return then();
+    setLeaving(true);
+    window.setTimeout(then, 200);
+  };
+  const close = () => leave(onClose);
+  const toMap = onMap ? () => leave(onMap) : undefined;
 
   const replies = useMemo(() => {
     if (!root) return [];
@@ -290,14 +302,18 @@ export function ThoughtPanel({
   const count = replies.length;
   const topicName = rootOf(root.topicIds[0])?.name ?? "?";
 
-  return (
+  const panel = (
     <aside
       aria-label="Conversation"
-      className="absolute inset-x-0 bottom-[var(--bottom-nav,0px)] z-20 flex max-h-[62dvh] flex-col rounded-t-3xl border-t border-white/10 bg-ink-raised/95 backdrop-blur-xl md:inset-x-auto md:top-3 md:right-3 md:bottom-3 md:max-h-none md:w-[400px] md:rounded-3xl md:border"
+      className={
+        popup
+          ? `relative flex max-h-full w-full max-w-md flex-col rounded-3xl border border-white/10 bg-ink-raised/95 backdrop-blur-xl md:absolute md:top-3 md:right-3 md:bottom-3 md:z-20 md:max-h-none md:w-[400px] ${leaving ? "thread-drop" : "thread-pop"}`
+          : "absolute inset-x-0 bottom-[var(--bottom-nav,0px)] z-20 flex max-h-[62dvh] flex-col rounded-t-3xl border-t border-white/10 bg-ink-raised/95 backdrop-blur-xl md:inset-x-auto md:top-3 md:right-3 md:bottom-3 md:max-h-none md:w-[400px] md:rounded-3xl md:border"
+      }
       style={{ boxShadow: `0 0 60px -20px ${color}` }}
     >
-      <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-white/20 md:hidden" aria-hidden />
-      <div ref={scroller} className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-5 pb-6">
+      {!popup && <div className="mx-auto mt-2 h-1 w-10 rounded-full bg-white/20 md:hidden" aria-hidden />}
+      <div ref={scroller} className="no-scrollbar min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain px-5 pb-6">
         {/* The thought, like a post: who it's from (its topic, not a person), the text, then actions. */}
         <div className="flex items-center gap-3 pt-4">
           <span
@@ -316,10 +332,10 @@ export function ThoughtPanel({
           </div>
           <div className="-mr-1 flex shrink-0 items-center self-start">
             <ThoughtMenu thought={root} />
-            {onMap && (
+            {toMap && (
               <button
                 type="button"
-                onClick={onMap}
+                onClick={toMap}
                 aria-label="Back to the map"
                 title="Back to the map"
                 className="flex items-center gap-1 rounded-full px-2 py-1.5 text-xs text-muted hover:bg-white/8 hover:text-white"
@@ -329,7 +345,7 @@ export function ThoughtPanel({
             )}
             <button
               type="button"
-              onClick={onClose}
+              onClick={close}
               aria-label="Close conversation"
               className="rounded-full p-1.5 text-muted hover:bg-white/8 hover:text-white"
             >
@@ -408,6 +424,19 @@ export function ThoughtPanel({
       </div>
       <ReplyBox target={target} inputRef={input} />
     </aside>
+  );
+  if (!popup) return panel;
+  // Phones: centred over a dimmed map (tap outside to close); larger screens keep the side panel.
+  return (
+    <div className="absolute inset-x-0 top-0 bottom-[var(--bottom-nav,0px)] z-30 flex items-center justify-center p-3 md:contents">
+      <button
+        type="button"
+        aria-label="Close conversation"
+        onClick={close}
+        className={`absolute inset-0 bg-ink/55 md:hidden ${leaving ? "thread-undim" : "thread-dim"}`}
+      />
+      {panel}
+    </div>
   );
 }
 
