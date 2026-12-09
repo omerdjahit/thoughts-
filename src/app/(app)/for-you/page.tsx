@@ -109,6 +109,14 @@ export default function ForYouPage() {
 
   return (
     <div className="relative flex h-full flex-col overflow-hidden">
+      {/* One backdrop for the whole feed: it stays put while the cards swipe past. */}
+      <div aria-hidden className="feed-backdrop">
+        <span className="fb fb-1" />
+        <span className="fb fb-2" />
+        <span className="fb fb-3" />
+        <span className="fb fb-4" />
+        <span className="fb fb-5" />
+      </div>
       <div className="relative z-10 flex items-center gap-2 px-5 pb-1">
         <div role="tablist" aria-label="Feed" className="flex items-center gap-5">
           {(["for-you", "following"] as const).map((t) => (
@@ -183,6 +191,7 @@ export default function ForYouPage() {
           onTouchMove={onTouchMove}
           onTouchEnd={onTouchEnd}
           className={`no-scrollbar relative min-h-0 flex-1 [overflow-anchor:none] snap-y snap-mandatory overflow-y-auto ${shuffle > 0 ? "feed-fresh" : ""}`}
+          data-feed
           aria-label="Thought feed. Scroll for the next thought."
         >
           {feed.map((i, n) =>

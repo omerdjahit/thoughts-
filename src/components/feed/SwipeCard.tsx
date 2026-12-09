@@ -10,7 +10,7 @@ import { useFeedState } from "@/store/feed";
 import { TakeMeButton } from "./TakeMeButton";
 import { VoteResult } from "./VoteResult";
 import { FeedSlot } from "./FeedSlot";
-import { Aura, SceneMeta, thoughtSize, topicOf } from "./scene";
+import { SceneMeta, thoughtSize, topicOf } from "./scene";
 
 const DRAG_COMMIT = 24; // sideways drag beyond this decides the side, whatever half you pressed
 const WHEEL_COMMIT = 90;
@@ -189,7 +189,7 @@ export function SwipeCard({
   if (result) return <VoteResult target={target} side={result} onNext={() => markAnswered(itemKey)} />;
 
   return (
-    <FeedSlot aura={<Aura color={color} accent={tone} />}>
+    <FeedSlot>
       <div className="m-auto flex w-full max-w-md flex-col items-center gap-6 lg:max-w-2xl">
         <p className="text-[11px] font-semibold tracking-[0.18em] text-white/55 uppercase">Quick fire · agree or disagree?</p>
         <div className="w-full" style={{ perspective: "1100px" }}>

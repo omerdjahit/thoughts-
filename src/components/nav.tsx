@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { Bell, Compass, Layers } from "lucide-react";
 import { useNotifications } from "./activity/Notifications";
 
@@ -51,23 +52,40 @@ export function TopTabs() {
   );
 }
 
-/** Mobile: bottom navigation, kept clear of the home indicator. */
+/**
+ * Mobile: a small floating dock instead of a full-width bar, so every page runs to the
+ * bottom of the screen. It tucks away while you scroll down a page (Activity, settings,
+ * a long thread) and comes back as soon as you scroll up. The For You feed and the map
+ * keep it in view. No blur: that is costly on phones.
+ */
 export function BottomTabs() {
   const isActive = useActive();
-  // On the map the bar floats over it, see-through, so the map runs to the bottom of the screen.
-  // A soft fade (no blur: that's costly on phones) keeps the labels readable.
-  const overMap = usePathname().startsWith("/explore");
+  const pathname = usePathname();
+  const [hidden, setHidden] = useState(false);
+
+  useEffect(() => {
+    setHidden(false); // eslint-disable-line react-hooks/set-state-in-effect
+  }, [pathname]);
+
+  useEffect(() => {
+    const last = new WeakMap<EventTarget, number>();
+    const onScroll = (e: Event) => {
+      const el = e.target;
+      if (!(el instanceof HTMLElement) || el.closest("[data-feed]")) return;
+      const top = el.scrollTop;
+      const prev = last.get(el) ?? 0;
+      last.set(el, top);
+      const dy = top - prev;
+      if (top < 40 || dy < -6) setHidden(false);
+      else if (dy > 6 && el.scrollHeight - el.clientHeight > 200) setHidden(true);
+    };
+    document.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    return () => document.removeEventListener("scroll", onScroll, { capture: true });
+  }, []);
+
   return (
-    <nav
-      aria-label="Primary"
-      data-over-map={overMap ? "" : undefined}
-      className={`safe-bottom md:hidden ${
-        overMap
-          ? "pointer-events-none absolute inset-x-0 bottom-0 z-30 bg-gradient-to-t from-ink/80 via-ink/50 to-transparent [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]"
-          : "border-t border-ink-line/60 bg-ink/90 backdrop-blur-md"
-      }`}
-    >
-      <ul className="grid grid-cols-3">
+    <nav aria-label="Primary" data-hidden={hidden ? "" : undefined} className="dock md:hidden">
+      <ul className="flex items-center gap-1">
         {TABS.map(({ href, label, Icon }) => {
           const active = isActive(href);
           return (
@@ -75,15 +93,14 @@ export function BottomTabs() {
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`pointer-events-auto flex flex-col items-center gap-1 pt-2.5 pb-1 text-[11px] ${
-                  active ? "text-lavender" : overMap ? "text-white/75" : "text-faint"
-                }`}
+                aria-label={label}
+                className={`dock-tab ${active ? "is-active" : ""}`}
               >
                 <span className="relative">
                   <Icon size={20} aria-hidden />
                   {href === "/activity" && <UnreadDot />}
                 </span>
-                {label}
+                {active && <span className="text-[13px] font-semibold whitespace-nowrap">{label}</span>}
               </Link>
             </li>
           );

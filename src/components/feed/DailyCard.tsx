@@ -9,7 +9,7 @@ import { dailyStreak } from "@/lib/streak";
 import { isMine, useContent, useReplies } from "@/store/content";
 import type { Contribution } from "@/lib/types";
 import { FeedSlot } from "./FeedSlot";
-import { Aura, DockButton, thoughtSize } from "./scene";
+import { DockButton, thoughtSize } from "./scene";
 
 const LAVENDER = "#A78BFA";
 
@@ -32,7 +32,7 @@ export function DailyCard({ prompt }: { prompt: Contribution }) {
   }, [composing]);
 
   return (
-    <FeedSlot aura={<Aura color={LAVENDER} accent="#22D3EE" />}>
+    <FeedSlot>
       <div
         id="daily-card"
         className="flex w-full max-w-md flex-col items-center gap-6 text-center lg:max-w-3xl"
