@@ -4,12 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { ArrowRight, Map as MapIcon, Sparkles, UserRound } from "lucide-react";
 import { rootOf, topicsById } from "@/lib/content";
-import {
-  figureCards,
-  inferFollows,
-  topicPath,
-  warmupCards,
-} from "@/lib/onboarding";
+import { figureCards, inferFollows, topicPath, warmupCards } from "@/lib/onboarding";
 import { topicStyle } from "@/lib/topic-style";
 import { TYPE_TONE } from "@/lib/type-style";
 import { TYPE_LABEL, type Contribution } from "@/lib/types";
@@ -47,9 +42,7 @@ export function Onboarding() {
   const pathname = usePathname();
 
   useEffect(() => {
-    Promise.resolve(useOnboarding.persist.rehydrate()).then(() =>
-      setHydrated(true),
-    );
+    Promise.resolve(useOnboarding.persist.rehydrate()).then(() => setHydrated(true));
   }, []);
 
   // /welcome replays the whole journey.
@@ -94,19 +87,8 @@ export function Onboarding() {
       else if (!sheetOpen) setStage("prompt");
     }
     // Signed in some other way (e.g. confirmed their email in this browser) while the invite was up.
-    if ((stage === "prompt" || stage === "confirm-skip") && profile)
-      setStage("interests-intro");
-  }, [
-    hydrated,
-    stage,
-    status,
-    profile,
-    sheetOpen,
-    demoActive,
-    demoEnded,
-    setStage,
-    router,
-  ]);
+    if ((stage === "prompt" || stage === "confirm-skip") && profile) setStage("interests-intro");
+  }, [hydrated, stage, status, profile, sheetOpen, demoActive, demoEnded, setStage, router]);
 
   if (!hydrated) return null;
 
@@ -137,12 +119,7 @@ export function Onboarding() {
       return <InterestsIntro onDone={() => setStage("interests")} />;
     case "interests":
     case "topics":
-      return (
-        <InterestPicker
-          onFigure={() => setStage("figure")}
-          onDone={() => setStage("warmup")}
-        />
-      );
+      return <InterestPicker onFigure={() => setStage("figure")} onDone={() => setStage("warmup")} />;
     case "figure":
       return (
         <CardRun
@@ -150,31 +127,21 @@ export function Onboarding() {
           kind="figure"
           cards={figureCards()}
           onDone={() => {
-            const follows = inferFollows(
-              useOnboarding.getState().signals,
-              DEFAULT_FOLLOWS,
-            );
+            const follows = inferFollows(useOnboarding.getState().signals, DEFAULT_FOLLOWS);
             useContent.getState().setFollows(follows);
             setStage("result");
           }}
         />
       );
     case "result":
-      return (
-        <Result
-          onAdjust={() => setStage("interests")}
-          onDone={() => setStage("warmup")}
-        />
-      );
+      return <Result onAdjust={() => setStage("interests")} onDone={() => setStage("warmup")} />;
     case "warmup":
       return (
         <CardRun
           key="warmup"
           kind="warmup"
           cards={warmupCards()}
-          onDone={() =>
-            finish("Your map is ready. Follow or unfollow topics any time.")
-          }
+          onDone={() => finish("Your map is ready. Follow or unfollow topics any time.")}
         />
       );
     default:
@@ -184,15 +151,7 @@ export function Onboarding() {
 
 /* ------------------------------------------------------------------ shells */
 
-function Screen({
-  children,
-  wide = false,
-  label,
-}: {
-  children: React.ReactNode;
-  wide?: boolean;
-  label: string;
-}) {
+function Screen({ children, wide = false, label }: { children: React.ReactNode; wide?: boolean; label: string }) {
   return (
     <div
       role="dialog"
@@ -200,9 +159,7 @@ function Screen({
       aria-label={label}
       className="onboard-screen fixed inset-0 z-[85] overflow-y-auto bg-ink/90 backdrop-blur-xl"
     >
-      <div
-        className={`mx-auto flex min-h-full w-full flex-col justify-center px-5 py-10 ${wide ? "max-w-2xl" : "max-w-md"}`}
-      >
+      <div className={`mx-auto flex min-h-full w-full flex-col justify-center px-5 py-10 ${wide ? "max-w-2xl" : "max-w-md"}`}>
         {children}
       </div>
     </div>
@@ -211,8 +168,7 @@ function Screen({
 
 const primaryBtn =
   "flex w-full items-center justify-center gap-2 rounded-full bg-lavender-deep px-5 py-3.5 font-semibold shadow-[0_0_30px_-8px_#a78bfa] transition-opacity disabled:opacity-40";
-const quietBtn =
-  "w-full rounded-full border border-ink-line px-5 py-3 font-semibold text-muted transition-colors hover:text-white";
+const quietBtn = "w-full rounded-full border border-ink-line px-5 py-3 font-semibold text-muted transition-colors hover:text-white";
 
 /* ------------------------------------------------------------------ invite */
 
@@ -237,13 +193,8 @@ function Invite({ onCreate }: { onCreate: () => void }) {
   return (
     <Screen label="Make it yours">
       <Logo className="text-4xl" />
-      <h1 className="mt-6 text-3xl leading-tight font-bold">
-        Now make it yours.
-      </h1>
-      <p className="mt-2 text-muted">
-        Make a free account with your email and a username, then we&rsquo;ll
-        help you find your interests.
-      </p>
+      <h1 className="mt-6 text-3xl leading-tight font-bold">Now make it yours.</h1>
+      <p className="mt-2 text-muted">Make a free account with your email and a username, then we&rsquo;ll help you find your interests.</p>
       <ul className="mt-7 space-y-4">
         {perks.map(({ Icon, title, body }) => (
           <li key={title} className="flex gap-3">
@@ -258,12 +209,7 @@ function Invite({ onCreate }: { onCreate: () => void }) {
         ))}
       </ul>
       <div className="mt-8 space-y-3">
-        <button
-          type="button"
-          onClick={onCreate}
-          className={primaryBtn}
-          autoFocus
-        >
+        <button type="button" onClick={onCreate} className={primaryBtn} autoFocus>
           Create my account <ArrowRight size={16} aria-hidden />
         </button>
         {backendEnabled && (
@@ -279,9 +225,7 @@ function Invite({ onCreate }: { onCreate: () => void }) {
           </button>
         )}
       </div>
-      <p className="mt-6 text-center text-xs text-faint">
-        18+ only. Free, and it takes under a minute.
-      </p>
+      <p className="mt-6 text-center text-xs text-faint">18+ only. Free, and it takes under a minute.</p>
     </Screen>
   );
 }
@@ -301,15 +245,7 @@ const COPY = {
   },
 };
 
-function CardRun({
-  kind,
-  cards,
-  onDone,
-}: {
-  kind: "warmup" | "figure";
-  cards: Contribution[];
-  onDone: () => void;
-}) {
+function CardRun({ kind, cards, onDone }: { kind: "warmup" | "figure"; cards: Contribution[]; onDone: () => void }) {
   const [i, setI] = useState(0);
   const [added, setAdded] = useState<Contribution | null>(null);
   const signal = useOnboarding((s) => s.signal);
@@ -342,10 +278,7 @@ function CardRun({
       </p>
       <div className="mt-2 flex gap-1.5" aria-hidden>
         {cards.map((c, k) => (
-          <span
-            key={c.id}
-            className={`h-1 flex-1 rounded-full ${k < i ? "bg-lavender" : k === i ? "bg-lavender/60" : "bg-white/10"}`}
-          />
+          <span key={c.id} className={`h-1 flex-1 rounded-full ${k < i ? "bg-lavender" : k === i ? "bg-lavender/60" : "bg-white/10"}`} />
         ))}
       </div>
       {i === 0 && (
@@ -363,18 +296,12 @@ function CardRun({
         <div>
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold tracking-[0.14em] uppercase">
             <span className="flex items-center gap-1.5" style={{ color: tone }}>
-              <span
-                className="size-1.5 rounded-full"
-                style={{ background: tone }}
-                aria-hidden
-              />
+              <span className="size-1.5 rounded-full" style={{ background: tone }} aria-hidden />
               {TYPE_LABEL[card.type]}
             </span>
             <span className="text-faint">{path.join(" · ")}</span>
           </p>
-          <p className="mt-3 text-xl leading-snug font-semibold sm:text-2xl">
-            {card.body}
-          </p>
+          <p className="mt-3 text-xl leading-snug font-semibold sm:text-2xl">{card.body}</p>
         </div>
         {added ? (
           <AddedToMap reply={added} thought={card} path={path} color={color} />
@@ -395,27 +322,18 @@ function CardRun({
       {!added && (
         <div className="mt-4 flex gap-3">
           {kind === "figure" && (
-            <button
-              type="button"
-              onClick={() => next("not-interested")}
-              className={`${quietBtn} flex-1`}
-            >
+            <button type="button" onClick={() => next("not-interested")} className={`${quietBtn} flex-1`}>
               Not interested
             </button>
           )}
-          <button
-            type="button"
-            onClick={() => next("skipped")}
-            className={`${quietBtn} flex-1`}
-          >
+          <button type="button" onClick={() => next("skipped")} className={`${quietBtn} flex-1`}>
             {kind === "figure" ? "Skip" : "Skip this one"}
           </button>
         </div>
       )}
       {i === 0 && kind === "warmup" && !added && (
         <p className="mt-4 text-center text-xs text-faint">
-          {TYPE_LABEL[card.type]}s get an answer. Perspectives and ideas also
-          get a side: agree or disagree.
+          {TYPE_LABEL[card.type]}s get an answer. Perspectives and ideas also get a side: agree or disagree.
         </p>
       )}
     </Screen>
@@ -423,90 +341,20 @@ function CardRun({
 }
 
 /** A tiny map: the topic, the thought, and your answer blooming out of it. */
-function AddedToMap({
-  reply,
-  thought,
-  path,
-  color,
-}: {
-  reply: Contribution;
-  thought: Contribution;
-  path: string[];
-  color: string;
-}) {
-  const stance =
-    reply.stance === 1
-      ? "var(--color-agree)"
-      : reply.stance === -1
-        ? "var(--color-disagree)"
-        : "#A78BFA";
+function AddedToMap({ reply, thought, path, color }: { reply: Contribution; thought: Contribution; path: string[]; color: string }) {
+  const stance = reply.stance === 1 ? "var(--color-agree)" : reply.stance === -1 ? "var(--color-disagree)" : "#A78BFA";
   return (
     <div className="flex flex-col items-center gap-3 py-2" role="status">
       <svg viewBox="0 0 320 120" className="w-full max-w-xs" aria-hidden>
-        <line
-          x1="70"
-          y1="60"
-          x2="160"
-          y2="60"
-          stroke={color}
-          strokeOpacity="0.5"
-          strokeWidth="2"
-        />
-        <line
-          className="ob-line"
-          x1="160"
-          y1="60"
-          x2="255"
-          y2="60"
-          stroke={stance}
-          strokeWidth="2"
-        />
-        <circle
-          cx="70"
-          cy="60"
-          r="38"
-          fill={color}
-          fillOpacity="0.18"
-          stroke={color}
-          strokeOpacity="0.7"
-        />
-        <text
-          x="70"
-          y="64"
-          textAnchor="middle"
-          fontSize="11"
-          fontWeight="600"
-          fill="white"
-        >
+        <line x1="70" y1="60" x2="160" y2="60" stroke={color} strokeOpacity="0.5" strokeWidth="2" />
+        <line className="ob-line" x1="160" y1="60" x2="255" y2="60" stroke={stance} strokeWidth="2" />
+        <circle cx="70" cy="60" r="38" fill={color} fillOpacity="0.18" stroke={color} strokeOpacity="0.7" />
+        <text x="70" y="64" textAnchor="middle" fontSize="11" fontWeight="600" fill="white">
           {(path.at(-1) ?? "").slice(0, 12)}
         </text>
-        <circle
-          cx="160"
-          cy="60"
-          r="20"
-          fill="#101019"
-          stroke={TYPE_TONE[thought.type]}
-          strokeWidth="2"
-        />
-        <circle
-          className="ob-pop"
-          cx="255"
-          cy="60"
-          r="24"
-          fill={stance}
-          fillOpacity="0.2"
-          stroke={stance}
-          strokeWidth="2"
-        />
-        <text
-          className="ob-pop"
-          x="255"
-          y="64"
-          textAnchor="middle"
-          fontSize="11"
-          fontWeight="700"
-          fill="white"
-        >
+        <circle cx="160" cy="60" r="20" fill="#101019" stroke={TYPE_TONE[thought.type]} strokeWidth="2" />
+        <circle className="ob-pop" cx="255" cy="60" r="24" fill={stance} fillOpacity="0.2" stroke={stance} strokeWidth="2" />
+        <text className="ob-pop" x="255" y="64" textAnchor="middle" fontSize="11" fontWeight="700" fill="white">
           You
         </text>
       </svg>
@@ -518,13 +366,7 @@ function AddedToMap({
 
 /* ------------------------------------------------------------------ result */
 
-function Result({
-  onAdjust,
-  onDone,
-}: {
-  onAdjust: () => void;
-  onDone: () => void;
-}) {
+function Result({ onAdjust, onDone }: { onAdjust: () => void; onDone: () => void }) {
   const follows = useContent((s) => s.followedTopics);
   const ids = Object.keys(follows);
   return (
@@ -532,12 +374,8 @@ function Result({
       <span className="grid size-14 place-items-center rounded-full bg-lavender-deep shadow-[0_0_40px_-6px_#a78bfa]">
         <Sparkles size={24} aria-hidden />
       </span>
-      <h1 className="mt-6 text-3xl leading-tight font-bold">
-        Here&rsquo;s your map.
-      </h1>
-      <p className="mt-2 text-muted">
-        From what you answered, we think you&rsquo;ll like:
-      </p>
+      <h1 className="mt-6 text-3xl leading-tight font-bold">Here&rsquo;s your map.</h1>
+      <p className="mt-2 text-muted">From what you answered, we think you&rsquo;ll like:</p>
       <ul className="mt-5 flex flex-wrap gap-2">
         {ids.map((id) => {
           const t = topicsById.get(id);
@@ -552,17 +390,13 @@ function Result({
                 background: `color-mix(in oklab, ${color} 18%, transparent)`,
               }}
             >
-              {root && root.id !== id ? (
-                <span className="text-white/60">{root.name} › </span>
-              ) : null}
+              {root && root.id !== id ? <span className="text-white/60">{root.name} › </span> : null}
               {t?.name ?? id}
             </li>
           );
         })}
       </ul>
-      <p className="mt-4 text-sm text-faint">
-        It keeps learning: follow or unfollow anything from the map.
-      </p>
+      <p className="mt-4 text-sm text-faint">It keeps learning: follow or unfollow anything from the map.</p>
       <div className="mt-8 space-y-3">
         <button type="button" onClick={onDone} className={primaryBtn} autoFocus>
           Looks good, show me <ArrowRight size={16} aria-hidden />

@@ -48,17 +48,12 @@ export function InterestsIntro({ onDone }: { onDone: () => void }) {
       <div className="mx-auto flex min-h-full w-full max-w-md flex-col justify-center px-6 py-10">
         <div key={i} className="ob-slide">
           <Art kind={slide.art} />
-          <h1 className="mt-8 text-3xl leading-tight font-bold">
-            {slide.title}
-          </h1>
+          <h1 className="mt-8 text-3xl leading-tight font-bold">{slide.title}</h1>
           <p className="mt-2 leading-relaxed text-muted">{slide.body}</p>
         </div>
         <div className="mt-8 flex justify-center gap-2" aria-hidden>
           {SLIDES.map((s, k) => (
-            <span
-              key={s.title}
-              className={`h-1.5 rounded-full transition-all ${k === i ? "w-6 bg-lavender" : "w-1.5 bg-white/20"}`}
-            />
+            <span key={s.title} className={`h-1.5 rounded-full transition-all ${k === i ? "w-6 bg-lavender" : "w-1.5 bg-white/20"}`} />
           ))}
         </div>
         <button
@@ -70,11 +65,7 @@ export function InterestsIntro({ onDone }: { onDone: () => void }) {
           {last ? "Let's go" : "Next"} <ArrowRight size={16} aria-hidden />
         </button>
         {!last && (
-          <button
-            type="button"
-            onClick={onDone}
-            className="mt-2 py-2 text-sm text-faint hover:text-white"
-          >
+          <button type="button" onClick={onDone} className="mt-2 py-2 text-sm text-faint hover:text-white">
             Skip intro
           </button>
         )}
@@ -112,14 +103,7 @@ function Orb({
       </defs>
       <circle cx={x} cy={y} r={r} fill={`url(#${id})`} />
       {label && (
-        <text
-          x={x}
-          y={y + 4}
-          textAnchor="middle"
-          fontSize={Math.max(10, r * 0.38)}
-          fontWeight="700"
-          fill="white"
-        >
+        <text x={x} y={y + 4} textAnchor="middle" fontSize={Math.max(10, r * 0.38)} fontWeight="700" fill="white">
           {label}
         </text>
       )}
@@ -140,13 +124,7 @@ function Art({ kind }: { kind: "cluster" | "branch" | "grow" }) {
     return (
       <svg viewBox="0 0 320 220" className="w-full" aria-hidden>
         {bits.map((b, i) => (
-          <Orb
-            key={b.id}
-            {...b}
-            color={topicStyle(b.id).color}
-            className="ob-pop"
-            delay={i * 90}
-          />
+          <Orb key={b.id} {...b} color={topicStyle(b.id).color} className="ob-pop" delay={i * 90} />
         ))}
       </svg>
     );
@@ -186,22 +164,9 @@ function Art({ kind }: { kind: "cluster" | "branch" | "grow" }) {
         />
         <Orb x={110} y={110} r={46} color={music} label="Music" />
         {kids.map((k, i) => (
-          <Orb
-            key={k.label}
-            {...k}
-            color={music}
-            className="ob-pop"
-            delay={150 + i * 120}
-          />
+          <Orb key={k.label} {...k} color={music} className="ob-pop" delay={150 + i * 120} />
         ))}
-        <Orb
-          x={298}
-          y={22}
-          r={16}
-          color={music}
-          className="ob-pop"
-          delay={700}
-        />
+        <Orb x={298} y={22} r={16} color={music} className="ob-pop" delay={700} />
         <text
           x="298"
           y="50"
@@ -219,15 +184,7 @@ function Art({ kind }: { kind: "cluster" | "branch" | "grow" }) {
   }
   return (
     <svg viewBox="0 0 320 220" className="w-full" aria-hidden>
-      <line
-        x1="90"
-        y1="120"
-        x2="215"
-        y2="110"
-        stroke={music}
-        strokeOpacity="0.6"
-        strokeWidth="2"
-      />
+      <line x1="90" y1="120" x2="215" y2="110" stroke={music} strokeOpacity="0.6" strokeWidth="2" />
       <Orb x={90} y={120} r={40} color={music} label="Music" />
       <g className="ob-grow-svg" style={{ transformOrigin: "215px 110px" }}>
         <Orb x={215} y={110} r={34} color={music} label="Your pick" />

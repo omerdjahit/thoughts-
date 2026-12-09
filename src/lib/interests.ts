@@ -10,8 +10,7 @@ import { lineage, subtopicIds, type Follows } from "./follows";
 export type Picked = Record<string, true>;
 
 /** Real subtopics only (community bubbles join the tree at runtime but aren't offered here). */
-export const branchesOf = (id: string) =>
-  subtopicsOf(id).filter((t) => !t.id.startsWith("bubble:"));
+export const branchesOf = (id: string) => subtopicsOf(id).filter((t) => !t.id.startsWith("bubble:"));
 
 /** Tick a topic (and the path above it), or untick it and everything inside it. */
 export function togglePick(picked: Picked, id: string): Picked {
@@ -86,87 +85,23 @@ export const ADD_PROMPT: Record<string, string> = {
 
 /** A few examples to tap, so the box never starts empty. */
 export const EXAMPLES: Record<string, string[]> = {
-  music: [
-    "Drake",
-    "Taylor Swift",
-    "Kendrick Lamar",
-    "Beyoncé",
-    "Arctic Monkeys",
-    "Dave",
-    "Billie Eilish",
-    "Jazz",
-  ],
-  sport: [
-    "Arsenal",
-    "Liverpool",
-    "Lewis Hamilton",
-    "LeBron James",
-    "Padel",
-    "UFC",
-    "Man United",
-  ],
-  food: [
-    "Ramen",
-    "Sourdough",
-    "Jollof rice",
-    "Street food",
-    "Veganism",
-    "Spicy food",
-  ],
-  culture: [
-    "The Office",
-    "Anime",
-    "Marvel",
-    "Love Island",
-    "Harry Potter",
-    "Fantasy books",
-  ],
-  technology: [
-    "iPhone",
-    "ChatGPT",
-    "Gaming PCs",
-    "Electric cars",
-    "Coding",
-    "VR",
-  ],
+  music: ["Drake", "Taylor Swift", "Kendrick Lamar", "Beyoncé", "Arctic Monkeys", "Dave", "Billie Eilish", "Jazz"],
+  sport: ["Arsenal", "Liverpool", "Lewis Hamilton", "LeBron James", "Padel", "UFC", "Man United"],
+  food: ["Ramen", "Sourdough", "Jollof rice", "Street food", "Veganism", "Spicy food"],
+  culture: ["The Office", "Anime", "Marvel", "Love Island", "Harry Potter", "Fantasy books"],
+  technology: ["iPhone", "ChatGPT", "Gaming PCs", "Electric cars", "Coding", "VR"],
   science: ["Dinosaurs", "Quantum physics", "Oceans", "Neuroscience", "Mars"],
-  psychology: [
-    "Introverts",
-    "ADHD",
-    "Procrastination",
-    "Self-esteem",
-    "Burnout",
-  ],
+  psychology: ["Introverts", "ADHD", "Procrastination", "Self-esteem", "Burnout"],
   life: ["Minimalism", "Solo travel", "Morning routines", "Living abroad"],
-  relationships: [
-    "Sisters",
-    "Wedding planning",
-    "Friendship breakups",
-    "Flatmates",
-  ],
-  philosophy: [
-    "Stoicism",
-    "Free will",
-    "Nietzsche",
-    "Ethics of AI",
-    "Simulation theory",
-  ],
-  "money-and-work": [
-    "Side hustles",
-    "Investing",
-    "Remote work",
-    "Startups",
-    "Crypto",
-  ],
+  relationships: ["Sisters", "Wedding planning", "Friendship breakups", "Flatmates"],
+  philosophy: ["Stoicism", "Free will", "Nietzsche", "Ethics of AI", "Simulation theory"],
+  "money-and-work": ["Side hustles", "Investing", "Remote work", "Startups", "Crypto"],
 };
 
-export const examplesFor = (rootId: string) =>
-  EXAMPLES[rootId] ?? ["Something niche"];
+export const examplesFor = (rootId: string) => EXAMPLES[rootId] ?? ["Something niche"];
 
 /** Topics with a lot inside them read as bigger bubbles in the first step. */
 export function weightOf(id: string): number {
-  const n = SEED.contributions.filter(
-    (c) => !c.parentId && c.topicIds.some((t) => lineage(t).includes(id)),
-  ).length;
+  const n = SEED.contributions.filter((c) => !c.parentId && c.topicIds.some((t) => lineage(t).includes(id))).length;
   return n;
 }
