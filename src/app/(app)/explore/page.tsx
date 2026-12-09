@@ -12,7 +12,8 @@ import { ThoughtComposer } from "@/components/explore/ThoughtComposer";
 import { WorldList } from "@/components/explore/WorldList";
 import { YourList } from "@/components/explore/YourList";
 import { MapCanvas } from "@/components/map/MapCanvas";
-import { ThoughtPanel } from "@/components/map/ThoughtPanel";
+import { ThoughtPanel, ThoughtPeek, ThreadPill } from "@/components/map/ThoughtPanel";
+import { TypeFilter } from "@/components/explore/TypeFilter";
 import { sound } from "@/lib/sound";
 import { useDemo } from "@/store/demo";
 import { useUi } from "@/store/ui";
@@ -67,6 +68,10 @@ export default function ExplorePage() {
   // During the demo on a phone, keep the conversation sheet closed so you can watch the map bloom.
   const phone = usePhone();
   const showPanel = !!selectedId && !(demo && phone);
+  const panelView = useUi((s) => s.panelView);
+  const setPanelView = useUi((s) => s.setPanelView);
+  // In list view there's no map to stay on: the full thread shows.
+  const view = !showPanel ? "none" : listView ? "thread" : panelView;
 
   const onPublished = (id: string) => {
     setComposing(false);
@@ -87,13 +92,29 @@ export default function ExplorePage() {
         </div>
       ) : (
         <>
-          <MapCanvas mode={mode} panelOpen={showPanel} />
+          <MapCanvas mode={mode} panel={view} />
           <BubbleMenu onFocus={setFocus} />
         </>
       )}
       <HiddenToast />
-      {showPanel && selectedId && (
-        <ThoughtPanel selectedId={selectedId} onClose={() => setSelectedId(null)} onPick={setSelectedId} />
+      {selectedId && view === "thread" && (
+        <ThoughtPanel
+          selectedId={selectedId}
+          onClose={() => setSelectedId(null)}
+          onPick={setSelectedId}
+          onMap={listView ? undefined : () => setPanelView("map")}
+        />
+      )}
+      {selectedId && view === "peek" && (
+        <ThoughtPeek
+          selectedId={selectedId}
+          onClose={() => setSelectedId(null)}
+          onThread={() => setPanelView("thread")}
+          onMap={() => setPanelView("map")}
+        />
+      )}
+      {selectedId && view === "map" && (
+        <ThreadPill selectedId={selectedId} onThread={() => setPanelView("thread")} onClose={() => setSelectedId(null)} />
       )}
 
       {/* Overlays float above the full canvas; the map is never split. */}
@@ -103,6 +124,7 @@ export default function ExplorePage() {
             <MapToggle />
           </div>
           {listView ? <Breadcrumbs onJump={setTrail} overviewHint={false} /> : focus ? <FocusBar /> : <Breadcrumbs />}
+          {!listView && <TypeFilter />}
         </div>
       </div>
 

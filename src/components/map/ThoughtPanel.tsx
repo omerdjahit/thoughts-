@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
-import { Bookmark, MessageCircle, SendHorizontal, ThumbsDown, ThumbsUp, X } from "lucide-react";
+import { Bookmark, ChevronUp, Map as MapIcon, MessageCircle, SendHorizontal, ThumbsDown, ThumbsUp, X } from "lucide-react";
 import { sound } from "@/lib/sound";
 import { rootOf } from "@/lib/content";
 import { topicStyle } from "@/lib/topic-style";
@@ -239,10 +239,13 @@ export function ThoughtPanel({
   selectedId,
   onClose,
   onPick,
+  onMap,
 }: {
   selectedId: string;
   onClose: () => void;
   onPick: (id: string) => void;
+  /** tuck the thread away and look at the map (the conversation stays open there) */
+  onMap?: () => void;
 }) {
   const contributions = useContent((s) => s.contributions);
   const toggleSave = useContent((s) => s.toggleSave);
@@ -313,6 +316,17 @@ export function ThoughtPanel({
           </div>
           <div className="-mr-1 flex shrink-0 items-center self-start">
             <ThoughtMenu thought={root} />
+            {onMap && (
+              <button
+                type="button"
+                onClick={onMap}
+                aria-label="Back to the map"
+                title="Back to the map"
+                className="flex items-center gap-1 rounded-full px-2 py-1.5 text-xs text-muted hover:bg-white/8 hover:text-white"
+              >
+                <MapIcon size={16} aria-hidden /> Map
+              </button>
+            )}
             <button
               type="button"
               onClick={onClose}
@@ -394,5 +408,128 @@ export function ThoughtPanel({
       </div>
       <ReplyBox target={target} inputRef={input} />
     </aside>
+  );
+}
+
+function useConversation(selectedId: string) {
+  const contributions = useContent((s) => s.contributions);
+  return useMemo(() => {
+    const byId = new Map(contributions.map((c) => [c.id, c]));
+    let root = byId.get(selectedId);
+    while (root?.parentId) root = byId.get(root.parentId);
+    if (!root) return null;
+    const ids = new Set([root.id]);
+    let added = true;
+    while (added) {
+      added = false;
+      for (const c of contributions) {
+        if (c.parentId && ids.has(c.parentId) && !ids.has(c.id)) {
+          ids.add(c.id);
+          added = true;
+        }
+      }
+    }
+    return { root, replies: ids.size - 1 };
+  }, [contributions, selectedId]);
+}
+
+/**
+ * First tap on a thought: a small card so the map stays in view. "View thread" opens the
+ * full conversation; "Stay on map" tucks the card into a slim pill while its replies bloom on the map.
+ */
+export function ThoughtPeek({
+  selectedId,
+  onClose,
+  onThread,
+  onMap,
+}: {
+  selectedId: string;
+  onClose: () => void;
+  onThread: () => void;
+  onMap: () => void;
+}) {
+  const convo = useConversation(selectedId);
+  if (!convo) return null;
+  const { root, replies } = convo;
+  const color = topicStyle(rootOf(root.topicIds[0])?.id).color;
+  return (
+    <aside
+      aria-label="Thought preview"
+      className="absolute inset-x-3 bottom-3 z-20 rounded-3xl border border-white/10 bg-ink-raised/95 p-4 backdrop-blur-xl md:inset-x-auto md:right-4 md:bottom-4 md:w-[380px]"
+      style={{ boxShadow: `0 0 50px -18px ${color}` }}
+    >
+      <div className="flex items-start gap-2">
+        <div className="min-w-0 flex-1">
+          <ThoughtMeta thought={root} />
+          <p className={`mt-1.5 line-clamp-3 font-serif text-[17px] leading-snug ${root.deleted ? "text-faint italic" : ""}`}>
+            {root.deleted ? "Deleted by its author." : root.body}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close"
+          className="-mt-1 -mr-1 shrink-0 rounded-full p-1.5 text-muted hover:bg-white/8 hover:text-white"
+        >
+          <X size={18} />
+        </button>
+      </div>
+      <div className="mt-2 flex items-center justify-between gap-2">
+        <span className="text-xs text-muted">
+          {replies ? `${replies} ${replies === 1 ? "reply" : "replies"}` : "No replies yet"}
+        </span>
+        <Votes c={root} size="sm" />
+      </div>
+      <div className="mt-3 flex gap-2">
+        <button
+          type="button"
+          onClick={onThread}
+          className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-lavender-deep py-2.5 text-sm font-semibold transition-transform active:scale-95"
+        >
+          <MessageCircle size={16} aria-hidden /> View thread
+        </button>
+        <button
+          type="button"
+          onClick={onMap}
+          className="flex flex-1 items-center justify-center gap-1.5 rounded-full border border-ink-line py-2.5 text-sm text-white/85 transition-colors hover:bg-white/8 active:scale-95"
+        >
+          <MapIcon size={16} aria-hidden /> Stay on map
+        </button>
+      </div>
+    </aside>
+  );
+}
+
+/** "Stay on map": the conversation stays open on the map, with a slim way back to the thread. */
+export function ThreadPill({ selectedId, onThread, onClose }: { selectedId: string; onThread: () => void; onClose: () => void }) {
+  const convo = useConversation(selectedId);
+  if (!convo) return null;
+  const { root, replies } = convo;
+  const color = topicStyle(rootOf(root.topicIds[0])?.id).color;
+  return (
+    <div
+      className="absolute bottom-4 left-1/2 z-20 flex max-w-[calc(100%-2rem)] -translate-x-1/2 items-center gap-1 rounded-full border border-white/10 bg-ink-raised/95 p-1 backdrop-blur-xl"
+      style={{ boxShadow: `0 0 30px -10px ${color}` }}
+    >
+      <button
+        type="button"
+        onClick={onThread}
+        className="flex items-center gap-2 rounded-full py-1.5 pr-3 pl-3 text-sm whitespace-nowrap hover:bg-white/8"
+      >
+        <ChevronUp size={16} className="shrink-0" aria-hidden />
+        <span className="font-semibold">View thread</span>
+        <span className="shrink-0 text-xs text-muted">
+          {replies} {replies === 1 ? "reply" : "replies"}
+        </span>
+      </button>
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Close conversation"
+        className="shrink-0 rounded-full p-1.5 text-muted hover:bg-white/8 hover:text-white"
+      >
+        <X size={16} />
+      </button>
+    </div>
   );
 }
