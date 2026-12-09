@@ -7,6 +7,7 @@ import { TYPE_TONE } from "@/lib/type-style";
 import { ShareButton } from "@/components/ShareButton";
 import { useContent, useVoteCounts } from "@/store/content";
 import type { Contribution, VoteValue } from "@/lib/types";
+import { FeedSlot } from "./FeedSlot";
 
 /** The best-argued reply on the other side: the opposing reply with the most agreement behind it. */
 function useBestOpposing(target: Contribution, mySide: VoteValue) {
@@ -46,7 +47,7 @@ export function VoteResult({ target, side, onNext }: { target: Contribution; sid
   const tone = TYPE_TONE[target.type];
 
   return (
-    <div className="flex h-full snap-start snap-always overflow-y-auto px-4 py-3 sm:px-8">
+    <FeedSlot>
       <div className="m-auto flex w-full max-w-md flex-col items-center gap-4 lg:max-w-2xl">
         <article className="feed-card flex w-full flex-col gap-5 p-6 sm:p-8" data-state="live" style={{ "--tone": tone } as React.CSSProperties}>
           <p className="text-[11px] font-semibold tracking-[0.14em] text-faint uppercase">
@@ -88,6 +89,6 @@ export function VoteResult({ target, side, onNext }: { target: Contribution; sid
           </button>
         </div>
       </div>
-    </div>
+    </FeedSlot>
   );
 }

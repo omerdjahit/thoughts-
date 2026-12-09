@@ -20,6 +20,7 @@ import { SwipeCard } from "@/components/feed/SwipeCard";
 import { UndoToast } from "@/components/feed/UndoToast";
 import { TakeMeButton } from "@/components/feed/TakeMeButton";
 import type { Contribution } from "@/lib/types";
+import { FeedSlot } from "@/components/feed/FeedSlot";
 
 function useFeed(tab: "for-you" | "following") {
   const contributions = useContent((s) => s.contributions);
@@ -64,7 +65,7 @@ function FeedCard({ thought }: { thought: Contribution }) {
   };
 
   return (
-    <div className="flex h-full snap-start snap-always overflow-y-auto px-4 py-3 sm:px-8">
+    <FeedSlot>
       <div className="m-auto flex w-full max-w-md flex-col items-center gap-4 lg:max-w-3xl xl:max-w-4xl">
         <div className={`w-full ${state === "idle" ? "card-float" : ""}`}>
           <article
@@ -107,7 +108,7 @@ function FeedCard({ thought }: { thought: Contribution }) {
         <TakeMeButton thoughtId={thought.id} />
         {open && <AnswerSheet thought={thought} onClose={() => setOpen(false)} />}
       </div>
-    </div>
+    </FeedSlot>
   );
 }
 
@@ -213,7 +214,11 @@ export default function ForYouPage() {
         </button>
       </div>
       {pull > 0 && (
-        <p className="relative text-center text-xs text-faint" style={{ height: pull / 3 }}>
+        // Floats over the feed rather than pushing it down, so the feed's size never changes mid-swipe.
+        <p
+          className="pointer-events-none absolute top-14 left-1/2 z-10 -translate-x-1/2 text-xs text-faint"
+          style={{ opacity: Math.min(1, pull / 70) }}
+        >
           {pull >= 70 ? "Release to refresh" : "Pull to refresh"}
         </p>
       )}

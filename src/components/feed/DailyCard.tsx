@@ -9,6 +9,7 @@ import { ShareButton } from "@/components/ShareButton";
 import { dailyStreak } from "@/lib/streak";
 import { isMine, useContent, useReplies } from "@/store/content";
 import type { Contribution } from "@/lib/types";
+import { FeedSlot } from "./FeedSlot";
 
 /** Today's question: pinned first in For You, stays after you answer. */
 export function DailyCard({ prompt }: { prompt: Contribution }) {
@@ -25,7 +26,7 @@ export function DailyCard({ prompt }: { prompt: Contribution }) {
   }, []);
 
   return (
-    <div className="flex h-full snap-start snap-always overflow-y-auto px-4 py-3 sm:px-8">
+    <FeedSlot>
       <div className="m-auto flex w-full max-w-md flex-col items-center gap-4 lg:max-w-3xl xl:max-w-4xl">
         <article id="daily-card" className="feed-card daily-glow flex w-full flex-col gap-5 p-6 sm:p-8 lg:p-12" style={{ "--tone": tone } as React.CSSProperties}>
           <div>
@@ -70,6 +71,6 @@ export function DailyCard({ prompt }: { prompt: Contribution }) {
         </div>
         {open && <AnswerSheet thought={prompt} onClose={() => setOpen(false)} />}
       </div>
-    </div>
+    </FeedSlot>
   );
 }
