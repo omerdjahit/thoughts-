@@ -139,9 +139,9 @@ export default function ExplorePage() {
         </div>
       </div>
 
-      {/* Bottom-left: view controls. Hidden on phones while a conversation sheet is open. */}
+      {/* Bottom-left: view controls. Hidden on phones while a conversation sheet is open, and during the demo. */}
       <div
-        className={`pointer-events-none absolute bottom-[calc(var(--bottom-nav)+1rem)] left-4 z-10 flex gap-2 ${selectedId && !listView ? "hidden md:flex" : "flex"}`}
+        className={`pointer-events-none absolute bottom-[calc(var(--bottom-nav)+1rem)] left-4 z-10 flex gap-2 ${demo ? "hidden" : selectedId && !listView ? "hidden md:flex" : "flex"}`}
       >
         <button
           type="button"
@@ -179,12 +179,12 @@ export default function ExplorePage() {
         </button>
       </div>
 
-      {/* Share a thought: a utility action on Explore, not a fourth tab. */}
+      {/* Share a thought: a utility action on Explore, not a fourth tab. Out of the way during the demo. */}
       <button
         type="button"
         onClick={() => setComposing(true)}
         className={`absolute right-4 bottom-[calc(var(--bottom-nav)+1rem)] z-10 items-center gap-2 rounded-full bg-lavender-deep px-5 py-3 text-sm font-semibold shadow-[0_0_30px_-6px_#a78bfa] transition-transform hover:scale-105 active:scale-95 ${
-          selectedId && !listView ? "hidden" : "flex"
+          demo || (selectedId && !listView) ? "hidden" : "flex"
         }`}
       >
         <PenLine size={16} aria-hidden />
