@@ -46,7 +46,11 @@ function FollowMini({ topicId, name, color }: { topicId: string; name: string; c
       aria-pressed={following}
       aria-label={following ? `Following ${name}. Tap to unfollow` : `Follow ${name}`}
       className="flex h-7 shrink-0 items-center gap-1 rounded-full px-2.5 text-[11px] font-semibold transition-colors"
-      style={following ? { color: "rgb(255 255 255 / 0.7)", background: "rgb(255 255 255 / 0.06)" } : { color: "#12121c", background: color }}
+      style={
+        following
+          ? { color: "rgb(255 255 255 / 0.6)", background: "rgb(255 255 255 / 0.06)" }
+          : { color, background: `color-mix(in oklab, ${color} 14%, transparent)`, boxShadow: `inset 0 0 0 1px color-mix(in oklab, ${color} 45%, transparent)` }
+      }
     >
       {following ? <Check size={12} aria-hidden /> : <Plus size={12} aria-hidden />}
       {following ? "Following" : "Follow"}

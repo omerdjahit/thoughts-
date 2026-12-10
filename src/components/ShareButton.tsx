@@ -16,6 +16,7 @@ export function ShareButton({
   split,
   dock = false,
   prompt = false,
+  icon = false,
 }: {
   thought: Contribution;
   className?: string;
@@ -23,8 +24,10 @@ export function ShareButton({
   split?: { agree: number; disagree: number };
   /** The round For You style: icon in a circle with a tiny caption. */
   dock?: boolean;
-  /** A glowing "Share it" invitation, shown right after you agree or call it a good idea. */
+  /** A glowing "Share it" invitation. */
   prompt?: boolean;
+  /** Just the icon, for the quiet action row at the foot of a For You card. */
+  icon?: boolean;
 }) {
   const [busy, setBusy] = useState(false);
   const [preview, setPreview] = useState<{ blob: Blob; url: string } | null>(null);
@@ -81,6 +84,10 @@ export function ShareButton({
           <Sparkles size={16} aria-hidden />
           <span className="flex-1 text-left">{busy ? "Making your poster…" : "Like it? Share it as a poster"}</span>
           <Share2 size={16} aria-hidden />
+        </button>
+      ) : icon ? (
+        <button type="button" onClick={onClick} disabled={busy} aria-label={busy ? "Making your poster…" : label} title={label} className={`card-act disabled:opacity-50 ${className}`}>
+          <Share2 size={18} aria-hidden className={busy ? "animate-pulse" : ""} />
         </button>
       ) : dock ? (
         <button

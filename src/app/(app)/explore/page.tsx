@@ -18,9 +18,6 @@ import { sound } from "@/lib/sound";
 import { useDemo } from "@/store/demo";
 import { useUi } from "@/store/ui";
 
-const control =
-  "pointer-events-auto flex items-center gap-2 rounded-full border border-ink-line bg-ink/55 text-white/75 backdrop-blur transition-colors hover:text-white md:bg-ink/80 md:text-muted";
-
 function useMuted() {
   return useSyncExternalStore(
     (cb) => sound.subscribe(cb),
@@ -190,59 +187,52 @@ export default function ExplorePage() {
         </div>
       </div>
 
-      {/* Bottom-left: view controls. Hidden on phones while a conversation sheet is open, and during the demo. */}
+      {/* One slim row just above the dock: the view tools grouped in a single pill on the left,
+          Share a thought on the right. Hidden on phones while a conversation is open, and during the demo. */}
       <div
         inert={clear}
-        className={`pointer-events-none absolute bottom-[calc(var(--bottom-nav)+1rem)] left-4 z-10 flex gap-2 ${fade} ${demo ? "hidden" : selectedId && !listView ? "hidden md:flex" : "flex"}`}
+        className={`pointer-events-none absolute inset-x-3 bottom-[calc(var(--bottom-nav)+0.4rem)] z-10 flex items-center justify-between gap-2 md:inset-x-4 md:bottom-4 ${fade} ${demo ? "hidden" : ""}`}
       >
-        <button
-          type="button"
-          onClick={toggleList}
-          aria-label={listView ? "Map view" : "List view"}
-          className={`${control} px-3 py-2 text-xs`}
-        >
-          {listView ? <MapIcon size={14} aria-hidden /> : <List size={14} aria-hidden />}
-          <span>{listView ? "Map" : "List"}</span>
-        </button>
-        {!listView && (
+        <div role="toolbar" aria-label="Map tools" className={`map-tools ${selectedId && !listView ? "hidden md:flex" : "flex"}`}>
+          <button type="button" onClick={toggleList} aria-label={listView ? "Map view" : "List view"} title={listView ? "Map view" : "List view"} className="map-tool">
+            {listView ? <MapIcon size={16} aria-hidden /> : <List size={16} aria-hidden />}
+            <span className="hidden md:inline">{listView ? "Map" : "List"}</span>
+          </button>
+          {!listView && (
+            <button type="button" onClick={resetMap} aria-label="Reset zoom" title="Show the whole map (0)" className="map-tool">
+              <Maximize2 size={15} aria-hidden />
+              <span className="hidden md:inline">Reset zoom</span>
+            </button>
+          )}
+          <HiddenButton className="map-tool" />
           <button
             type="button"
-            onClick={resetMap}
-            aria-label="Reset zoom"
-            className={`${control} px-3 py-2 text-xs`}
-            title="Show the whole map (0)"
+            onClick={() => {
+              sound.unlock();
+              sound.setMuted(!muted);
+            }}
+            aria-label={muted ? "Turn sound on" : "Mute sound"}
+            title={muted ? "Sound off" : "Sound on"}
+            aria-pressed={!muted}
+            className="map-tool"
           >
-            <Maximize2 size={14} aria-hidden />
-            <span className="hidden sm:inline">Reset zoom</span>
+            {muted ? <VolumeX size={16} aria-hidden /> : <Volume2 size={16} aria-hidden />}
           </button>
-        )}
-        <HiddenButton className={`${control} px-3 py-2 text-xs`} />
+        </div>
+
+        {/* Share a thought: a utility action on Explore, not a fourth tab. */}
         <button
           type="button"
-          onClick={() => {
-            sound.unlock();
-            sound.setMuted(!muted);
-          }}
-          aria-label={muted ? "Turn sound on" : "Mute sound"}
-          aria-pressed={!muted}
-          className={`${control} p-2`}
+          onClick={() => setComposing(true)}
+          aria-label="Share a thought"
+          className={`pointer-events-auto ml-auto h-10 shrink-0 items-center gap-2 rounded-full bg-lavender-deep px-4 text-sm font-semibold shadow-[0_0_24px_-6px_#a78bfa] transition-transform hover:scale-105 active:scale-95 max-[359px]:w-10 max-[359px]:justify-center max-[359px]:px-0 md:h-11 md:px-5 ${
+            selectedId && !listView ? "hidden" : "flex"
+          }`}
         >
-          {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
+          <PenLine size={16} aria-hidden />
+          <span className="max-[359px]:hidden">Share a thought</span>
         </button>
       </div>
-
-      {/* Share a thought: a utility action on Explore, not a fourth tab. Out of the way during the demo. */}
-      <button
-        type="button"
-        onClick={() => setComposing(true)}
-        inert={clear}
-        className={`${clear ? "pointer-events-none opacity-0" : ""} absolute right-4 bottom-[calc(var(--bottom-nav)+1rem)] z-10 items-center gap-2 rounded-full bg-lavender-deep px-5 py-3 text-sm font-semibold shadow-[0_0_30px_-6px_#a78bfa] transition-[opacity,transform] hover:scale-105 active:scale-95 ${
-          demo || (selectedId && !listView) ? "hidden" : "flex"
-        }`}
-      >
-        <PenLine size={16} aria-hidden />
-        Share a thought
-      </button>
 
       {!listView && !tourDone && !selectedId && <IntroTour />}
 

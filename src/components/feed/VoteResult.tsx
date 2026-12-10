@@ -89,9 +89,8 @@ export function VoteResult({ target, side, onNext }: { target: Contribution; sid
             <p className="mt-1 text-xs text-faint">{opposing.authorName ?? "Anonymous"}</p>
           </div>
         )}
-        {side === 1 && <ShareButton thought={target} split={total > 0 ? { agree, disagree } : undefined} prompt />}
         <div className="flex items-center gap-3">
-          {side !== 1 && <ShareButton thought={target} split={total > 0 ? { agree, disagree } : undefined} label="Share this take" className="ring-1 ring-white/12" />}
+          <ShareButton thought={target} split={total > 0 ? { agree, disagree } : undefined} label="Share" className="ring-1 ring-white/12" />
           <button type="button" onClick={onNext} className="flex items-center gap-1.5 rounded-full bg-white px-5 py-2 text-sm font-semibold text-[#12121c] hover:bg-white/90">
             Next <ArrowDown size={15} aria-hidden />
           </button>

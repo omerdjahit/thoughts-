@@ -31,7 +31,7 @@ export function FeedSlot({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <div ref={slot} className="feed-slot relative flex h-full snap-start snap-always px-5 py-3 sm:px-8">
+    <div ref={slot} className="feed-slot relative flex h-full snap-start snap-always px-4 py-3 sm:px-8">
       <div
         ref={inner}
         className="relative m-auto flex w-full shrink-0 justify-center"
