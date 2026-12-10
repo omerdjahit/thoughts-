@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Bell, Compass, Layers } from "lucide-react";
 import { useNotifications } from "./activity/Notifications";
+import { useUi } from "@/store/ui";
 
 export const TABS = [
   { href: "/explore", label: "Explore", Icon: Compass },
@@ -62,6 +63,7 @@ export function BottomTabs() {
   const isActive = useActive();
   const pathname = usePathname();
   const [hidden, setHidden] = useState(false);
+  const clear = useUi((s) => s.clearView);
 
   useEffect(() => {
     setHidden(false); // eslint-disable-line react-hooks/set-state-in-effect
@@ -84,7 +86,7 @@ export function BottomTabs() {
   }, []);
 
   return (
-    <nav aria-label="Primary" data-hidden={hidden ? "" : undefined} className="dock md:hidden">
+    <nav aria-label="Primary" inert={clear} data-hidden={hidden || clear ? "" : undefined} className="dock md:hidden">
       <ul className="flex items-center gap-1">
         {TABS.map(({ href, label, Icon }) => {
           const active = isActive(href);

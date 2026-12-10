@@ -54,6 +54,9 @@ interface UiState {
   /** Focus mode: the one topic the map is showing, null when off */
   focus: string | null;
   setFocus: (id: string | null) => void;
+  /** Clear view: the map's controls, header and dock step aside so only the bubbles show */
+  clearView: boolean;
+  setClearView: (on: boolean) => void;
   setMapMode: (m: MapMode) => void;
   setFeedIndex: (i: number) => void;
   setFeedTab: (t: "for-you" | "following") => void;
@@ -81,7 +84,7 @@ export const useUi = create<UiState>()((set) => ({
   setCamera: (m, c) => set((s) => ({ cameras: { ...s.cameras, [m]: c } })),
   // A newly opened conversation starts as a small preview, so the map stays in view.
   setSelectedId: (selectedId) => set((s) => ({ selectedId, panelView: selectedId && s.selectedId ? s.panelView : "peek" })),
-  setListView: (listView) => set({ listView }),
+  setListView: (listView) => set({ listView, clearView: false }),
   setMapHintSeen: () => set({ mapHintSeen: true }),
   feedIndex: 0,
   feedTab: "for-you",
@@ -93,5 +96,7 @@ export const useUi = create<UiState>()((set) => ({
   goTo: null,
   focus: null,
   setFocus: (focus) => set({ focus, selectedId: null }),
+  clearView: false,
+  setClearView: (clearView) => set({ clearView }),
   showOnMap: (id) => set((s) => ({ goTo: { id, n: (s.goTo?.n ?? 0) + 1 }, listView: false, selectedId: null })),
 }));

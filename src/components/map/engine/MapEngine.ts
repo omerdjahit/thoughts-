@@ -37,6 +37,8 @@ export interface EngineCallbacks {
   onTrail?: (topicId: string | null) => void;
   /** long-press (or right-click) on a topic or thought: show its menu at this screen point */
   onMenu?: (id: string, x: number, y: number) => void;
+  /** any tap on the map (empty: on open space); return true to swallow it (clear view uses this) */
+  onTap?: (empty: boolean) => boolean;
 }
 
 interface NodeView {
@@ -216,7 +218,9 @@ export class MapEngine {
     this.app.stage.eventMode = "static";
     this.app.stage.hitArea = this.app.screen;
     this.app.stage.on("pointertap", (e: FederatedPointerEvent) => {
-      if (e.target === this.app.stage && !this.dragged) this.select(null);
+      if (e.target !== this.app.stage || this.dragged) return;
+      if (this.cb.onTap?.(true)) return;
+      this.select(null);
     });
 
     canvas.addEventListener("pointerdown", this.onPointerDown);
@@ -673,7 +677,9 @@ export class MapEngine {
         this.longPressed = false;
         return;
       }
-      if (!this.dragged) this.onNodeTap(view);
+      if (this.dragged) return;
+      if (this.cb.onTap?.(false)) return;
+      this.onNodeTap(view);
     });
     // Hold a bubble (or right-click it) for its menu: favourite, hide, focus.
     const menuable = n.kind === "root" || n.kind === "topic" || n.kind === "thought";
