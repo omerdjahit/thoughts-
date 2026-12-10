@@ -141,6 +141,54 @@ function draw(style: BubbleStyle, rim: string, body: string, deep: string, varia
   return c;
 }
 
+/**
+ * How bubbles off your current path look: kept readable, but with the glow and colour
+ * taken out so the path you're on stands forward.
+ *  - outline: a dark, see-through middle and a thin coloured rim
+ *  - ghost:   a faint wash of colour and a soft rim, like frosted glass
+ *  - dashed:  a dotted rim around an almost empty middle, like a pencil sketch
+ */
+export type HollowLook = "outline" | "ghost" | "dashed";
+export const HOLLOW_LOOKS: HollowLook[] = ["outline", "ghost", "dashed"];
+
+function drawHollow(look: HollowLook, rim: string, variant: number, topic: boolean): HTMLCanvasElement {
+  const c = document.createElement("canvas");
+  c.width = c.height = TEX_SIZE;
+  const ctx = c.getContext("2d")!;
+  const R = TEX_RADIUS;
+  ctx.translate(TEX_SIZE / 2, TEX_SIZE / 2);
+  const seed = variant * 7919 + (topic ? 1 : 2) * 31;
+
+  // Middle: dark enough that connectors behind it don't cross the text.
+  blobPath(ctx, R, seed);
+  if (look === "ghost") {
+    const g = ctx.createRadialGradient(-R * 0.35, -R * 0.4, R * 0.05, 0, 0, R * 1.05);
+    g.addColorStop(0, rgba(mix(rim, INK, 0.35), 0.5));
+    g.addColorStop(1, rgba(mix(rim, INK, 0.6), 0.6));
+    ctx.fillStyle = g;
+  } else {
+    ctx.fillStyle = rgba(INK, look === "outline" ? 0.82 : 0.7);
+  }
+  ctx.fill();
+
+  // Rim.
+  blobPath(ctx, R - 1.5, seed);
+  if (look === "dashed") {
+    ctx.setLineDash([7, 9]);
+    ctx.lineCap = "round";
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = rgba(rim, 0.75);
+  } else if (look === "ghost") {
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = rgba(mix(rim, "#ffffff", 0.3), 0.4);
+  } else {
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = rgba(rim, 0.7);
+  }
+  ctx.stroke();
+  return c;
+}
+
 /** Per-engine cache: a few shape variants per look and colour pair. */
 export class BubbleTextures {
   private cache = new Map<string, Texture>();
@@ -151,6 +199,18 @@ export class BubbleTextures {
     let t = this.cache.get(key);
     if (!t) {
       t = Texture.from(draw(style, rim, body, deep, variant));
+      this.cache.set(key, t);
+    }
+    return t;
+  }
+
+  /** The hollow look for a bubble that's off your current path. */
+  hollow(look: HollowLook, rim: string, topic: boolean, seed: number): Texture {
+    const variant = seed % VARIANTS;
+    const key = `hollow:${look}:${rim}:${topic}:${variant}`;
+    let t = this.cache.get(key);
+    if (!t) {
+      t = Texture.from(drawHollow(look, rim, variant, topic));
       this.cache.set(key, t);
     }
     return t;
