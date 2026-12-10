@@ -50,7 +50,7 @@ const VOCAB: Record<string, string[]> = {
   culture: ["culture", "society", "generation", "trend", "trends", "art", "language", "tradition"],
   "culture--society": ["society", "cancel", "politics", "politeness", "community", "generation"],
   "culture--identity": ["identity", "hometown", "background", "who", "belong", "belonging"],
-  "culture--art": ["art", "artist", "painting", "creative", "creativity", "film", "films", "books"],
+  "culture--art": ["art", "artist", "painting", "creative", "creativity", "books"],
   "culture--language": ["language", "words", "texting", "slang", "english"],
   philosophy: ["philosophy", "moral", "morality", "truth", "existence", "reality", "god", "right", "wrong"],
   "philosophy--ethics": ["ethics", "ethical", "lie", "lying", "honest", "honesty", "moral"],
@@ -61,6 +61,13 @@ const VOCAB: Record<string, string[]> = {
   "money-and-work--money": ["money", "rich", "poor", "save", "saving", "debt", "spend", "spending", "wealth"],
   "money-and-work--careers": ["career", "ambition", "hustle", "burnout", "promotion"],
   "money-and-work--business": ["business", "startup", "entrepreneur", "company", "profit", "customers"],
+  "movies-and-film": ["film", "films", "movie", "movies", "cinema", "actor", "actress", "director", "hollywood", "trailer", "sequel"],
+  "movies-and-film--genres": ["horror", "romcom", "sci-fi", "scifi", "superhero", "marvel", "animation", "animated", "pixar", "ghibli"],
+  "movies-and-film--directors": ["director", "directors", "nolan", "tarantino", "gerwig", "villeneuve", "scorsese", "spielberg"],
+  "movies-and-film--franchises": ["franchise", "sequel", "remake", "bond", "jedi", "potter", "reboot"],
+  "movies-and-film--watching": ["netflix", "streaming", "cinema", "popcorn", "subtitles", "rewatch", "watching"],
+  "movies-and-film--awards": ["oscars", "oscar", "baftas", "bafta", "awards", "critics", "review", "reviews"],
+  "movies-and-film--classics": ["classic", "classics", "godfather", "kubrick", "hitchcock"],
 };
 
 const words = (s: string) => s.toLowerCase().match(/[a-z]+/g) ?? [];

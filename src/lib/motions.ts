@@ -286,6 +286,52 @@ export const MOTIONS: Record<string, Motion> = {
     for: "It saves time, narrows pay gaps and builds trust.",
     against: "Pay depends on the candidate, and fixed ranges limit negotiation.",
   },
+  // Movies & Film
+  t1778: {
+    motion: "Practical effects beat CGI",
+    for: "Real sets and models have weight, and they still look right decades later.",
+    against: "Good CGI is invisible; we only notice the bad shots and blame all of it.",
+  },
+  t1821: {
+    motion: "Christopher Nolan mixes his films too loud to follow",
+    for: "If the audience can't hear the dialogue, the plot is lost, whatever the intent.",
+    against: "The sound is meant to be felt; overwhelming you is part of the experience.",
+  },
+  t1829: {
+    motion: "Audiences will still show up for serious films at the cinema",
+    for: "Oppenheimer proved a grown-up film can be an event if it's made like one.",
+    against: "That was a one-off from a star director; most serious films now flop in cinemas.",
+  },
+  t1848: {
+    motion: "Directors should retire after ten films",
+    for: "Stopping at your peak protects your legacy from tired late films.",
+    against: "Many masterpieces came late in long careers; a cap would have lost them.",
+  },
+  t1902: {
+    motion: "Streaming has been bad for film",
+    for: "More films are made, but they vanish in a weekend and nobody remembers them.",
+    against: "Streaming funds risky films no studio would back and reaches far more people.",
+  },
+  t1918: {
+    motion: "Films are better with subtitles on, even in your own language",
+    for: "Modern sound mixing buries dialogue, and subtitles mean you never miss a line.",
+    against: "You end up reading the film instead of watching the pictures.",
+  },
+  t1940: {
+    motion: "Long films at the cinema should have an interval",
+    for: "Three-hour films without a break are unfair on anyone who needs a toilet.",
+    against: "A break shatters the tension a director spent two hours building.",
+  },
+  t1947: {
+    motion: "The Oscars rarely reward the best film of the year",
+    for: "Look back a decade and many Best Picture winners are films nobody rewatches.",
+    against: "Best is subjective, and voters often do pick films that last.",
+  },
+  t1996: {
+    motion: "AI will only replace forgettable films, not great ones",
+    for: "Great films come from human taste and nerve; AI can only churn out the filler.",
+    against: "It won't stop at filler, and the filler is where crews learn and earn a living.",
+  },
 };
 
 export const motionFor = (thoughtId: string): Motion | undefined => MOTIONS[thoughtId];

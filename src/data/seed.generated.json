@@ -631,14 +631,24 @@
       "parentId": "science--biology--animals"
     },
     {
-      "id": "culture--film",
-      "name": "Film",
-      "parentId": "culture"
+      "id": "movies-and-film",
+      "name": "Movies & Film",
+      "parentId": null
     },
     {
-      "id": "culture--film--horror",
+      "id": "movies-and-film--industry",
+      "name": "Industry",
+      "parentId": "movies-and-film"
+    },
+    {
+      "id": "movies-and-film--genres",
+      "name": "Genres",
+      "parentId": "movies-and-film"
+    },
+    {
+      "id": "movies-and-film--genres--horror",
       "name": "Horror",
-      "parentId": "culture--film"
+      "parentId": "movies-and-film--genres"
     },
     {
       "id": "culture--tv",
@@ -1151,29 +1161,29 @@
       "parentId": "food--eating-out"
     },
     {
-      "id": "culture--film--superheroes",
+      "id": "movies-and-film--genres--superheroes",
       "name": "Superheroes",
-      "parentId": "culture--film"
+      "parentId": "movies-and-film--genres"
     },
     {
-      "id": "culture--film--superheroes--marvel",
+      "id": "movies-and-film--genres--superheroes--marvel",
       "name": "Marvel",
-      "parentId": "culture--film--superheroes"
+      "parentId": "movies-and-film--genres--superheroes"
     },
     {
-      "id": "culture--film--superheroes--marvel--spider-man",
+      "id": "movies-and-film--genres--superheroes--marvel--spider-man",
       "name": "Spider-Man",
-      "parentId": "culture--film--superheroes--marvel"
+      "parentId": "movies-and-film--genres--superheroes--marvel"
     },
     {
-      "id": "culture--film--animation",
+      "id": "movies-and-film--genres--animation",
       "name": "Animation",
-      "parentId": "culture--film"
+      "parentId": "movies-and-film--genres"
     },
     {
-      "id": "culture--film--animation--pixar",
+      "id": "movies-and-film--genres--animation--pixar",
       "name": "Pixar",
-      "parentId": "culture--film--animation"
+      "parentId": "movies-and-film--genres--animation"
     },
     {
       "id": "culture--tv--reality-tv--love-island",
@@ -1691,14 +1701,24 @@
       "parentId": "culture--books"
     },
     {
-      "id": "culture--film--cinema-trips",
-      "name": "Cinema trips",
-      "parentId": "culture--film"
+      "id": "movies-and-film--watching",
+      "name": "Watching",
+      "parentId": "movies-and-film"
     },
     {
-      "id": "culture--film--remakes-and-sequels",
+      "id": "movies-and-film--watching--cinema-trips",
+      "name": "Cinema trips",
+      "parentId": "movies-and-film--watching"
+    },
+    {
+      "id": "movies-and-film--franchises",
+      "name": "Franchises",
+      "parentId": "movies-and-film"
+    },
+    {
+      "id": "movies-and-film--franchises--remakes-and-sequels",
       "name": "Remakes and sequels",
-      "parentId": "culture--film"
+      "parentId": "movies-and-film--franchises"
     },
     {
       "id": "culture--language--slang",
@@ -1799,6 +1819,186 @@
       "id": "money-and-work--careers--university",
       "name": "University",
       "parentId": "money-and-work--careers"
+    },
+    {
+      "id": "movies-and-film--genres--horror--slow-burn-horror",
+      "name": "Slow-burn horror",
+      "parentId": "movies-and-film--genres--horror"
+    },
+    {
+      "id": "movies-and-film--genres--sci-fi",
+      "name": "Sci-fi",
+      "parentId": "movies-and-film--genres"
+    },
+    {
+      "id": "movies-and-film--genres--romcoms",
+      "name": "Romcoms",
+      "parentId": "movies-and-film--genres"
+    },
+    {
+      "id": "movies-and-film--genres--animation--studio-ghibli",
+      "name": "Studio Ghibli",
+      "parentId": "movies-and-film--genres--animation"
+    },
+    {
+      "id": "movies-and-film--genres--animation--animation-is-for-everyone",
+      "name": "Animation is for everyone",
+      "parentId": "movies-and-film--genres--animation"
+    },
+    {
+      "id": "movies-and-film--genres--superheroes--superhero-fatigue",
+      "name": "Superhero fatigue",
+      "parentId": "movies-and-film--genres--superheroes"
+    },
+    {
+      "id": "movies-and-film--directors",
+      "name": "Directors",
+      "parentId": "movies-and-film"
+    },
+    {
+      "id": "movies-and-film--directors--christopher-nolan",
+      "name": "Christopher Nolan",
+      "parentId": "movies-and-film--directors"
+    },
+    {
+      "id": "movies-and-film--directors--christopher-nolan--oppenheimer",
+      "name": "Oppenheimer",
+      "parentId": "movies-and-film--directors--christopher-nolan"
+    },
+    {
+      "id": "movies-and-film--directors--christopher-nolan--interstellar",
+      "name": "Interstellar",
+      "parentId": "movies-and-film--directors--christopher-nolan"
+    },
+    {
+      "id": "movies-and-film--directors--greta-gerwig",
+      "name": "Greta Gerwig",
+      "parentId": "movies-and-film--directors"
+    },
+    {
+      "id": "movies-and-film--directors--quentin-tarantino",
+      "name": "Quentin Tarantino",
+      "parentId": "movies-and-film--directors"
+    },
+    {
+      "id": "movies-and-film--directors--denis-villeneuve",
+      "name": "Denis Villeneuve",
+      "parentId": "movies-and-film--directors"
+    },
+    {
+      "id": "movies-and-film--directors--denis-villeneuve--dune",
+      "name": "Dune",
+      "parentId": "movies-and-film--directors--denis-villeneuve"
+    },
+    {
+      "id": "movies-and-film--directors--british-directors",
+      "name": "British directors",
+      "parentId": "movies-and-film--directors"
+    },
+    {
+      "id": "movies-and-film--franchises--star-wars",
+      "name": "Star Wars",
+      "parentId": "movies-and-film--franchises"
+    },
+    {
+      "id": "movies-and-film--franchises--james-bond",
+      "name": "James Bond",
+      "parentId": "movies-and-film--franchises"
+    },
+    {
+      "id": "movies-and-film--franchises--harry-potter",
+      "name": "Harry Potter",
+      "parentId": "movies-and-film--franchises"
+    },
+    {
+      "id": "movies-and-film--franchises--fast-and-furious",
+      "name": "Fast and Furious",
+      "parentId": "movies-and-film--franchises"
+    },
+    {
+      "id": "movies-and-film--franchises--video-game-films",
+      "name": "Video game films",
+      "parentId": "movies-and-film--franchises"
+    },
+    {
+      "id": "movies-and-film--watching--streaming-vs-cinema",
+      "name": "Streaming vs cinema",
+      "parentId": "movies-and-film--watching"
+    },
+    {
+      "id": "movies-and-film--watching--streaming",
+      "name": "Streaming",
+      "parentId": "movies-and-film--watching"
+    },
+    {
+      "id": "movies-and-film--watching--streaming--netflix",
+      "name": "Netflix",
+      "parentId": "movies-and-film--watching--streaming"
+    },
+    {
+      "id": "movies-and-film--watching--at-home",
+      "name": "At home",
+      "parentId": "movies-and-film--watching"
+    },
+    {
+      "id": "movies-and-film--watching--rewatching",
+      "name": "Rewatching",
+      "parentId": "movies-and-film--watching"
+    },
+    {
+      "id": "movies-and-film--watching--film-length",
+      "name": "Film length",
+      "parentId": "movies-and-film--watching"
+    },
+    {
+      "id": "movies-and-film--awards",
+      "name": "Awards",
+      "parentId": "movies-and-film"
+    },
+    {
+      "id": "movies-and-film--awards--oscars",
+      "name": "Oscars",
+      "parentId": "movies-and-film--awards"
+    },
+    {
+      "id": "movies-and-film--awards--baftas",
+      "name": "BAFTAs",
+      "parentId": "movies-and-film--awards"
+    },
+    {
+      "id": "movies-and-film--awards--critics-vs-audiences",
+      "name": "Critics vs audiences",
+      "parentId": "movies-and-film--awards"
+    },
+    {
+      "id": "movies-and-film--classics",
+      "name": "Classics",
+      "parentId": "movies-and-film"
+    },
+    {
+      "id": "movies-and-film--classics--the-godfather",
+      "name": "The Godfather",
+      "parentId": "movies-and-film--classics"
+    },
+    {
+      "id": "movies-and-film--classics--films-that-aged-badly",
+      "name": "Films that aged badly",
+      "parentId": "movies-and-film--classics"
+    },
+    {
+      "id": "movies-and-film--industry--box-office",
+      "name": "Box office",
+      "parentId": "movies-and-film--industry"
+    },
+    {
+      "id": "movies-and-film--industry--ai-in-film",
+      "name": "AI in film",
+      "parentId": "movies-and-film--industry"
+    },
+    {
+      "id": "movies-and-film--industry--film-tickets",
+      "name": "Film tickets",
+      "parentId": "movies-and-film--industry"
     }
   ],
   "topicLinks": [
@@ -1870,6 +2070,31 @@
     {
       "source": "money-and-work--money--investing--property",
       "target": "life--places--cities--london",
+      "relation": "related"
+    },
+    {
+      "source": "movies-and-film--genres--animation",
+      "target": "culture--art",
+      "relation": "related"
+    },
+    {
+      "source": "movies-and-film--watching--streaming",
+      "target": "technology--social-media",
+      "relation": "related"
+    },
+    {
+      "source": "movies-and-film--industry--ai-in-film",
+      "target": "technology--ai",
+      "relation": "related"
+    },
+    {
+      "source": "movies-and-film--genres--horror",
+      "target": "psychology--fear",
+      "relation": "related"
+    },
+    {
+      "source": "movies-and-film--franchises",
+      "target": "culture--trends",
       "relation": "related"
     }
   ],
@@ -15456,8 +15681,8 @@
       "parentId": null,
       "rootId": null,
       "topicIds": [
-        "culture--film",
-        "culture"
+        "movies-and-film--industry",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true
@@ -15469,8 +15694,8 @@
       "parentId": "t793",
       "rootId": "t793",
       "topicIds": [
-        "culture--film",
-        "culture"
+        "movies-and-film--industry",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true,
@@ -15486,8 +15711,8 @@
       "parentId": "t793",
       "rootId": "t793",
       "topicIds": [
-        "culture--film",
-        "culture"
+        "movies-and-film--industry",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true,
@@ -15503,9 +15728,9 @@
       "parentId": null,
       "rootId": null,
       "topicIds": [
-        "culture--film--horror",
-        "culture--film",
-        "culture"
+        "movies-and-film--genres--horror",
+        "movies-and-film--genres",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true,
@@ -15521,9 +15746,9 @@
       "parentId": "t796",
       "rootId": "t796",
       "topicIds": [
-        "culture--film--horror",
-        "culture--film",
-        "culture"
+        "movies-and-film--genres--horror",
+        "movies-and-film--genres",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true,
@@ -15540,9 +15765,9 @@
       "parentId": "t796",
       "rootId": "t796",
       "topicIds": [
-        "culture--film--horror",
-        "culture--film",
-        "culture"
+        "movies-and-film--genres--horror",
+        "movies-and-film--genres",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true,
@@ -20230,10 +20455,10 @@
       "parentId": null,
       "rootId": null,
       "topicIds": [
-        "culture--film--superheroes--marvel",
-        "culture--film--superheroes",
-        "culture--film",
-        "culture"
+        "movies-and-film--genres--superheroes--marvel",
+        "movies-and-film--genres--superheroes",
+        "movies-and-film--genres",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true
@@ -20245,10 +20470,10 @@
       "parentId": "t1054",
       "rootId": "t1054",
       "topicIds": [
-        "culture--film--superheroes--marvel",
-        "culture--film--superheroes",
-        "culture--film",
-        "culture"
+        "movies-and-film--genres--superheroes--marvel",
+        "movies-and-film--genres--superheroes",
+        "movies-and-film--genres",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true,
@@ -20264,10 +20489,10 @@
       "parentId": "t1054",
       "rootId": "t1054",
       "topicIds": [
-        "culture--film--superheroes--marvel",
-        "culture--film--superheroes",
-        "culture--film",
-        "culture"
+        "movies-and-film--genres--superheroes--marvel",
+        "movies-and-film--genres--superheroes",
+        "movies-and-film--genres",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true,
@@ -20283,10 +20508,10 @@
       "parentId": "t1054",
       "rootId": "t1054",
       "topicIds": [
-        "culture--film--superheroes--marvel",
-        "culture--film--superheroes",
-        "culture--film",
-        "culture"
+        "movies-and-film--genres--superheroes--marvel",
+        "movies-and-film--genres--superheroes",
+        "movies-and-film--genres",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true,
@@ -20302,11 +20527,11 @@
       "parentId": null,
       "rootId": null,
       "topicIds": [
-        "culture--film--superheroes--marvel--spider-man",
-        "culture--film--superheroes--marvel",
-        "culture--film--superheroes",
-        "culture--film",
-        "culture"
+        "movies-and-film--genres--superheroes--marvel--spider-man",
+        "movies-and-film--genres--superheroes--marvel",
+        "movies-and-film--genres--superheroes",
+        "movies-and-film--genres",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true
@@ -20318,11 +20543,11 @@
       "parentId": "t1058",
       "rootId": "t1058",
       "topicIds": [
-        "culture--film--superheroes--marvel--spider-man",
-        "culture--film--superheroes--marvel",
-        "culture--film--superheroes",
-        "culture--film",
-        "culture"
+        "movies-and-film--genres--superheroes--marvel--spider-man",
+        "movies-and-film--genres--superheroes--marvel",
+        "movies-and-film--genres--superheroes",
+        "movies-and-film--genres",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true,
@@ -20338,11 +20563,11 @@
       "parentId": "t1058",
       "rootId": "t1058",
       "topicIds": [
-        "culture--film--superheroes--marvel--spider-man",
-        "culture--film--superheroes--marvel",
-        "culture--film--superheroes",
-        "culture--film",
-        "culture"
+        "movies-and-film--genres--superheroes--marvel--spider-man",
+        "movies-and-film--genres--superheroes--marvel",
+        "movies-and-film--genres--superheroes",
+        "movies-and-film--genres",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true,
@@ -20358,11 +20583,11 @@
       "parentId": "t1058",
       "rootId": "t1058",
       "topicIds": [
-        "culture--film--superheroes--marvel--spider-man",
-        "culture--film--superheroes--marvel",
-        "culture--film--superheroes",
-        "culture--film",
-        "culture"
+        "movies-and-film--genres--superheroes--marvel--spider-man",
+        "movies-and-film--genres--superheroes--marvel",
+        "movies-and-film--genres--superheroes",
+        "movies-and-film--genres",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true,
@@ -20378,10 +20603,10 @@
       "parentId": null,
       "rootId": null,
       "topicIds": [
-        "culture--film--animation--pixar",
-        "culture--film--animation",
-        "culture--film",
-        "culture"
+        "movies-and-film--genres--animation--pixar",
+        "movies-and-film--genres--animation",
+        "movies-and-film--genres",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true,
@@ -20397,10 +20622,10 @@
       "parentId": "t1062",
       "rootId": "t1062",
       "topicIds": [
-        "culture--film--animation--pixar",
-        "culture--film--animation",
-        "culture--film",
-        "culture"
+        "movies-and-film--genres--animation--pixar",
+        "movies-and-film--genres--animation",
+        "movies-and-film--genres",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true,
@@ -20417,10 +20642,10 @@
       "parentId": "t1062",
       "rootId": "t1062",
       "topicIds": [
-        "culture--film--animation--pixar",
-        "culture--film--animation",
-        "culture--film",
-        "culture"
+        "movies-and-film--genres--animation--pixar",
+        "movies-and-film--genres--animation",
+        "movies-and-film--genres",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true,
@@ -30383,9 +30608,9 @@
       "parentId": null,
       "rootId": null,
       "topicIds": [
-        "culture--film--cinema-trips",
-        "culture--film",
-        "culture"
+        "movies-and-film--watching--cinema-trips",
+        "movies-and-film--watching",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true
@@ -30397,9 +30622,9 @@
       "parentId": "t1620",
       "rootId": "t1620",
       "topicIds": [
-        "culture--film--cinema-trips",
-        "culture--film",
-        "culture"
+        "movies-and-film--watching--cinema-trips",
+        "movies-and-film--watching",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true,
@@ -30415,9 +30640,9 @@
       "parentId": "t1621",
       "rootId": "t1620",
       "topicIds": [
-        "culture--film--cinema-trips",
-        "culture--film",
-        "culture"
+        "movies-and-film--watching--cinema-trips",
+        "movies-and-film--watching",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true,
@@ -30434,9 +30659,9 @@
       "parentId": "t1620",
       "rootId": "t1620",
       "topicIds": [
-        "culture--film--cinema-trips",
-        "culture--film",
-        "culture"
+        "movies-and-film--watching--cinema-trips",
+        "movies-and-film--watching",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true,
@@ -30452,9 +30677,9 @@
       "parentId": "t1620",
       "rootId": "t1620",
       "topicIds": [
-        "culture--film--cinema-trips",
-        "culture--film",
-        "culture"
+        "movies-and-film--watching--cinema-trips",
+        "movies-and-film--watching",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true,
@@ -30470,9 +30695,9 @@
       "parentId": "t1624",
       "rootId": "t1620",
       "topicIds": [
-        "culture--film--cinema-trips",
-        "culture--film",
-        "culture"
+        "movies-and-film--watching--cinema-trips",
+        "movies-and-film--watching",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true,
@@ -30489,9 +30714,9 @@
       "parentId": null,
       "rootId": null,
       "topicIds": [
-        "culture--film--cinema-trips",
-        "culture--film",
-        "culture"
+        "movies-and-film--watching--cinema-trips",
+        "movies-and-film--watching",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true,
@@ -30507,9 +30732,9 @@
       "parentId": "t1626",
       "rootId": "t1626",
       "topicIds": [
-        "culture--film--cinema-trips",
-        "culture--film",
-        "culture"
+        "movies-and-film--watching--cinema-trips",
+        "movies-and-film--watching",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true,
@@ -30526,9 +30751,9 @@
       "parentId": null,
       "rootId": null,
       "topicIds": [
-        "culture--film--remakes-and-sequels",
-        "culture--film",
-        "culture"
+        "movies-and-film--franchises--remakes-and-sequels",
+        "movies-and-film--franchises",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true
@@ -30540,9 +30765,9 @@
       "parentId": "t1628",
       "rootId": "t1628",
       "topicIds": [
-        "culture--film--remakes-and-sequels",
-        "culture--film",
-        "culture"
+        "movies-and-film--franchises--remakes-and-sequels",
+        "movies-and-film--franchises",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true,
@@ -30558,9 +30783,9 @@
       "parentId": "t1628",
       "rootId": "t1628",
       "topicIds": [
-        "culture--film--remakes-and-sequels",
-        "culture--film",
-        "culture"
+        "movies-and-film--franchises--remakes-and-sequels",
+        "movies-and-film--franchises",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true,
@@ -30576,9 +30801,9 @@
       "parentId": "t1630",
       "rootId": "t1628",
       "topicIds": [
-        "culture--film--remakes-and-sequels",
-        "culture--film",
-        "culture"
+        "movies-and-film--franchises--remakes-and-sequels",
+        "movies-and-film--franchises",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true,
@@ -30595,9 +30820,9 @@
       "parentId": "t1628",
       "rootId": "t1628",
       "topicIds": [
-        "culture--film--remakes-and-sequels",
-        "culture--film",
-        "culture"
+        "movies-and-film--franchises--remakes-and-sequels",
+        "movies-and-film--franchises",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true,
@@ -30613,9 +30838,9 @@
       "parentId": "t1632",
       "rootId": "t1628",
       "topicIds": [
-        "culture--film--remakes-and-sequels",
-        "culture--film",
-        "culture"
+        "movies-and-film--franchises--remakes-and-sequels",
+        "movies-and-film--franchises",
+        "movies-and-film"
       ],
       "authorName": "Thoughts Team",
       "isSeed": true,
@@ -32934,6 +33159,4396 @@
       "seedVotes": {
         "agree": 8,
         "disagree": 15
+      }
+    },
+    {
+      "id": "t1764",
+      "type": "question",
+      "body": "Is a horror film scarier when you never see the monster?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--genres--horror--slow-burn-horror",
+        "movies-and-film--genres--horror",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1765",
+      "type": "perspective",
+      "body": "Yes. Your imagination will always build something worse than the effects team can.",
+      "parentId": "t1764",
+      "rootId": "t1764",
+      "topicIds": [
+        "movies-and-film--genres--horror--slow-burn-horror",
+        "movies-and-film--genres--horror",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 28,
+        "disagree": 9
+      }
+    },
+    {
+      "id": "t1766",
+      "type": "perspective",
+      "body": "Jaws barely shows the shark because it kept breaking, and it's scarier for it.",
+      "parentId": "t1765",
+      "rootId": "t1764",
+      "topicIds": [
+        "movies-and-film--genres--horror--slow-burn-horror",
+        "movies-and-film--genres--horror",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 7,
+        "disagree": 42
+      }
+    },
+    {
+      "id": "t1767",
+      "type": "perspective",
+      "body": "Up to a point. If you never see anything, it starts to feel like a cheat.",
+      "parentId": "t1764",
+      "rootId": "t1764",
+      "topicIds": [
+        "movies-and-film--genres--horror--slow-burn-horror",
+        "movies-and-film--genres--horror",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1768",
+      "type": "perspective",
+      "body": "The scariest bit of any horror is the quiet before the scare, not the scare.",
+      "parentId": "t1764",
+      "rootId": "t1764",
+      "topicIds": [
+        "movies-and-film--genres--horror--slow-burn-horror",
+        "movies-and-film--genres--horror",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 19,
+        "disagree": 24
+      }
+    },
+    {
+      "id": "t1769",
+      "type": "perspective",
+      "body": "The best horror films are really about grief, and the ghost is just how they say it.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--genres--horror--slow-burn-horror",
+        "movies-and-film--genres--horror",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 101,
+        "disagree": 14
+      }
+    },
+    {
+      "id": "t1770",
+      "type": "perspective",
+      "body": "Hereditary is a film about a family falling apart that happens to have a demon in it.",
+      "parentId": "t1769",
+      "rootId": "t1769",
+      "topicIds": [
+        "movies-and-film--genres--horror--slow-burn-horror",
+        "movies-and-film--genres--horror",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t1771",
+      "type": "perspective",
+      "body": "Sometimes a ghost is just a ghost and people over-read everything.",
+      "parentId": "t1769",
+      "rootId": "t1769",
+      "topicIds": [
+        "movies-and-film--genres--horror--slow-burn-horror",
+        "movies-and-film--genres--horror",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 4,
+        "disagree": 6
+      }
+    },
+    {
+      "id": "t1772",
+      "type": "perspective",
+      "body": "Fair, but the ones people still talk about years later are usually about something.",
+      "parentId": "t1771",
+      "rootId": "t1769",
+      "topicIds": [
+        "movies-and-film--genres--horror--slow-burn-horror",
+        "movies-and-film--genres--horror",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 48,
+        "disagree": 13
+      }
+    },
+    {
+      "id": "t1773",
+      "type": "question",
+      "body": "Does good sci-fi predict the future, or just warn us about it?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--genres--sci-fi",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1774",
+      "type": "perspective",
+      "body": "Warn. It's always really about the time it was made in.",
+      "parentId": "t1773",
+      "rootId": "t1773",
+      "topicIds": [
+        "movies-and-film--genres--sci-fi",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 5
+      }
+    },
+    {
+      "id": "t1775",
+      "type": "perspective",
+      "body": "Every robot film from the 80s is about factory jobs, not robots.",
+      "parentId": "t1774",
+      "rootId": "t1773",
+      "topicIds": [
+        "movies-and-film--genres--sci-fi",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 6,
+        "disagree": 18
+      }
+    },
+    {
+      "id": "t1776",
+      "type": "perspective",
+      "body": "Both. Video calls, tablets and talking computers all showed up on screen first.",
+      "parentId": "t1773",
+      "rootId": "t1773",
+      "topicIds": [
+        "movies-and-film--genres--sci-fi",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 77,
+        "disagree": 61
+      }
+    },
+    {
+      "id": "t1777",
+      "type": "perspective",
+      "body": "The best ones don't care about gadgets. They ask what stays human when everything else changes.",
+      "parentId": "t1773",
+      "rootId": "t1773",
+      "topicIds": [
+        "movies-and-film--genres--sci-fi",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 13,
+        "disagree": 23
+      }
+    },
+    {
+      "id": "t1778",
+      "type": "perspective",
+      "body": "Practical effects still look better than CGI, even decades later.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--genres--sci-fi",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1779",
+      "type": "perspective",
+      "body": "The original Alien still holds up. Plenty of 2015 CGI already looks like a video game.",
+      "parentId": "t1778",
+      "rootId": "t1778",
+      "topicIds": [
+        "movies-and-film--genres--sci-fi",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1780",
+      "type": "perspective",
+      "body": "Great CGI is invisible. We only notice the bad stuff and decide it's all bad.",
+      "parentId": "t1778",
+      "rootId": "t1778",
+      "topicIds": [
+        "movies-and-film--genres--sci-fi",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 58,
+        "disagree": 9
+      }
+    },
+    {
+      "id": "t1781",
+      "type": "perspective",
+      "body": "That's the thing. Nobody clocks the CGI that works.",
+      "parentId": "t1780",
+      "rootId": "t1778",
+      "topicIds": [
+        "movies-and-film--genres--sci-fi",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 14,
+        "disagree": 40
+      }
+    },
+    {
+      "id": "t1782",
+      "type": "question",
+      "body": "Why did romcoms disappear from cinemas?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--genres--romcoms",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1783",
+      "type": "perspective",
+      "body": "Streaming took them. They're perfect sofa films, so they never needed a big screen.",
+      "parentId": "t1782",
+      "rootId": "t1782",
+      "topicIds": [
+        "movies-and-film--genres--romcoms",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 97,
+        "disagree": 15
+      }
+    },
+    {
+      "id": "t1784",
+      "type": "perspective",
+      "body": "Studios only want films that sell around the world. A joke about English dating doesn't travel like an explosion does.",
+      "parentId": "t1782",
+      "rootId": "t1782",
+      "topicIds": [
+        "movies-and-film--genres--romcoms",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t1785",
+      "type": "perspective",
+      "body": "They didn't disappear, they just stopped being good. People still go to a good one.",
+      "parentId": "t1782",
+      "rootId": "t1782",
+      "topicIds": [
+        "movies-and-film--genres--romcoms",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 4
+      }
+    },
+    {
+      "id": "t1786",
+      "type": "perspective",
+      "body": "Romcoms set unrealistic expectations about love.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--genres--romcoms",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 29,
+        "disagree": 8
+      }
+    },
+    {
+      "id": "t1787",
+      "type": "perspective",
+      "body": "Nobody runs through an airport. You'd be arrested.",
+      "parentId": "t1786",
+      "rootId": "t1786",
+      "topicIds": [
+        "movies-and-film--genres--romcoms",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 6
+      }
+    },
+    {
+      "id": "t1788",
+      "type": "perspective",
+      "body": "So do action films about car chases. Everyone knows it's a story.",
+      "parentId": "t1786",
+      "rootId": "t1786",
+      "topicIds": [
+        "movies-and-film--genres--romcoms",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 84,
+        "disagree": 28
+      }
+    },
+    {
+      "id": "t1789",
+      "type": "perspective",
+      "body": "Fair, but nobody plans their life around a car chase.",
+      "parentId": "t1788",
+      "rootId": "t1786",
+      "topicIds": [
+        "movies-and-film--genres--romcoms",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 20,
+        "disagree": 10
+      }
+    },
+    {
+      "id": "t1790",
+      "type": "perspective",
+      "body": "Ghibli films are proof that a film doesn't need a villain to be gripping.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--genres--animation--studio-ghibli",
+        "movies-and-film--genres--animation",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 4
+      }
+    },
+    {
+      "id": "t1791",
+      "type": "perspective",
+      "body": "My Neighbour Totoro is just two girls missing their mum, and it's completely gripping.",
+      "parentId": "t1790",
+      "rootId": "t1790",
+      "topicIds": [
+        "movies-and-film--genres--animation--studio-ghibli",
+        "movies-and-film--genres--animation",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 33,
+        "disagree": 24
+      }
+    },
+    {
+      "id": "t1792",
+      "type": "perspective",
+      "body": "Most Ghibli films have a villain, they just let them be complicated.",
+      "parentId": "t1790",
+      "rootId": "t1790",
+      "topicIds": [
+        "movies-and-film--genres--animation--studio-ghibli",
+        "movies-and-film--genres--animation",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 31,
+        "disagree": 26
+      }
+    },
+    {
+      "id": "t1793",
+      "type": "question",
+      "body": "Should hand-drawn animation be protected from AI?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--genres--animation--studio-ghibli",
+        "movies-and-film--genres--animation",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1794",
+      "type": "perspective",
+      "body": "Yes. The point is that someone drew every frame. Take that away and it's just a cartoon.",
+      "parentId": "t1793",
+      "rootId": "t1793",
+      "topicIds": [
+        "movies-and-film--genres--animation--studio-ghibli",
+        "movies-and-film--genres--animation",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 104,
+        "disagree": 37
+      }
+    },
+    {
+      "id": "t1795",
+      "type": "perspective",
+      "body": "The audience can't tell and most won't care. The tools will win either way.",
+      "parentId": "t1793",
+      "rootId": "t1793",
+      "topicIds": [
+        "movies-and-film--genres--animation--studio-ghibli",
+        "movies-and-film--genres--animation",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 37,
+        "disagree": 27
+      }
+    },
+    {
+      "id": "t1796",
+      "type": "perspective",
+      "body": "People said that about vinyl and film photography too.",
+      "parentId": "t1795",
+      "rootId": "t1793",
+      "topicIds": [
+        "movies-and-film--genres--animation--studio-ghibli",
+        "movies-and-film--genres--animation",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 62,
+        "disagree": 31
+      }
+    },
+    {
+      "id": "t1797",
+      "type": "perspective",
+      "body": "Calling animation a genre is like calling paint a genre.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--genres--animation--animation-is-for-everyone",
+        "movies-and-film--genres--animation",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 37,
+        "disagree": 100
+      }
+    },
+    {
+      "id": "t1798",
+      "type": "perspective",
+      "body": "It's a way of making films. Some are for kids, some are definitely not.",
+      "parentId": "t1797",
+      "rootId": "t1797",
+      "topicIds": [
+        "movies-and-film--genres--animation--animation-is-for-everyone",
+        "movies-and-film--genres--animation",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 6,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1799",
+      "type": "perspective",
+      "body": "Most of it is aimed at families. That's just honest.",
+      "parentId": "t1797",
+      "rootId": "t1797",
+      "topicIds": [
+        "movies-and-film--genres--animation--animation-is-for-everyone",
+        "movies-and-film--genres--animation",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 14,
+        "disagree": 4
+      }
+    },
+    {
+      "id": "t1800",
+      "type": "question",
+      "body": "Why don't animated films win Best Picture?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--genres--animation--animation-is-for-everyone",
+        "movies-and-film--genres--animation",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1801",
+      "type": "perspective",
+      "body": "The voters still see them as kids' films, whatever they say.",
+      "parentId": "t1800",
+      "rootId": "t1800",
+      "topicIds": [
+        "movies-and-film--genres--animation--animation-is-for-everyone",
+        "movies-and-film--genres--animation",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 25,
+        "disagree": 100
+      }
+    },
+    {
+      "id": "t1802",
+      "type": "perspective",
+      "body": "There's a separate award for them, so voters feel they've already been \"covered\".",
+      "parentId": "t1800",
+      "rootId": "t1800",
+      "topicIds": [
+        "movies-and-film--genres--animation--animation-is-for-everyone",
+        "movies-and-film--genres--animation",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 75,
+        "disagree": 12
+      }
+    },
+    {
+      "id": "t1803",
+      "type": "question",
+      "body": "Is superhero fatigue real, or are people just tired of bad superhero films?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--genres--superheroes--superhero-fatigue",
+        "movies-and-film--genres--superheroes",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1804",
+      "type": "perspective",
+      "body": "Bad ones. A good one still fills every seat.",
+      "parentId": "t1803",
+      "rootId": "t1803",
+      "topicIds": [
+        "movies-and-film--genres--superheroes--superhero-fatigue",
+        "movies-and-film--genres--superheroes",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 5
+      }
+    },
+    {
+      "id": "t1805",
+      "type": "perspective",
+      "body": "Nobody had fatigue during Spider-Verse.",
+      "parentId": "t1804",
+      "rootId": "t1803",
+      "topicIds": [
+        "movies-and-film--genres--superheroes--superhero-fatigue",
+        "movies-and-film--genres--superheroes",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 5,
+        "disagree": 15
+      }
+    },
+    {
+      "id": "t1806",
+      "type": "perspective",
+      "body": "Real. Thirty films that all link up feels like homework now.",
+      "parentId": "t1803",
+      "rootId": "t1803",
+      "topicIds": [
+        "movies-and-film--genres--superheroes--superhero-fatigue",
+        "movies-and-film--genres--superheroes",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 88,
+        "disagree": 16
+      }
+    },
+    {
+      "id": "t1807",
+      "type": "perspective",
+      "body": "I need to have watched three TV shows to follow the plot. No thanks.",
+      "parentId": "t1806",
+      "rootId": "t1803",
+      "topicIds": [
+        "movies-and-film--genres--superheroes--superhero-fatigue",
+        "movies-and-film--genres--superheroes",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 21,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t1808",
+      "type": "perspective",
+      "body": "Both. The bad ones made people stop going, and the habit doesn't come back.",
+      "parentId": "t1803",
+      "rootId": "t1803",
+      "topicIds": [
+        "movies-and-film--genres--superheroes--superhero-fatigue",
+        "movies-and-film--genres--superheroes",
+        "movies-and-film--genres",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 0,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t1809",
+      "type": "question",
+      "body": "Do you pick films by the director or by the actors?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1810",
+      "type": "perspective",
+      "body": "Director. Actors can be in anything. A good director has a taste you can trust.",
+      "parentId": "t1809",
+      "rootId": "t1809",
+      "topicIds": [
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 33,
+        "disagree": 100
+      }
+    },
+    {
+      "id": "t1811",
+      "type": "perspective",
+      "body": "Actors. I've never once checked who directed something.",
+      "parentId": "t1809",
+      "rootId": "t1809",
+      "topicIds": [
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 8,
+        "disagree": 27
+      }
+    },
+    {
+      "id": "t1812",
+      "type": "perspective",
+      "body": "The trailer. Whatever the trailer makes me feel, that's the decision.",
+      "parentId": "t1809",
+      "rootId": "t1809",
+      "topicIds": [
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 34,
+        "disagree": 7
+      }
+    },
+    {
+      "id": "t1813",
+      "type": "perspective",
+      "body": "A director's early, cheap films are often better than their big-budget ones.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 14,
+        "disagree": 25
+      }
+    },
+    {
+      "id": "t1814",
+      "type": "perspective",
+      "body": "Limits force good choices. Money lets you film every bad idea too.",
+      "parentId": "t1813",
+      "rootId": "t1813",
+      "topicIds": [
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 14,
+        "disagree": 47
+      }
+    },
+    {
+      "id": "t1815",
+      "type": "perspective",
+      "body": "Some directors only become great once they can afford their ideas.",
+      "parentId": "t1813",
+      "rootId": "t1813",
+      "topicIds": [
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 50,
+        "disagree": 5
+      }
+    },
+    {
+      "id": "t1816",
+      "type": "question",
+      "body": "Is Christopher Nolan a genius or just very good at seeming clever?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--directors--christopher-nolan",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1817",
+      "type": "perspective",
+      "body": "Genius. Nobody else makes films that big that also make you think.",
+      "parentId": "t1816",
+      "rootId": "t1816",
+      "topicIds": [
+        "movies-and-film--directors--christopher-nolan",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 35,
+        "disagree": 80
+      }
+    },
+    {
+      "id": "t1818",
+      "type": "perspective",
+      "body": "The ideas are big, but the characters are often a bit cold.",
+      "parentId": "t1816",
+      "rootId": "t1816",
+      "topicIds": [
+        "movies-and-film--directors--christopher-nolan",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 16,
+        "disagree": 10
+      }
+    },
+    {
+      "id": "t1819",
+      "type": "perspective",
+      "body": "I've never cried at a Nolan film. Amazed, yes. Cried, no.",
+      "parentId": "t1818",
+      "rootId": "t1816",
+      "topicIds": [
+        "movies-and-film--directors--christopher-nolan",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1820",
+      "type": "perspective",
+      "body": "Both. Seeming clever on that scale is its own kind of genius.",
+      "parentId": "t1816",
+      "rootId": "t1816",
+      "topicIds": [
+        "movies-and-film--directors--christopher-nolan",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 12
+      }
+    },
+    {
+      "id": "t1821",
+      "type": "perspective",
+      "body": "Nolan's dialogue is too quiet and the music is too loud.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--directors--christopher-nolan",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 30,
+        "disagree": 76
+      }
+    },
+    {
+      "id": "t1822",
+      "type": "perspective",
+      "body": "I watch his films with subtitles on at home and I'm not ashamed.",
+      "parentId": "t1821",
+      "rootId": "t1821",
+      "topicIds": [
+        "movies-and-film--directors--christopher-nolan",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t1823",
+      "type": "perspective",
+      "body": "That's on purpose. You're meant to feel it, not catch every word.",
+      "parentId": "t1821",
+      "rootId": "t1821",
+      "topicIds": [
+        "movies-and-film--directors--christopher-nolan",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 30,
+        "disagree": 5
+      }
+    },
+    {
+      "id": "t1824",
+      "type": "perspective",
+      "body": "If I can't hear the plot, it's not a choice, it's a mistake.",
+      "parentId": "t1823",
+      "rootId": "t1821",
+      "topicIds": [
+        "movies-and-film--directors--christopher-nolan",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 5,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1825",
+      "type": "question",
+      "body": "Did a three-hour film about physicists really need to be seen at the cinema?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--directors--christopher-nolan--oppenheimer",
+        "movies-and-film--directors--christopher-nolan",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1826",
+      "type": "perspective",
+      "body": "Yes. The test scene in a full, silent room was the most tense I've ever felt in a cinema.",
+      "parentId": "t1825",
+      "rootId": "t1825",
+      "topicIds": [
+        "movies-and-film--directors--christopher-nolan--oppenheimer",
+        "movies-and-film--directors--christopher-nolan",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 113,
+        "disagree": 27
+      }
+    },
+    {
+      "id": "t1827",
+      "type": "perspective",
+      "body": "It would've been just as good at home with the volume up.",
+      "parentId": "t1825",
+      "rootId": "t1825",
+      "topicIds": [
+        "movies-and-film--directors--christopher-nolan--oppenheimer",
+        "movies-and-film--directors--christopher-nolan",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 8
+      }
+    },
+    {
+      "id": "t1828",
+      "type": "perspective",
+      "body": "At home you'd have checked your phone three times during the talking bits.",
+      "parentId": "t1827",
+      "rootId": "t1825",
+      "topicIds": [
+        "movies-and-film--directors--christopher-nolan--oppenheimer",
+        "movies-and-film--directors--christopher-nolan",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 23,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t1829",
+      "type": "perspective",
+      "body": "Oppenheimer proved audiences will turn up for a serious film if it feels like an event.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--directors--christopher-nolan--oppenheimer",
+        "movies-and-film--directors--christopher-nolan",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 0
+      }
+    },
+    {
+      "id": "t1830",
+      "type": "perspective",
+      "body": "Barbenheimer made going to the cinema fun again for a summer.",
+      "parentId": "t1829",
+      "rootId": "t1829",
+      "topicIds": [
+        "movies-and-film--directors--christopher-nolan--oppenheimer",
+        "movies-and-film--directors--christopher-nolan",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 0
+      }
+    },
+    {
+      "id": "t1831",
+      "type": "perspective",
+      "body": "It proved Nolan can sell a serious film. Most directors can't.",
+      "parentId": "t1829",
+      "rootId": "t1829",
+      "topicIds": [
+        "movies-and-film--directors--christopher-nolan--oppenheimer",
+        "movies-and-film--directors--christopher-nolan",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t1832",
+      "type": "question",
+      "body": "Is Interstellar a great film or just a great soundtrack?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--directors--christopher-nolan--interstellar",
+        "movies-and-film--directors--christopher-nolan",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1833",
+      "type": "perspective",
+      "body": "The docking scene with that organ music is one of the best moments in film. Both.",
+      "parentId": "t1832",
+      "rootId": "t1832",
+      "topicIds": [
+        "movies-and-film--directors--christopher-nolan--interstellar",
+        "movies-and-film--directors--christopher-nolan",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 28,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t1834",
+      "type": "perspective",
+      "body": "The love-is-a-dimension bit loses me every time.",
+      "parentId": "t1832",
+      "rootId": "t1832",
+      "topicIds": [
+        "movies-and-film--directors--christopher-nolan--interstellar",
+        "movies-and-film--directors--christopher-nolan",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1835",
+      "type": "perspective",
+      "body": "That's the whole point of the film. Without it it's just a space trip.",
+      "parentId": "t1834",
+      "rootId": "t1832",
+      "topicIds": [
+        "movies-and-film--directors--christopher-nolan--interstellar",
+        "movies-and-film--directors--christopher-nolan",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 60,
+        "disagree": 48
+      }
+    },
+    {
+      "id": "t1836",
+      "type": "perspective",
+      "body": "The water planet scene with the ticking clock makes it great all by itself.",
+      "parentId": "t1832",
+      "rootId": "t1832",
+      "topicIds": [
+        "movies-and-film--directors--christopher-nolan--interstellar",
+        "movies-and-film--directors--christopher-nolan",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 4,
+        "disagree": 15
+      }
+    },
+    {
+      "id": "t1837",
+      "type": "perspective",
+      "body": "Barbie was a much smarter film than anyone expected it to be.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--directors--greta-gerwig",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 34,
+        "disagree": 8
+      }
+    },
+    {
+      "id": "t1838",
+      "type": "perspective",
+      "body": "A film about a doll that had grown men talking about their feelings. That's clever.",
+      "parentId": "t1837",
+      "rootId": "t1837",
+      "topicIds": [
+        "movies-and-film--directors--greta-gerwig",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t1839",
+      "type": "perspective",
+      "body": "It was a two-hour advert with a few good speeches in it.",
+      "parentId": "t1837",
+      "rootId": "t1837",
+      "topicIds": [
+        "movies-and-film--directors--greta-gerwig",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 51,
+        "disagree": 57
+      }
+    },
+    {
+      "id": "t1840",
+      "type": "perspective",
+      "body": "Can be both. Most great films are selling something.",
+      "parentId": "t1839",
+      "rootId": "t1837",
+      "topicIds": [
+        "movies-and-film--directors--greta-gerwig",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 22,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t1841",
+      "type": "question",
+      "body": "Is Little Women the best version of a story that's been made many times?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--directors--greta-gerwig",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1842",
+      "type": "perspective",
+      "body": "Yes. Telling it out of order made the ending hit so much harder.",
+      "parentId": "t1841",
+      "rootId": "t1841",
+      "topicIds": [
+        "movies-and-film--directors--greta-gerwig",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 13,
+        "disagree": 8
+      }
+    },
+    {
+      "id": "t1843",
+      "type": "perspective",
+      "body": "The 1994 one is warmer. This one is cleverer.",
+      "parentId": "t1841",
+      "rootId": "t1841",
+      "topicIds": [
+        "movies-and-film--directors--greta-gerwig",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 9,
+        "disagree": 13
+      }
+    },
+    {
+      "id": "t1844",
+      "type": "question",
+      "body": "Does Tarantino still deserve the hype?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--directors--quentin-tarantino",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1845",
+      "type": "perspective",
+      "body": "Yes. Every film is a party he's thrown for himself, and you're invited.",
+      "parentId": "t1844",
+      "rootId": "t1844",
+      "topicIds": [
+        "movies-and-film--directors--quentin-tarantino",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 40,
+        "disagree": 56
+      }
+    },
+    {
+      "id": "t1846",
+      "type": "perspective",
+      "body": "The dialogue is great but the violence is just showing off now.",
+      "parentId": "t1844",
+      "rootId": "t1844",
+      "topicIds": [
+        "movies-and-film--directors--quentin-tarantino",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 100,
+        "disagree": 33
+      }
+    },
+    {
+      "id": "t1847",
+      "type": "perspective",
+      "body": "Pulp Fiction changed how films could be put together. That buys you hype for life.",
+      "parentId": "t1844",
+      "rootId": "t1844",
+      "topicIds": [
+        "movies-and-film--directors--quentin-tarantino",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 6,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t1848",
+      "type": "idea",
+      "body": "Directors should be allowed exactly ten films, like Tarantino says. Then stop while you're good.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--directors--quentin-tarantino",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 41,
+        "disagree": 5
+      }
+    },
+    {
+      "id": "t1849",
+      "type": "perspective",
+      "body": "Every great director has a few late films nobody needed.",
+      "parentId": "t1848",
+      "rootId": "t1848",
+      "topicIds": [
+        "movies-and-film--directors--quentin-tarantino",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 31,
+        "disagree": 17
+      }
+    },
+    {
+      "id": "t1850",
+      "type": "perspective",
+      "body": "Some of the best films ever were made by people in their seventies.",
+      "parentId": "t1848",
+      "rootId": "t1848",
+      "topicIds": [
+        "movies-and-film--directors--quentin-tarantino",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1851",
+      "type": "question",
+      "body": "Is Dune the best sci-fi film of the decade, or just the best-looking one?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--directors--denis-villeneuve--dune",
+        "movies-and-film--directors--denis-villeneuve",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1852",
+      "type": "perspective",
+      "body": "Best-looking, easily. The story is a lot of people staring at each other in sand.",
+      "parentId": "t1851",
+      "rootId": "t1851",
+      "topicIds": [
+        "movies-and-film--directors--denis-villeneuve--dune",
+        "movies-and-film--directors--denis-villeneuve",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 11,
+        "disagree": 25
+      }
+    },
+    {
+      "id": "t1853",
+      "type": "perspective",
+      "body": "The staring is the point. It's a film about waiting for power.",
+      "parentId": "t1852",
+      "rootId": "t1851",
+      "topicIds": [
+        "movies-and-film--directors--denis-villeneuve--dune",
+        "movies-and-film--directors--denis-villeneuve",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 12,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t1854",
+      "type": "perspective",
+      "body": "Best, full stop. It made a \"can't be filmed\" book work.",
+      "parentId": "t1851",
+      "rootId": "t1851",
+      "topicIds": [
+        "movies-and-film--directors--denis-villeneuve--dune",
+        "movies-and-film--directors--denis-villeneuve",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1855",
+      "type": "perspective",
+      "body": "The sound design alone makes it worth seeing on the biggest screen you can find.",
+      "parentId": "t1851",
+      "rootId": "t1851",
+      "topicIds": [
+        "movies-and-film--directors--denis-villeneuve--dune",
+        "movies-and-film--directors--denis-villeneuve",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 10,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t1856",
+      "type": "perspective",
+      "body": "Villeneuve is proof that you can make blockbusters without treating the audience like they're stupid.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--directors--denis-villeneuve--dune",
+        "movies-and-film--directors--denis-villeneuve",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 70,
+        "disagree": 56
+      }
+    },
+    {
+      "id": "t1857",
+      "type": "perspective",
+      "body": "No jokes every two minutes. He trusts you to sit with it.",
+      "parentId": "t1856",
+      "rootId": "t1856",
+      "topicIds": [
+        "movies-and-film--directors--denis-villeneuve--dune",
+        "movies-and-film--directors--denis-villeneuve",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1858",
+      "type": "perspective",
+      "body": "Slow isn't the same as smart. Some of it just drags.",
+      "parentId": "t1856",
+      "rootId": "t1856",
+      "topicIds": [
+        "movies-and-film--directors--denis-villeneuve--dune",
+        "movies-and-film--directors--denis-villeneuve",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 0
+      }
+    },
+    {
+      "id": "t1859",
+      "type": "question",
+      "body": "Who's the best British director working today?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--directors--british-directors",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1860",
+      "type": "perspective",
+      "body": "Steve McQueen. Every film he makes is hard to watch and impossible to forget.",
+      "parentId": "t1859",
+      "rootId": "t1859",
+      "topicIds": [
+        "movies-and-film--directors--british-directors",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 16,
+        "disagree": 36
+      }
+    },
+    {
+      "id": "t1861",
+      "type": "perspective",
+      "body": "Edgar Wright. Nobody edits a joke like him.",
+      "parentId": "t1859",
+      "rootId": "t1859",
+      "topicIds": [
+        "movies-and-film--directors--british-directors",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 97,
+        "disagree": 31
+      }
+    },
+    {
+      "id": "t1862",
+      "type": "perspective",
+      "body": "Shaun of the Dead is the most British film ever made.",
+      "parentId": "t1861",
+      "rootId": "t1859",
+      "topicIds": [
+        "movies-and-film--directors--british-directors",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1863",
+      "type": "perspective",
+      "body": "Christopher Nolan, whether people count him as British or not.",
+      "parentId": "t1859",
+      "rootId": "t1859",
+      "topicIds": [
+        "movies-and-film--directors--british-directors",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 0
+      }
+    },
+    {
+      "id": "t1864",
+      "type": "perspective",
+      "body": "Britain makes great small films and then loses its best people to Hollywood.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--directors--british-directors",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 27,
+        "disagree": 27
+      }
+    },
+    {
+      "id": "t1865",
+      "type": "perspective",
+      "body": "You can't make a big film here without American money.",
+      "parentId": "t1864",
+      "rootId": "t1864",
+      "topicIds": [
+        "movies-and-film--directors--british-directors",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 5,
+        "disagree": 0
+      }
+    },
+    {
+      "id": "t1866",
+      "type": "perspective",
+      "body": "The big Hollywood films are mostly shot at studios just outside London anyway.",
+      "parentId": "t1864",
+      "rootId": "t1864",
+      "topicIds": [
+        "movies-and-film--directors--british-directors",
+        "movies-and-film--directors",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 16,
+        "disagree": 54
+      }
+    },
+    {
+      "id": "t1867",
+      "type": "question",
+      "body": "Should Star Wars have stopped after the first three films?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--franchises--star-wars",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1868",
+      "type": "perspective",
+      "body": "Yes. Everything since has been chasing that first feeling.",
+      "parentId": "t1867",
+      "rootId": "t1867",
+      "topicIds": [
+        "movies-and-film--franchises--star-wars",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 29,
+        "disagree": 14
+      }
+    },
+    {
+      "id": "t1869",
+      "type": "perspective",
+      "body": "No. Andor is some of the best writing the whole thing has ever had.",
+      "parentId": "t1867",
+      "rootId": "t1867",
+      "topicIds": [
+        "movies-and-film--franchises--star-wars",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 65,
+        "disagree": 55
+      }
+    },
+    {
+      "id": "t1870",
+      "type": "perspective",
+      "body": "Andor is proof the universe works when it grows up a bit.",
+      "parentId": "t1869",
+      "rootId": "t1867",
+      "topicIds": [
+        "movies-and-film--franchises--star-wars",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 13,
+        "disagree": 22
+      }
+    },
+    {
+      "id": "t1871",
+      "type": "perspective",
+      "body": "The prequels got hated, and now a whole generation loves them. Give everything twenty years.",
+      "parentId": "t1867",
+      "rootId": "t1867",
+      "topicIds": [
+        "movies-and-film--franchises--star-wars",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 33,
+        "disagree": 10
+      }
+    },
+    {
+      "id": "t1872",
+      "type": "perspective",
+      "body": "Star Wars is better on TV than in cinemas now.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--franchises--star-wars",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 5
+      }
+    },
+    {
+      "id": "t1873",
+      "type": "perspective",
+      "body": "The shows have room to breathe. The films have to please everyone.",
+      "parentId": "t1872",
+      "rootId": "t1872",
+      "topicIds": [
+        "movies-and-film--franchises--star-wars",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 72,
+        "disagree": 39
+      }
+    },
+    {
+      "id": "t1874",
+      "type": "perspective",
+      "body": "Some of the shows were very long and very empty.",
+      "parentId": "t1872",
+      "rootId": "t1872",
+      "topicIds": [
+        "movies-and-film--franchises--star-wars",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 13,
+        "disagree": 22
+      }
+    },
+    {
+      "id": "t1875",
+      "type": "question",
+      "body": "Who should be the next James Bond?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--franchises--james-bond",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1876",
+      "type": "perspective",
+      "body": "Someone nobody's heard of. That's how Connery and Craig started.",
+      "parentId": "t1875",
+      "rootId": "t1875",
+      "topicIds": [
+        "movies-and-film--franchises--james-bond",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 23,
+        "disagree": 85
+      }
+    },
+    {
+      "id": "t1877",
+      "type": "perspective",
+      "body": "It doesn't matter who it is. It matters whether they let Bond be a bit old-fashioned or fix him.",
+      "parentId": "t1875",
+      "rootId": "t1875",
+      "topicIds": [
+        "movies-and-film--franchises--james-bond",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 4,
+        "disagree": 22
+      }
+    },
+    {
+      "id": "t1878",
+      "type": "perspective",
+      "body": "Maybe the answer is no one. Let it rest for a while.",
+      "parentId": "t1875",
+      "rootId": "t1875",
+      "topicIds": [
+        "movies-and-film--franchises--james-bond",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 63,
+        "disagree": 12
+      }
+    },
+    {
+      "id": "t1879",
+      "type": "perspective",
+      "body": "It never rests. It's a business, and the business needs a Bond.",
+      "parentId": "t1878",
+      "rootId": "t1875",
+      "topicIds": [
+        "movies-and-film--franchises--james-bond",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 73,
+        "disagree": 8
+      }
+    },
+    {
+      "id": "t1880",
+      "type": "perspective",
+      "body": "Casino Royale is the best Bond film because it's the only one where he can lose.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--franchises--james-bond",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1881",
+      "type": "perspective",
+      "body": "The poker scene is more tense than most car chases.",
+      "parentId": "t1880",
+      "rootId": "t1880",
+      "topicIds": [
+        "movies-and-film--franchises--james-bond",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 5
+      }
+    },
+    {
+      "id": "t1882",
+      "type": "perspective",
+      "body": "Goldfinger is the blueprint. Everything else is a copy.",
+      "parentId": "t1880",
+      "rootId": "t1880",
+      "topicIds": [
+        "movies-and-film--franchises--james-bond",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 35,
+        "disagree": 11
+      }
+    },
+    {
+      "id": "t1883",
+      "type": "question",
+      "body": "Are the Harry Potter films better than the books?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--franchises--harry-potter",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1884",
+      "type": "perspective",
+      "body": "No, but the casting was so perfect that I can't picture the books without them.",
+      "parentId": "t1883",
+      "rootId": "t1883",
+      "topicIds": [
+        "movies-and-film--franchises--harry-potter",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 40,
+        "disagree": 39
+      }
+    },
+    {
+      "id": "t1885",
+      "type": "perspective",
+      "body": "The films get better as they go. The books get longer as they go.",
+      "parentId": "t1883",
+      "rootId": "t1883",
+      "topicIds": [
+        "movies-and-film--franchises--harry-potter",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 69,
+        "disagree": 53
+      }
+    },
+    {
+      "id": "t1886",
+      "type": "perspective",
+      "body": "The last three books needed an editor. The films had to have one.",
+      "parentId": "t1885",
+      "rootId": "t1883",
+      "topicIds": [
+        "movies-and-film--franchises--harry-potter",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 37,
+        "disagree": 74
+      }
+    },
+    {
+      "id": "t1887",
+      "type": "perspective",
+      "body": "The music did half the work. That theme is childhood.",
+      "parentId": "t1883",
+      "rootId": "t1883",
+      "topicIds": [
+        "movies-and-film--franchises--harry-potter",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 66,
+        "disagree": 9
+      }
+    },
+    {
+      "id": "t1888",
+      "type": "perspective",
+      "body": "Fast and Furious is the most honest franchise in film. It knows it's ridiculous and it's having fun.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--franchises--fast-and-furious",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 114,
+        "disagree": 8
+      }
+    },
+    {
+      "id": "t1889",
+      "type": "perspective",
+      "body": "They drove a car into space. You either love that or you don't.",
+      "parentId": "t1888",
+      "rootId": "t1888",
+      "topicIds": [
+        "movies-and-film--franchises--fast-and-furious",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 65,
+        "disagree": 7
+      }
+    },
+    {
+      "id": "t1890",
+      "type": "perspective",
+      "body": "Honest and good aren't the same thing.",
+      "parentId": "t1888",
+      "rootId": "t1888",
+      "topicIds": [
+        "movies-and-film--franchises--fast-and-furious",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 53,
+        "disagree": 51
+      }
+    },
+    {
+      "id": "t1891",
+      "type": "perspective",
+      "body": "For a Friday night with mates, honest is enough.",
+      "parentId": "t1890",
+      "rootId": "t1888",
+      "topicIds": [
+        "movies-and-film--franchises--fast-and-furious",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 37,
+        "disagree": 4
+      }
+    },
+    {
+      "id": "t1892",
+      "type": "question",
+      "body": "Why did video game films go from terrible to actually good?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--franchises--video-game-films",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1893",
+      "type": "perspective",
+      "body": "The people making them grew up playing the games.",
+      "parentId": "t1892",
+      "rootId": "t1892",
+      "topicIds": [
+        "movies-and-film--franchises--video-game-films",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 6,
+        "disagree": 12
+      }
+    },
+    {
+      "id": "t1894",
+      "type": "perspective",
+      "body": "You can tell when someone actually loves the source, and when they just bought the name.",
+      "parentId": "t1893",
+      "rootId": "t1892",
+      "topicIds": [
+        "movies-and-film--franchises--video-game-films",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1895",
+      "type": "perspective",
+      "body": "Studios stopped being embarrassed by the games and just made them properly.",
+      "parentId": "t1892",
+      "rootId": "t1892",
+      "topicIds": [
+        "movies-and-film--franchises--video-game-films",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1896",
+      "type": "perspective",
+      "body": "Some got good. Most are still adverts for the next game.",
+      "parentId": "t1892",
+      "rootId": "t1892",
+      "topicIds": [
+        "movies-and-film--franchises--video-game-films",
+        "movies-and-film--franchises",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 14,
+        "disagree": 5
+      }
+    },
+    {
+      "id": "t1897",
+      "type": "question",
+      "body": "Should films go straight to streaming, or always open in cinemas first?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--watching--streaming-vs-cinema",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1898",
+      "type": "perspective",
+      "body": "Cinema first. The buzz from a cinema run is what makes people care about a film at all.",
+      "parentId": "t1897",
+      "rootId": "t1897",
+      "topicIds": [
+        "movies-and-film--watching--streaming-vs-cinema",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 16,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1899",
+      "type": "perspective",
+      "body": "Straight-to-streaming films vanish in a weekend. Nobody's still talking about them.",
+      "parentId": "t1898",
+      "rootId": "t1897",
+      "topicIds": [
+        "movies-and-film--watching--streaming-vs-cinema",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1900",
+      "type": "perspective",
+      "body": "Streaming. Most people can't afford a cinema trip every week anymore.",
+      "parentId": "t1897",
+      "rootId": "t1897",
+      "topicIds": [
+        "movies-and-film--watching--streaming-vs-cinema",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1901",
+      "type": "perspective",
+      "body": "Depends on the film. A quiet drama works on a sofa. A spaceship needs a screen.",
+      "parentId": "t1897",
+      "rootId": "t1897",
+      "topicIds": [
+        "movies-and-film--watching--streaming-vs-cinema",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 50,
+        "disagree": 10
+      }
+    },
+    {
+      "id": "t1902",
+      "type": "perspective",
+      "body": "Streaming made more films, but fewer films that people remember.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--watching--streaming-vs-cinema",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 23,
+        "disagree": 36
+      }
+    },
+    {
+      "id": "t1903",
+      "type": "perspective",
+      "body": "I've watched loads of Netflix films and can't name one from last year.",
+      "parentId": "t1902",
+      "rootId": "t1902",
+      "topicIds": [
+        "movies-and-film--watching--streaming-vs-cinema",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 4,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1904",
+      "type": "perspective",
+      "body": "Some great films only exist because streaming paid for them.",
+      "parentId": "t1902",
+      "rootId": "t1902",
+      "topicIds": [
+        "movies-and-film--watching--streaming-vs-cinema",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 36,
+        "disagree": 74
+      }
+    },
+    {
+      "id": "t1905",
+      "type": "perspective",
+      "body": "True. Some directors got to make the films nobody else would fund.",
+      "parentId": "t1904",
+      "rootId": "t1902",
+      "topicIds": [
+        "movies-and-film--watching--streaming-vs-cinema",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 27,
+        "disagree": 36
+      }
+    },
+    {
+      "id": "t1906",
+      "type": "question",
+      "body": "Are there too many streaming services now?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--watching--streaming--netflix",
+        "movies-and-film--watching--streaming",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1907",
+      "type": "perspective",
+      "body": "Yes. We've rebuilt cable TV, but with more passwords.",
+      "parentId": "t1906",
+      "rootId": "t1906",
+      "topicIds": [
+        "movies-and-film--watching--streaming--netflix",
+        "movies-and-film--watching--streaming",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 14,
+        "disagree": 58
+      }
+    },
+    {
+      "id": "t1908",
+      "type": "perspective",
+      "body": "I spend longer choosing a service than watching anything on it.",
+      "parentId": "t1907",
+      "rootId": "t1906",
+      "topicIds": [
+        "movies-and-film--watching--streaming--netflix",
+        "movies-and-film--watching--streaming",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 4,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1909",
+      "type": "perspective",
+      "body": "Just rotate them. Sign up for a month, binge, cancel.",
+      "parentId": "t1906",
+      "rootId": "t1906",
+      "topicIds": [
+        "movies-and-film--watching--streaming--netflix",
+        "movies-and-film--watching--streaming",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 21,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t1910",
+      "type": "perspective",
+      "body": "There are too many because everyone wants their own back catalogue. It won't last.",
+      "parentId": "t1906",
+      "rootId": "t1906",
+      "topicIds": [
+        "movies-and-film--watching--streaming--netflix",
+        "movies-and-film--watching--streaming",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 11
+      }
+    },
+    {
+      "id": "t1911",
+      "type": "idea",
+      "body": "Streaming apps should have a \"just play something good\" button that actually works.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--watching--streaming--netflix",
+        "movies-and-film--watching--streaming",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 84,
+        "disagree": 14
+      }
+    },
+    {
+      "id": "t1912",
+      "type": "perspective",
+      "body": "Half my evenings are spent scrolling posters.",
+      "parentId": "t1911",
+      "rootId": "t1911",
+      "topicIds": [
+        "movies-and-film--watching--streaming--netflix",
+        "movies-and-film--watching--streaming",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 14,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1913",
+      "type": "perspective",
+      "body": "That button exists. It plays whatever they paid the most for.",
+      "parentId": "t1911",
+      "rootId": "t1911",
+      "topicIds": [
+        "movies-and-film--watching--streaming--netflix",
+        "movies-and-film--watching--streaming",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 36,
+        "disagree": 10
+      }
+    },
+    {
+      "id": "t1914",
+      "type": "question",
+      "body": "Is it OK to watch a film on your phone?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--watching--at-home",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1915",
+      "type": "perspective",
+      "body": "On a train, sure. At home with a TV next to you, no.",
+      "parentId": "t1914",
+      "rootId": "t1914",
+      "topicIds": [
+        "movies-and-film--watching--at-home",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 115,
+        "disagree": 10
+      }
+    },
+    {
+      "id": "t1916",
+      "type": "perspective",
+      "body": "The best film you can watch is the one you actually watch. Any screen counts.",
+      "parentId": "t1914",
+      "rootId": "t1914",
+      "topicIds": [
+        "movies-and-film--watching--at-home",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 18,
+        "disagree": 35
+      }
+    },
+    {
+      "id": "t1917",
+      "type": "perspective",
+      "body": "Some films lose everything on a small screen. You're not really seeing them.",
+      "parentId": "t1914",
+      "rootId": "t1914",
+      "topicIds": [
+        "movies-and-film--watching--at-home",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 6,
+        "disagree": 12
+      }
+    },
+    {
+      "id": "t1918",
+      "type": "perspective",
+      "body": "Watching with subtitles on is better, even in English.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--watching--at-home",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 31,
+        "disagree": 46
+      }
+    },
+    {
+      "id": "t1919",
+      "type": "perspective",
+      "body": "Sound mixing is so bad now that I can't follow half the dialogue without them.",
+      "parentId": "t1918",
+      "rootId": "t1918",
+      "topicIds": [
+        "movies-and-film--watching--at-home",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 18,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1920",
+      "type": "perspective",
+      "body": "Subtitles mean nobody has to say \"what did he just say?\" every five minutes.",
+      "parentId": "t1918",
+      "rootId": "t1918",
+      "topicIds": [
+        "movies-and-film--watching--at-home",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 77,
+        "disagree": 24
+      }
+    },
+    {
+      "id": "t1921",
+      "type": "perspective",
+      "body": "You end up reading the film instead of watching it.",
+      "parentId": "t1918",
+      "rootId": "t1918",
+      "topicIds": [
+        "movies-and-film--watching--at-home",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 26,
+        "disagree": 7
+      }
+    },
+    {
+      "id": "t1922",
+      "type": "question",
+      "body": "Is it acceptable to watch a film at 1.5x speed?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--watching--at-home",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1923",
+      "type": "perspective",
+      "body": "No. Pacing is part of the film. You're watching a different thing.",
+      "parentId": "t1922",
+      "rootId": "t1922",
+      "topicIds": [
+        "movies-and-film--watching--at-home",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 97,
+        "disagree": 10
+      }
+    },
+    {
+      "id": "t1924",
+      "type": "perspective",
+      "body": "For a documentary, sure. For a film, never.",
+      "parentId": "t1922",
+      "rootId": "t1922",
+      "topicIds": [
+        "movies-and-film--watching--at-home",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 8,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1925",
+      "type": "perspective",
+      "body": "My time, my speed. Directors don't pay my bills.",
+      "parentId": "t1922",
+      "rootId": "t1922",
+      "topicIds": [
+        "movies-and-film--watching--at-home",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 4
+      }
+    },
+    {
+      "id": "t1926",
+      "type": "perspective",
+      "body": "Then maybe just watch something you actually want to watch.",
+      "parentId": "t1925",
+      "rootId": "t1922",
+      "topicIds": [
+        "movies-and-film--watching--at-home",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 106,
+        "disagree": 17
+      }
+    },
+    {
+      "id": "t1927",
+      "type": "question",
+      "body": "Why do we rewatch the same comfort films over and over?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--watching--rewatching",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1928",
+      "type": "perspective",
+      "body": "Because we know how it ends. In a stressful week that's worth a lot.",
+      "parentId": "t1927",
+      "rootId": "t1927",
+      "topicIds": [
+        "movies-and-film--watching--rewatching",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 5,
+        "disagree": 17
+      }
+    },
+    {
+      "id": "t1929",
+      "type": "perspective",
+      "body": "It's not the film, it's who you were when you first saw it.",
+      "parentId": "t1927",
+      "rootId": "t1927",
+      "topicIds": [
+        "movies-and-film--watching--rewatching",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 94,
+        "disagree": 20
+      }
+    },
+    {
+      "id": "t1930",
+      "type": "perspective",
+      "body": "New films ask for attention. Old ones just keep you company.",
+      "parentId": "t1927",
+      "rootId": "t1927",
+      "topicIds": [
+        "movies-and-film--watching--rewatching",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 10,
+        "disagree": 15
+      }
+    },
+    {
+      "id": "t1931",
+      "type": "perspective",
+      "body": "You haven't really seen a film until you've seen it twice.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--watching--rewatching",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 15,
+        "disagree": 17
+      }
+    },
+    {
+      "id": "t1932",
+      "type": "perspective",
+      "body": "The first time you follow the plot. The second time you see the film.",
+      "parentId": "t1931",
+      "rootId": "t1931",
+      "topicIds": [
+        "movies-and-film--watching--rewatching",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 69,
+        "disagree": 16
+      }
+    },
+    {
+      "id": "t1933",
+      "type": "perspective",
+      "body": "Most films don't have enough in them for a second watch.",
+      "parentId": "t1931",
+      "rootId": "t1931",
+      "topicIds": [
+        "movies-and-film--watching--rewatching",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 8
+      }
+    },
+    {
+      "id": "t1934",
+      "type": "question",
+      "body": "Are films too long now?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--watching--film-length",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1935",
+      "type": "perspective",
+      "body": "Yes. Most three-hour films are a great two-hour film with extra bits.",
+      "parentId": "t1934",
+      "rootId": "t1934",
+      "topicIds": [
+        "movies-and-film--watching--film-length",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 21,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t1936",
+      "type": "perspective",
+      "body": "Bring back the 95-minute film. In, out, home for tea.",
+      "parentId": "t1935",
+      "rootId": "t1934",
+      "topicIds": [
+        "movies-and-film--watching--film-length",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 4,
+        "disagree": 5
+      }
+    },
+    {
+      "id": "t1937",
+      "type": "perspective",
+      "body": "Only when they're boring. Nobody complains a good film is long.",
+      "parentId": "t1934",
+      "rootId": "t1934",
+      "topicIds": [
+        "movies-and-film--watching--film-length",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 89,
+        "disagree": 27
+      }
+    },
+    {
+      "id": "t1938",
+      "type": "perspective",
+      "body": "We happily binge eight hours of a series, then complain a film is two and a half.",
+      "parentId": "t1934",
+      "rootId": "t1934",
+      "topicIds": [
+        "movies-and-film--watching--film-length",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 105,
+        "disagree": 7
+      }
+    },
+    {
+      "id": "t1939",
+      "type": "perspective",
+      "body": "That's because you can pause a series. The cinema doesn't do toilet breaks.",
+      "parentId": "t1938",
+      "rootId": "t1934",
+      "topicIds": [
+        "movies-and-film--watching--film-length",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 24,
+        "disagree": 76
+      }
+    },
+    {
+      "id": "t1940",
+      "type": "idea",
+      "body": "Long films at the cinema should have an interval, like they used to.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--watching--film-length",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 39,
+        "disagree": 6
+      }
+    },
+    {
+      "id": "t1941",
+      "type": "perspective",
+      "body": "Ten minutes for a toilet and an ice cream. I'd love it.",
+      "parentId": "t1940",
+      "rootId": "t1940",
+      "topicIds": [
+        "movies-and-film--watching--film-length",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 7,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t1942",
+      "type": "perspective",
+      "body": "It breaks the spell. You'd lose the whole mood.",
+      "parentId": "t1940",
+      "rootId": "t1940",
+      "topicIds": [
+        "movies-and-film--watching--film-length",
+        "movies-and-film--watching",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 6,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t1943",
+      "type": "question",
+      "body": "Do the Oscars still matter to anyone outside Hollywood?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--awards--oscars",
+        "movies-and-film--awards",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1944",
+      "type": "perspective",
+      "body": "They matter to small films. A nomination can be the reason anyone watches it.",
+      "parentId": "t1943",
+      "rootId": "t1943",
+      "topicIds": [
+        "movies-and-film--awards--oscars",
+        "movies-and-film--awards",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 30,
+        "disagree": 34
+      }
+    },
+    {
+      "id": "t1945",
+      "type": "perspective",
+      "body": "Not really. I find out who won from a clip the next morning.",
+      "parentId": "t1943",
+      "rootId": "t1943",
+      "topicIds": [
+        "movies-and-film--awards--oscars",
+        "movies-and-film--awards",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 9,
+        "disagree": 13
+      }
+    },
+    {
+      "id": "t1946",
+      "type": "perspective",
+      "body": "They matter for arguments. Nothing gets people going like a wrong winner.",
+      "parentId": "t1943",
+      "rootId": "t1943",
+      "topicIds": [
+        "movies-and-film--awards--oscars",
+        "movies-and-film--awards",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 4,
+        "disagree": 17
+      }
+    },
+    {
+      "id": "t1947",
+      "type": "perspective",
+      "body": "The best film of the year almost never wins Best Picture.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--awards--oscars",
+        "movies-and-film--awards",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t1948",
+      "type": "perspective",
+      "body": "Look back ten years. Half the winners are films nobody rewatches.",
+      "parentId": "t1947",
+      "rootId": "t1947",
+      "topicIds": [
+        "movies-and-film--awards--oscars",
+        "movies-and-film--awards",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 71,
+        "disagree": 36
+      }
+    },
+    {
+      "id": "t1949",
+      "type": "perspective",
+      "body": "\"Best\" is personal. The Oscars are just one group's taste, and that's fine.",
+      "parentId": "t1947",
+      "rootId": "t1947",
+      "topicIds": [
+        "movies-and-film--awards--oscars",
+        "movies-and-film--awards",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 87,
+        "disagree": 28
+      }
+    },
+    {
+      "id": "t1950",
+      "type": "idea",
+      "body": "The Oscars should have an award for best stunts.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--awards--oscars",
+        "movies-and-film--awards",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 54,
+        "disagree": 22
+      }
+    },
+    {
+      "id": "t1951",
+      "type": "perspective",
+      "body": "Stunt teams risk their lives for the best scenes and never get on stage.",
+      "parentId": "t1950",
+      "rootId": "t1950",
+      "topicIds": [
+        "movies-and-film--awards--oscars",
+        "movies-and-film--awards",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 26,
+        "disagree": 7
+      }
+    },
+    {
+      "id": "t1952",
+      "type": "perspective",
+      "body": "Half the reason people go to action films is the stunts. Reward them.",
+      "parentId": "t1950",
+      "rootId": "t1950",
+      "topicIds": [
+        "movies-and-film--awards--oscars",
+        "movies-and-film--awards",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 39,
+        "disagree": 58
+      }
+    },
+    {
+      "id": "t1953",
+      "type": "question",
+      "body": "Should British awards favour British films?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--awards--baftas",
+        "movies-and-film--awards",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1954",
+      "type": "perspective",
+      "body": "Yes, a bit. If the BAFTAs don't champion British films, nobody will.",
+      "parentId": "t1953",
+      "rootId": "t1953",
+      "topicIds": [
+        "movies-and-film--awards--baftas",
+        "movies-and-film--awards",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1955",
+      "type": "perspective",
+      "body": "No. An award should go to the best film, wherever it's from.",
+      "parentId": "t1953",
+      "rootId": "t1953",
+      "topicIds": [
+        "movies-and-film--awards--baftas",
+        "movies-and-film--awards",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 17,
+        "disagree": 12
+      }
+    },
+    {
+      "id": "t1956",
+      "type": "perspective",
+      "body": "There's a separate British film category for exactly that reason. Leave the rest open.",
+      "parentId": "t1953",
+      "rootId": "t1953",
+      "topicIds": [
+        "movies-and-film--awards--baftas",
+        "movies-and-film--awards",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 18,
+        "disagree": 37
+      }
+    },
+    {
+      "id": "t1957",
+      "type": "question",
+      "body": "Who's more often right about a film, critics or audiences?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--awards--critics-vs-audiences",
+        "movies-and-film--awards",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1958",
+      "type": "perspective",
+      "body": "Critics see hundreds of films a year. They notice things we don't.",
+      "parentId": "t1957",
+      "rootId": "t1957",
+      "topicIds": [
+        "movies-and-film--awards--critics-vs-audiences",
+        "movies-and-film--awards",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 11,
+        "disagree": 38
+      }
+    },
+    {
+      "id": "t1959",
+      "type": "perspective",
+      "body": "Audiences. A film is made for people, not for people who write about it.",
+      "parentId": "t1957",
+      "rootId": "t1957",
+      "topicIds": [
+        "movies-and-film--awards--critics-vs-audiences",
+        "movies-and-film--awards",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1960",
+      "type": "perspective",
+      "body": "Audiences also made some truly awful films into hits.",
+      "parentId": "t1959",
+      "rootId": "t1957",
+      "topicIds": [
+        "movies-and-film--awards--critics-vs-audiences",
+        "movies-and-film--awards",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 22,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t1961",
+      "type": "perspective",
+      "body": "Neither. Time decides. Loads of classics flopped and got panned when they came out.",
+      "parentId": "t1957",
+      "rootId": "t1957",
+      "topicIds": [
+        "movies-and-film--awards--critics-vs-audiences",
+        "movies-and-film--awards",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 8,
+        "disagree": 18
+      }
+    },
+    {
+      "id": "t1962",
+      "type": "perspective",
+      "body": "Review scores have made people scared to take a chance on a film.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--awards--critics-vs-audiences",
+        "movies-and-film--awards",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 76,
+        "disagree": 15
+      }
+    },
+    {
+      "id": "t1963",
+      "type": "perspective",
+      "body": "Anything under a certain score and my mates won't even watch the trailer.",
+      "parentId": "t1962",
+      "rootId": "t1962",
+      "topicIds": [
+        "movies-and-film--awards--critics-vs-audiences",
+        "movies-and-film--awards",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 78,
+        "disagree": 56
+      }
+    },
+    {
+      "id": "t1964",
+      "type": "perspective",
+      "body": "They've saved me from a lot of bad Friday nights.",
+      "parentId": "t1962",
+      "rootId": "t1962",
+      "topicIds": [
+        "movies-and-film--awards--critics-vs-audiences",
+        "movies-and-film--awards",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 23,
+        "disagree": 95
+      }
+    },
+    {
+      "id": "t1965",
+      "type": "question",
+      "body": "Should everyone watch \"the classics\" even if they find them slow?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--classics",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1966",
+      "type": "perspective",
+      "body": "Yes. You can't understand modern films without knowing what they're copying.",
+      "parentId": "t1965",
+      "rootId": "t1965",
+      "topicIds": [
+        "movies-and-film--classics",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 14,
+        "disagree": 9
+      }
+    },
+    {
+      "id": "t1967",
+      "type": "perspective",
+      "body": "No. If it doesn't speak to you, it's not your classic. Find your own.",
+      "parentId": "t1965",
+      "rootId": "t1965",
+      "topicIds": [
+        "movies-and-film--classics",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 30,
+        "disagree": 11
+      }
+    },
+    {
+      "id": "t1968",
+      "type": "perspective",
+      "body": "Try one, at least. Some old films are faster and funnier than anything out now.",
+      "parentId": "t1965",
+      "rootId": "t1965",
+      "topicIds": [
+        "movies-and-film--classics",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 11,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t1969",
+      "type": "perspective",
+      "body": "Black and white films aren't boring. People just haven't watched a good one.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--classics",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 5,
+        "disagree": 7
+      }
+    },
+    {
+      "id": "t1970",
+      "type": "perspective",
+      "body": "Watched 12 Angry Men expecting to nap. Didn't blink for 90 minutes.",
+      "parentId": "t1969",
+      "rootId": "t1969",
+      "topicIds": [
+        "movies-and-film--classics",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 107,
+        "disagree": 25
+      }
+    },
+    {
+      "id": "t1971",
+      "type": "perspective",
+      "body": "Some of them really are slow. It's fine to say so.",
+      "parentId": "t1969",
+      "rootId": "t1969",
+      "topicIds": [
+        "movies-and-film--classics",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 0
+      }
+    },
+    {
+      "id": "t1972",
+      "type": "question",
+      "body": "Does The Godfather live up to the hype if you watch it for the first time now?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--classics--the-godfather",
+        "movies-and-film--classics",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1973",
+      "type": "perspective",
+      "body": "Yes. It's not a gangster film, it's a film about a family business going bad.",
+      "parentId": "t1972",
+      "rootId": "t1972",
+      "topicIds": [
+        "movies-and-film--classics--the-godfather",
+        "movies-and-film--classics",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 19,
+        "disagree": 20
+      }
+    },
+    {
+      "id": "t1974",
+      "type": "perspective",
+      "body": "It's slow at first. Then you realise you've been watching a man change completely.",
+      "parentId": "t1972",
+      "rootId": "t1972",
+      "topicIds": [
+        "movies-and-film--classics--the-godfather",
+        "movies-and-film--classics",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 50,
+        "disagree": 25
+      }
+    },
+    {
+      "id": "t1975",
+      "type": "perspective",
+      "body": "Honestly, I respected it more than I enjoyed it.",
+      "parentId": "t1972",
+      "rootId": "t1972",
+      "topicIds": [
+        "movies-and-film--classics--the-godfather",
+        "movies-and-film--classics",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 24,
+        "disagree": 38
+      }
+    },
+    {
+      "id": "t1976",
+      "type": "perspective",
+      "body": "That's how a lot of people feel the first time. The second watch is different.",
+      "parentId": "t1975",
+      "rootId": "t1972",
+      "topicIds": [
+        "movies-and-film--classics--the-godfather",
+        "movies-and-film--classics",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1977",
+      "type": "question",
+      "body": "Should old films with offensive bits be edited, or left as they were?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--classics--films-that-aged-badly",
+        "movies-and-film--classics",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1978",
+      "type": "perspective",
+      "body": "Left alone, with a note before it. You can't learn from a past you've cleaned up.",
+      "parentId": "t1977",
+      "rootId": "t1977",
+      "topicIds": [
+        "movies-and-film--classics--films-that-aged-badly",
+        "movies-and-film--classics",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 27,
+        "disagree": 24
+      }
+    },
+    {
+      "id": "t1979",
+      "type": "perspective",
+      "body": "Edited for kids' versions, left alone for everyone else.",
+      "parentId": "t1977",
+      "rootId": "t1977",
+      "topicIds": [
+        "movies-and-film--classics--films-that-aged-badly",
+        "movies-and-film--classics",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 22,
+        "disagree": 82
+      }
+    },
+    {
+      "id": "t1980",
+      "type": "perspective",
+      "body": "Leave it. If it's that bad, people will stop watching it on their own.",
+      "parentId": "t1977",
+      "rootId": "t1977",
+      "topicIds": [
+        "movies-and-film--classics--films-that-aged-badly",
+        "movies-and-film--classics",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 6,
+        "disagree": 29
+      }
+    },
+    {
+      "id": "t1981",
+      "type": "perspective",
+      "body": "Plenty of \"classic\" comedies wouldn't get made now, and that's mostly a good thing.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--classics--films-that-aged-badly",
+        "movies-and-film--classics",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 93,
+        "disagree": 26
+      }
+    },
+    {
+      "id": "t1982",
+      "type": "perspective",
+      "body": "Some of the jokes were just being cruel to whoever wasn't in the room.",
+      "parentId": "t1981",
+      "rootId": "t1981",
+      "topicIds": [
+        "movies-and-film--classics--films-that-aged-badly",
+        "movies-and-film--classics",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 104,
+        "disagree": 6
+      }
+    },
+    {
+      "id": "t1983",
+      "type": "perspective",
+      "body": "Comedy is meant to push it. Some great films came from that.",
+      "parentId": "t1981",
+      "rootId": "t1981",
+      "topicIds": [
+        "movies-and-film--classics--films-that-aged-badly",
+        "movies-and-film--classics",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 15,
+        "disagree": 55
+      }
+    },
+    {
+      "id": "t1984",
+      "type": "question",
+      "body": "Why is a film that makes $300 million sometimes called a flop?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--industry--box-office",
+        "movies-and-film--industry",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1985",
+      "type": "perspective",
+      "body": "Because it cost $250 million to make and the same again to advertise.",
+      "parentId": "t1984",
+      "rootId": "t1984",
+      "topicIds": [
+        "movies-and-film--industry--box-office",
+        "movies-and-film--industry",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 5,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t1986",
+      "type": "perspective",
+      "body": "And the cinemas keep about half of the ticket money.",
+      "parentId": "t1985",
+      "rootId": "t1984",
+      "topicIds": [
+        "movies-and-film--industry--box-office",
+        "movies-and-film--industry",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 12,
+        "disagree": 44
+      }
+    },
+    {
+      "id": "t1987",
+      "type": "perspective",
+      "body": "Because studios only care if it can start a franchise.",
+      "parentId": "t1984",
+      "rootId": "t1984",
+      "topicIds": [
+        "movies-and-film--industry--box-office",
+        "movies-and-film--industry",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 6,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1988",
+      "type": "perspective",
+      "body": "Mid-budget films are disappearing. It's either tiny or enormous now.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--industry--box-office",
+        "movies-and-film--industry",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 3,
+        "disagree": 0
+      }
+    },
+    {
+      "id": "t1989",
+      "type": "perspective",
+      "body": "The kind of grown-up thriller my parents saw every weekend barely gets made.",
+      "parentId": "t1988",
+      "rootId": "t1988",
+      "topicIds": [
+        "movies-and-film--industry--box-office",
+        "movies-and-film--industry",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1990",
+      "type": "perspective",
+      "body": "They didn't disappear, they moved to streaming.",
+      "parentId": "t1988",
+      "rootId": "t1988",
+      "topicIds": [
+        "movies-and-film--industry--box-office",
+        "movies-and-film--industry",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t1991",
+      "type": "question",
+      "body": "Should actors be allowed to sell their face to be used by AI forever?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--industry--ai-in-film",
+        "movies-and-film--industry",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t1992",
+      "type": "perspective",
+      "body": "It's their face. If they want to sell it, that's their choice.",
+      "parentId": "t1991",
+      "rootId": "t1991",
+      "topicIds": [
+        "movies-and-film--industry--ai-in-film",
+        "movies-and-film--industry",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 11,
+        "disagree": 9
+      }
+    },
+    {
+      "id": "t1993",
+      "type": "perspective",
+      "body": "Young actors will be pressured into signing it away before they know what it's worth.",
+      "parentId": "t1991",
+      "rootId": "t1991",
+      "topicIds": [
+        "movies-and-film--industry--ai-in-film",
+        "movies-and-film--industry",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 5,
+        "disagree": 9
+      }
+    },
+    {
+      "id": "t1994",
+      "type": "perspective",
+      "body": "That's exactly what the strikes were about.",
+      "parentId": "t1993",
+      "rootId": "t1991",
+      "topicIds": [
+        "movies-and-film--industry--ai-in-film",
+        "movies-and-film--industry",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 24,
+        "disagree": 15
+      }
+    },
+    {
+      "id": "t1995",
+      "type": "perspective",
+      "body": "The audience will get bored of a digital actor who never ages. Real people change, that's the point.",
+      "parentId": "t1991",
+      "rootId": "t1991",
+      "topicIds": [
+        "movies-and-film--industry--ai-in-film",
+        "movies-and-film--industry",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 81,
+        "disagree": 17
+      }
+    },
+    {
+      "id": "t1996",
+      "type": "perspective",
+      "body": "AI won't replace great films, it'll replace the forgettable ones.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--industry--ai-in-film",
+        "movies-and-film--industry",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 1,
+        "disagree": 1
+      }
+    },
+    {
+      "id": "t1997",
+      "type": "perspective",
+      "body": "The cheap sequel nobody asked for is the first thing that goes.",
+      "parentId": "t1996",
+      "rootId": "t1996",
+      "topicIds": [
+        "movies-and-film--industry--ai-in-film",
+        "movies-and-film--industry",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 49,
+        "disagree": 41
+      }
+    },
+    {
+      "id": "t1998",
+      "type": "perspective",
+      "body": "The forgettable ones are where most film crews earn their living.",
+      "parentId": "t1996",
+      "rootId": "t1996",
+      "topicIds": [
+        "movies-and-film--industry--ai-in-film",
+        "movies-and-film--industry",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 19,
+        "disagree": 2
+      }
+    },
+    {
+      "id": "t1999",
+      "type": "perspective",
+      "body": "That's the part people miss. It's not the stars who lose out.",
+      "parentId": "t1998",
+      "rootId": "t1996",
+      "topicIds": [
+        "movies-and-film--industry--ai-in-film",
+        "movies-and-film--industry",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 70,
+        "disagree": 29
+      }
+    },
+    {
+      "id": "t2000",
+      "type": "idea",
+      "body": "Cinemas should charge less for a Tuesday afternoon than a Saturday night.",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--industry--film-tickets",
+        "movies-and-film--industry",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 49,
+        "disagree": 35
+      }
+    },
+    {
+      "id": "t2001",
+      "type": "perspective",
+      "body": "Half-empty screens at full price make no sense.",
+      "parentId": "t2000",
+      "rootId": "t2000",
+      "topicIds": [
+        "movies-and-film--industry--film-tickets",
+        "movies-and-film--industry",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 16,
+        "disagree": 4
+      }
+    },
+    {
+      "id": "t2002",
+      "type": "perspective",
+      "body": "Some already do cheap days, and they're always busy.",
+      "parentId": "t2000",
+      "rootId": "t2000",
+      "topicIds": [
+        "movies-and-film--industry--film-tickets",
+        "movies-and-film--industry",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": 1,
+      "seedVotes": {
+        "agree": 43,
+        "disagree": 14
+      }
+    },
+    {
+      "id": "t2003",
+      "type": "perspective",
+      "body": "Then everyone goes on Tuesday and Saturday gets dearer.",
+      "parentId": "t2000",
+      "rootId": "t2000",
+      "topicIds": [
+        "movies-and-film--industry--film-tickets",
+        "movies-and-film--industry",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "stance": -1,
+      "seedVotes": {
+        "agree": 73,
+        "disagree": 60
+      }
+    },
+    {
+      "id": "t2004",
+      "type": "question",
+      "body": "What makes a cinema trip worth the money for you?",
+      "parentId": null,
+      "rootId": null,
+      "topicIds": [
+        "movies-and-film--industry--film-tickets",
+        "movies-and-film--industry",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true
+    },
+    {
+      "id": "t2005",
+      "type": "perspective",
+      "body": "A packed room laughing or screaming together. You can't get that at home.",
+      "parentId": "t2004",
+      "rootId": "t2004",
+      "topicIds": [
+        "movies-and-film--industry--film-tickets",
+        "movies-and-film--industry",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 3
+      }
+    },
+    {
+      "id": "t2006",
+      "type": "perspective",
+      "body": "A good seat and a screen so big I forget my phone exists.",
+      "parentId": "t2004",
+      "rootId": "t2004",
+      "topicIds": [
+        "movies-and-film--industry--film-tickets",
+        "movies-and-film--industry",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 17,
+        "disagree": 14
+      }
+    },
+    {
+      "id": "t2007",
+      "type": "perspective",
+      "body": "Going with someone. The best part is talking about it on the walk home.",
+      "parentId": "t2004",
+      "rootId": "t2004",
+      "topicIds": [
+        "movies-and-film--industry--film-tickets",
+        "movies-and-film--industry",
+        "movies-and-film"
+      ],
+      "authorName": "Thoughts Team",
+      "isSeed": true,
+      "seedVotes": {
+        "agree": 2,
+        "disagree": 0
       }
     }
   ]

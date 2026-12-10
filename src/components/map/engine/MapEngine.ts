@@ -78,6 +78,12 @@ interface NodeView {
   /** hot-zone glow behind the bubble (animated towards heatTarget) */
   heat: number;
   heatTarget: number;
+  /** 0 = on your current path (full glow), 1 = off it (hollow outline, still readable) */
+  hollow: number;
+  /** the hollow (dotted outline) look, made the first time this bubble leaves the path */
+  shell?: Sprite;
+  /** what the shell is drawn from */
+  shellKey: { rim: string; topic: boolean; seed: number };
   halo?: Sprite;
   /** sparks drifting off the busiest bubbles */
   embers?: Sprite[];
@@ -146,6 +152,8 @@ export class MapEngine {
   /** Focus mode: only this topic and everything inside it stays on the map */
   private focusId: string | null = null;
   private focusSet: Set<string> | null = null;
+  /** Which bubbles are on the path you're taking (memo, cleared when the trail or graph changes) */
+  private pathMemo = new Map<string, boolean>();
   private calm = 0;
   /** 0 = full effects; 1 and 2 trade sparkle for smoothness on slower devices */
   private quality = 0;
@@ -261,6 +269,7 @@ export class MapEngine {
   setGraph(graph: MapGraph, camera: Camera | null, expanded: string[] = [], keepTrail = false) {
     const trail = keepTrail ? this.trailId : null;
     this.graph = graph;
+    this.pathMemo.clear();
     this.pendingCamera = camera;
     this.pendingExpanded = expanded;
     this.expanded.clear();
@@ -313,6 +322,7 @@ export class MapEngine {
   private setTrail(id: string | null) {
     if (id === this.trailId) return;
     this.trailId = id;
+    this.pathMemo.clear();
     this.cb.onTrail?.(id);
   }
 
@@ -323,6 +333,7 @@ export class MapEngine {
   mergeGraph(graph: MapGraph) {
     const old = this.graph;
     this.graph = graph;
+    this.pathMemo.clear();
     if (this.focusId) this.focusSet = graph.nodes.has(this.focusId) ? this.subtree(this.focusId) : null;
     if (!this.ready || !old) return;
     for (const n of graph.nodes.values()) {
@@ -371,6 +382,28 @@ export class MapEngine {
       stack.push(...(g.nodes.get(cur)?.children ?? []));
     }
     return out;
+  }
+
+  /**
+   * On the path you're taking: the level you're on, everything inside it, and the levels
+   * above it. With no path (the overview) everything counts as on it.
+   */
+  private onPath(id: string): boolean {
+    const trail = this.trailId;
+    const g = this.graph;
+    if (!trail || !g) return true;
+    let hit = this.pathMemo.get(id);
+    if (hit !== undefined) return hit;
+    hit = false;
+    for (let n = g.nodes.get(id); n; n = n.parentId ? g.nodes.get(n.parentId) : undefined) {
+      if (n.id === trail) {
+        hit = true;
+        break;
+      }
+    }
+    if (!hit) hit = ancestors(g, trail).includes(id);
+    this.pathMemo.set(id, hit);
+    return hit;
   }
 
   /** Show only one type of thought (question, idea, perspective), or all of them (null). */
@@ -728,6 +761,8 @@ export class MapEngine {
       dynamic,
       heat: 0,
       heatTarget: 0,
+      hollow: 0,
+      shellKey: { rim: look.rim, topic: isTopic, seed },
       fx: 0,
       fy: 0,
     };
@@ -1516,6 +1551,9 @@ export class MapEngine {
       // cursor (during a fly or drag) don't pulse.
       v.hover = lerp(v.hover, camMoving ? 0 : v.hoverTarget, 1 - Math.pow(0.85, dt / 16.7));
       v.size = lerp(v.size, v.sizeTarget, 1 - Math.pow(0.88, dt / 16.7));
+      // Off your path: ease into the hollow look (and back when you step onto it).
+      v.hollow = lerp(v.hollow, this.onPath(n.id) ? 0 : 1, 1 - Math.pow(0.9, dt / 16.7));
+      if (v.hollow < 0.002) v.hollow = 0;
 
       // Calm float; the open conversation holds still so it's easy to read.
       const amp = Math.min(n.kind === "root" ? 7 : 5, floatCap) * motion * (1 - this.stillness);
@@ -1554,7 +1592,8 @@ export class MapEngine {
       const pop = v.dynamic ? 0.6 + 0.4 * easeOutCubic(v.bloom) : 1;
       v.c.position.set(v.p.x, v.p.y);
       // No size jump on select, and only a whisper of growth on hover.
-      v.c.scale.set(pop * v.size * (1 + 0.02 * v.hover));
+      // Hollow bubbles step back a touch, so the path reads as the foreground.
+      v.c.scale.set(pop * v.size * (1 + 0.02 * v.hover) * (1 - 0.06 * v.hollow));
       v.c.alpha = v.alpha * (v.dynamic ? Math.min(1, v.bloom * 1.5) : 1);
       v.c.eventMode = v.c.alpha > 0.4 ? "static" : "none";
       if (this.focusSet && !this.focusSet.has(n.id)) v.c.eventMode = "none";
@@ -1565,11 +1604,27 @@ export class MapEngine {
       const stretch = Math.sin(t * 0.00033 * v.freq + v.phase * 2.3) * 0.025 * m;
       const base = v.r / TEX_RADIUS;
       v.bubble.scale.set(base * (1 + stretch), base * (1 - stretch));
+      if (v.hollow > 0 && !v.shell) {
+        const k = v.shellKey;
+        v.shell = new Sprite(this.textures.hollow(k.rim, k.topic, k.seed));
+        v.shell.anchor.set(0.5);
+        v.c.addChildAt(v.shell, 1);
+      }
+      if (v.shell) {
+        v.shell.visible = v.hollow > 0;
+        v.shell.alpha = v.hollow;
+        v.shell.rotation = v.bubble.rotation;
+        v.shell.scale.copyFrom(v.bubble.scale);
+      }
+      v.bubble.alpha = 1 - v.hollow;
+      v.bubble.visible = v.hollow < 1 - 0.002;
 
       const legible = n.kind === "root" ? 1 : smoothstep(6.5, 9.5, v.font * s);
-      v.label.alpha = smoothstep(0.35, 0.8, v.alpha) * legible;
+      // Off-path text stays readable, just quieter.
+      const quiet = 1 - 0.3 * v.hollow;
+      v.label.alpha = smoothstep(0.35, 0.8, v.alpha) * legible * quiet;
       if (v.eyebrow) v.eyebrow.alpha = v.label.alpha;
-      if (v.badge) v.badge.alpha = 0.75 * smoothstep(0.35, 0.8, v.alpha) * (n.kind === "root" ? 1 : legible);
+      if (v.badge) v.badge.alpha = 0.75 * smoothstep(0.35, 0.8, v.alpha) * (n.kind === "root" ? 1 : legible) * quiet;
       // Territory names stay readable at any zoom, like region names on a map.
       if (n.kind === "root") {
         const k = Math.max(1, 15 / (v.font * s * v.c.scale.x));
@@ -1581,7 +1636,7 @@ export class MapEngine {
         v.heat = lerp(v.heat, v.heatTarget, 1 - Math.pow(0.97, dt / 16.7));
         // A slow breath, like embers; still for reduced motion.
         const breath = 0.82 + 0.18 * Math.sin(t * 0.0011 * v.freq + v.phase) * motion;
-        v.halo.alpha = v.c.alpha * v.heat * breath * (n.kind === "thought" ? 0.55 : 0.8);
+        v.halo.alpha = v.c.alpha * v.heat * breath * (n.kind === "thought" ? 0.55 : 0.8) * (1 - v.hollow);
         // The glow reaches past the bubble's edge, wider the hotter it is.
         v.halo.position.set(v.p.x, v.p.y);
         // Zoomed out, topic glows spread wider so hot zones read across the whole map.
@@ -1592,7 +1647,7 @@ export class MapEngine {
       if (v.embers && this.quality === 0) {
         // Each spark rises from the rim, drifts outward and fades, then starts again.
         const R = v.r * v.c.scale.x;
-        const strength = smoothstep(0.55, 0.9, v.heat) * v.c.alpha;
+        const strength = smoothstep(0.55, 0.9, v.heat) * v.c.alpha * (1 - v.hollow);
         const dot = Math.max(3 / s, R * 0.05) / 64;
         v.embers.forEach((e, i) => {
           const period = 4200 + i * 730;
@@ -1700,11 +1755,13 @@ export class MapEngine {
           }
         }
       }
+      // Connectors that leave your path fade back with the hollow bubbles.
+      const away = Math.max(a.hollow, b.hollow);
       ev.g.visible = true;
-      ev.g.alpha = vis;
+      ev.g.alpha = vis * (1 - 0.7 * away);
 
       // A soft light travels along each connector.
-      if (pulses && ev.width && vis > 0.3) {
+      if (pulses && ev.width && vis > 0.3 && away < 0.5) {
         if (!ev.pulse) {
           ev.pulse = new Sprite(this.textures.glow("#FFFFFF"));
           ev.pulse.anchor.set(0.5);

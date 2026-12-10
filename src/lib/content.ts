@@ -37,6 +37,24 @@ export function voteTotals(
   };
 }
 
+/**
+ * Topics that moved when Movies & Film became its own territory (10 Dec 2026). Saved follows
+ * and people's thoughts that still point at the old ids are read as the new ones.
+ */
+const MOVED_TOPICS: Record<string, string> = {
+  "culture--film": "movies-and-film",
+  "culture--film--horror": "movies-and-film--genres--horror",
+  "culture--film--superheroes": "movies-and-film--genres--superheroes",
+  "culture--film--superheroes--marvel": "movies-and-film--genres--superheroes--marvel",
+  "culture--film--superheroes--marvel--spider-man": "movies-and-film--genres--superheroes--marvel--spider-man",
+  "culture--film--animation": "movies-and-film--genres--animation",
+  "culture--film--animation--pixar": "movies-and-film--genres--animation--pixar",
+  "culture--film--cinema-trips": "movies-and-film--watching--cinema-trips",
+  "culture--film--remakes-and-sequels": "movies-and-film--franchises--remakes-and-sequels",
+};
+export const currentTopicId = (id: string) => MOVED_TOPICS[id] ?? id;
+export const currentTopicIds = (ids: string[]) => [...new Set(ids.map(currentTopicId))];
+
 export const topicsById = new Map<string, Topic>(SEED.topics.map((t) => [t.id, t]));
 
 export const rootTopics = SEED.topics.filter((t) => t.parentId === null);
