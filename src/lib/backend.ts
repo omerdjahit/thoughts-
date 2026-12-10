@@ -1,5 +1,6 @@
 import type { Contribution, ContributionType, VoteValue } from "./types";
 import { supabase } from "./supabase";
+import { currentTopicIds } from "./content";
 import type { Debate, DebateTurn, Side, Verdict } from "./debate";
 
 /**
@@ -33,7 +34,7 @@ export function fromRow(r: ContributionRow): Contribution {
     body: r.body,
     parentId: r.parent_id,
     rootId: r.root_id,
-    topicIds: r.topic_ids,
+    topicIds: currentTopicIds(r.topic_ids),
     authorId: r.author_id,
     authorName: r.author_name,
     createdAt: r.created_at,

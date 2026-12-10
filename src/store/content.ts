@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { SEED, voteTotals } from "@/lib/content";
+import { SEED, currentTopicIds, voteTotals } from "@/lib/content";
 import { canVote, type Contribution, type ContributionType, type VoteValue } from "@/lib/types";
 import { backendEnabled } from "@/lib/supabase";
 import * as backend from "@/lib/backend";
@@ -318,7 +318,7 @@ export const useContent = create<ContentState>()(
           myVotes: votes,
           saved: { ...s.saved, ...Object.fromEntries(saved.map((id) => [id, true as const])) },
           followedTopics: follows.length
-            ? Object.fromEntries(follows.map((id) => [id, true as const]))
+            ? Object.fromEntries(currentTopicIds(follows).map((id) => [id, true as const]))
             : s.followedTopics,
         })),
 
@@ -337,8 +337,11 @@ export const useContent = create<ContentState>()(
       }),
       merge: (persisted, current) => {
         const p = (persisted ?? {}) as Partial<ContentState>;
-        const myReplies = p.myReplies ?? [];
-        return { ...current, ...p, myReplies, contributions: combine(myReplies, current.remote) };
+        const myReplies = (p.myReplies ?? []).map((c) => ({ ...c, topicIds: currentTopicIds(c.topicIds) }));
+        const followed = p.followedTopics
+          ? { followedTopics: Object.fromEntries(currentTopicIds(Object.keys(p.followedTopics)).map((id) => [id, true as const])) }
+          : {};
+        return { ...current, ...p, ...followed, myReplies, contributions: combine(myReplies, current.remote) };
       },
     },
   ),

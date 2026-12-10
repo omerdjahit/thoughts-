@@ -1018,17 +1018,18 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P: Studies show their brains react to our smell like it's family. I'll take it.
   - P: Cats are the ones who just love the food.
 
-## Culture
-**Film**
+## Movies & Film
+**Industry**
 - Q: Are films getting worse or are we just watching worse films?
   - P: The big films are worse. The small films are better than ever.
   - P: Everything is a sequel now. That says a lot.
 
-**Film / Horror**
+**Genres / Horror**
 - P: Horror is the most creative film genre right now.
   - P[+]: Small budgets force big ideas.
   - P[-]: For every great one there are ten jump-scare factories.
 
+## Culture
 **TV / Reality TV**
 - Q: Is reality TV a guilty pleasure or a mirror of society?
   - P: Both. That's what makes it so watchable.
@@ -1436,24 +1437,25 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P[+]: Seeing 12.5% added at the end always feels like a trick.
   - P[-]: Tipping lets you reward someone who was actually great.
 
-## Culture
-**Film / Superheroes / Marvel**
+## Movies & Film
+**Genres / Superheroes / Marvel**
 - Q: Has the superhero era made films worse?
   - P: It's made cinemas only show one kind of film. That's the problem, not the films.
   - P: Some of them are great films. Snobbery about genre is old.
   - P: Twenty years of the same story with different costumes. I'm tired.
 
-**Film / Superheroes / Marvel / Spider-Man**
+**Genres / Superheroes / Marvel / Spider-Man**
 - Q: Why is Spider-Man the superhero everyone loves most?
   - P: He's a kid with rent problems and homework. He's the only one who feels like us.
   - P: Great power, great responsibility. Still the best line in any of them.
   - P: Into the Spider-Verse is the best superhero film ever made. Not up for debate.
 
-**Film / Animation / Pixar**
+**Genres / Animation / Pixar**
 - P: The best Pixar films are made for adults and allowed to be watched by children.
   - P[+]: The first ten minutes of Up wrecked me at 30 more than at 10.
   - P[-]: They're for kids first. Adults just finally admit they enjoy them.
 
+## Culture
 **TV / Reality TV / Love Island**
 - Q: Is Love Island a guilty pleasure or a genuine look at how people date now?
   - P: It's a social experiment where everyone is too attractive for it to be real.
@@ -2200,7 +2202,8 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P[-]: People buy books for the cover photo and never read them.
     - P: Some of them will read them. That's still more readers.
 
-**Film / Cinema trips**
+## Movies & Film
+**Watching / Cinema trips**
 - Q: Is going to the cinema still worth it?
   - P: For big films, yes. Some things need a huge screen and loud sound.
     - P[+]: Watched a space film on a laptop once. Felt like I'd cheated.
@@ -2210,7 +2213,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
 - P: People talking in the cinema should be removed by a trapdoor.
   - P[+]: And people who check their phone with full brightness.
 
-**Film / Remakes and sequels**
+**Franchises / Remakes and sequels**
 - Q: Why are there so many remakes and sequels?
   - P: They're safer. A known name means a known audience.
   - P: Films cost a fortune now. Nobody wants to gamble on an original.
@@ -2218,6 +2221,7 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P: Audiences say they want originals and then go see the sequel.
     - P[+]: We vote with our tickets, and we keep voting for part 4.
 
+## Culture
 **Language / Slang**
 - Q: Does slang make language richer or lazier?
   - P: Richer. Every generation invents words for feelings the old words missed.
@@ -2388,6 +2392,317 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
   - P: It's not just about the job. Living away and meeting people changed me.
   - P[-]: Too many people go because it's expected, not because they want to.
 
+## Movies & Film
+**Genres / Horror / Slow-burn horror**
+- Q: Is a horror film scarier when you never see the monster?
+  - P: Yes. Your imagination will always build something worse than the effects team can.
+    - P[+]: Jaws barely shows the shark because it kept breaking, and it's scarier for it.
+  - P: Up to a point. If you never see anything, it starts to feel like a cheat.
+  - P: The scariest bit of any horror is the quiet before the scare, not the scare.
+- P: The best horror films are really about grief, and the ghost is just how they say it.
+  - P[+]: Hereditary is a film about a family falling apart that happens to have a demon in it.
+  - P[-]: Sometimes a ghost is just a ghost and people over-read everything.
+    - P: Fair, but the ones people still talk about years later are usually about something.
+
+**Genres / Sci-fi**
+- Q: Does good sci-fi predict the future, or just warn us about it?
+  - P: Warn. It's always really about the time it was made in.
+    - P[+]: Every robot film from the 80s is about factory jobs, not robots.
+  - P: Both. Video calls, tablets and talking computers all showed up on screen first.
+  - P: The best ones don't care about gadgets. They ask what stays human when everything else changes.
+- P: Practical effects still look better than CGI, even decades later.
+  - P[+]: The original Alien still holds up. Plenty of 2015 CGI already looks like a video game.
+  - P[-]: Great CGI is invisible. We only notice the bad stuff and decide it's all bad.
+    - P[+]: That's the thing. Nobody clocks the CGI that works.
+
+**Genres / Romcoms**
+- Q: Why did romcoms disappear from cinemas?
+  - P: Streaming took them. They're perfect sofa films, so they never needed a big screen.
+  - P: Studios only want films that sell around the world. A joke about English dating doesn't travel like an explosion does.
+  - P[-]: They didn't disappear, they just stopped being good. People still go to a good one.
+- P: Romcoms set unrealistic expectations about love.
+  - P[+]: Nobody runs through an airport. You'd be arrested.
+  - P[-]: So do action films about car chases. Everyone knows it's a story.
+    - P: Fair, but nobody plans their life around a car chase.
+
+**Genres / Animation / Studio Ghibli**
+- P: Ghibli films are proof that a film doesn't need a villain to be gripping.
+  - P[+]: My Neighbour Totoro is just two girls missing their mum, and it's completely gripping.
+  - P[-]: Most Ghibli films have a villain, they just let them be complicated.
+- Q: Should hand-drawn animation be protected from AI?
+  - P: Yes. The point is that someone drew every frame. Take that away and it's just a cartoon.
+  - P: The audience can't tell and most won't care. The tools will win either way.
+    - P[-]: People said that about vinyl and film photography too.
+
+**Genres / Animation / Animation is for everyone**
+- P: Calling animation a genre is like calling paint a genre.
+  - P[+]: It's a way of making films. Some are for kids, some are definitely not.
+  - P[-]: Most of it is aimed at families. That's just honest.
+- Q: Why don't animated films win Best Picture?
+  - P: The voters still see them as kids' films, whatever they say.
+  - P: There's a separate award for them, so voters feel they've already been "covered".
+
+**Genres / Superheroes / Superhero fatigue**
+- Q: Is superhero fatigue real, or are people just tired of bad superhero films?
+  - P: Bad ones. A good one still fills every seat.
+    - P[+]: Nobody had fatigue during Spider-Verse.
+  - P: Real. Thirty films that all link up feels like homework now.
+    - P[+]: I need to have watched three TV shows to follow the plot. No thanks.
+  - P: Both. The bad ones made people stop going, and the habit doesn't come back.
+
+**Directors**
+- Q: Do you pick films by the director or by the actors?
+  - P: Director. Actors can be in anything. A good director has a taste you can trust.
+  - P: Actors. I've never once checked who directed something.
+  - P: The trailer. Whatever the trailer makes me feel, that's the decision.
+- P: A director's early, cheap films are often better than their big-budget ones.
+  - P[+]: Limits force good choices. Money lets you film every bad idea too.
+  - P[-]: Some directors only become great once they can afford their ideas.
+
+**Directors / Christopher Nolan**
+- Q: Is Christopher Nolan a genius or just very good at seeming clever?
+  - P: Genius. Nobody else makes films that big that also make you think.
+  - P: The ideas are big, but the characters are often a bit cold.
+    - P[+]: I've never cried at a Nolan film. Amazed, yes. Cried, no.
+  - P: Both. Seeming clever on that scale is its own kind of genius.
+- P: Nolan's dialogue is too quiet and the music is too loud.
+  - P[+]: I watch his films with subtitles on at home and I'm not ashamed.
+  - P[-]: That's on purpose. You're meant to feel it, not catch every word.
+    - P[-]: If I can't hear the plot, it's not a choice, it's a mistake.
+
+**Directors / Christopher Nolan / Oppenheimer**
+- Q: Did a three-hour film about physicists really need to be seen at the cinema?
+  - P: Yes. The test scene in a full, silent room was the most tense I've ever felt in a cinema.
+  - P: It would've been just as good at home with the volume up.
+    - P[-]: At home you'd have checked your phone three times during the talking bits.
+- P: Oppenheimer proved audiences will turn up for a serious film if it feels like an event.
+  - P[+]: Barbenheimer made going to the cinema fun again for a summer.
+  - P[-]: It proved Nolan can sell a serious film. Most directors can't.
+
+**Directors / Christopher Nolan / Interstellar**
+- Q: Is Interstellar a great film or just a great soundtrack?
+  - P: The docking scene with that organ music is one of the best moments in film. Both.
+  - P: The love-is-a-dimension bit loses me every time.
+    - P[-]: That's the whole point of the film. Without it it's just a space trip.
+  - P: The water planet scene with the ticking clock makes it great all by itself.
+
+**Directors / Greta Gerwig**
+- P: Barbie was a much smarter film than anyone expected it to be.
+  - P[+]: A film about a doll that had grown men talking about their feelings. That's clever.
+  - P[-]: It was a two-hour advert with a few good speeches in it.
+    - P: Can be both. Most great films are selling something.
+- Q: Is Little Women the best version of a story that's been made many times?
+  - P: Yes. Telling it out of order made the ending hit so much harder.
+  - P: The 1994 one is warmer. This one is cleverer.
+
+**Directors / Quentin Tarantino**
+- Q: Does Tarantino still deserve the hype?
+  - P: Yes. Every film is a party he's thrown for himself, and you're invited.
+  - P: The dialogue is great but the violence is just showing off now.
+  - P: Pulp Fiction changed how films could be put together. That buys you hype for life.
+- I: Directors should be allowed exactly ten films, like Tarantino says. Then stop while you're good.
+  - P[+]: Every great director has a few late films nobody needed.
+  - P[-]: Some of the best films ever were made by people in their seventies.
+
+**Directors / Denis Villeneuve / Dune**
+- Q: Is Dune the best sci-fi film of the decade, or just the best-looking one?
+  - P: Best-looking, easily. The story is a lot of people staring at each other in sand.
+    - P[-]: The staring is the point. It's a film about waiting for power.
+  - P: Best, full stop. It made a "can't be filmed" book work.
+  - P: The sound design alone makes it worth seeing on the biggest screen you can find.
+- P: Villeneuve is proof that you can make blockbusters without treating the audience like they're stupid.
+  - P[+]: No jokes every two minutes. He trusts you to sit with it.
+  - P[-]: Slow isn't the same as smart. Some of it just drags.
+
+**Directors / British directors**
+- Q: Who's the best British director working today?
+  - P: Steve McQueen. Every film he makes is hard to watch and impossible to forget.
+  - P: Edgar Wright. Nobody edits a joke like him.
+    - P[+]: Shaun of the Dead is the most British film ever made.
+  - P: Christopher Nolan, whether people count him as British or not.
+- P: Britain makes great small films and then loses its best people to Hollywood.
+  - P[+]: You can't make a big film here without American money.
+  - P[-]: The big Hollywood films are mostly shot at studios just outside London anyway.
+
+**Franchises / Star Wars**
+- Q: Should Star Wars have stopped after the first three films?
+  - P: Yes. Everything since has been chasing that first feeling.
+  - P: No. Andor is some of the best writing the whole thing has ever had.
+    - P[+]: Andor is proof the universe works when it grows up a bit.
+  - P: The prequels got hated, and now a whole generation loves them. Give everything twenty years.
+- P: Star Wars is better on TV than in cinemas now.
+  - P[+]: The shows have room to breathe. The films have to please everyone.
+  - P[-]: Some of the shows were very long and very empty.
+
+**Franchises / James Bond**
+- Q: Who should be the next James Bond?
+  - P: Someone nobody's heard of. That's how Connery and Craig started.
+  - P: It doesn't matter who it is. It matters whether they let Bond be a bit old-fashioned or fix him.
+  - P[-]: Maybe the answer is no one. Let it rest for a while.
+    - P: It never rests. It's a business, and the business needs a Bond.
+- P: Casino Royale is the best Bond film because it's the only one where he can lose.
+  - P[+]: The poker scene is more tense than most car chases.
+  - P[-]: Goldfinger is the blueprint. Everything else is a copy.
+
+**Franchises / Harry Potter**
+- Q: Are the Harry Potter films better than the books?
+  - P: No, but the casting was so perfect that I can't picture the books without them.
+  - P: The films get better as they go. The books get longer as they go.
+    - P[+]: The last three books needed an editor. The films had to have one.
+  - P: The music did half the work. That theme is childhood.
+
+**Franchises / Fast and Furious**
+- P: Fast and Furious is the most honest franchise in film. It knows it's ridiculous and it's having fun.
+  - P[+]: They drove a car into space. You either love that or you don't.
+  - P[-]: Honest and good aren't the same thing.
+    - P: For a Friday night with mates, honest is enough.
+
+**Franchises / Video game films**
+- Q: Why did video game films go from terrible to actually good?
+  - P: The people making them grew up playing the games.
+    - P[+]: You can tell when someone actually loves the source, and when they just bought the name.
+  - P: Studios stopped being embarrassed by the games and just made them properly.
+  - P[-]: Some got good. Most are still adverts for the next game.
+
+**Watching / Streaming vs cinema**
+- Q: Should films go straight to streaming, or always open in cinemas first?
+  - P: Cinema first. The buzz from a cinema run is what makes people care about a film at all.
+    - P[+]: Straight-to-streaming films vanish in a weekend. Nobody's still talking about them.
+  - P: Streaming. Most people can't afford a cinema trip every week anymore.
+  - P: Depends on the film. A quiet drama works on a sofa. A spaceship needs a screen.
+- P: Streaming made more films, but fewer films that people remember.
+  - P[+]: I've watched loads of Netflix films and can't name one from last year.
+  - P[-]: Some great films only exist because streaming paid for them.
+    - P[+]: True. Some directors got to make the films nobody else would fund.
+
+**Watching / Streaming / Netflix**
+- Q: Are there too many streaming services now?
+  - P: Yes. We've rebuilt cable TV, but with more passwords.
+    - P[+]: I spend longer choosing a service than watching anything on it.
+  - P: Just rotate them. Sign up for a month, binge, cancel.
+  - P: There are too many because everyone wants their own back catalogue. It won't last.
+- I: Streaming apps should have a "just play something good" button that actually works.
+  - P[+]: Half my evenings are spent scrolling posters.
+  - P[-]: That button exists. It plays whatever they paid the most for.
+
+**Watching / At home**
+- Q: Is it OK to watch a film on your phone?
+  - P: On a train, sure. At home with a TV next to you, no.
+  - P: The best film you can watch is the one you actually watch. Any screen counts.
+  - P[-]: Some films lose everything on a small screen. You're not really seeing them.
+- P: Watching with subtitles on is better, even in English.
+  - P[+]: Sound mixing is so bad now that I can't follow half the dialogue without them.
+  - P[+]: Subtitles mean nobody has to say "what did he just say?" every five minutes.
+  - P[-]: You end up reading the film instead of watching it.
+- Q: Is it acceptable to watch a film at 1.5x speed?
+  - P: No. Pacing is part of the film. You're watching a different thing.
+  - P: For a documentary, sure. For a film, never.
+  - P: My time, my speed. Directors don't pay my bills.
+    - P[-]: Then maybe just watch something you actually want to watch.
+
+**Watching / Rewatching**
+- Q: Why do we rewatch the same comfort films over and over?
+  - P: Because we know how it ends. In a stressful week that's worth a lot.
+  - P: It's not the film, it's who you were when you first saw it.
+  - P: New films ask for attention. Old ones just keep you company.
+- P: You haven't really seen a film until you've seen it twice.
+  - P[+]: The first time you follow the plot. The second time you see the film.
+  - P[-]: Most films don't have enough in them for a second watch.
+
+**Watching / Film length**
+- Q: Are films too long now?
+  - P: Yes. Most three-hour films are a great two-hour film with extra bits.
+    - P[+]: Bring back the 95-minute film. In, out, home for tea.
+  - P: Only when they're boring. Nobody complains a good film is long.
+  - P: We happily binge eight hours of a series, then complain a film is two and a half.
+    - P[+]: That's because you can pause a series. The cinema doesn't do toilet breaks.
+- I: Long films at the cinema should have an interval, like they used to.
+  - P[+]: Ten minutes for a toilet and an ice cream. I'd love it.
+  - P[-]: It breaks the spell. You'd lose the whole mood.
+
+**Awards / Oscars**
+- Q: Do the Oscars still matter to anyone outside Hollywood?
+  - P: They matter to small films. A nomination can be the reason anyone watches it.
+  - P: Not really. I find out who won from a clip the next morning.
+  - P: They matter for arguments. Nothing gets people going like a wrong winner.
+- P: The best film of the year almost never wins Best Picture.
+  - P[+]: Look back ten years. Half the winners are films nobody rewatches.
+  - P[-]: "Best" is personal. The Oscars are just one group's taste, and that's fine.
+- I: The Oscars should have an award for best stunts.
+  - P[+]: Stunt teams risk their lives for the best scenes and never get on stage.
+  - P[+]: Half the reason people go to action films is the stunts. Reward them.
+
+**Awards / BAFTAs**
+- Q: Should British awards favour British films?
+  - P: Yes, a bit. If the BAFTAs don't champion British films, nobody will.
+  - P: No. An award should go to the best film, wherever it's from.
+  - P: There's a separate British film category for exactly that reason. Leave the rest open.
+
+**Awards / Critics vs audiences**
+- Q: Who's more often right about a film, critics or audiences?
+  - P: Critics see hundreds of films a year. They notice things we don't.
+  - P: Audiences. A film is made for people, not for people who write about it.
+    - P[-]: Audiences also made some truly awful films into hits.
+  - P: Neither. Time decides. Loads of classics flopped and got panned when they came out.
+- P: Review scores have made people scared to take a chance on a film.
+  - P[+]: Anything under a certain score and my mates won't even watch the trailer.
+  - P[-]: They've saved me from a lot of bad Friday nights.
+
+**Classics**
+- Q: Should everyone watch "the classics" even if they find them slow?
+  - P: Yes. You can't understand modern films without knowing what they're copying.
+  - P: No. If it doesn't speak to you, it's not your classic. Find your own.
+  - P: Try one, at least. Some old films are faster and funnier than anything out now.
+- P: Black and white films aren't boring. People just haven't watched a good one.
+  - P[+]: Watched 12 Angry Men expecting to nap. Didn't blink for 90 minutes.
+  - P[-]: Some of them really are slow. It's fine to say so.
+
+**Classics / The Godfather**
+- Q: Does The Godfather live up to the hype if you watch it for the first time now?
+  - P: Yes. It's not a gangster film, it's a film about a family business going bad.
+  - P: It's slow at first. Then you realise you've been watching a man change completely.
+  - P[-]: Honestly, I respected it more than I enjoyed it.
+    - P: That's how a lot of people feel the first time. The second watch is different.
+
+**Classics / Films that aged badly**
+- Q: Should old films with offensive bits be edited, or left as they were?
+  - P: Left alone, with a note before it. You can't learn from a past you've cleaned up.
+  - P: Edited for kids' versions, left alone for everyone else.
+  - P: Leave it. If it's that bad, people will stop watching it on their own.
+- P: Plenty of "classic" comedies wouldn't get made now, and that's mostly a good thing.
+  - P[+]: Some of the jokes were just being cruel to whoever wasn't in the room.
+  - P[-]: Comedy is meant to push it. Some great films came from that.
+
+**Industry / Box office**
+- Q: Why is a film that makes $300 million sometimes called a flop?
+  - P: Because it cost $250 million to make and the same again to advertise.
+    - P[+]: And the cinemas keep about half of the ticket money.
+  - P: Because studios only care if it can start a franchise.
+- P: Mid-budget films are disappearing. It's either tiny or enormous now.
+  - P[+]: The kind of grown-up thriller my parents saw every weekend barely gets made.
+  - P[-]: They didn't disappear, they moved to streaming.
+
+**Industry / AI in film**
+- Q: Should actors be allowed to sell their face to be used by AI forever?
+  - P: It's their face. If they want to sell it, that's their choice.
+  - P: Young actors will be pressured into signing it away before they know what it's worth.
+    - P[+]: That's exactly what the strikes were about.
+  - P: The audience will get bored of a digital actor who never ages. Real people change, that's the point.
+- P: AI won't replace great films, it'll replace the forgettable ones.
+  - P[+]: The cheap sequel nobody asked for is the first thing that goes.
+  - P[-]: The forgettable ones are where most film crews earn their living.
+    - P[+]: That's the part people miss. It's not the stars who lose out.
+
+**Industry / Film tickets**
+- I: Cinemas should charge less for a Tuesday afternoon than a Saturday night.
+  - P[+]: Half-empty screens at full price make no sense.
+  - P[+]: Some already do cheap days, and they're always busy.
+  - P[-]: Then everyone goes on Tuesday and Saturday gets dearer.
+- Q: What makes a cinema trip worth the money for you?
+  - P: A packed room laughing or screaming together. You can't get that at home.
+  - P: A good seat and a screen so big I forget my phone exists.
+  - P: Going with someone. The best part is talking about it on the walk home.
+
 ---
 
 ## Cross-topic bridges (for Your Map links)
@@ -2405,3 +2720,8 @@ Starter topics, thoughts and replies for the prototype, so the map and feed have
 - Food · Habits ↔ Relationships · Family
 - Sport · Football · International · England ↔ Culture · Identity
 - Money & Work · Money · Investing · Property ↔ Life · Places · Cities · London
+- Movies & Film · Genres · Animation ↔ Culture · Art
+- Movies & Film · Watching · Streaming ↔ Technology · Social media
+- Movies & Film · Industry · AI in film ↔ Technology · AI
+- Movies & Film · Genres · Horror ↔ Psychology · Fear
+- Movies & Film · Franchises ↔ Culture · Trends
