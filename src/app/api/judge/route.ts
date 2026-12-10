@@ -2,6 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import seedJson from "@/data/seed.generated.json";
 import type { SeedData } from "@/lib/types";
 import type { DebateTurn, Side } from "@/lib/debate";
+import { motionFor } from "@/lib/motions";
 import { GeminiError, judgeAvailable, judgeDebate, validDebate } from "@/lib/judge";
 
 /**
@@ -52,7 +53,7 @@ export async function POST(request: Request) {
     if (d.status !== "judging") return fail(409, "This debate hasn't finished yet");
     const { data: rows } = await db.from("debate_turns").select("side, body, created_at").eq("debate_id", d.id).order("idx");
     const turns: DebateTurn[] = (rows ?? []).map((r) => ({ side: r.side as Side, body: r.body, at: r.created_at }));
-    let statement = seed.contributions.find((c) => c.id === d.thought_id)?.body;
+    let statement = motionFor(d.thought_id)?.motion ?? seed.contributions.find((c) => c.id === d.thought_id)?.body;
     if (!statement) {
       const { data: c } = await db.from("contributions").select("body").eq("id", d.thought_id).maybeSingle();
       statement = c?.body;

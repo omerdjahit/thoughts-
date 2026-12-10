@@ -23,6 +23,7 @@ import { useNotice } from "@/store/notice";
 import { useSheet } from "@/store/sheet";
 import { useSocial } from "@/store/social";
 import { openStart } from "@/store/debates";
+import { hasMotion } from "@/lib/motions";
 
 /** A link that opens this thought (or reply) on the map. */
 export const shareLink = (id: string) => `${window.location.origin}/explore#${encodeURIComponent(id)}`;
@@ -117,7 +118,7 @@ export function ThoughtMenu({
             toggleConvo(root);
             useNotice.getState().show(following ? "You won't hear about new replies." : "You'll hear about new replies in Activity.");
           })}
-          {!thought.parentId && thought.type !== "question" &&
+          {!thought.parentId && hasMotion(thought.id) &&
             item("Debate this 1v1", Swords, () => openStart(router, thought.id))}
           {!thought.parentId && item("Quote this thought", Quote, () => openSheet("quote", thought.id))}
           {!thought.parentId && item(isSaved ? "Collections…" : "Save to a collection…", FolderPlus, () => openSheet("collect", thought.id))}

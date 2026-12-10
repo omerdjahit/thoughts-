@@ -15,6 +15,7 @@ import {
   sideToMove,
 } from "@/lib/debate";
 import { useContent } from "@/store/content";
+import { motionFor } from "@/lib/motions";
 import { useAccount } from "@/store/account";
 import { openDebate } from "@/store/debates";
 
@@ -161,8 +162,26 @@ export function DebateRow({ d, meId }: { d: Debate; meId?: string }) {
           </span>
           <span className="shrink-0 font-semibold">{status}</span>
         </p>
-        <p className="mt-1 line-clamp-2">{thought?.body ?? "A thought"}</p>
+        <p className="mt-1 line-clamp-2">{motionFor(d.thoughtId)?.motion ?? thought?.body ?? "A thought"}</p>
       </Link>
     </li>
+  );
+}
+
+/** What each side argues, under a motion. */
+export function MotionSides({ thoughtId, className = "" }: { thoughtId: string; className?: string }) {
+  const m = motionFor(thoughtId);
+  if (!m) return null;
+  return (
+    <dl className={`grid gap-2 text-left text-[13px] leading-snug sm:grid-cols-2 ${className}`}>
+      <div className="rounded-xl border border-agree/25 bg-agree/[0.06] px-3 py-2">
+        <dt className="text-[10px] font-bold tracking-[0.14em] text-agree uppercase">For argues</dt>
+        <dd className="mt-0.5 text-white/85">{m.for}</dd>
+      </div>
+      <div className="rounded-xl border border-disagree/25 bg-disagree/[0.06] px-3 py-2">
+        <dt className="text-[10px] font-bold tracking-[0.14em] text-disagree uppercase">Against argues</dt>
+        <dd className="mt-0.5 text-white/85">{m.against}</dd>
+      </div>
+    </dl>
   );
 }

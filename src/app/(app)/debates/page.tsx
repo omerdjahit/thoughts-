@@ -5,13 +5,13 @@ import { useRouter } from "next/navigation";
 import { Bot, Swords, Users, Zap } from "lucide-react";
 import { backendEnabled } from "@/lib/supabase";
 import * as backend from "@/lib/backend";
-import { type Side, LOBBY_FRESH_MS, SIDE_LABEL } from "@/lib/debate";
+import { type Side, LOBBY_FRESH_MS } from "@/lib/debate";
 import { PROVISIONAL_GAMES } from "@/lib/elo";
 import { hasProfile, requireAccount, useAccount } from "@/store/account";
 import { useNotice } from "@/store/notice";
 import { openDebate, randomThought, takeStartId, refreshRated, startPractice, useDebates } from "@/store/debates";
 import { DebateRow, SideChip, useNow, useStatement } from "@/components/debates/DebateBits";
-import { ThoughtMeta } from "@/components/ThoughtMeta";
+import { motionFor } from "@/lib/motions";
 
 /** The thought to start a debate on, from the address: /debates#start=<id>. */
 function useStartId() {
@@ -207,7 +207,7 @@ function LobbyRow({ thoughtId, rating, side, onAccept }: { thoughtId: string; ra
         <p className="text-sm text-muted">
           Rated {rating} · {side ? <>arguing <SideChip side={side} /></> : "either side"}
         </p>
-        <p className="mt-1 line-clamp-2">{thought?.body ?? "A thought"}</p>
+        <p className="mt-1 line-clamp-2">{motionFor(thoughtId)?.motion ?? thought?.body ?? "A thought"}</p>
       </div>
       <button type="button" onClick={onAccept} className="shrink-0 rounded-full bg-lavender-deep px-4 py-2 text-sm font-semibold">
         Play
@@ -228,32 +228,50 @@ function StartCard({
   onPractice: (side: Side | "any", opp: "ai" | "friend") => void;
 }) {
   const thought = useStatement(thoughtId);
+  const motion = motionFor(thoughtId);
   const [side, setSide] = useState<Side | "any">("any");
   if (!thought) return null;
+  if (!motion)
+    return (
+      <section className="rounded-3xl border border-ink-line bg-white/3 p-6">
+        <p className="font-semibold">This thought isn&rsquo;t set up for debates.</p>
+        <p className="mt-1 text-muted">
+          Debates need a clear claim with two real sides. Try Quick match or Practice below for one that is.
+        </p>
+      </section>
+    );
+  const option = (s: Side | "any", title: string, line?: string) => (
+    <button
+      key={s}
+      type="button"
+      role="radio"
+      aria-checked={side === s}
+      onClick={() => setSide(s)}
+      className={`rounded-2xl border px-4 py-3 text-left transition-colors ${
+        side === s
+          ? s === "for"
+            ? "border-agree bg-agree/12"
+            : s === "against"
+              ? "border-disagree bg-disagree/12"
+              : "border-lavender bg-lavender/15"
+          : "border-ink-line hover:bg-white/4"
+      } ${s === "any" ? "sm:col-span-2" : ""}`}
+    >
+      <span className={`text-sm font-semibold ${s === "for" ? "text-agree" : s === "against" ? "text-disagree" : ""}`}>{title}</span>
+      {line && <span className="mt-0.5 block text-[13px] leading-snug text-white/80">{line}</span>}
+    </button>
+  );
   return (
     <section className="rounded-3xl border border-lavender/40 bg-lavender/6 p-6" aria-labelledby="start-title">
       <h2 id="start-title" className="text-xs font-semibold tracking-[0.14em] text-lavender uppercase">
-        Debate this thought
+        Debate this motion
       </h2>
-      <div className="mt-3">
-        <ThoughtMeta thought={thought} />
-        <p className="mt-1 text-lg">{thought.body}</p>
-      </div>
-      <div className="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-label="Your side">
-        {(["for", "against", "any"] as const).map((s) => (
-          <button
-            key={s}
-            type="button"
-            role="radio"
-            aria-checked={side === s}
-            onClick={() => setSide(s)}
-            className={`rounded-full border px-4 py-2 text-sm transition-colors ${
-              side === s ? "border-lavender bg-lavender/15 text-white" : "border-ink-line text-muted hover:text-white"
-            }`}
-          >
-            {s === "any" ? "Either side" : `Argue ${SIDE_LABEL[s].toLowerCase()}`}
-          </button>
-        ))}
+      <p className="mt-2 text-xl leading-snug font-semibold">{motion.motion}</p>
+      <p className="mt-1 text-xs text-faint">From the thought: &ldquo;{thought.body}&rdquo;</p>
+      <div className="mt-4 grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Your side">
+        {option("for", "Argue for", motion.for)}
+        {option("against", "Argue against", motion.against)}
+        {option("any", "Either side")}
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
         <button type="button" disabled={busy} onClick={() => onFind(side)} className="rounded-full bg-lavender-deep px-5 py-2.5 font-semibold disabled:opacity-60">
