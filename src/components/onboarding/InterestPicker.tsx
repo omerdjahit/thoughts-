@@ -63,8 +63,11 @@ export function InterestPicker({
   onFigure,
   onDone,
   onClose,
+  onSkip,
 }: {
   onFigure?: () => void;
+  /** Onboarding: "Skip for now", go in on popular topics and do this later from Profile */
+  onSkip?: () => void;
   onDone: () => void;
   /** Editing your topics later (Profile, For You): starts from what you follow, can be closed, and saves at any step. */
   onClose?: () => void;
@@ -92,6 +95,7 @@ export function InterestPicker({
         picked={picked}
         toggle={(id) => setPicked((p) => togglePick(p, id))}
         onFigure={onFigure}
+        onSkip={onSkip}
         onNext={() => {
           setRootIdx(0);
           setStep("branches");
@@ -133,6 +137,7 @@ function RootStep({
   picked,
   toggle,
   onFigure,
+  onSkip,
   onNext,
   onSave,
   onClose,
@@ -140,6 +145,7 @@ function RootStep({
   picked: Picked;
   toggle: (id: string) => void;
   onFigure?: () => void;
+  onSkip?: () => void;
   onNext: () => void;
   onSave?: () => void;
   onClose?: () => void;
@@ -160,6 +166,7 @@ function RootStep({
           : "Pick as many as you want. Next, each one opens up so you can go deeper."
       }
       onClose={onClose}
+      onSkip={onSkip}
       footer={
         onSave ? (
           <>
@@ -201,6 +208,7 @@ function RootStep({
               <Wand2 size={14} aria-hidden /> Not sure? Let us figure it out
             </button>
           )}
+
         </>
         )
       }
@@ -803,10 +811,12 @@ function PickerShell({
   footer,
   children,
   onClose,
+  onSkip,
 }: {
   title: string;
   sub: string;
   onClose?: () => void;
+  onSkip?: () => void;
   top?: React.ReactNode;
   footer: React.ReactNode;
   children: React.ReactNode;
@@ -822,6 +832,15 @@ function PickerShell({
             className="-mt-2 mb-2 self-end rounded-full p-2 text-muted hover:bg-white/8 hover:text-white"
           >
             <X size={20} aria-hidden />
+          </button>
+        )}
+        {onSkip && (
+          <button
+            type="button"
+            onClick={onSkip}
+            className="-mt-1 mb-3 self-end rounded-full border border-ink-line px-3.5 py-1.5 text-sm font-semibold text-muted transition-colors hover:text-white"
+          >
+            Skip for now
           </button>
         )}
         {top}

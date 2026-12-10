@@ -17,20 +17,22 @@ import { useOnboarding, type Signal, type Stage } from "@/store/onboarding";
 import { useUi } from "@/store/ui";
 import { AnswerBox } from "../AnswerBox";
 import { InterestPicker } from "./InterestPicker";
-import { InterestsIntro } from "./InterestsIntro";
 import { Logo } from "../Logo";
 
 const TOUR_KEY = "thoughts-tour-done";
 
 /**
  * The first-visit journey (see store/onboarding.ts): demo → make an account (required)
- * → "let's find your interests" slides → bubble picker, or "Let us figure it out"
- * → five warm-up cards → your map. Mounted once by the app shell; renders nothing once it's done.
+ * → bubble picker, or "Let us figure it out" → three warm-up cards → your map.
+ * Everything after the account is optional: "Skip for now" goes straight in on popular
+ * topics, and Profile offers it again later. Mounted once by the app shell; renders nothing once it's done.
  */
 export function Onboarding() {
   const [hydrated, setHydrated] = useState(false);
   const stage = useOnboarding((s) => s.stage);
   const setStage = useOnboarding((s) => s.setStage);
+  /** came back from Profile to find their interests after skipping it the first time */
+  const later = useOnboarding((s) => s.tasteSkipped);
   const status = useAccount((s) => s.status);
   const me = useAccount((s) => s.me);
   const sheetOpen = useAccount((s) => s.sheetOpen);
@@ -76,24 +78,25 @@ export function Onboarding() {
       if (sawDemo.current && (demoEnded || !demoActive)) {
         if (useDemo.getState().active) useDemo.getState().stop();
         router.replace("/explore");
-        setStage(profile ? "interests-intro" : "prompt");
+        setStage(profile ? "interests" : "prompt");
       }
       return;
     }
 
     // An account is needed to go on: closing the sheet without one goes back to the invite.
     if (stage === "signup") {
-      if (profile) setStage("interests-intro");
+      if (profile) setStage("interests");
       else if (!sheetOpen) setStage("prompt");
     }
     // Signed in some other way (e.g. confirmed their email in this browser) while the invite was up.
-    if ((stage === "prompt" || stage === "confirm-skip") && profile) setStage("interests-intro");
+    if ((stage === "prompt" || stage === "confirm-skip") && profile) setStage("interests");
   }, [hydrated, stage, status, profile, sheetOpen, demoActive, demoEnded, setStage, router]);
 
   if (!hydrated) return null;
 
-  const finish = (message: string) => {
+  const finish = (message: string, skipped = false) => {
     setStage("done");
+    useOnboarding.getState().setTasteSkipped(skipped);
     try {
       localStorage.setItem(TOUR_KEY, "1");
     } catch {}
@@ -106,6 +109,14 @@ export function Onboarding() {
     useNotice.getState().show(message);
   };
 
+  /** "Skip for now": keep what they follow (popular topics to start), go straight in. */
+  const skipTaste = () =>
+    finish("You're in. For You starts with popular topics and learns as you go. Find your interests any time in Profile.", true);
+  const skip = later ? () => finish("No problem. Find your interests any time in Profile.", true) : skipTaste;
+  /** Picked or worked out their topics: a first-timer gets the warm-up, someone back from Profile goes straight in. */
+  const topicsDone = () =>
+    later ? finish("Your topics are saved. For You and Your Map follow them now.") : setStage("warmup");
+
   const signUp = () => {
     setStage("signup");
     useAccount.getState().openSheet("to build your map", "sign-up");
@@ -116,16 +127,16 @@ export function Onboarding() {
     case "confirm-skip":
       return <Invite onCreate={signUp} />;
     case "interests-intro":
-      return <InterestsIntro onDone={() => setStage("interests")} />;
     case "interests":
     case "topics":
-      return <InterestPicker onFigure={() => setStage("figure")} onDone={() => setStage("warmup")} />;
+      return <InterestPicker onFigure={() => setStage("figure")} onDone={topicsDone} onSkip={skip} />;
     case "figure":
       return (
         <CardRun
           key="figure"
           kind="figure"
           cards={figureCards()}
+          onSkipAll={skip}
           onDone={() => {
             const follows = inferFollows(useOnboarding.getState().signals, DEFAULT_FOLLOWS);
             useContent.getState().setFollows(follows);
@@ -134,13 +145,14 @@ export function Onboarding() {
         />
       );
     case "result":
-      return <Result onAdjust={() => setStage("interests")} onDone={() => setStage("warmup")} />;
+      return <Result onAdjust={() => setStage("interests")} onDone={topicsDone} />;
     case "warmup":
       return (
         <CardRun
           key="warmup"
           kind="warmup"
           cards={warmupCards()}
+          onSkipAll={() => finish("Your map is ready. Follow or unfollow topics any time.")}
           onDone={() => finish("Your map is ready. Follow or unfollow topics any time.")}
         />
       );
@@ -245,7 +257,18 @@ const COPY = {
   },
 };
 
-function CardRun({ kind, cards, onDone }: { kind: "warmup" | "figure"; cards: Contribution[]; onDone: () => void }) {
+function CardRun({
+  kind,
+  cards,
+  onDone,
+  onSkipAll,
+}: {
+  kind: "warmup" | "figure";
+  cards: Contribution[];
+  onDone: () => void;
+  /** "Skip for now": leave the whole run */
+  onSkipAll: () => void;
+}) {
   const [i, setI] = useState(0);
   const [added, setAdded] = useState<Contribution | null>(null);
   const signal = useOnboarding((s) => s.signal);
@@ -261,7 +284,7 @@ function CardRun({ kind, cards, onDone }: { kind: "warmup" | "figure"; cards: Co
 
   useEffect(() => {
     if (!added) return;
-    const t = setTimeout(() => next("engaged"), 2200);
+    const t = setTimeout(() => next("engaged"), 1400);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [added]);
@@ -273,9 +296,18 @@ function CardRun({ kind, cards, onDone }: { kind: "warmup" | "figure"; cards: Co
 
   return (
     <Screen label={copy.title}>
-      <p className="text-[11px] font-semibold tracking-[0.14em] text-faint uppercase">
-        {copy.eyebrow} · {i + 1} of {cards.length}
-      </p>
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-[11px] font-semibold tracking-[0.14em] text-faint uppercase">
+          {copy.eyebrow} · {i + 1} of {cards.length}
+        </p>
+        <button
+          type="button"
+          onClick={onSkipAll}
+          className="-my-1 rounded-full border border-ink-line px-3.5 py-1.5 text-sm font-semibold text-muted transition-colors hover:text-white"
+        >
+          Skip for now
+        </button>
+      </div>
       <div className="mt-2 flex gap-1.5" aria-hidden>
         {cards.map((c, k) => (
           <span key={c.id} className={`h-1 flex-1 rounded-full ${k < i ? "bg-lavender" : k === i ? "bg-lavender/60" : "bg-white/10"}`} />

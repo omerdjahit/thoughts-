@@ -100,7 +100,7 @@ export default function Landing() {
             <span className="flex size-8 items-center justify-center rounded-full bg-white/10">
               <Play size={14} className="ml-0.5 fill-current" />
             </span>
-            Watch the 60-second demo
+            Watch the 30-second demo
           </Link>
         </div>
 

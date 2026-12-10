@@ -10,7 +10,17 @@ import { useNotice } from "@/store/notice";
  * "Edit topics": opens the same bubble picker as onboarding, ticked with what you
  * follow now. Save from the first screen, or go deeper into each territory.
  */
-export function EditTopics({ className, label = "Edit topics", size = 14 }: { className?: string; label?: string; size?: number }) {
+export function EditTopics({
+  className,
+  label = "Edit topics",
+  size = 14,
+  onSaved,
+}: {
+  className?: string;
+  label?: string;
+  size?: number;
+  onSaved?: () => void;
+}) {
   const [open, setOpen] = useState(false);
   const notice = useNotice((s) => s.show);
 
@@ -32,6 +42,7 @@ export function EditTopics({ className, label = "Edit topics", size = 14 }: { cl
             onClose={() => setOpen(false)}
             onDone={() => {
               setOpen(false);
+              onSaved?.();
               notice("Your topics are saved. For You and Your Map follow them now.");
             }}
           />,

@@ -14,8 +14,8 @@ function pick(ids: string[], fallbackPerRoot: number): Contribution[] {
   );
 }
 
-/** Five warm-up cards: a mix of questions, a perspective and an idea, from different territories. */
-export const warmupCards = (): Contribution[] => pick(["t1", "t1348", "t1402", "t175", "t1675"], 1).slice(0, 5);
+/** Three warm-up cards: a question, a perspective and an idea, from different territories. */
+export const warmupCards = (): Contribution[] => pick(["t1", "t1348", "t175"], 1).slice(0, 3);
 
 /** "Let us figure it out": one lively question from every territory. */
 export const figureCards = (): Contribution[] =>
