@@ -937,7 +937,7 @@ button:active > .dock-btn { transform: scale(0.92); }
 /* ---------- The top bar ----------
    Hollow: no bar of its own. Pages run up behind it (the page backdrop and anything
    scrolling show straight through), and --header-h (set by AppShell) is the room it takes.
-   Three looks, picked with ?header=clear|fade|frost (default fade). */
+   A soft shade behind it melts away, just enough to keep the logo clear over content. */
 .app-main {
   margin-top: calc(-1 * var(--header-h, 3.25rem));
   padding-top: var(--header-h, 3.25rem);
@@ -953,21 +953,7 @@ button:active > .dock-btn { transform: scale(0.92); }
   position: absolute;
   inset: 0 0 auto 0;
   z-index: -1;
-  pointer-events: none;
-  transition: opacity 0.3s ease;
-}
-/* fade: a soft shade that melts away, just enough to keep the logo clear over content */
-[data-header-look="fade"] .app-header::before {
   height: calc(100% + 1.75rem);
+  pointer-events: none;
   background: linear-gradient(180deg, rgb(16 16 25 / 0.88), rgb(16 16 25 / 0.55) 55%, transparent);
 }
-/* frost: a faint pane of glass with no edge */
-[data-header-look="frost"] .app-header::before {
-  height: calc(100% + 1rem);
-  background: rgb(255 255 255 / 0.025);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  backdrop-filter: blur(14px) saturate(1.2);
-  -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent);
-  mask-image: linear-gradient(180deg, #000 60%, transparent);
-}
-/* clear: nothing at all */
