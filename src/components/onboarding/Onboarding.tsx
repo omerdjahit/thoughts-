@@ -169,7 +169,7 @@ function Screen({ children, wide = false, label }: { children: React.ReactNode; 
       role="dialog"
       aria-modal="true"
       aria-label={label}
-      className="onboard-screen fixed inset-0 z-[85] overflow-y-auto bg-ink/90 backdrop-blur-xl"
+      className="onboard-screen fixed inset-0 z-[85] overflow-y-auto bg-ink"
     >
       <div className={`mx-auto flex min-h-full w-full flex-col justify-center px-5 py-10 ${wide ? "max-w-2xl" : "max-w-md"}`}>
         {children}

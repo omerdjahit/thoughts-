@@ -425,7 +425,7 @@ export function DemoDirector() {
   if (ended)
     return (
       <div
-        className="demo-end fixed inset-0 z-[80] flex items-center justify-center bg-ink/80 p-6 backdrop-blur-md"
+        className="demo-end fixed inset-0 z-[80] flex items-center justify-center bg-ink p-6"
         role="dialog"
         aria-label="Demo finished"
       >
@@ -469,12 +469,12 @@ export function DemoDirector() {
         Skip demo <X size={15} aria-hidden />
       </button>
       {finger && <FingerHint finger={finger} />}
-      {/* On phones the callout is a slim strip, so the map behind it stays in view. Hidden during a scene change. */}
+      {/* On phones the callout is a slim, solid strip: the app shows around it, never through it. Hidden during a scene change. */}
       {!scene && (
         <div className="pointer-events-none absolute inset-x-0 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] flex justify-center px-3 md:right-auto md:bottom-6 md:left-6 md:justify-start md:px-0">
           <section
             key={run}
-            className="tour-card pointer-events-auto w-full max-w-md rounded-2xl border border-white/10 bg-ink/75 px-3 py-2.5 shadow-2xl backdrop-blur-xl md:rounded-3xl md:bg-ink/85 md:p-4"
+            className="tour-card pointer-events-auto w-full max-w-md rounded-2xl border border-white/10 bg-ink-raised px-3 py-2.5 shadow-2xl md:rounded-3xl md:p-4"
             style={{ "--tour": caption?.color ?? "#A78BFA" } as React.CSSProperties}
           >
             <div className="flex items-start gap-3">
