@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
-import { List, Map as MapIcon, Maximize2, Move, PenLine, Volume2, VolumeX, ZoomIn } from "lucide-react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { List, Map as MapIcon, Maximize2, Move, PenLine, ScanEye, Volume2, VolumeX, ZoomIn } from "lucide-react";
 import { Breadcrumbs } from "@/components/explore/Breadcrumbs";
 import { IntroTour, useTourDone } from "@/components/explore/IntroTour";
 import { LevelList } from "@/components/explore/LevelList";
@@ -75,6 +75,26 @@ export default function ExplorePage() {
   // Phones: the thread pops up over the map, so the map's own controls get out of the way.
   const threadUp = phone && !listView && view === "thread";
 
+  // Clear view: everything floating over the map steps aside so only the bubbles show.
+  // The button (or a tap on the map, or Esc) brings it all back.
+  const clearView = useUi((s) => s.clearView);
+  const setClearView = useUi((s) => s.setClearView);
+  const canClear = !listView && !demo && view !== "thread";
+  const clear = clearView && canClear;
+  useEffect(() => {
+    if (clearView && !canClear) setClearView(false);
+  }, [clearView, canClear, setClearView]);
+  useEffect(() => () => setClearView(false), [setClearView]);
+  useEffect(() => {
+    if (!clear) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setClearView(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [clear, setClearView]);
+  const fade = `transition-[opacity,transform] duration-300 ${clear ? "pointer-events-none opacity-0" : ""}`;
+
   const onPublished = (id: string) => {
     setComposing(false);
     setListView(false);
@@ -108,6 +128,7 @@ export default function ExplorePage() {
           popup={!listView}
         />
       )}
+      <div inert={clear} className={fade}>
       {selectedId && view === "peek" && (
         <ThoughtPeek
           selectedId={selectedId}
@@ -119,6 +140,7 @@ export default function ExplorePage() {
       {selectedId && view === "map" && (
         <ThreadPill selectedId={selectedId} onThread={() => setPanelView("thread")} onClose={() => setSelectedId(null)} />
       )}
+      </div>
 
       {/* Overlays float above the full canvas; the map is never split. */}
       {/* On phones they step aside while a thread is open, and come back when it closes. */}
@@ -130,27 +152,48 @@ export default function ExplorePage() {
       >
         <div className="flex w-full max-w-xl flex-col items-center">
           <div className="flex w-full max-w-sm items-stretch gap-1.5">
-            <div className="pointer-events-auto min-w-0 flex-1">
-              <MapToggle />
+            <div inert={clear} className={`flex min-w-0 flex-1 items-stretch gap-1.5 ${fade} ${clear ? "-translate-y-3" : ""}`}>
+              <div className="pointer-events-auto min-w-0 flex-1">
+                <MapToggle />
+              </div>
+              {!listView && (
+                <div className="flex md:hidden">
+                  <TypeFilterChip />
+                </div>
+              )}
             </div>
+            {canClear && (
+              <button
+                type="button"
+                onClick={() => setClearView(!clear)}
+                aria-label={clear ? "Show controls" : "Clear view: hide controls"}
+                aria-pressed={clear}
+                title={clear ? "Show controls (Esc)" : "Clear view"}
+                className={`pointer-events-auto flex shrink-0 items-center justify-center rounded-full border px-2.5 backdrop-blur transition-colors ${
+                  clear
+                    ? "border-lavender/50 bg-lavender-deep/35 text-white shadow-[0_0_18px_-4px_#a78bfa]"
+                    : "border-ink-line bg-ink/80 text-muted hover:text-white"
+                }`}
+              >
+                <ScanEye size={16} aria-hidden />
+              </button>
+            )}
+          </div>
+          <div inert={clear} className={`flex w-full flex-col items-center ${fade} ${clear ? "-translate-y-3" : ""}`}>
+            {listView ? <Breadcrumbs onJump={setTrail} overviewHint={false} /> : focus ? <FocusBar /> : <Breadcrumbs />}
             {!listView && (
-              <div className="flex md:hidden">
-                <TypeFilterChip />
+              <div className="hidden md:block">
+                <TypeFilter />
               </div>
             )}
           </div>
-          {listView ? <Breadcrumbs onJump={setTrail} overviewHint={false} /> : focus ? <FocusBar /> : <Breadcrumbs />}
-          {!listView && (
-            <div className="hidden md:block">
-              <TypeFilter />
-            </div>
-          )}
         </div>
       </div>
 
       {/* Bottom-left: view controls. Hidden on phones while a conversation sheet is open, and during the demo. */}
       <div
-        className={`pointer-events-none absolute bottom-[calc(var(--bottom-nav)+1rem)] left-4 z-10 flex gap-2 ${demo ? "hidden" : selectedId && !listView ? "hidden md:flex" : "flex"}`}
+        inert={clear}
+        className={`pointer-events-none absolute bottom-[calc(var(--bottom-nav)+1rem)] left-4 z-10 flex gap-2 ${fade} ${demo ? "hidden" : selectedId && !listView ? "hidden md:flex" : "flex"}`}
       >
         <button
           type="button"
@@ -192,7 +235,8 @@ export default function ExplorePage() {
       <button
         type="button"
         onClick={() => setComposing(true)}
-        className={`absolute right-4 bottom-[calc(var(--bottom-nav)+1rem)] z-10 items-center gap-2 rounded-full bg-lavender-deep px-5 py-3 text-sm font-semibold shadow-[0_0_30px_-6px_#a78bfa] transition-transform hover:scale-105 active:scale-95 ${
+        inert={clear}
+        className={`${clear ? "pointer-events-none opacity-0" : ""} absolute right-4 bottom-[calc(var(--bottom-nav)+1rem)] z-10 items-center gap-2 rounded-full bg-lavender-deep px-5 py-3 text-sm font-semibold shadow-[0_0_30px_-6px_#a78bfa] transition-[opacity,transform] hover:scale-105 active:scale-95 ${
           demo || (selectedId && !listView) ? "hidden" : "flex"
         }`}
       >
@@ -202,7 +246,16 @@ export default function ExplorePage() {
 
       {!listView && !tourDone && !selectedId && <IntroTour />}
 
-      {!listView && tourDone && !hintSeen && !selectedId && !demo && (
+      {clear && (
+        <div
+          aria-live="polite"
+          className="clear-hint pointer-events-none absolute bottom-[calc(var(--bottom-nav)+1rem)] left-1/2 z-10 -translate-x-1/2 rounded-full border border-white/10 bg-ink/70 px-4 py-2 text-xs whitespace-nowrap text-muted backdrop-blur"
+        >
+          Tap anywhere to bring the controls back
+        </div>
+      )}
+
+      {!listView && tourDone && !hintSeen && !selectedId && !demo && !clear && (
         <div
           aria-hidden
           className="pointer-events-none absolute bottom-[calc(var(--bottom-nav)+5rem)] left-1/2 z-10 flex -translate-x-1/2 animate-pulse items-center gap-4 rounded-full border border-white/10 bg-ink/70 px-4 py-2 text-xs whitespace-nowrap text-muted backdrop-blur"

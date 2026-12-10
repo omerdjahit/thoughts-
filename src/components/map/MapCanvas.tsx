@@ -76,6 +76,13 @@ export function MapCanvas({ mode, panel }: { mode: MapMode; panel: "none" | "pee
           onInteract: () => useUi.getState().setMapHintSeen(),
           onTrail: (id) => useUi.getState().setTrail(id),
           onMenu: (id, x, y) => useMapShape.getState().setMenu({ id, x, y }),
+          // Clear view: a tap brings the controls back. On open space that's all it does.
+          onTap: (empty) => {
+            const ui = useUi.getState();
+            if (!ui.clearView) return false;
+            ui.setClearView(false);
+            return empty;
+          },
         },
         {
           fonts: { sans, serif },
