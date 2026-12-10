@@ -6,7 +6,9 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft, Bot, Gavel, Loader2 } from "lucide-react";
 import * as backend from "@/lib/backend";
 import { checkText } from "@/lib/moderation";
-import { type Debate, type Side, ROUNDS, SIDE_LABEL, TURN_MAX, TURN_MIN, other, sideToMove } from "@/lib/debate";
+import { type Debate, type Side, ROUNDS, SIDE_LABEL, TURNS, TURN_MAX, TURN_MIN, nameFor, ratingFor, sideToMove } from "@/lib/debate";
+import { primaryTopic, rootOf } from "@/lib/content";
+import type { Contribution } from "@/lib/types";
 import { useNotice } from "@/store/notice";
 import {
   aiMove,
@@ -22,7 +24,7 @@ import {
   takeDebateId,
   useDebates,
 } from "@/store/debates";
-import { PlayerBar, SideChip, VerdictCard, useMySide, useNow, useStatement } from "@/components/debates/DebateBits";
+import { SideChip, VerdictCard, fmtClock, useMySide, useNow, useStatement } from "@/components/debates/DebateBits";
 
 function useHashId() {
   const [id, setId] = useState<string | null>(null);
@@ -86,8 +88,6 @@ function Game({ d }: { d: Debate }) {
   const toMove = sideToMove(d.turns.length);
   const friend = d.practice === "friend";
   const myMove = d.status === "active" && (friend || toMove === mySide) && !busy;
-  const top: Side = friend ? "against" : mySide ? other(mySide) : "against";
-  const bottom: Side = other(top);
   const scroller = useRef<HTMLDivElement>(null);
 
   // Keep the newest turn in view.
@@ -143,7 +143,7 @@ function Game({ d }: { d: Debate }) {
           <Link href="/debates" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-white">
             <ArrowLeft size={15} aria-hidden /> Debates
           </Link>
-          {thought && <Statement text={thought.body} />}
+          {thought && <p className="rounded-2xl border border-lavender/30 bg-lavender/8 px-5 py-4 text-lg font-semibold">&ldquo;{thought.body}&rdquo;</p>}
           <section className="profile-card rounded-3xl border border-ink-line p-8 text-center" aria-live="polite">
             <Loader2 className="mx-auto size-8 animate-spin text-lavender" aria-hidden />
             <h1 className="mt-4 text-2xl font-bold">Looking for an opponent…</h1>
@@ -165,48 +165,79 @@ function Game({ d }: { d: Debate }) {
       </div>
     );
 
-  // The match screen, chess-clock style: opponent and their clock pinned at the top, you
-  // and yours at the bottom, the exchange in between.
+  const round = ROUNDS[Math.min(Math.floor(d.turns.length / 2), ROUNDS.length - 1)];
+  const status =
+    d.status === "done"
+      ? "Finished"
+      : d.status === "judging" || busy === "judge"
+        ? "Judging"
+        : busy === "ai"
+          ? "AI thinking"
+          : friend
+            ? `${SIDE_LABEL[toMove]} to move`
+            : toMove === mySide
+              ? "Your move"
+              : "Their move";
+
+  // The arena: a scoreboard with both players and the clock, the statement, then the
+  // exchange along a glowing spine (For on the left, Against on the right).
   return (
     <div className="flex h-full flex-col pb-[var(--dock-space)]">
-      <div className="mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col gap-2 px-3 pt-1 pb-2 md:px-6">
-        <PlayerBar d={d} side={top} you={!friend && top === mySide} now={now} thinking={busy === "ai" && top !== d.aSide} />
-
-        <div className="flex items-start gap-2">
-          <Link href="/debates" aria-label="Back to debates" className="mt-2 shrink-0 rounded-full p-1.5 text-muted hover:bg-white/5 hover:text-white">
-            <ArrowLeft size={17} aria-hidden />
-          </Link>
-          {thought && <Statement text={thought.body} compact />}
+      <div className="mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col">
+        <div className="px-3 pt-1">
+          <Scoreboard d={d} mySide={friend ? null : mySide} now={now} status={status} />
         </div>
-        <RoundProgress turns={d.turns.length} done={d.status === "done" || d.status === "judging"} />
 
-        <div ref={scroller} className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-1 py-2" aria-label="The debate so far">
-          <ol className="flex flex-col gap-2.5">
+        <div ref={scroller} className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-3 pb-4" aria-label="The debate so far">
+          <div className="relative mt-3 mb-4 px-8 text-center">
+            <Link
+              href="/debates"
+              aria-label="Back to debates"
+              className="absolute top-0 left-0 rounded-full p-1.5 text-muted hover:bg-white/5 hover:text-white"
+            >
+              <ArrowLeft size={17} aria-hidden />
+            </Link>
+            {thought && (
+              <>
+                <p className="text-[11px] font-bold tracking-[0.16em] text-lavender uppercase">{topicLabel(thought)}</p>
+                <p className="mt-1.5 text-lg leading-snug font-semibold sm:text-xl">{thought.body}</p>
+              </>
+            )}
+          </div>
+
+          <ol className="relative" aria-label="Turns">
+            <span
+              aria-hidden
+              className="absolute top-0 bottom-0 left-1/2 w-0.5 -translate-x-1/2 bg-gradient-to-b from-lavender/0 via-lavender/50 to-lavender/0"
+            />
             {d.turns.map((t, i) => (
-              <li key={i} className="flex flex-col">
-                {i % 2 === 0 && (
-                  <p className="my-1.5 text-center text-[10.5px] font-bold tracking-[0.16em] text-faint uppercase">
-                    Round {i / 2 + 1} · {ROUNDS[i / 2]}
-                  </p>
-                )}
-                <Bubble side={t.side} mine={t.side === bottom} body={t.body} />
+              <li key={i} className="relative">
+                {i % 2 === 0 && <RoundPill label={ROUNDS[i / 2]} />}
+                <Turn side={t.side} body={t.body} you={!friend && t.side === mySide} />
               </li>
             ))}
+            {d.status === "active" && d.turns.length % 2 === 0 && d.turns.length < 6 && (
+              <li className="relative">
+                <RoundPill label={round} />
+              </li>
+            )}
+            {busy === "ai" && (
+              <li className="relative">
+                <Turn side={toMove} body="" you={false} typing />
+              </li>
+            )}
           </ol>
 
-          {busy === "ai" && (
-            <p className="mt-3 flex items-center gap-2 text-sm text-muted">
-              <Loader2 size={15} className="animate-spin" aria-hidden /> The AI is writing its{" "}
-              {ROUNDS[Math.floor(d.turns.length / 2)].toLowerCase()}…
-            </p>
+          {d.turns.length === 0 && d.status === "active" && !busy && (
+            <p className="mt-2 text-center text-sm text-muted">For opens. Three rounds: opening, rebuttal, closing.</p>
           )}
           {(d.status === "judging" || busy === "judge") && (
-            <p className="mt-3 flex items-center gap-2 rounded-2xl bg-white/4 px-4 py-3 text-muted" aria-live="polite">
-              <Gavel size={16} className="text-lavender" aria-hidden /> The judge is reading the debate…
+            <p className="mx-auto mt-4 flex w-fit items-center gap-2 rounded-full border border-lavender/40 bg-ink-raised px-4 py-2 text-sm text-white" aria-live="polite">
+              <Gavel size={15} className="text-lavender" aria-hidden /> The judge is reading the debate…
             </p>
           )}
           {error && (
-            <div className="mt-3 rounded-2xl border border-disagree/40 bg-disagree/8 px-4 py-3 text-sm">
+            <div className="mt-4 rounded-2xl border border-disagree/40 bg-disagree/8 px-4 py-3 text-sm">
               <p>{error}</p>
               <button
                 type="button"
@@ -218,16 +249,13 @@ function Game({ d }: { d: Debate }) {
             </div>
           )}
           {d.status === "active" && !myMove && !busy && !error && !d.practice && (
-            <p className="mt-3 text-center text-sm text-muted">
+            <p className="mt-4 text-center text-sm text-muted">
               {timedOut ? "Time's up. Settling the result…" : "Their move. It appears here the moment they send it."}
             </p>
           )}
-          {d.turns.length === 0 && d.status === "active" && !busy && (
-            <p className="mt-6 text-center text-sm text-muted">For opens. Three rounds: opening, rebuttal, closing.</p>
-          )}
 
           {d.status === "done" && (
-            <div className="mt-4 space-y-3">
+            <div className="mt-5 space-y-3">
               <VerdictCard d={d} mySide={friend ? null : mySide} />
               <div className="flex flex-wrap gap-2">
                 <Link href="/debates" className="rounded-full bg-lavender-deep px-5 py-2.5 font-semibold">
@@ -264,69 +292,122 @@ function Game({ d }: { d: Debate }) {
                 useNotice.getState().show(backend.explain(e));
               }
             }}
-            label={friend ? `${SIDE_LABEL[toMove]}'s ${ROUNDS[Math.floor(d.turns.length / 2)].toLowerCase()}` : `Your ${ROUNDS[Math.floor(d.turns.length / 2)].toLowerCase()}`}
+            label={friend ? `${SIDE_LABEL[toMove]} · ${round}` : round}
             hint={friend ? `Hand the device to whoever is arguing ${SIDE_LABEL[toMove].toLowerCase()}.` : undefined}
           />
         )}
-
-        <PlayerBar d={d} side={bottom} you={!friend && bottom === mySide} now={now} />
       </div>
     </div>
   );
 }
 
-function Statement({ text, compact = false }: { text: string; compact?: boolean }) {
+function topicLabel(c: Contribution): string {
+  const topic = primaryTopic(c);
+  const root = topic ? rootOf(topic.id) : undefined;
+  return topic && root && topic.id !== root.id ? `${root.name} · ${topic.name}` : (root?.name ?? "");
+}
+
+/** Both players either side of the clock, with six pips for the six turns. */
+function Scoreboard({ d, mySide, now, status }: { d: Debate; mySide: Side | null; now: number; status: string }) {
+  const left = d.status === "active" && d.deadline && now ? Date.parse(d.deadline) - now : null;
+  const low = left !== null && left < 20_000;
   return (
-    <p
-      className={`min-w-0 flex-1 rounded-2xl border border-lavender/30 bg-gradient-to-br from-lavender/12 to-cyan-400/5 font-semibold leading-snug ${
-        compact ? "line-clamp-3 px-3.5 py-2.5 text-[15px]" : "px-5 py-4 text-lg"
-      }`}
+    <section
+      className="rounded-[24px] border border-ink-line bg-gradient-to-b from-[#1a1a33]/95 to-[#14142a]/95 px-3 pt-3.5 pb-3 shadow-[0_10px_40px_-20px_#7c3aed]"
+      aria-label="Scoreboard"
     >
-      &ldquo;{text}&rdquo;
+      <div className="flex items-center">
+        <Player d={d} side="for" you={mySide === "for"} />
+        <div className="w-[92px] shrink-0 text-center" aria-live="polite">
+          <p className={`font-mono text-[22px] leading-none font-bold tabular-nums ${low ? "text-disagree" : ""}`}>
+            {left !== null ? fmtClock(left) : d.status === "done" ? "—" : d.practice ? "∞" : "2:00"}
+          </p>
+          <p className="mt-1.5 text-[9.5px] font-bold tracking-[0.16em] text-lavender uppercase">{status}</p>
+        </div>
+        <Player d={d} side="against" you={mySide === "against"} right />
+      </div>
+      <div className="mt-3 flex justify-center gap-1.5" aria-label={`${d.turns.length} of ${TURNS} turns`}>
+        {Array.from({ length: TURNS }, (_, i) => {
+          const side = i % 2 === 0 ? "for" : "against";
+          const done = i < d.turns.length;
+          const now_ = i === d.turns.length && d.status === "active";
+          return (
+            <span
+              key={i}
+              className={`h-1 w-6 rounded-full transition-colors ${
+                done ? (side === "for" ? "bg-agree" : "bg-disagree") : now_ ? (side === "for" ? "animate-pulse bg-agree/70 shadow-[0_0_10px_#6ee7b7]" : "animate-pulse bg-disagree/70 shadow-[0_0_10px_#fda4af]") : "bg-white/10"
+              }`}
+            />
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function Player({ d, side, you, right = false }: { d: Debate; side: Side; you: boolean; right?: boolean }) {
+  const isAi = d.practice === "ai" && side !== d.aSide;
+  const name = you ? "You" : isAi ? "AI partner" : nameFor(d, side);
+  const rating = ratingFor(d, side);
+  const ring = side === "for" ? "border-agree text-agree bg-agree/12 shadow-[0_0_18px_-3px_#6ee7b7]" : "border-disagree text-disagree bg-disagree/12 shadow-[0_0_18px_-3px_#fda4af]";
+  const initials = (you ? (d.aSide === side ? d.aName : (d.bName ?? "")) : name)
+    .split(/[\s_.-]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase())
+    .join("");
+  const meta = (
+    <>
+      {!d.practice && rating !== null ? `${rating} · ` : ""}
+      <span className={side === "for" ? "text-agree" : "text-disagree"}>{SIDE_LABEL[side]}</span>
+    </>
+  );
+  return (
+    <div className={`flex min-w-0 flex-1 items-center gap-2.5 ${right ? "flex-row-reverse text-right" : ""}`}>
+      <span className={`grid size-11 shrink-0 place-items-center rounded-full border-2 font-bold ${ring}`}>
+        {isAi ? <Bot size={19} aria-hidden /> : initials || "?"}
+      </span>
+      <div className="min-w-0">
+        <p className="truncate text-sm font-semibold">{name}</p>
+        <p className="truncate text-xs text-muted">{meta}</p>
+      </div>
+    </div>
+  );
+}
+
+function RoundPill({ label }: { label: string }) {
+  return (
+    <p className="relative my-3 text-center">
+      <span className="rounded-full border border-ink-line bg-ink px-3 py-1 text-[10px] font-bold tracking-[0.16em] text-faint uppercase">
+        {label}
+      </span>
     </p>
   );
 }
 
-/** Three rounds, each filling For then Against. */
-function RoundProgress({ turns, done }: { turns: number; done: boolean }) {
-  const current = done ? -1 : Math.min(Math.floor(turns / 2), ROUNDS.length - 1);
+/** One turn on its side of the spine, with a glowing dot on the spine. */
+function Turn({ side, body, you, typing = false }: { side: Side; body: string; you: boolean; typing?: boolean }) {
+  const left = side === "for";
   return (
-    <div className="px-2" aria-label={done ? "All rounds done" : `Round ${current + 1} of 3, ${ROUNDS[current]}`}>
-      <div className="flex gap-1.5">
-        {ROUNDS.map((r, i) => (
-          <div key={r} className="flex h-1.5 flex-1 overflow-hidden rounded-full bg-white/8">
-            <span className={`h-full w-1/2 transition-colors ${turns > i * 2 ? "bg-agree" : ""}`} />
-            <span className={`h-full w-1/2 transition-colors ${turns > i * 2 + 1 ? "bg-disagree" : ""}`} />
-          </div>
-        ))}
-      </div>
-      <div className="mt-1 flex text-[10px] font-bold tracking-[0.14em] uppercase">
-        {ROUNDS.map((r, i) => (
-          <span key={r} className={`flex-1 ${i === 1 ? "text-center" : i === 2 ? "text-right" : ""} ${i === current ? "text-white" : "text-faint"}`}>
-            {r}
+    <div className={`relative mb-3 flex ${left ? "justify-start" : "justify-end"}`}>
+      <span
+        aria-hidden
+        className={`absolute top-4 left-1/2 size-2.5 -translate-x-1/2 rounded-full ${left ? "bg-agree shadow-[0_0_10px_#6ee7b7]" : "bg-disagree shadow-[0_0_10px_#fda4af]"}`}
+      />
+      <div
+        className={`w-[calc(50%-14px)] rounded-2xl border px-3 py-2.5 text-[14px] leading-snug whitespace-pre-wrap ${
+          left ? "border-agree/40 bg-agree/[0.07]" : "border-disagree/40 bg-disagree/[0.07]"
+        }`}
+      >
+        {you && <p className="mb-1 text-[10px] font-bold tracking-[0.14em] text-faint uppercase">You</p>}
+        {typing ? (
+          <span className="flex items-center gap-1.5 text-muted" aria-label="The AI is writing">
+            <Loader2 size={14} className="animate-spin" aria-hidden /> writing…
           </span>
-        ))}
+        ) : (
+          body
+        )}
       </div>
-    </div>
-  );
-}
-
-function Bubble({ side, mine, body }: { side: Side; mine: boolean; body: string }) {
-  return (
-    <div
-      className={`max-w-[85%] rounded-[20px] border px-4 py-2.5 text-[15px] leading-snug whitespace-pre-wrap ${
-        mine ? "self-end rounded-br-md" : "self-start rounded-bl-md"
-      } ${
-        side === "for"
-          ? mine
-            ? "border-agree/45 bg-gradient-to-br from-agree/20 to-ink-raised"
-            : "border-agree/35 bg-ink-raised"
-          : mine
-            ? "border-disagree/45 bg-gradient-to-br from-disagree/20 to-ink-raised"
-            : "border-disagree/35 bg-ink-raised"
-      }`}
-    >
-      {body}
     </div>
   );
 }
@@ -366,10 +447,13 @@ function TurnBox({
     setSending(false);
   };
   return (
-    <section className="rounded-[22px] border border-lavender/50 bg-ink-raised p-3.5 shadow-[0_0_40px_-14px_#a78bfa]" aria-label={label}>
+    <section
+      className="rounded-t-[26px] border-t border-lavender/40 bg-ink-raised px-4 pt-3.5 pb-3 shadow-[0_-20px_50px_-25px_#a78bfa] md:mb-3 md:rounded-[26px] md:border"
+      aria-label={label}
+    >
       <p className="flex items-center justify-between text-sm">
         <span className="font-semibold">
-          {label} <SideChip side={side} className="ml-1" />
+          {label} · <SideChip side={side} />
         </span>
         <span className={`tabular-nums ${n > TURN_MAX ? "text-disagree" : "text-faint"}`}>
           {n}/{TURN_MAX}
@@ -383,7 +467,8 @@ function TurnBox({
         rows={3}
         maxLength={TURN_MAX + 50}
         autoFocus
-        className="mt-2 w-full resize-none rounded-xl bg-transparent px-1 py-1 text-[15px] placeholder:text-faint focus-visible:outline-none"
+        style={{ outline: "none" }}
+        className="mt-2 w-full resize-none rounded-xl bg-transparent px-1 py-1 text-[15px] placeholder:text-faint"
       />
       <div className="mt-2 flex items-center justify-between gap-3">
         <p className="text-xs text-faint">Argue the idea, not the person.</p>
