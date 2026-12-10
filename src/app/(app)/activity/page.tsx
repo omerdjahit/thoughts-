@@ -15,7 +15,7 @@ export default function ActivityPage() {
   const empty = yours.length === 0 && joined.length === 0;
 
   return (
-    <div className="no-scrollbar pb-dock h-full overflow-y-auto px-5 pt-3 pb-12 md:px-8">
+    <div className="no-scrollbar pb-dock overflow-y-auto px-5 under-header pb-12 md:px-8">
       <div className="mx-auto max-w-2xl space-y-10">
         <section aria-labelledby="activity-title">
           <h1 id="activity-title" className="text-2xl font-bold">

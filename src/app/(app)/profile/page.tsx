@@ -26,7 +26,7 @@ export default function ProfilePage() {
   const link = "flex items-center gap-3 rounded-2xl px-3 py-3 text-muted transition-colors hover:bg-white/5 hover:text-white";
 
   return (
-    <div className="no-scrollbar pb-dock h-full overflow-y-auto px-5 pt-3 pb-12 md:px-8">
+    <div className="no-scrollbar pb-dock overflow-y-auto px-5 under-header pb-12 md:px-8">
       <div className="mx-auto max-w-2xl space-y-10">
         <Header />
         <YourTopics />

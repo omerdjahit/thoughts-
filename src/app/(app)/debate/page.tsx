@@ -147,7 +147,7 @@ function Game({ d }: { d: Debate }) {
 
   if (d.status === "waiting")
     return (
-      <div className="no-scrollbar pb-dock h-full overflow-y-auto px-5 pt-3 pb-16 md:px-8">
+      <div className="no-scrollbar pb-dock overflow-y-auto px-5 under-header pb-16 md:px-8">
         <div className="mx-auto max-w-2xl space-y-4">
           <Link href="/debates" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-white">
             <ArrowLeft size={15} aria-hidden /> Debates
