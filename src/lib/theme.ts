@@ -50,6 +50,7 @@ const VIVID_TOPICS = {
   relationships: { color: "#FB7185", deep: "#BE123C" },
   philosophy: { color: "#C4B5FD", deep: "#6D28D9" },
   "money-and-work": { color: "#A3E635", deep: "#4D7C0F" },
+  "movies-and-film": { color: "#EF4444", deep: "#7F1D1D" },
 };
 
 export const THEMES: Theme[] = [

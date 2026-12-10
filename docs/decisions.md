@@ -7,7 +7,7 @@ Agreed with Omer on 8 Dec 2026. Every build thread follows these. The spec (.doc
 - **Purpose of v1:** a working, interactive demo for Omer, investors and friends. Polish of the map experience matters more than backend completeness.
 - **Identity:** users post under a display/account name. No real-name requirement, no follower counts.
 - **Minimum age:** 18+.
-- **Launch scope:** about 10 big topics (currently 11: Psychology, Life, Relationships, Sport, Music, Science, Technology, Food, Culture, Philosophy, Money & Work). Each breaks into subtopics with no depth limit (e.g. Sport › Football › Tactics).
+- **Launch scope:** about 10 big topics (currently 12: Psychology, Life, Relationships, Sport, Music, Science, Technology, Food, Culture, Philosophy, Money & Work, Movies & Film. Movies & Film became its own territory on 10 Dec 2026, taking over the old Culture › Film branch; old ids are mapped in `src/lib/content.ts`). Each breaks into subtopics with no depth limit (e.g. Sport › Football › Tactics).
 - **Seed content:** Claude writes the starting thoughts and replies (`content/starter-content.md`). They must be genuinely thought-provoking. No fake engagement counts: votes and reply counts are always real.
 - **Seed attribution:** seed thoughts and replies are posted by a single house account, **"Thoughts Team"**. No "AI written" label is shown (Omer's decision, 8 Dec 2026).
   - Every seed item keeps an internal `isSeed` flag, and `SHOW_SEED_LABEL` in `src/lib/content.ts` can switch a visible label on.

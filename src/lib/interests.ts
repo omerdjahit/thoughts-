@@ -73,7 +73,7 @@ export const ADD_PROMPT: Record<string, string> = {
   music: "Add a favourite artist, band or genre",
   sport: "Add your team, player or sport",
   food: "Add a dish, cuisine or guilty pleasure",
-  culture: "Add a show, film, book or game",
+  culture: "Add a show, book, game or trend",
   technology: "Add an app, gadget or tech you follow",
   science: "Add a corner of science you love",
   psychology: "Add something about the mind",
@@ -81,6 +81,7 @@ export const ADD_PROMPT: Record<string, string> = {
   relationships: "Add something about people",
   philosophy: "Add a big question or thinker",
   "money-and-work": "Add a job, side hustle or money topic",
+  "movies-and-film": "Add a film, director, genre or franchise",
 };
 
 /** A few examples to tap, so the box never starts empty. */
@@ -88,7 +89,7 @@ export const EXAMPLES: Record<string, string[]> = {
   music: ["Drake", "Taylor Swift", "Kendrick Lamar", "Beyoncé", "Arctic Monkeys", "Dave", "Billie Eilish", "Jazz"],
   sport: ["Arsenal", "Liverpool", "Lewis Hamilton", "LeBron James", "Padel", "UFC", "Man United"],
   food: ["Ramen", "Sourdough", "Jollof rice", "Street food", "Veganism", "Spicy food"],
-  culture: ["The Office", "Anime", "Marvel", "Love Island", "Harry Potter", "Fantasy books"],
+  culture: ["The Office", "Anime", "Love Island", "Fantasy books", "Video games"],
   technology: ["iPhone", "ChatGPT", "Gaming PCs", "Electric cars", "Coding", "VR"],
   science: ["Dinosaurs", "Quantum physics", "Oceans", "Neuroscience", "Mars"],
   psychology: ["Introverts", "ADHD", "Procrastination", "Self-esteem", "Burnout"],
@@ -96,6 +97,7 @@ export const EXAMPLES: Record<string, string[]> = {
   relationships: ["Sisters", "Wedding planning", "Friendship breakups", "Flatmates"],
   philosophy: ["Stoicism", "Free will", "Nietzsche", "Ethics of AI", "Simulation theory"],
   "money-and-work": ["Side hustles", "Investing", "Remote work", "Startups", "Crypto"],
+  "movies-and-film": ["Marvel", "Christopher Nolan", "Horror", "Studio Ghibli", "A24", "Bollywood", "Documentaries"],
 };
 
 export const examplesFor = (rootId: string) => EXAMPLES[rootId] ?? ["Something niche"];
