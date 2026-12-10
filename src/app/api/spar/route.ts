@@ -1,0 +1,37 @@
+import { judgeAvailable, sparTurn, validPartial } from "@/lib/judge";
+import { sideToMove } from "@/lib/debate";
+
+/**
+ * POST /api/spar — the AI practice opponent's next turn: { statement, turns }.
+ * Practice games are kept on the device and never change anyone's rating.
+ */
+const recent = new Map<string, number[]>();
+function tooMany(ip: string): boolean {
+  const now = Date.now();
+  const hits = (recent.get(ip) ?? []).filter((t) => now - t < 3_600_000);
+  hits.push(now);
+  recent.set(ip, hits);
+  return hits.length > 40;
+}
+
+const fail = (status: number, error: string) => Response.json({ error }, { status });
+
+export async function POST(request: Request) {
+  if (!judgeAvailable()) return fail(503, "The AI opponent isn't switched on yet. Add a free Gemini key as GEMINI_API_KEY in Vercel.");
+  let body: { statement?: unknown; turns?: unknown };
+  try {
+    body = await request.json();
+  } catch {
+    return fail(400, "Bad request");
+  }
+  if (!validPartial(body.statement, body.turns)) return fail(400, "That isn't a debate in progress");
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  if (tooMany(ip)) return fail(429, "The AI opponent needs a rest. Try again later.");
+  try {
+    const body2 = await sparTurn(body.statement as string, sideToMove(body.turns.length), body.turns);
+    return Response.json({ body: body2 });
+  } catch (e) {
+    console.error("spar", e);
+    return fail(502, "The AI opponent couldn't answer just now. Try again.");
+  }
+}

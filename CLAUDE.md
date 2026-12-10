@@ -28,7 +28,8 @@ Accounts/shared data: Supabase (free tier), optional. `lib/supabase.ts` (client,
 follows at any topic level via `lib/follows.ts`. Posting filters: `lib/moderation.ts`. Per-person prefs (mutes, blocks, reports,
 followed conversations, drafts, collections, settings): `store/social.ts`. Community bubbles: `store/bubbles.ts` (topics `bubble:<id>`
 registered at runtime via `registerTopics`), pages `/bubbles` and `/bubble#<id>`. The ⋯ menu is `ThoughtMenu` + `ThoughtSheets`.
-Notifications/suggestions: `lib/notifications.ts`. Dynamic routes break prerendering here (cacheComponents): use hash params. Schema + RLS in `supabase/setup.sql`. Store actions update instantly and write in the background.
+Notifications/suggestions: `lib/notifications.ts`. 1v1 debates (live, Elo, AI judge on Gemini's free tier): `lib/debate.ts`, `lib/elo.ts`,
+`lib/judge.ts` (server only), `store/debates.ts`, `app/api/judge`, `app/api/spar`, pages `/debates` and `/debate#<id>`, `supabase/debates.sql`, `docs/debates-setup.md`. Dynamic routes break prerendering here (cacheComponents): use hash params. Schema + RLS in `supabase/setup.sql`. Store actions update instantly and write in the background.
 
 Landing (`/`, `src/app/page.tsx` + `components/landing/`): marketing page with a waitlist and referrals
 (`lib/waitlist.ts`, `supabase/waitlist.sql`, steps in `docs/waitlist-setup.md`). Installable app: `app/manifest.ts`,

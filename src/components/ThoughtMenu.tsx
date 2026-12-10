@@ -12,14 +12,17 @@ import {
   MoreHorizontal,
   Pencil,
   Quote,
+  Swords,
   Trash2,
   VolumeX,
 } from "lucide-react";
 import type { Contribution } from "@/lib/types";
+import { useRouter } from "next/navigation";
 import { canEdit, isMine, useContent } from "@/store/content";
 import { useNotice } from "@/store/notice";
 import { useSheet } from "@/store/sheet";
 import { useSocial } from "@/store/social";
+import { openStart } from "@/store/debates";
 
 /** A link that opens this thought (or reply) on the map. */
 export const shareLink = (id: string) => `${window.location.origin}/explore#${encodeURIComponent(id)}`;
@@ -39,6 +42,7 @@ export function ThoughtMenu({
   seeLess?: { label: string; run: () => void };
 }) {
   const [open, setOpen] = useState(false);
+  const router = useRouter();
   const ref = useRef<HTMLDivElement>(null);
   const openSheet = useSheet((s) => s.open);
   const root = thought.rootId ?? thought.id;
@@ -113,6 +117,8 @@ export function ThoughtMenu({
             toggleConvo(root);
             useNotice.getState().show(following ? "You won't hear about new replies." : "You'll hear about new replies in Activity.");
           })}
+          {!thought.parentId && thought.type !== "question" &&
+            item("Debate this 1v1", Swords, () => openStart(router, thought.id))}
           {!thought.parentId && item("Quote this thought", Quote, () => openSheet("quote", thought.id))}
           {!thought.parentId && item(isSaved ? "Collections…" : "Save to a collection…", FolderPlus, () => openSheet("collect", thought.id))}
           {mine && editable && item("Edit", Pencil, () => openSheet("edit", thought.id))}
