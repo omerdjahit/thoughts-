@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Bell, Compass, Layers } from "lucide-react";
+import { Bell, Compass, Layers, UserRound } from "lucide-react";
 import { useNotifications } from "./activity/Notifications";
 import { useUi } from "@/store/ui";
 
@@ -11,6 +11,7 @@ export const TABS = [
   { href: "/explore", label: "Explore", Icon: Compass },
   { href: "/for-you", label: "For You", Icon: Layers },
   { href: "/activity", label: "Activity", Icon: Bell },
+  { href: "/profile", label: "Profile", Icon: UserRound },
 ] as const;
 
 function useActive() {

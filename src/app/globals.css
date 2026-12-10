@@ -769,6 +769,11 @@ html[data-reduce-motion="1"] *::after {
   background: rgb(255 255 255 / 0.06);
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
 }
+.topic-chip.edit-topics-chip {
+  color: white;
+  background: rgb(167 139 250 / 0.18);
+  box-shadow: inset 0 0 0 1px rgb(167 139 250 / 0.55);
+}
 .topic-chip.is-on {
   color: #12121c;
   background: var(--c, #a78bfa);

@@ -11,7 +11,7 @@ A topic-first social discovery app: a living, zoomable map of thoughts, a one-at
 - `content/starter-content.md` — seed topics and thoughts. Edit it, then run `npm run seed`.
 
 ## Hard rules
-- Three primary tabs only: Explore, For You, Activity. Search, compose and account are utilities.
+- Four primary tabs only: Explore, For You, Activity, Profile (Omer, 10 Dec 2026). Profile is private to you: topics you follow (Edit opens the onboarding picker via `components/EditTopics.tsx`), debate rating, thinking profile, saved thoughts, settings. Search and compose are utilities.
 - Explore has exactly two map modes, World Map and Your Map, each full canvas. Never split-screen.
 - No follower counts, no people-first features, no fake engagement numbers. Show real counts or none.
 - One shared content store: a vote/save/reply in one view must show in every view.

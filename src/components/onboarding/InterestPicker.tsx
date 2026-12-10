@@ -42,10 +42,10 @@ const primaryBtn =
   "flex w-full items-center justify-center gap-2 rounded-full bg-lavender-deep px-5 py-3.5 font-semibold shadow-[0_0_30px_-8px_#a78bfa] transition-opacity disabled:opacity-40";
 
 /** Start clean, unless they've already chosen (e.g. came back to adjust, or signed in to an account with topics). */
-function initialPicks(): Picked {
+function initialPicks(editing: boolean): Picked {
   const follows = useContent.getState().followedTopics;
   const keys = Object.keys(follows);
-  if (keys.sort().join() === [...DEFAULT_FOLLOWS].sort().join()) return {};
+  if (!editing && keys.sort().join() === [...DEFAULT_FOLLOWS].sort().join()) return {};
   const out: Picked = {};
   for (const id of keys) for (const t of lineage(id)) out[t] = true;
   return out;
@@ -59,15 +59,30 @@ function initialPicks(): Picked {
  * you want. "Add your own" drops a new bubble on the branch and shows it growing with
  * upvotes: a little lesson in how the map works. That bubble stays on this device.
  */
-export function InterestPicker({ onFigure, onDone }: { onFigure: () => void; onDone: () => void }) {
-  const [picked, setPicked] = useState<Picked>(initialPicks);
+export function InterestPicker({
+  onFigure,
+  onDone,
+  onClose,
+}: {
+  onFigure?: () => void;
+  onDone: () => void;
+  /** Editing your topics later (Profile, For You): starts from what you follow, can be closed, and saves at any step. */
+  onClose?: () => void;
+}) {
+  const editing = !!onClose;
+  const [picked, setPicked] = useState<Picked>(() => initialPicks(editing));
   const [step, setStep] = useState<"roots" | "branches">("roots");
   const [rootIdx, setRootIdx] = useState(0);
   const chosenRoots = rootTopics.filter((t) => picked[t.id]);
   const count = chosenRoots.length;
 
   const finish = () => {
-    useContent.getState().setFollows(followsFromPicks(picked));
+    const next = followsFromPicks(picked);
+    if (editing) {
+      // Keep follows the picker can't show (e.g. a community bubble that hasn't loaded yet).
+      for (const id of Object.keys(useContent.getState().followedTopics)) if (!topicsById.has(id)) next[id] = true;
+    }
+    useContent.getState().setFollows(next);
     onDone();
   };
 
@@ -81,6 +96,8 @@ export function InterestPicker({ onFigure, onDone }: { onFigure: () => void; onD
           setRootIdx(0);
           setStep("branches");
         }}
+        onSave={editing ? finish : undefined}
+        onClose={onClose}
       />
     );
 
@@ -96,9 +113,11 @@ export function InterestPicker({ onFigure, onDone }: { onFigure: () => void; onD
       picked={picked}
       setPicked={setPicked}
       onBack={() => (idx === 0 ? setStep("roots") : setRootIdx(idx - 1))}
+      onClose={onClose}
+      onSave={editing && !last ? finish : undefined}
       next={
         last
-          ? { label: "Build my map", go: finish }
+          ? { label: editing ? "Save my topics" : "Build my map", go: finish }
           : {
               label: `Next: ${chosenRoots[idx + 1].name}`,
               go: () => setRootIdx(idx + 1),
@@ -115,11 +134,15 @@ function RootStep({
   toggle,
   onFigure,
   onNext,
+  onSave,
+  onClose,
 }: {
   picked: Picked;
   toggle: (id: string) => void;
-  onFigure: () => void;
+  onFigure?: () => void;
   onNext: () => void;
+  onSave?: () => void;
+  onClose?: () => void;
 }) {
   const weights = useMemo(() => {
     const w = rootTopics.map((t) => weightOf(t.id));
@@ -130,9 +153,35 @@ function RootStep({
 
   return (
     <PickerShell
-      title="Tick all the ones you like"
-      sub="Pick as many as you want. Next, each one opens up so you can go deeper."
+      title={onSave ? "Your topics" : "Tick all the ones you like"}
+      sub={
+        onSave
+          ? "Tick or untick, then save. Or go deeper to pick the exact parts of each one you follow."
+          : "Pick as many as you want. Next, each one opens up so you can go deeper."
+      }
+      onClose={onClose}
       footer={
+        onSave ? (
+          <>
+            <button type="button" disabled={!count} onClick={onSave} className={primaryBtn}>
+              {count ? (
+                <>
+                  <Check size={17} aria-hidden /> Save <span className="opacity-70">· {count} picked</span>
+                </>
+              ) : (
+                "Tick at least one"
+              )}
+            </button>
+            <button
+              type="button"
+              disabled={!count}
+              onClick={onNext}
+              className="mt-2 flex w-full items-center justify-center gap-1.5 py-1.5 text-sm text-lavender disabled:opacity-40"
+            >
+              Go deeper into each one <ArrowRight size={14} aria-hidden />
+            </button>
+          </>
+        ) : (
         <>
           <button type="button" disabled={!count} onClick={onNext} className={primaryBtn}>
             {count ? (
@@ -143,14 +192,17 @@ function RootStep({
               "Tick at least one"
             )}
           </button>
-          <button
-            type="button"
-            onClick={onFigure}
-            className="mt-2 flex w-full items-center justify-center gap-1.5 py-1.5 text-sm text-lavender"
-          >
-            <Wand2 size={14} aria-hidden /> Not sure? Let us figure it out
-          </button>
+          {onFigure && (
+            <button
+              type="button"
+              onClick={onFigure}
+              className="mt-2 flex w-full items-center justify-center gap-1.5 py-1.5 text-sm text-lavender"
+            >
+              <Wand2 size={14} aria-hidden /> Not sure? Let us figure it out
+            </button>
+          )}
         </>
+        )
       }
     >
       <ul className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-3 pt-2 pb-4">
@@ -212,6 +264,8 @@ function BranchStep({
   setPicked,
   onBack,
   next,
+  onClose,
+  onSave,
 }: {
   rootId: string;
   roots: string[];
@@ -220,6 +274,9 @@ function BranchStep({
   setPicked: React.Dispatch<React.SetStateAction<Picked>>;
   onBack: () => void;
   next: { label: string; go: () => void };
+  onClose?: () => void;
+  /** editing: save without going through the rest */
+  onSave?: () => void;
 }) {
   const [focus, setFocus] = useState(rootId);
   const [adding, setAdding] = useState(false);
@@ -306,6 +363,7 @@ function BranchStep({
     <PickerShell
       title={focus === rootId ? `What about ${focusTopic?.name}?` : `Deeper into ${focusTopic?.name}`}
       sub={status}
+      onClose={onClose}
       top={
         roots.length > 1 && (
           <div className="mb-4 flex gap-1.5 overflow-x-auto pb-1" role="tablist" aria-label="Your topics">
@@ -346,6 +404,15 @@ function BranchStep({
           <button type="button" onClick={next.go} className={primaryBtn}>
             {next.label} <ArrowRight size={16} aria-hidden />
           </button>
+          {onSave && (
+            <button
+              type="button"
+              onClick={onSave}
+              className="shrink-0 rounded-full border border-ink-line px-4 font-semibold text-white hover:bg-white/5"
+            >
+              Save
+            </button>
+          )}
         </div>
       }
     >
@@ -735,9 +802,11 @@ function PickerShell({
   top,
   footer,
   children,
+  onClose,
 }: {
   title: string;
   sub: string;
+  onClose?: () => void;
   top?: React.ReactNode;
   footer: React.ReactNode;
   children: React.ReactNode;
@@ -745,6 +814,16 @@ function PickerShell({
   return (
     <div role="dialog" aria-modal="true" aria-label={title} className="onboard-screen fixed inset-0 z-[85] overflow-y-auto bg-ink">
       <div className="mx-auto flex min-h-full w-full max-w-xl flex-col px-4 pt-[max(1.5rem,env(safe-area-inset-top))] pb-40">
+        {onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close without saving"
+            className="-mt-2 mb-2 self-end rounded-full p-2 text-muted hover:bg-white/8 hover:text-white"
+          >
+            <X size={20} aria-hidden />
+          </button>
+        )}
         {top}
         <h1 className="text-2xl leading-tight font-bold sm:text-3xl">{title}</h1>
         <p className="mt-1 mb-4 text-sm text-muted">{sub}</p>

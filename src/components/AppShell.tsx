@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { CircleDot, Search, Swords, UserRound } from "lucide-react";
+import { CircleDot, Search, Swords } from "lucide-react";
 import { Logo } from "./Logo";
 import { BottomTabs, TopTabs } from "./nav";
 import { SearchOverlay } from "./SearchOverlay";
@@ -12,7 +12,7 @@ import { BackendSync } from "./BackendSync";
 import { DemoDirector } from "./demo/DemoDirector";
 import { Onboarding } from "./onboarding/Onboarding";
 import { useContent } from "@/store/content";
-import { loadLocalProfile, useAccount } from "@/store/account";
+import { loadLocalProfile } from "@/store/account";
 import { useMapShape } from "@/store/map-shape";
 import { useSocial } from "@/store/social";
 import { useBubbles } from "@/store/bubbles";
@@ -21,8 +21,6 @@ import { useUi } from "@/store/ui";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const setSearchOpen = useUi((s) => s.setSearchOpen);
-  const openAccount = useAccount((s) => s.openSheet);
-  const me = useAccount((s) => s.me);
   // Clear view on the map: the top bar steps aside (it keeps its space, so the map doesn't jump).
   const clear = useUi((s) => s.clearView);
 
@@ -82,21 +80,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             className="rounded-full p-2 text-muted hover:bg-white/5 hover:text-white"
           >
             <Search size={20} />
-          </button>
-          <button
-            type="button"
-            onClick={() => openAccount()}
-            aria-label={me ? `Account: signed in as ${me.displayName}` : "Account"}
-            title={me ? me.displayName : "Account"}
-            className="rounded-full p-2 text-muted hover:bg-white/5 hover:text-white"
-          >
-            {me ? (
-              <span className="flex size-5 items-center justify-center rounded-full bg-lavender-deep text-[11px] font-bold text-white uppercase">
-                {me.displayName.slice(0, 1)}
-              </span>
-            ) : (
-              <UserRound size={20} />
-            )}
           </button>
         </div>
       </header>

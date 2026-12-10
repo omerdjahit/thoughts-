@@ -10,7 +10,7 @@ import { isMine, useContent } from "@/store/content";
 import { useDemo } from "@/store/demo";
 
 /**
- * Your private thinking profile (top of Activity): which territories you lean into,
+ * Your private thinking profile (on Profile): which territories you lean into,
  * how often you agree or push back, and a small constellation of your interests.
  * Built from your own votes, saves and replies only. During the investor demo it
  * shows a clearly labelled sample instead.
