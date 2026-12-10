@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Bell, CircleDot, Settings } from "lucide-react";
+import { Bell, CircleDot, Settings, Swords } from "lucide-react";
 import { useSocial } from "@/store/social";
 import { ThoughtMenu } from "@/components/ThoughtMenu";
 import { Notifications } from "@/components/activity/Notifications";
@@ -150,6 +150,9 @@ export default function ActivityPage() {
         </section>
 
         <nav aria-label="More" className="flex flex-wrap gap-2 border-t border-ink-line pt-6">
+          <Link href="/debates" className="flex items-center gap-1.5 rounded-full border border-ink-line px-4 py-2 text-sm text-muted hover:text-white">
+            <Swords size={15} aria-hidden /> 1v1 debates
+          </Link>
           <Link href="/bubbles" className="flex items-center gap-1.5 rounded-full border border-ink-line px-4 py-2 text-sm text-muted hover:text-white">
             <CircleDot size={15} aria-hidden /> Community bubbles
           </Link>

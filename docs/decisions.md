@@ -89,3 +89,12 @@ Agreed with Omer on 8 Dec 2026. Every build thread follows these. The spec (.doc
 
 ## Still open (decide after the prototype)
 Monetisation, ranking weights, character limits, links/images in posts, topic creation by users.
+
+## 1v1 debates (10 Dec 2026, Omer)
+- **Live, like chess.com:** both people online at once. Three rounds (opening, rebuttal, closing), For opens each round, up to 600 characters and **2 minutes a turn**. Running out of time loses the game.
+- **Matchmaking:** Quick match picks a thought you follow and pairs you with whoever is waiting closest to your rating (sides drawn at random). "Debate this 1v1" in a thought's ⋯ menu lets you pick the thought and side. People waiting show in a "Waiting now" lobby. Only Perspectives and Ideas can be debated.
+- **Elo:** everyone starts at 1200; K = 40 for the first 10 games, then 20. Ratings show next to names in a game and on your Debates page. No public leaderboard for now.
+- **AI judge:** Google Gemini on the free tier (`GEMINI_API_KEY`), the only AI service used, chosen to keep zero spend. It never sees names or ratings, reads the debate twice with the labels swapped (a split decision is a draw), and scores reasoning, rebuttal, evidence and civility, never which side is right. Only the server records results (`settle_debate`, service key).
+- **Practice:** against an AI sparring partner or pass-and-play on one device, kept on the device and never rated (like playing a bot).
+- Open before real users join: Gemini's free tier may use the text to improve Google's models.
+- Setup: `docs/debates-setup.md`; schema: `supabase/debates.sql`; code: `lib/debate.ts`, `lib/elo.ts`, `lib/judge.ts`, `store/debates.ts`, `app/api/judge`, `app/api/spar`, pages `/debates` and `/debate#<id>`.

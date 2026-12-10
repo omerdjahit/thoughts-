@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { CircleDot, Search, UserRound } from "lucide-react";
+import { CircleDot, Search, Swords, UserRound } from "lucide-react";
 import { Logo } from "./Logo";
 import { BottomTabs, TopTabs } from "./nav";
 import { SearchOverlay } from "./SearchOverlay";
@@ -16,6 +16,7 @@ import { loadLocalProfile, useAccount } from "@/store/account";
 import { useMapShape } from "@/store/map-shape";
 import { useSocial } from "@/store/social";
 import { useBubbles } from "@/store/bubbles";
+import { useDebates } from "@/store/debates";
 import { useUi } from "@/store/ui";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -29,6 +30,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     useContent.persist.rehydrate();
     useMapShape.persist.rehydrate();
     useBubbles.persist.rehydrate();
+    useDebates.persist.rehydrate();
     loadLocalProfile();
     // Mutes, blocks and reports hide things everywhere; reduce motion calms the whole app.
     const applyMotion = (on: boolean) => (document.documentElement.dataset.reduceMotion = on ? "1" : "0");
@@ -57,6 +59,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <Logo className="text-xl md:text-2xl" />
         <TopTabs />
         <div className="flex items-center gap-1">
+          <Link
+            href="/debates"
+            aria-label="1v1 debates"
+            title="1v1 debates"
+            className="rounded-full p-2 text-muted hover:bg-white/5 hover:text-white"
+          >
+            <Swords size={20} />
+          </Link>
           <Link
             href="/bubbles"
             aria-label="Community bubbles"
