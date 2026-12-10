@@ -60,9 +60,12 @@ function transcript(statement: string, turns: DebateTurn[], aSide: Side): string
 /** Something went wrong talking to Gemini; `reason` is safe to show people. */
 export class GeminiError extends Error {
   reason: string;
-  constructor(reason: string, detail: string) {
+  /** worth trying the same model again after a pause */
+  retry: boolean;
+  constructor(reason: string, detail: string, retry = false) {
     super(detail);
     this.reason = reason;
+    this.retry = retry;
   }
 }
 
@@ -73,7 +76,27 @@ export class GeminiError extends Error {
  * rejects the thinking setting, it's retried without it.
  */
 async function gemini(system: string, prompt: string, config: Record<string, unknown>): Promise<string> {
-  const model = process.env.GEMINI_MODEL || "gemini-flash-latest";
+  // Busy or over its free allowance? Wait a moment and try again, then fall back to the
+  // Lite model, which has more free headroom.
+  const models = [...new Set([process.env.GEMINI_MODEL || "gemini-flash-latest", "gemini-flash-lite-latest"])];
+  let last: GeminiError | null = null;
+  for (const model of models) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      if (attempt) await new Promise((r) => setTimeout(r, 1200));
+      try {
+        return await geminiOnce(model, system, prompt, config);
+      } catch (e) {
+        if (!(e instanceof GeminiError)) throw e;
+        last = e;
+        console.warn(`gemini ${model} attempt ${attempt + 1}:`, e.message);
+        if (!e.retry) break; // a different model may still work
+      }
+    }
+  }
+  throw last ?? new GeminiError("The AI service is busy. Try again in a moment.", "no models");
+}
+
+async function geminiOnce(model: string, system: string, prompt: string, config: Record<string, unknown>): Promise<string> {
   const call = (thinking: boolean) =>
     fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
       method: "POST",
@@ -87,6 +110,7 @@ async function gemini(system: string, prompt: string, config: Record<string, unk
           ...(thinking ? { thinkingConfig: { thinkingLevel: "low" } } : {}),
         },
       }),
+      signal: AbortSignal.timeout(25_000),
     });
   let res = await call(true);
   if (res.status === 400) {
@@ -102,7 +126,7 @@ async function gemini(system: string, prompt: string, config: Record<string, unk
       throw new GeminiError("The AI key isn't working. Check GEMINI_API_KEY in Vercel.", `${res.status} ${body}`);
     if (res.status === 404)
       throw new GeminiError("The AI model name isn't recognised. Check GEMINI_MODEL in Vercel.", `404 ${body}`);
-    throw new GeminiError("The AI service is busy. Try again in a moment.", `${res.status} ${body}`);
+    throw new GeminiError(`The AI service is busy (${res.status}). Try again in a moment.`, `${res.status} ${body}`, res.status >= 500);
   }
   const json = await res.json();
   const parts: { text?: string; thought?: boolean }[] = json.candidates?.[0]?.content?.parts ?? [];
@@ -113,7 +137,7 @@ async function gemini(system: string, prompt: string, config: Record<string, unk
     .trim();
   if (!text) {
     const why = json.candidates?.[0]?.finishReason ?? json.promptFeedback?.blockReason ?? "no text";
-    throw new GeminiError("The AI didn't give an answer. Try again.", `empty (${why})`);
+    throw new GeminiError("The AI didn't give an answer. Try again.", `empty (${why})`, true);
   }
   return text;
 }
