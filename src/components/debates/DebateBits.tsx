@@ -63,40 +63,46 @@ export const fmtClock = (ms: number) => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 };
 
-/** A player strip, chess-clock style: name, rating, side and their clock. */
-export function PlayerBar({ d, side, you, now }: { d: Debate; side: Side; you: boolean; now: number }) {
+/** A player strip, chess-clock style: avatar, name, rating and side, with their clock on the right. */
+export function PlayerBar({ d, side, you, now, thinking = false }: { d: Debate; side: Side; you: boolean; now: number; thinking?: boolean }) {
   const toMove = d.status === "active" && sideToMove(d.turns.length) === side;
-  const left = d.deadline && now ? Date.parse(d.deadline) - now : null;
+  const left = toMove && d.deadline && now ? Date.parse(d.deadline) - now : null;
   const rating = ratingFor(d, side);
   const isAi = d.practice === "ai" && side !== d.aSide;
+  const name = you ? "You" : isAi ? "Sparring partner" : nameFor(d, side);
+  const tone = side === "for" ? "text-agree bg-agree/15 shadow-[0_0_18px_-4px_#6ee7b7]" : "text-disagree bg-disagree/15 shadow-[0_0_18px_-4px_#fda4af]";
   return (
     <div
-      className={`flex items-center gap-3 rounded-2xl border px-4 py-3 transition-colors ${
-        toMove ? "border-lavender/60 bg-lavender/8" : "border-ink-line bg-white/3"
+      className={`flex items-center gap-3 rounded-[20px] border px-3.5 py-2.5 transition-colors ${
+        toMove ? "border-lavender/50 bg-lavender/8" : "border-ink-line bg-white/4"
       }`}
     >
-      <span className={`grid size-9 shrink-0 place-items-center rounded-full ${side === "for" ? "bg-agree/15 text-agree" : "bg-disagree/15 text-disagree"}`}>
-        {isAi ? <Bot size={18} aria-hidden /> : <Users size={17} aria-hidden />}
+      <span className={`grid size-10 shrink-0 place-items-center rounded-[14px] font-bold ${tone}`}>
+        {isAi ? <Bot size={19} aria-hidden /> : you ? (name[0] ?? "Y") : <Users size={17} aria-hidden />}
       </span>
       <div className="min-w-0 flex-1">
-        <p className="truncate font-semibold">
-          {you ? "You" : nameFor(d, side)}{" "}
-          {!d.practice && rating !== null && <span className="font-normal text-muted">({rating})</span>}
-          {d.practice && <span className="text-sm font-normal text-faint"> · practice</span>}
+        <p className="truncate leading-tight font-semibold">
+          {name} <span className="font-normal text-muted">{d.practice ? "· practice" : rating !== null ? rating : ""}</span>
         </p>
-        <SideChip side={side} />
+        <SideChip side={side} className="mt-1 inline-block" />
       </div>
-      {toMove && left !== null && (
+      {left !== null ? (
         <span
-          className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 font-mono text-lg tabular-nums ${
-            left < 20_000 ? "bg-disagree/20 text-disagree" : "bg-white/8"
+          className={`flex items-center rounded-xl px-3 py-1.5 font-mono text-[22px] leading-none font-semibold tabular-nums ${
+            left < 20_000 ? "bg-disagree text-ink" : "bg-white text-ink shadow-[0_0_24px_-4px_#a78bfa]"
           }`}
           aria-label={`${fmtClock(left)} left`}
         >
-          <Clock3 size={15} aria-hidden /> {fmtClock(left)}
+          {fmtClock(left)}
         </span>
-      )}
-      {toMove && left === null && <span className="text-sm text-lavender">to move</span>}
+      ) : d.status === "active" && !d.practice ? (
+        <span className="rounded-xl bg-white/6 px-3 py-1.5 font-mono text-[22px] leading-none text-white/40 tabular-nums">2:00</span>
+      ) : toMove ? (
+        <span className="flex items-center gap-1.5 rounded-xl bg-lavender/15 px-3 py-1.5 text-sm font-semibold text-lavender">
+          {thinking ? <Clock3 size={14} className="animate-pulse" aria-hidden /> : null}
+          {thinking ? "Thinking" : "To move"}
+        </span>
+      ) : null}
     </div>
   );
 }
