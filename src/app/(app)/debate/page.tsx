@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Bot, Gavel, Loader2 } from "lucide-react";
+import { ArrowLeft, Bot, Gavel, Loader2, Mic, Square } from "lucide-react";
+import { useDictation } from "@/lib/use-dictation";
 import * as backend from "@/lib/backend";
 import { checkText } from "@/lib/moderation";
 import { type Debate, type Side, ROUNDS, SIDE_LABEL, TURNS, TURN_MAX, TURN_MIN, nameFor, ratingFor, sideToMove } from "@/lib/debate";
@@ -464,7 +465,9 @@ function TurnBox({
     Rebuttal: "Answer their points directly. Where are they wrong?",
     Closing: "Sum up: why did your side argue better?",
   };
+  const mic = useDictation({ text, setText, onError: (m) => useNotice.getState().show(m) });
   const send = async () => {
+    if (mic.listening) mic.stop();
     const problem = checkText(text, { min: TURN_MIN, max: TURN_MAX, label: "Your turn" });
     if (problem) return useNotice.getState().show(problem);
     setSending(true);
@@ -488,7 +491,7 @@ function TurnBox({
       <textarea
         value={text}
         onChange={(e) => setText(e.target.value)}
-        placeholder={prompts[round]}
+        placeholder={mic.listening ? "Listening… speak your argument." : prompts[round]}
         rows={3}
         maxLength={TURN_MAX + 50}
         autoFocus
@@ -496,7 +499,25 @@ function TurnBox({
         className="mt-2 w-full resize-none rounded-xl bg-transparent px-1 py-1 text-[15px] placeholder:text-faint"
       />
       <div className="mt-2 flex items-center justify-between gap-3">
-        <p className="text-xs text-faint">Argue the idea, not the person.</p>
+        <div className="flex min-w-0 items-center gap-2.5">
+          {mic.supported && (
+            <button
+              type="button"
+              onClick={mic.toggle}
+              aria-pressed={mic.listening}
+              aria-label={mic.listening ? "Stop speaking" : "Speak your turn"}
+              title={mic.listening ? "Stop speaking" : "Speak your turn"}
+              className={`grid size-9 shrink-0 place-items-center rounded-full border transition-colors ${
+                mic.listening
+                  ? "animate-pulse border-disagree bg-disagree/15 text-disagree shadow-[0_0_14px_-2px_#fda4af]"
+                  : "border-ink-line text-lavender hover:border-lavender/60"
+              }`}
+            >
+              {mic.listening ? <Square size={14} fill="currentColor" /> : <Mic size={17} />}
+            </button>
+          )}
+          <p className="text-xs text-faint">{mic.listening ? "Listening. Tap to stop." : "Argue the idea, not the person."}</p>
+        </div>
         <button
           type="button"
           disabled={sending || n < TURN_MIN || n > TURN_MAX}
