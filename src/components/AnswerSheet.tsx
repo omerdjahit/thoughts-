@@ -1,5 +1,6 @@
 "use client";
 
+import { createPortal } from "react-dom";
 import { useEffect, useRef, useState } from "react";
 import { Send, X } from "lucide-react";
 import { useShallow } from "zustand/react/shallow";
@@ -65,7 +66,8 @@ export function AnswerSheet({ thought, onClose }: { thought: Contribution; onClo
         ? "Why do you disagree?"
         : "Add your thoughts…";
 
-  return (
+  // Drawn on the page itself, so a tilted (3D) feed card around it can't trap or skew it.
+  return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center" role="dialog" aria-modal="true" aria-label="Replies">
       <button type="button" aria-label="Close replies" onClick={onClose} className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
       <section className="relative flex max-h-[88dvh] min-h-[60dvh] w-full max-w-xl flex-col rounded-t-[2rem] border border-b-0 border-ink-line bg-ink-raised shadow-2xl animate-[sheet-up_0.28s_ease-out]">
@@ -170,5 +172,5 @@ export function AnswerSheet({ thought, onClose }: { thought: Contribution; onClo
         </form>
       </section>
     </div>
-  );
+  , document.body);
 }

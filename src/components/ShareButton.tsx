@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Download, Share2, Sparkles, X } from "lucide-react";
 import { primaryTopic, rootOf } from "@/lib/content";
 import { renderShareCard } from "@/lib/share-card";
@@ -104,7 +105,8 @@ export function ShareButton({
           <Share2 size={16} aria-hidden /> {busy ? "Making…" : label}
         </button>
       )}
-      {preview && (
+      {preview &&
+        createPortal(
         <div role="dialog" aria-label="Share this thought" className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onClick={() => setPreview(null)}>
           <div className="flex max-h-full w-full max-w-sm flex-col items-center gap-3 rounded-2xl border border-ink-line bg-[#101019] p-4" onClick={(e) => e.stopPropagation()}>
             <div className="flex w-full justify-end">
@@ -118,7 +120,8 @@ export function ShareButton({
               <Download size={16} aria-hidden /> Download image
             </button>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );

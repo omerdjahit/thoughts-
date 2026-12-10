@@ -9,6 +9,7 @@ import { useFeedState } from "@/store/feed";
 import { TakeMeButton } from "./TakeMeButton";
 import { VoteResult } from "./VoteResult";
 import { FeedSlot } from "./FeedSlot";
+import { TiltCard } from "./TiltCard";
 import { SwipeHint, sides, topicOf } from "./scene";
 import { sound } from "@/lib/sound";
 
@@ -61,12 +62,9 @@ export function ChainCard({ itemKey, chain }: { itemKey: string; chain: Contribu
   return (
     <FeedSlot>
       <div className="m-auto flex w-full max-w-md flex-col items-center gap-4 lg:max-w-3xl">
-        <div className={`w-full ${state === "idle" ? "card-float" : ""}`}>
-          <article
-            data-state={state}
-            className="scene-card flex w-full flex-col gap-4 p-6 sm:p-8 lg:p-10"
-            style={{ "--tone": tone, "--aura": color } as React.CSSProperties}
-          >
+        <div data-state={state} className={`w-full ${state === "leaving" ? "scene-leaving" : ""}`}>
+          <TiltCard type={last.type} tone={tone} aura={color} onThrow={voteable && state === "idle" ? pick : undefined} className="p-6 sm:p-8 lg:p-10">
+          <div className="flex flex-col gap-4">
             <p className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] text-white/60 uppercase">
               <span className="size-2 rounded-full" style={{ background: color, boxShadow: `0 0 10px ${color}` }} aria-hidden />
               A conversation{root ? <span style={{ color }}>· {root.name}</span> : null}
@@ -151,7 +149,8 @@ export function ChainCard({ itemKey, chain }: { itemKey: string; chain: Contribu
               </button>
             </form>
             {state !== "idle" && <p className="text-sm text-muted">Added to the conversation.</p>}
-          </article>
+          </div>
+          </TiltCard>
         </div>
         <TakeMeButton thoughtId={first.id} />
         <SwipeHint />

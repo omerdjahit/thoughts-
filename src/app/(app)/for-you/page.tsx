@@ -2,7 +2,7 @@
 
 import { Plus, RefreshCw, Undo2 } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { primaryTopic, rootOf, topicsById } from "@/lib/content";
 import { coveredBy, lineage } from "@/lib/follows";
 import { topicStyle } from "@/lib/topic-style";
@@ -19,6 +19,8 @@ import { UndoToast } from "@/components/feed/UndoToast";
 import { ThoughtScene } from "@/components/feed/ThoughtScene";
 import { EditTopics } from "@/components/EditTopics";
 import type { Contribution } from "@/lib/types";
+import { TYPE_TONE } from "@/lib/type-style";
+import type { ThoughtType } from "@/store/ui";
 
 /** The thought a feed card is about (for learning and "See less"). */
 function thoughtOf(i: FeedItem): Contribution | undefined {
@@ -52,6 +54,18 @@ function useFeed(tab: "for-you" | "following", topicFilter: string | null) {
   }, [contributions, followed, tab, topicFilter, dailyToday, shuffle, seen, taste]);
   return [items, !!dailyToday] as const;
 }
+
+/** The type of a feed card, for the type chips. Today's question is a question. */
+function typeOf(i: FeedItem): ThoughtType | undefined {
+  return i.kind === "daily" ? "question" : thoughtOf(i)?.type;
+}
+
+const TYPE_CHIPS: { id: ThoughtType | null; label: string }[] = [
+  { id: null, label: "All" },
+  { id: "question", label: "Questions" },
+  { id: "perspective", label: "Perspectives" },
+  { id: "idea", label: "Ideas" },
+];
 
 /** How many cards either side of the current one are kept built. */
 const WINDOW = 2;
@@ -91,9 +105,11 @@ export default function ForYouPage() {
   };
   const [allFeed, ready] = useFeed(tab, tab === "following" ? topicFilter : null);
   const dismissed = useFeedState((s) => s.dismissed);
+  const feedType = useUi((s) => s.feedType);
+  const setFeedType = useUi((s) => s.setFeedType);
   const feed = useMemo(
-    () => (hydrated ? allFeed.filter((i) => !answered[i.key] && !dismissed[i.key]) : []),
-    [allFeed, answered, dismissed, hydrated],
+    () => (hydrated ? allFeed.filter((i) => !answered[i.key] && !dismissed[i.key] && (!feedType || typeOf(i) === feedType)) : []),
+    [allFeed, answered, dismissed, hydrated, feedType],
   );
   const scroller = useRef<HTMLDivElement>(null);
   const markSeen = useFeedState((s) => s.markSeen);
@@ -164,9 +180,32 @@ export default function ForYouPage() {
     setPull(0);
   };
 
+  // The 3D deck motion: each card near the screen learns how far it is from the middle (--p),
+  // and leans, shrinks and fades by that much (see .feed-deck). Written straight to the DOM, once a frame.
+  const frame = useRef(0);
+  const placeCards = useCallback(() => {
+    const el = scroller.current;
+    if (!el || !el.clientHeight) return;
+    const at = el.scrollTop / el.clientHeight;
+    const from = Math.max(0, Math.floor(at) - 1);
+    const to = Math.min(el.children.length - 1, Math.ceil(at) + 1);
+    for (let n = from; n <= to; n++) {
+      const card = el.children[n] as HTMLElement;
+      const p = Math.max(-1.2, Math.min(1.2, n - at));
+      card.style.setProperty("--p", p.toFixed(4));
+      card.style.setProperty("--ap", Math.abs(p).toFixed(4));
+    }
+  }, []);
+  useLayoutEffect(() => {
+    placeCards();
+  });
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+
   const onScroll = () => {
     const el = scroller.current;
     if (!el) return;
+    cancelAnimationFrame(frame.current);
+    frame.current = requestAnimationFrame(placeCards);
     const i = Math.round(el.scrollTop / el.clientHeight);
     if (i !== feedIndex) setFeedIndex(i);
   };
@@ -218,6 +257,25 @@ export default function ForYouPage() {
           </button>
         </div>
       </div>
+      {/* What you want in the feed: everything, or only questions, perspectives or ideas. */}
+      <div className="no-scrollbar relative z-10 flex shrink-0 items-center gap-2 overflow-x-auto px-5 pt-1 pb-2" role="toolbar" aria-label="Show">
+        {TYPE_CHIPS.map((c) => (
+          <button
+            key={c.label}
+            type="button"
+            onClick={() => {
+              setFeedType(c.id);
+              if (scroller.current) scroller.current.scrollTop = 0;
+            }}
+            aria-pressed={feedType === c.id}
+            className={`topic-chip ${feedType === c.id ? "is-on" : ""}`}
+            style={c.id ? ({ "--c": TYPE_TONE[c.id] } as React.CSSProperties) : undefined}
+          >
+            {c.id && <span className="size-2 rounded-full" style={{ background: TYPE_TONE[c.id] }} aria-hidden />}
+            {c.label}
+          </button>
+        ))}
+      </div>
       {tab === "following" && (
         // Your topics, right there: tap one to see only that topic.
         <div className="no-scrollbar relative z-10 flex shrink-0 items-center gap-2 overflow-x-auto px-5 pt-1 pb-2" role="toolbar" aria-label="Your topics">
@@ -265,7 +323,9 @@ export default function ForYouPage() {
       {!hydrated || !ready ? null : feed.length === 0 ? (
         <div className="relative mx-auto mt-16 max-w-xs text-center text-muted">
           <p>
-            {allFeed.length > 0
+            {feedType
+              ? `No ${TYPE_CHIPS.find((c) => c.id === feedType)?.label.toLowerCase()} left here right now. Tap All to see everything.`
+              : allFeed.length > 0
               ? "You've answered everything in this feed. Come back later, or explore the map."
               : topicFilter
                 ? "Nothing new in this topic yet. Try All your topics."
@@ -273,7 +333,7 @@ export default function ForYouPage() {
                   ? "Tap Edit above to pick the topics you want here."
                   : "Follow a few topics on World Map and their thoughts will show up here."}
           </p>
-          {allFeed.length > 0 && (
+          {allFeed.length > 0 && !feedType && (
             <button type="button" onClick={resetFeed} className="mt-4 rounded-full border border-ink-line px-4 py-2 text-sm text-white hover:bg-white/5">
               Start this feed again
             </button>
@@ -281,7 +341,7 @@ export default function ForYouPage() {
         </div>
       ) : (
         <div
-          key={`${shuffle}-${tab}-${topicFilter ?? ""}`}
+          key={`${shuffle}-${tab}-${topicFilter ?? ""}-${feedType ?? ""}`}
           ref={scroller}
           onScroll={onScroll}
           onTouchStart={onTouchStart}

@@ -9,6 +9,8 @@ import { dailyStreak } from "@/lib/streak";
 import { isMine, useContent, useReplies } from "@/store/content";
 import type { Contribution } from "@/lib/types";
 import { FeedSlot } from "./FeedSlot";
+import { TiltCard } from "./TiltCard";
+import { TYPE_TONE } from "@/lib/type-style";
 import { DockButton, SwipeHint, thoughtSize } from "./scene";
 
 const LAVENDER = "#A78BFA";
@@ -38,6 +40,8 @@ export function DailyCard({ prompt }: { prompt: Contribution }) {
         className="flex w-full max-w-md flex-col items-center gap-6 text-center lg:max-w-3xl"
         style={{ "--aura": LAVENDER, "--tone": LAVENDER } as React.CSSProperties}
       >
+        <TiltCard type="question" tone={TYPE_TONE.question} aura={LAVENDER} className="p-6 sm:p-8 lg:p-10">
+        <div className="flex flex-col items-center gap-6">
         <div className="flex flex-col items-center gap-2">
           <span className="daily-chip">Today&rsquo;s question</span>
           <span className="text-xs text-white/55">{date}</span>
@@ -95,6 +99,8 @@ export function DailyCard({ prompt }: { prompt: Contribution }) {
             ))}
           </ul>
         )}
+        </div>
+        </TiltCard>
 
         <div className="flex items-start gap-8">
           <DockButton label="Read all answers" caption={replies.length ? `${replies.length} answers` : "Answers"} onClick={() => setOpen(true)}>

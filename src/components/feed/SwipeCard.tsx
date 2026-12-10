@@ -209,7 +209,7 @@ export function SwipeCard({
             onPointerCancel={() => release(true)}
             onPointerLeave={() => !press.current && setPose({ nx: 0, ny: 0, dx: 0, pressed: false, hover: false })}
             data-state="live"
-            className="scene-card relative w-full cursor-pointer touch-pan-y overscroll-x-contain select-none overflow-hidden p-6 sm:p-8 lg:p-10"
+            className="scene-card type-card relative w-full cursor-pointer touch-pan-y overscroll-x-contain select-none overflow-hidden p-6 sm:p-8 lg:p-10"
             style={{
               "--tone": tone,
               "--aura": color,
