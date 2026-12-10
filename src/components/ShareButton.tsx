@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 import { Download, Share2, Sparkles, X } from "lucide-react";
 import { primaryTopic, rootOf } from "@/lib/content";
 import { renderShareCard } from "@/lib/share-card";
-import { authorLabel } from "@/store/content";
+import { authorLabel, useContent } from "@/store/content";
 import type { Contribution } from "@/lib/types";
 
-/** One tap: makes a Neon image of the thought and shares it, or lets you download it. */
+/** One tap: makes a Nebula poster of the thought and shares it, or lets you download it. */
 export function ShareButton({
   thought,
   className = "",
@@ -33,11 +33,14 @@ export function ShareButton({
   const make = async () => {
     const topic = primaryTopic(thought);
     const root = topic ? rootOf(topic.id) : undefined;
+    const replies = useContent.getState().contributions.filter((c) => c.parentId === thought.id);
+    const top = replies.find((r) => r.body.length <= 180) ?? replies[0];
     return renderShareCard(
       thought,
       { rootId: root?.id, root: root?.name, sub: topic && root && topic.id !== root.id ? topic.name : undefined },
       authorLabel(thought),
       split,
+      top?.body,
     );
   };
 
