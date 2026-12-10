@@ -13,6 +13,7 @@ import { AnswerSheet } from "@/components/AnswerSheet";
 import { QuoteEmbed } from "@/components/QuoteEmbed";
 import { ShareButton } from "@/components/ShareButton";
 import { FeedSlot } from "./FeedSlot";
+import { TiltCard } from "./TiltCard";
 import { DockButton, SceneMeta, SwipeHint, sides, thoughtSize, topicOf } from "./scene";
 
 /**
@@ -71,6 +72,8 @@ export function ThoughtScene({ thought }: { thought: Contribution }) {
         className={`flex w-full max-w-md flex-col gap-5 lg:max-w-3xl ${state === "leaving" ? "scene-leaving" : ""}`}
         style={{ "--aura": color, "--tone": tone } as React.CSSProperties}
       >
+        <TiltCard type={thought.type} tone={tone} aura={color} onThrow={voteable && state === "idle" && !composing ? (v) => mine !== v && pick(v) : undefined} className="p-6 sm:p-8 lg:p-10">
+        <div className="flex flex-col gap-5">
         <SceneMeta thought={thought} menu />
 
         <div>
@@ -158,6 +161,8 @@ export function ThoughtScene({ thought }: { thought: Contribution }) {
             </button>
           </div>
         )}
+        </div>
+        </TiltCard>
 
         <div className="flex items-start justify-between px-1">
           <DockButton label="Replies" caption={replies.length ? `${replies.length} ${replies.length === 1 ? "reply" : "replies"}` : "Replies"} onClick={() => setOpen(true)}>

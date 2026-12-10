@@ -31,13 +31,14 @@ export function FeedSlot({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <div ref={slot} className="feed-slot relative flex h-full snap-start snap-always overflow-hidden px-5 py-3 sm:px-8">
+    <div ref={slot} className="feed-slot relative flex h-full snap-start snap-always px-5 py-3 sm:px-8">
       <div
         ref={inner}
         className="relative m-auto flex w-full shrink-0 justify-center"
         style={scale < 1 ? { transform: `scale(${scale})`, transformOrigin: "top center" } : undefined}
       >
-        {children}
+        {/* Leans and fades with the feed's scroll (--p, set by the page), so moving to the next card has the same 3D feel. */}
+        <div className="feed-deck flex w-full justify-center">{children}</div>
       </div>
     </div>
   );

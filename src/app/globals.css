@@ -109,6 +109,10 @@ body {
   transform: translateX(-50%);
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease;
 }
+/* Wider screens have the top bar instead (md:hidden alone loses to .dock's display above). */
+@media (min-width: 768px) {
+  .dock { display: none; }
+}
 .dock[data-hidden] {
   transform: translate(-50%, calc(100% + var(--dock-bottom) + 0.5rem));
   opacity: 0;
@@ -896,6 +900,36 @@ button:active > .dock-btn { transform: scale(0.92); }
   transform-origin: left;
   animation: split-grow 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
   box-shadow: 0 0 14px -2px currentColor;
+}
+/* For You cards take their colour from their type: question, perspective or idea (--tone). */
+.type-card {
+  background:
+    radial-gradient(110% 70% at 15% 0%, color-mix(in oklab, var(--tone) 30%, transparent), transparent 68%),
+    radial-gradient(80% 60% at 100% 100%, color-mix(in oklab, var(--tone) 12%, transparent), transparent 70%),
+    linear-gradient(165deg, color-mix(in oklab, var(--tone) 16%, #171728), color-mix(in oklab, var(--tone) 6%, #0f0f1b) 78%);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--tone) 50%, transparent),
+    0 0 60px -14px color-mix(in oklab, var(--tone) 55%, transparent),
+    0 30px 60px -30px rgb(0 0 0 / 0.7);
+}
+/* A quick flash when a drag lands a vote. */
+.tilt-knock {
+  background: radial-gradient(70% 70% at 50% 50%, color-mix(in oklab, var(--tone) 30%, transparent), transparent 70%);
+  animation: tilt-knock 0.5s ease-out forwards;
+}
+@keyframes tilt-knock {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+/* Scrolling the feed: the card going away tips back and shrinks, the next one rises in,
+   the same 3D lean as dragging a card. --p is -1 (one card above) .. 0 (on screen) .. 1 (below). */
+.feed-deck {
+  transform: perspective(1100px) translateY(calc(var(--p, 0) * -6%)) rotateX(calc(var(--p, 0) * -16deg)) rotateZ(calc(var(--p, 0) * -2.5deg)) scale(calc(1 - var(--ap, 0) * 0.12));
+  opacity: calc(1 - var(--ap, 0) * 0.55);
+  transform-origin: 50% 50%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .feed-deck { transform: none; opacity: 1; }
 }
 .scene-card[data-state="leaving"] { animation: float-away 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
 /* For You / Following: plain words, the active one underlined with a little glow. */

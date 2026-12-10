@@ -47,6 +47,9 @@ interface UiState {
   setMapHintSeen: () => void;
   feedIndex: number;
   feedTab: "for-you" | "following";
+  /** For You: show only one kind of thought (null = everything) */
+  feedType: ThoughtType | null;
+  setFeedType: (t: ThoughtType | null) => void;
   searchOpen: boolean;
   /** "take me there": the map flies to this topic, thought or reply (search, links) */
   goTo: { id: string; n: number } | null;
@@ -88,6 +91,8 @@ export const useUi = create<UiState>()((set) => ({
   setMapHintSeen: () => set({ mapHintSeen: true }),
   feedIndex: 0,
   feedTab: "for-you",
+  feedType: null,
+  setFeedType: (feedType) => set({ feedType, feedIndex: 0 }),
   searchOpen: false,
   setMapMode: (mapMode) => set({ mapMode, selectedId: null, trail: null, focus: null }),
   setFeedIndex: (feedIndex) => set({ feedIndex }),
