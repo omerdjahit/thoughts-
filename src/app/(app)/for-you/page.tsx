@@ -17,6 +17,7 @@ import { DailyCard } from "@/components/feed/DailyCard";
 import { SwipeCard } from "@/components/feed/SwipeCard";
 import { UndoToast } from "@/components/feed/UndoToast";
 import { ThoughtScene } from "@/components/feed/ThoughtScene";
+import { EditTopics } from "@/components/EditTopics";
 import type { Contribution } from "@/lib/types";
 
 /** The thought a feed card is about (for learning and "See less"). */
@@ -220,6 +221,7 @@ export default function ForYouPage() {
       {tab === "following" && (
         // Your topics, right there: tap one to see only that topic.
         <div className="no-scrollbar relative z-10 flex shrink-0 items-center gap-2 overflow-x-auto px-5 pt-1 pb-2" role="toolbar" aria-label="Your topics">
+          <EditTopics label="Edit" className="topic-chip edit-topics-chip" />
           <button type="button" onClick={() => pickFilter(null)} aria-pressed={!topicFilter} className={`topic-chip ${!topicFilter ? "is-on" : ""}`}>
             All your topics
           </button>
@@ -267,7 +269,9 @@ export default function ForYouPage() {
               ? "You've answered everything in this feed. Come back later, or explore the map."
               : topicFilter
                 ? "Nothing new in this topic yet. Try All your topics."
-                : "Follow a few topics on World Map and their thoughts will show up here."}
+                : tab === "following"
+                  ? "Tap Edit above to pick the topics you want here."
+                  : "Follow a few topics on World Map and their thoughts will show up here."}
           </p>
           {allFeed.length > 0 && (
             <button type="button" onClick={resetFeed} className="mt-4 rounded-full border border-ink-line px-4 py-2 text-sm text-white hover:bg-white/5">

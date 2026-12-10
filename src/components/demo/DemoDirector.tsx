@@ -399,7 +399,7 @@ export function DemoDirector() {
       await advance();
 
       // 7. The private thinking profile (a labelled sample during the demo).
-      await sceneChange({ title: "Your thinking profile", icon: Sparkles, color: "#A78BFA" }, () => go("/activity"));
+      await sceneChange({ title: "Your thinking profile", icon: Sparkles, color: "#A78BFA" }, () => go("/profile"));
       say({
         step: 8,
         icon: Sparkles,

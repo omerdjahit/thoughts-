@@ -12,7 +12,7 @@ import { useNotice } from "@/store/notice";
 import { useSocial, type Settings } from "@/store/social";
 
 /**
- * Settings (a utility, reached from Activity and the account sheet): account,
+ * Settings (a utility, reached from Profile and the account sheet): account,
  * notifications, privacy (mutes and blocks), display and sound, and your data.
  */
 export default function SettingsPage() {
@@ -40,8 +40,8 @@ export default function SettingsPage() {
   return (
     <div className="no-scrollbar pb-dock h-full overflow-y-auto px-5 pt-3 pb-16 md:px-8">
       <div className="mx-auto max-w-2xl space-y-8">
-        <Link href="/activity" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-white">
-          <ArrowLeft size={15} aria-hidden /> Activity
+        <Link href="/profile" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-white">
+          <ArrowLeft size={15} aria-hidden /> Profile
         </Link>
         <h1 className="text-2xl font-bold">Settings</h1>
 
@@ -72,7 +72,7 @@ export default function SettingsPage() {
         </Section>
 
         <Section title="Privacy" note="Your votes, saves and thinking profile are always private. Nobody sees follower counts, because there aren't any.">
-          {toggle("hideProfile", "Hide my thinking profile", "Takes it off Activity. It's private either way.")}
+          {toggle("hideProfile", "Hide my thinking profile", "Takes it off your Profile page. It's private either way.")}
           <People title="Muted" people={muted} action="Unmute" onAction={unmute} empty="You haven't muted anyone." />
           <People
             title="Blocked"

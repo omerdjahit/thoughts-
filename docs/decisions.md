@@ -99,3 +99,6 @@ Monetisation, ranking weights, character limits, links/images in posts, topic cr
 - **Practice:** against an AI sparring partner or pass-and-play on one device, kept on the device and never rated (like playing a bot).
 - Open before real users join: Gemini's free tier may use the text to improve Google's models.
 - Setup: `docs/debates-setup.md`; schema: `supabase/debates.sql`; code: `lib/debate.ts`, `lib/elo.ts`, `lib/judge.ts`, `store/debates.ts`, `app/api/judge`, `app/api/spar`, pages `/debates` and `/debate#<id>`.
+
+## Profile tab (10 Dec 2026)
+- **Omer, 10 Dec:** overrides the spec's three-tab rule. a fourth tab, Profile, joins Explore, For You and Activity, like TikTok's. It holds your own things: account, the topics you follow with an Edit topics button (the onboarding bubble picker, ticked with what you follow, save any time), debate rating, the private thinking profile, saved thoughts and links to Settings. Activity keeps notifications and conversations. The Following row on For You has an Edit chip that opens the same picker. Still no follower counts or public stats.

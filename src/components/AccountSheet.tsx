@@ -62,16 +62,16 @@ export function AccountSheet() {
   );
 }
 
-/** Always on hand in the account sheet: your private profile and the one-click demo. */
+/** Always on hand in the account sheet: your Profile page and the one-click demo. */
 function SheetExtras() {
   const close = useAccount((s) => s.closeSheet);
   const startDemo = useDemo((s) => s.start);
   const item = "flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm text-muted transition-colors hover:bg-white/5 hover:text-white";
   return (
     <div className="mt-6 border-t border-ink-line/70 pt-3">
-      <Link href="/activity#profile" onClick={close} className={item}>
+      <Link href="/profile" onClick={close} className={item}>
         <Sparkles size={17} className="text-lavender" aria-hidden />
-        Your thinking profile
+        Your profile
       </Link>
       <button
         type="button"
