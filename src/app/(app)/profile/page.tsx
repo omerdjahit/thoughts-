@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo } from "react";
 import Link from "next/link";
-import { ChevronRight, CircleDot, PlayCircle, Settings, Swords, UserRound } from "lucide-react";
+import { ChevronRight, CircleDot, PlayCircle, Settings, Sparkles, Swords, UserRound, Wand2 } from "lucide-react";
 import { rootOf, topicsById } from "@/lib/content";
 import { PROVISIONAL_GAMES } from "@/lib/elo";
 import { topicStyle } from "@/lib/topic-style";
@@ -13,6 +13,7 @@ import { useAccount } from "@/store/account";
 import { useContent } from "@/store/content";
 import { refreshRated, useDebates } from "@/store/debates";
 import { useDemo } from "@/store/demo";
+import { useOnboarding } from "@/store/onboarding";
 import { useSocial } from "@/store/social";
 
 /**
@@ -29,6 +30,7 @@ export default function ProfilePage() {
     <div className="no-scrollbar pb-dock overflow-y-auto px-5 under-header pb-12 md:px-8">
       <div className="mx-auto max-w-2xl space-y-10">
         <Header />
+        <FindInterests />
         <YourTopics />
         <DebateRating />
         {hideProfile ? (
@@ -53,7 +55,7 @@ export default function ProfilePage() {
             <ChevronRight size={16} className="ml-auto text-faint" aria-hidden />
           </Link>
           <button type="button" onClick={startDemo} className={`${link} w-full text-left`}>
-            <PlayCircle size={18} className="text-lavender" aria-hidden /> Watch the 60-second demo
+            <PlayCircle size={18} className="text-lavender" aria-hidden /> Watch the 30-second demo
           </button>
         </nav>
       </div>
@@ -84,6 +86,52 @@ function Header() {
         className="shrink-0 rounded-full border border-ink-line px-4 py-2 text-sm font-semibold hover:bg-white/5"
       >
         {me ? "Account" : status === "local" ? "Make one" : "Sign in"}
+      </button>
+    </section>
+  );
+}
+
+/** Shown after "Skip for now" in onboarding: find your interests whenever you like. */
+function FindInterests() {
+  const skipped = useOnboarding((s) => s.tasteSkipped);
+  // The onboarding store is loaded from the device by the app shell; until then this stays hidden.
+  if (!skipped) return null;
+  const done = () => useOnboarding.getState().setTasteSkipped(false);
+  return (
+    <section
+      aria-labelledby="find-title"
+      className="rounded-3xl border border-lavender/30 bg-lavender/8 p-5 shadow-[0_0_40px_-20px_#a78bfa]"
+    >
+      <div className="flex items-start gap-3">
+        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-lavender-deep">
+          <Sparkles size={18} aria-hidden />
+        </span>
+        <div className="min-w-0">
+          <h2 id="find-title" className="text-lg font-bold">
+            Find your interests
+          </h2>
+          <p className="mt-0.5 text-sm text-muted">
+            For You is showing popular topics for now and learns from what you do. Tell it what you like and it gets there faster. About a minute.
+          </p>
+        </div>
+      </div>
+      <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+        <EditTopics
+          label="Pick my topics"
+          size={15}
+          onSaved={done}
+          className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-lavender-deep px-4 py-2.5 text-sm font-semibold text-white shadow-[0_0_24px_-8px_#a78bfa]"
+        />
+        <button
+          type="button"
+          onClick={() => useOnboarding.getState().findLater()}
+          className="flex flex-1 items-center justify-center gap-1.5 rounded-full border border-ink-line px-4 py-2.5 text-sm font-semibold hover:bg-white/5"
+        >
+          <Wand2 size={15} aria-hidden /> Let us figure it out
+        </button>
+      </div>
+      <button type="button" onClick={done} className="mt-3 w-full text-center text-xs text-faint hover:text-white">
+        I&rsquo;m happy as I am
       </button>
     </section>
   );

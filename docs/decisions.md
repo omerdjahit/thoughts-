@@ -58,7 +58,7 @@ Agreed with Omer on 8 Dec 2026. Every build thread follows these. The spec (.doc
 
 ## Thinking profile and investor demo (8 Dec 2026)
 - **Thinking profile:** a private card at the top of Activity (also linked from the account sheet). Built only from your own votes, saves, replies and thoughts: territories you lean into, agree vs disagree split, thought types, subtopics you return to, and a small constellation of your interests. Never shown to anyone else.
-- **Investor demo:** `/demo` (or "Watch the 60-second demo" in the account sheet) plays a ~60-second guided tour that drives the real app: map pull-back, drill-down to Sport › … › Arsenal, a conversation blooming, crowd votes growing and shrinking a bubble, For You with a quick-fire card, and a labelled sample profile. Nothing it does is saved; Exit or Escape stops it and puts everything back.
+- **Investor demo:** `/demo` (or "Watch the 30-second demo" in the account sheet) plays a ~30-second guided tour that drives the real app: map pull-back, drill-down to Sport › … › Arsenal, a conversation blooming, crowd votes growing and shrinking a bubble, For You with a quick-fire card, and a labelled sample profile. Nothing it does is saved; Exit or Escape stops it and puts everything back.
 
 ## First visit and following (8 Dec 2026, Omer)
 - New visitors see the demo first. Its sixth step shows that you can follow whole topics or just subtopics.
@@ -68,6 +68,12 @@ Agreed with Omer on 8 Dec 2026. Every build thread follows these. The spec (.doc
 - Following works at any level. Following a topic covers everything inside it, and unfollowing one subtopic of a followed topic keeps the rest followed. Your Map shows only the followed branches, plus the path to them.
 - Without the shared database, "Create account" makes a profile on the device (display name and 18+). Follows and saves move into a real account on first sign-in once Supabase is connected.
 - `/welcome` replays the journey. It lives in `components/onboarding/Onboarding.tsx`, `store/onboarding.ts` and `lib/onboarding.ts`.
+
+## Faster demo, optional interests (10 Dec 2026, Omer)
+- The demo is six steps and about half a minute (was eight and about a minute): map, go deep, a conversation, crowd votes, For You, and your map and thinking profile together. The "something for everyone" flash and the Focus step are gone. Next works at any moment: mid-animation it finishes the step at once. A "Skip demo" button sits top right the whole time.
+- After making an account, finding your interests is optional. The picker, "Let us figure it out" and the warm-up (now three cards) all have "Skip for now", which goes straight in on the popular starter topics. For You still blends in discovery and learns from votes, replies and skips.
+- Profile then shows a "Find your interests" card (Pick my topics, Let us figure it out, or "I'm happy as I am") until they do it.
+- The three-slide "Let's find your interests" intro before the picker is gone.
 
 ## Open access, safety and core features (8 Dec 2026, overnight list)
 - **Open access:** anyone can browse, vote and follow without an account. Posting, replying, saving and creating a bubble ask for one: a profile on the device until Supabase is connected.

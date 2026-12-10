@@ -82,7 +82,7 @@ function SheetExtras() {
         className={`${item} w-full text-left`}
       >
         <PlayCircle size={17} className="text-lavender" aria-hidden />
-        Watch the 60-second demo
+        Watch the 30-second demo
       </button>
     </div>
   );

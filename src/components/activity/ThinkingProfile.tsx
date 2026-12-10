@@ -64,7 +64,7 @@ export function ThinkingProfile() {
               className="mt-4 flex items-center gap-2 rounded-full border border-ink-line px-4 py-2 text-sm text-white hover:bg-white/5"
             >
               <PlayCircle size={16} className="text-lavender" aria-hidden />
-              See a sample in the 60-second demo
+              See a sample in the 30-second demo
             </button>
           ) : (
             <>

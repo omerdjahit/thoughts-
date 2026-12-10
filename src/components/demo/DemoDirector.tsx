@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowRight, Compass, Focus, Heart, Layers, MessagesSquare, Play, RotateCcw, Sparkles, TrendingUp } from "lucide-react";
+import { ArrowRight, Compass, Heart, Layers, MessagesSquare, Play, RotateCcw, Sparkles, TrendingUp, X } from "lucide-react";
 import { SEED, topicsById } from "@/lib/content";
 import { sound } from "@/lib/sound";
 import { canVote, type Contribution } from "@/lib/types";
@@ -35,7 +35,7 @@ interface Finger {
   n: number;
 }
 
-const STEPS = 8;
+const STEPS = 6;
 class Cancelled extends Error {}
 
 /** The deepest branch under a territory, e.g. Sport › Football › Leagues › Premier League › Clubs › Arsenal. */
@@ -64,9 +64,10 @@ function pickConversation(all: Contribution[], path: string[]): Contribution | u
 }
 
 /**
- * The one-click investor demo. Drives the real app for about a minute: the map pulls
- * back to the whole world, dives into a deep branch, a conversation blooms, the crowd
- * votes and the bubble grows and shrinks, then For You and the thinking profile.
+ * The one-click investor demo. Drives the real app for about half a minute, in six
+ * steps: the map pulls back to the whole world, dives into a deep branch, a conversation
+ * blooms, the crowd votes and the bubble grows and shrinks, then For You and your profile.
+ * Next is always live: pressed mid-animation it finishes the step at once.
  * Every change is temporary and put back when the demo ends or is closed.
  */
 export function DemoDirector() {
@@ -88,6 +89,7 @@ export function DemoDirector() {
   /** Self-paced: each step waits here for Next, which shows once the step's animation has played. */
   const [nextReady, setNextReady] = useState(false);
   const nextRef = useRef<(() => void) | null>(null);
+  const hurryRef = useRef<(() => void) | null>(null);
   const ended = useDemo((s) => s.ended);
   const finish = useDemo((s) => s.finish);
   const onboardingStage = useOnboarding((s) => s.stage);
@@ -95,19 +97,36 @@ export function DemoDirector() {
   useEffect(() => {
     if (!active) return;
     let cancelled = false;
-    const timers = new Set<ReturnType<typeof setTimeout>>();
+    /** Pending pauses, so Next can cut the current animation short. */
+    const pending = new Map<ReturnType<typeof setTimeout>, () => void>();
+    /** Next was pressed mid-step: play the rest of the step instantly, then move on. */
+    let hurry = false;
     const wait = (ms: number) =>
       new Promise<void>((resolve, reject) => {
+        if (cancelled) return reject(new Cancelled());
+        if (hurry) return resolve();
         const t = setTimeout(() => {
-          timers.delete(t);
+          pending.delete(t);
           if (cancelled) reject(new Cancelled());
           else resolve();
         }, ms);
-        timers.add(t);
+        pending.set(t, resolve);
       });
+    hurryRef.current = () => {
+      hurry = true;
+      for (const [t, resolve] of pending) {
+        clearTimeout(t);
+        resolve();
+      }
+      pending.clear();
+    };
     const advance = () =>
       new Promise<void>((resolve, reject) => {
         if (cancelled) return reject(new Cancelled());
+        if (hurry) {
+          hurry = false;
+          return resolve();
+        }
         nextRef.current = () => {
           nextRef.current = null;
           setNextReady(false);
@@ -151,6 +170,10 @@ export function DemoDirector() {
     /** Smoothly scroll the feed to `to`, with snapping paused so it glides like a real swipe. */
     const glide = (el: HTMLElement, to: number, ms: number) =>
       new Promise<void>((resolve) => {
+        if (hurry) {
+          el.scrollTop = to;
+          return resolve();
+        }
         const from = el.scrollTop;
         const t0 = performance.now();
         el.style.scrollSnapType = "none";
@@ -158,8 +181,9 @@ export function DemoDirector() {
         const step = (now: number) => {
           const t = Math.min(1, (now - t0) / ms);
           el.scrollTop = from + (to - from) * ease(t);
-          if (t < 1 && !cancelled) requestAnimationFrame(step);
+          if (t < 1 && !cancelled && !hurry) requestAnimationFrame(step);
           else {
+            if (hurry) el.scrollTop = to;
             el.style.scrollSnapType = "";
             resolve();
           }
@@ -169,13 +193,12 @@ export function DemoDirector() {
 
     /** Fade to a title card, change page behind it, then fade back in: no jump cut between screens. */
     const sceneChange = async (s: Scene, change: () => void) => {
-      setCaption(null);
       setScene(s);
-      await wait(420);
+      await wait(260);
       change();
-      await wait(950);
+      await wait(520);
       setScene(null);
-      await wait(350);
+      await wait(220);
     };
 
     const script = async () => {
@@ -190,9 +213,9 @@ export function DemoDirector() {
       const rootId = topicsById.has("sport") ? "sport" : SEED.topics.find((t) => !t.parentId)!.id;
       const path = deepestPath(rootId);
       const opener = SEED.topics.find((t) => !t.parentId && t.id !== rootId)?.id ?? rootId;
-      await wait(900);
+      await wait(450);
       map().jumpTo(opener);
-      await wait(1300);
+      await wait(700);
       say({
         step: 1,
         icon: Compass,
@@ -201,33 +224,10 @@ export function DemoDirector() {
         color: "#A78BFA",
       });
       map().resetMap();
-      await wait(1200);
+      await wait(800);
       await advance();
 
-      // 2a. A quick flash of what's out there: Money, then Football, then Psychology.
-      const flash = ["money-and-work", "sport--football", "psychology"].filter((id) => topicsById.has(id));
-      for (const id of flash) {
-        say({
-          step: 2,
-          icon: Layers,
-          title: "Something for everyone",
-          body:
-            flash
-              .slice(0, flash.indexOf(id) + 1)
-              .map((f) => topicsById.get(f)!.name)
-              .join(", ") + "…",
-          color: "#34D399",
-        });
-        map().jumpTo(id);
-        await wait(2000);
-      }
-      if (flash.length) {
-        await advance();
-        map().resetMap();
-        await wait(900);
-      }
-
-      // 2b. Drill-down, level by level.
+      // 2. Drill-down, level by level, at a brisk pace.
       const names = path.map((id) => topicsById.get(id)?.name ?? id);
       for (let i = 0; i < path.length; i++) {
         say({
@@ -238,42 +238,24 @@ export function DemoDirector() {
           color: "#34D399",
         });
         map().jumpTo(path[i]);
-        await wait(i === path.length - 1 ? 1200 : 2100);
+        await wait(i === path.length - 1 ? 700 : 1050);
       }
       await advance();
 
-      // 3. Focus mode: one topic on its own, everything else out of the way.
-      const focusId = path[1] ?? rootId;
-      map().jumpTo(null);
-      await wait(700);
-      map().setFocus(focusId);
-      say({
-        step: 3,
-        icon: Focus,
-        title: "Focus on one thing",
-        body: `Hold any topic and choose Focus: the rest of the map steps aside, so it's just ${topicsById.get(focusId)?.name ?? "that topic"} and what's inside it. Tap Exit to come back.`,
-        color: "#FBBF24",
-      });
-      await wait(1800);
-      await advance();
-      map().setFocus(null);
-      await wait(700);
-
-      // 3. A conversation blooms.
+      // 3. A conversation blooms, then the crowd votes and the bubble grows and shrinks.
       const convo = pickConversation(useContent.getState().contributions, path);
       if (convo) {
         say({
-          step: 4,
+          step: 3,
           icon: MessagesSquare,
           title: "Conversations bloom",
           body: "Open a thought and its replies branch out around it: mint when they agree, rose when they push back.",
           color: "#22D3EE",
         });
         window.location.hash = convo.id;
-        await wait(2500);
+        await wait(1500);
         await advance();
 
-        // 4. The crowd votes, and the bubble grows, then shrinks.
         const prev = useContent.getState().otherVotes[convo.id];
         boosted = { id: convo.id, prev };
         const base = prev ?? { agree: 0, disagree: 0 };
@@ -288,38 +270,29 @@ export function DemoDirector() {
             },
           }));
         say({
-          step: 5,
+          step: 4,
           icon: TrendingUp,
           title: "The crowd shapes the map",
-          body: "Agreement grows a thought…",
+          body: "Agreement grows a thought, disagreement shrinks it. Never hidden, just quieter.",
           color: "#6EE7B7",
         });
-        await wait(600);
-        for (let k = 1; k <= 14; k++) {
-          setExtra(k * 5, 0);
+        for (let k = 1; k <= 10; k++) {
+          setExtra(k * 7, 0);
           if (k % 3 === 0) sound.vote(true);
-          await wait(190);
+          await wait(110);
         }
-        await wait(400);
-        await advance();
-        say({
-          step: 5,
-          icon: TrendingUp,
-          title: "The crowd shapes the map",
-          body: "…disagreement shrinks it. Never hidden, just quieter. Every count is real people.",
-          color: "#FDA4AF",
-        });
-        for (let k = 1; k <= 14; k++) {
-          setExtra(70, k * 11);
+        await wait(350);
+        for (let k = 1; k <= 10; k++) {
+          setExtra(70, k * 15);
           if (k % 3 === 0) sound.vote(false);
-          await wait(190);
+          await wait(110);
         }
-        await wait(400);
+        await wait(300);
         await advance();
         restoreVotes();
       }
 
-      // 5. For You: a scene change, then swipe through a couple of cards to a quick-fire card.
+      // 5. For You: a quick cut, one swipe, then a quick-fire card leaning each way.
       map().setSelectedId(null);
       history.replaceState(null, "", window.location.pathname);
       await sceneChange({ title: "For You", icon: Play, color: "#A78BFA" }, () => {
@@ -328,14 +301,12 @@ export function DemoDirector() {
         go("/for-you");
       });
       say({
-        step: 6,
+        step: 5,
         icon: Play,
         title: "For You, one thought at a time",
-        body: "A calm feed of questions, perspectives and ideas from the topics you follow. No endless timeline.",
+        body: "Swipe up for the next one. Answer in a line if it grabs you. What you answer shapes what comes next.",
         color: "#A78BFA",
       });
-      await wait(800);
-      await advance();
       const feedEl = () => document.querySelector<HTMLElement>('[aria-label^="Thought feed"]');
       const swipeHere = () => {
         const el = feedEl();
@@ -343,73 +314,47 @@ export function DemoDirector() {
         const card = el.children[Math.round(el.scrollTop / el.clientHeight)];
         return card?.querySelector<HTMLElement>("[data-swipe-card]") ?? null;
       };
-      say({
-        step: 6,
-        icon: Play,
-        title: "Swipe up for the next thought",
-        body: "Answer in a line if it grabs you, or swipe on. What you answer shapes what comes next.",
-        color: "#A78BFA",
-      });
-      await wait(900);
+      await wait(700);
       for (let k = 0; k < 4 && !swipeHere(); k++) {
         const el = feedEl();
         if (!el) break;
         setFinger({ kind: "up", rect: el.getBoundingClientRect(), n: k });
-        await wait(180);
-        await glide(el, (Math.round(el.scrollTop / el.clientHeight) + 1) * el.clientHeight, 650);
-        await wait(250);
+        await wait(120);
+        await glide(el, (Math.round(el.scrollTop / el.clientHeight) + 1) * el.clientHeight, 480);
+        await wait(150);
         setFinger(null);
-        await wait(k === 0 ? 1500 : 1100);
+        await wait(k === 0 ? 700 : 400);
       }
       const swipe = swipeHere();
       if (swipe) {
         say({
-          step: 6,
+          step: 5,
           icon: Play,
           title: "Quick-fire arguments",
           body: "Real replies from the map, as cards. Throw left to disagree, right to agree.",
           color: "#FBBF24",
         });
-        await wait(900);
+        await wait(400);
         setFinger({ kind: "sides", rect: swipe.getBoundingClientRect(), n: 0 });
         swipe.classList.add("demo-tilt");
-        await wait(3500);
+        await wait(2200);
         swipe.classList.remove("demo-tilt");
         setFinger(null);
-        await wait(300);
       }
       await advance();
 
-      // 6. Follow what you care about: whole topics or just the parts you love.
-      await sceneChange({ title: "Your Map", icon: Heart, color: "#F472B6" }, () => {
-        go("/explore");
-        map().setListView(false);
-        map().setMapMode("yours");
-      });
+      // 6. Your Map and the private thinking profile, together on the way out.
+      await sceneChange({ title: "Made for you", icon: Heart, color: "#F472B6" }, () => go("/profile"));
       say({
-        step: 7,
-        icon: Heart,
-        title: "Follow what you care about",
-        body: "Follow a whole topic like Sport, or just the parts you love, like Football or even Arsenal. Your Map grows around them.",
+        step: 6,
+        icon: Sparkles,
+        title: "Your map, your thinking profile",
+        body: "Follow a whole topic or just the parts you love, and Your Map grows around them. Your thinking profile shows how you argue. Only you see it.",
         color: "#F472B6",
       });
-      await wait(900);
-      map().resetMap();
-      await wait(1200);
-      await advance();
-
-      // 7. The private thinking profile (a labelled sample during the demo).
-      await sceneChange({ title: "Your thinking profile", icon: Sparkles, color: "#A78BFA" }, () => go("/profile"));
-      say({
-        step: 8,
-        icon: Sparkles,
-        title: "Your private thinking profile",
-        body: "Which ideas you lean into, and how often you agree or push back. Only you see it. Ideas over identities.",
-        color: "#A78BFA",
-      });
-      await wait(700);
+      await wait(500);
       document.getElementById("profile")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      await wait(1000);
+      await wait(700);
       await advance();
 
       setCaption(null);
@@ -422,7 +367,9 @@ export function DemoDirector() {
 
     return () => {
       cancelled = true;
-      timers.forEach(clearTimeout);
+      pending.forEach((_, t) => clearTimeout(t));
+      pending.clear();
+      hurryRef.current = null;
       document.querySelectorAll(".demo-tilt").forEach((el) => el.classList.remove("demo-tilt"));
       restoreVotes();
       const s = useUi.getState();
@@ -448,6 +395,12 @@ export function DemoDirector() {
     requestAnimationFrame(() => useUi.getState().resetMap());
   };
 
+  /** Next moves on straight away: mid-animation, it plays the rest of the step instantly. */
+  const next = () => {
+    if (nextRef.current) nextRef.current();
+    else hurryRef.current?.();
+  };
+
   // Escape ends the demo at any point.
   useEffect(() => {
     if (!active) return;
@@ -455,9 +408,9 @@ export function DemoDirector() {
       if (e.key === "Escape") {
         e.preventDefault();
         exit();
-      } else if ((e.key === "Enter" || e.key === "ArrowRight") && nextRef.current) {
+      } else if (e.key === "Enter" || e.key === "ArrowRight") {
         e.preventDefault();
-        nextRef.current();
+        next();
       }
     };
     window.addEventListener("keydown", onKey, true);
@@ -508,9 +461,16 @@ export function DemoDirector() {
       {/* The demo drives the app; this layer stops stray taps from knocking it off course. */}
       <div className="absolute inset-0" onPointerDown={(e) => e.preventDefault()} />
       <SceneVeil scene={scene} />
+      <button
+        type="button"
+        onClick={exit}
+        className="absolute top-[calc(0.75rem+env(safe-area-inset-top))] right-3 z-10 flex items-center gap-1.5 rounded-full border border-white/20 bg-ink px-4 py-2 text-sm font-semibold text-white shadow-lg hover:bg-ink-line"
+      >
+        Skip demo <X size={15} aria-hidden />
+      </button>
       {finger && <FingerHint finger={finger} />}
       {/* On phones the callout is a slim strip, so the map behind it stays in view. Hidden during a scene change. */}
-      {(caption || !scene) && (
+      {!scene && (
         <div className="pointer-events-none absolute inset-x-0 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] flex justify-center px-3 md:right-auto md:bottom-6 md:left-6 md:justify-start md:px-0">
           <section
             key={run}
@@ -534,17 +494,16 @@ export function DemoDirector() {
               </div>
             </div>
             <div className="mt-2.5 flex items-center justify-between gap-3">
-              <button type="button" onClick={exit} className="py-1 text-xs font-semibold text-faint hover:text-white">
+              <button type="button" onClick={exit} className="py-1 text-xs font-semibold text-muted hover:text-white">
                 Skip demo
               </button>
               <button
                 type="button"
-                disabled={!nextReady}
-                onClick={() => nextRef.current?.()}
-                className="flex items-center gap-1.5 rounded-full bg-lavender-deep px-4 py-1.5 text-sm font-semibold shadow-[0_0_20px_-6px_#a78bfa] transition-opacity disabled:opacity-35"
+                onClick={next}
+                className={`flex items-center gap-1.5 rounded-full bg-lavender-deep px-4 py-1.5 text-sm font-semibold shadow-[0_0_20px_-6px_#a78bfa] transition-opacity ${nextReady ? "" : "opacity-70"}`}
               >
-                {nextReady ? (caption?.step === STEPS ? "Finish" : "Next") : "Watch…"}
-                {nextReady && <ArrowRight size={14} aria-hidden />}
+                {caption?.step === STEPS ? "Finish" : "Next"}
+                <ArrowRight size={14} aria-hidden />
               </button>
             </div>
             <div className="mt-2 h-0.5 overflow-hidden rounded-full bg-white/8 md:mt-3 md:h-1" aria-hidden>

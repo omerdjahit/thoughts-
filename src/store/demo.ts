@@ -3,7 +3,7 @@
 import { create } from "zustand";
 
 /**
- * The one-click investor demo: a ~60-second guided tour that drives the real app
+ * The one-click investor demo: a ~30-second guided tour that drives the real app
  * (map, conversation, votes, For You, profile). Nothing it does is saved.
  */
 interface DemoState {

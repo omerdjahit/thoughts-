@@ -388,10 +388,10 @@ body {
 }
 /* Demo scene changes: a title card fades in over the old screen and out over the new one. */
 .demo-veil {
-  transition: opacity 0.4s ease;
+  transition: opacity 0.25s ease;
 }
 .demo-veil-title {
-  animation: demo-veil-title 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: demo-veil-title 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 @keyframes demo-veil-title {
   from {
@@ -411,10 +411,10 @@ body {
   opacity: 0;
 }
 .demo-finger-up {
-  animation: demo-finger-up 1.05s cubic-bezier(0.45, 0, 0.25, 1) both;
+  animation: demo-finger-up 0.75s cubic-bezier(0.45, 0, 0.25, 1) both;
 }
 .demo-finger-sides {
-  animation: demo-finger-sides 3.4s cubic-bezier(0.45, 0, 0.25, 1) both;
+  animation: demo-finger-sides 2.2s cubic-bezier(0.45, 0, 0.25, 1) both;
 }
 @keyframes demo-finger-up {
   0% {
@@ -464,7 +464,7 @@ body {
 }
 /* The demo leans a quick-fire card one way, then the other, as if pressed. */
 .demo-tilt {
-  animation: demo-tilt 3.4s cubic-bezier(0.45, 0, 0.25, 1);
+  animation: demo-tilt 2.2s cubic-bezier(0.45, 0, 0.25, 1);
 }
 @keyframes demo-tilt {
   0%,
@@ -495,7 +495,7 @@ body {
 
 /* Onboarding: screens fade up, the "added to the map" bubble blooms out. */
 .onboard-screen > div {
-  animation: tour-fade 0.45s ease-out both;
+  animation: tour-fade 0.3s ease-out both;
 }
 .onboard-card {
   animation: sheet-up 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
