@@ -141,6 +141,34 @@ function draw(style: BubbleStyle, rim: string, body: string, deep: string, varia
   return c;
 }
 
+/**
+ * How a bubble off your current path looks: a dotted rim in its colour around an almost
+ * empty middle, like a pencil sketch. Readable, but with the glow taken out so the path
+ * you're on stands forward. Same shape as the bubble it replaces.
+ */
+function drawHollow(rim: string, variant: number, topic: boolean): HTMLCanvasElement {
+  const c = document.createElement("canvas");
+  c.width = c.height = TEX_SIZE;
+  const ctx = c.getContext("2d")!;
+  const R = TEX_RADIUS;
+  ctx.translate(TEX_SIZE / 2, TEX_SIZE / 2);
+  const seed = variant * 7919 + (topic ? 1 : 2) * 31;
+
+  // Middle: dark enough that connectors behind it don't cross the text.
+  blobPath(ctx, R, seed);
+  ctx.fillStyle = rgba(INK, 0.7);
+  ctx.fill();
+
+  // Dotted rim.
+  blobPath(ctx, R - 1.5, seed);
+  ctx.setLineDash([7, 9]);
+  ctx.lineCap = "round";
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = rgba(rim, 0.75);
+  ctx.stroke();
+  return c;
+}
+
 /** Per-engine cache: a few shape variants per look and colour pair. */
 export class BubbleTextures {
   private cache = new Map<string, Texture>();
@@ -151,6 +179,18 @@ export class BubbleTextures {
     let t = this.cache.get(key);
     if (!t) {
       t = Texture.from(draw(style, rim, body, deep, variant));
+      this.cache.set(key, t);
+    }
+    return t;
+  }
+
+  /** The hollow look for a bubble that's off your current path. */
+  hollow(rim: string, topic: boolean, seed: number): Texture {
+    const variant = seed % VARIANTS;
+    const key = `hollow:${rim}:${topic}:${variant}`;
+    let t = this.cache.get(key);
+    if (!t) {
+      t = Texture.from(drawHollow(rim, variant, topic));
       this.cache.set(key, t);
     }
     return t;
