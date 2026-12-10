@@ -86,7 +86,7 @@ export function IntroTour() {
         aria-label="Welcome to thoughts?"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
-        className="tour-card pointer-events-auto w-full max-w-sm rounded-3xl border border-white/10 bg-ink/85 p-5 backdrop-blur-xl"
+        className="tour-card pointer-events-auto w-full max-w-sm rounded-3xl border border-white/10 bg-ink-raised p-5"
         style={{ "--tour": s.color } as React.CSSProperties}
       >
         <div className="flex items-start gap-4">
