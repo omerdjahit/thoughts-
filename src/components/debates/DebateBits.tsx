@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Bot, Clock3, Users } from "lucide-react";
 import {
   type Debate,
   type Scores,
@@ -62,44 +61,6 @@ export const fmtClock = (ms: number) => {
   const s = Math.max(0, Math.ceil(ms / 1000));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 };
-
-/** A player strip, chess-clock style: name, rating, side and their clock. */
-export function PlayerBar({ d, side, you, now }: { d: Debate; side: Side; you: boolean; now: number }) {
-  const toMove = d.status === "active" && sideToMove(d.turns.length) === side;
-  const left = d.deadline && now ? Date.parse(d.deadline) - now : null;
-  const rating = ratingFor(d, side);
-  const isAi = d.practice === "ai" && side !== d.aSide;
-  return (
-    <div
-      className={`flex items-center gap-3 rounded-2xl border px-4 py-3 transition-colors ${
-        toMove ? "border-lavender/60 bg-lavender/8" : "border-ink-line bg-white/3"
-      }`}
-    >
-      <span className={`grid size-9 shrink-0 place-items-center rounded-full ${side === "for" ? "bg-agree/15 text-agree" : "bg-disagree/15 text-disagree"}`}>
-        {isAi ? <Bot size={18} aria-hidden /> : <Users size={17} aria-hidden />}
-      </span>
-      <div className="min-w-0 flex-1">
-        <p className="truncate font-semibold">
-          {you ? "You" : nameFor(d, side)}{" "}
-          {!d.practice && rating !== null && <span className="font-normal text-muted">({rating})</span>}
-          {d.practice && <span className="text-sm font-normal text-faint"> · practice</span>}
-        </p>
-        <SideChip side={side} />
-      </div>
-      {toMove && left !== null && (
-        <span
-          className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 font-mono text-lg tabular-nums ${
-            left < 20_000 ? "bg-disagree/20 text-disagree" : "bg-white/8"
-          }`}
-          aria-label={`${fmtClock(left)} left`}
-        >
-          <Clock3 size={15} aria-hidden /> {fmtClock(left)}
-        </span>
-      )}
-      {toMove && left === null && <span className="text-sm text-lavender">to move</span>}
-    </div>
-  );
-}
 
 const CRITERIA: { key: keyof Scores; label: string }[] = [
   { key: "reasoning", label: "Reasoning" },
