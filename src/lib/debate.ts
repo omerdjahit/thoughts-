@@ -14,6 +14,9 @@ export const TURN_SECONDS = 120;
 /** a challenge counts as "waiting now" if its owner pinged within this long */
 export const LOBBY_FRESH_MS = 45_000;
 
+/** The practice game the demo plays out on /debate: scripted (no AI calls) and removed when the demo ends. */
+export const DEMO_DEBATE = "practice-demo";
+
 export const other = (s: Side): Side => (s === "for" ? "against" : "for");
 export const SIDE_LABEL: Record<Side, string> = { for: "For", against: "Against" };
 
