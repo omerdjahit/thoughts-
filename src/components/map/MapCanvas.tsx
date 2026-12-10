@@ -241,7 +241,8 @@ export function MapCanvas({ mode, panel }: { mode: MapMode; panel: "none" | "pee
       aria-roledescription="map"
       aria-label={`${mode === "world" ? "World Map" : "Your Map"}. Drag or use arrow keys to move, pinch, scroll or plus and minus to zoom. Switch to list view for a screen-reader friendly version.`}
       onKeyDown={(e) => engine.current?.key(e.nativeEvent)}
-      className="absolute inset-0 outline-none"
+      // Runs up behind the see-through top bar (the page clips everything else at its own top).
+      className="absolute inset-x-0 bottom-0 top-[calc(-1*var(--header-h,0px))] outline-none"
     />
   );
 }

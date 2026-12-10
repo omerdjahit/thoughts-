@@ -450,7 +450,9 @@ export class MapEngine {
   private frame() {
     // Phones: map toggle (with the filter chip) and breadcrumbs. Larger screens add the filter row.
     const phone = (this.host.clientWidth || 1200) < 768;
-    return { top: phone ? 84 : 132, bottom: 84 + overMapNavHeight(), side: 12 };
+    // The map runs up behind the see-through top bar, so the bar's height is covered too.
+    const bar = parseFloat(getComputedStyle(this.host).getPropertyValue("--header-h")) || 0;
+    return { top: (phone ? 84 : 132) + bar, bottom: 84 + overMapNavHeight(), side: 12 };
   }
 
   getCamera(): Camera {

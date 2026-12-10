@@ -105,7 +105,7 @@ export default function ExplorePage() {
   };
 
   return (
-    <div className="explore-page relative h-full overflow-hidden">
+    <div className="explore-page relative h-full [clip-path:inset(calc(-1*var(--header-h,0px))_0_0_0)]">
       {listView ? (
         <div className="no-scrollbar h-full overflow-y-auto px-4 pt-28 pb-[calc(var(--bottom-nav)+6rem)] md:px-8">
           <div className="mx-auto max-w-7xl">
