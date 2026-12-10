@@ -79,7 +79,23 @@ const patchPractice = (id: string, fn: (d: Debate) => Debate) =>
   set((s) => ({ practice: s.practice.map((d) => (d.id === id ? fn(d) : d)) }));
 
 async function post<T>(path: string, body: unknown): Promise<T> {
-  const res = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  let res: Response;
+  try {
+    // Never wait forever: phones can leave a request hanging when the app goes to the background.
+    res = await fetch(path, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(65_000),
+    });
+  } catch (e) {
+    const name = (e as Error)?.name;
+    throw new Error(
+      name === "TimeoutError" || name === "AbortError"
+        ? "The AI took too long to answer. Tap Try again."
+        : "Couldn't reach the AI. Check your connection and tap Try again.",
+    );
+  }
   const json = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(json.error ?? `Something went wrong (${res.status})`);
   return json as T;
@@ -130,7 +146,7 @@ export async function aiMove(id: string) {
   setBusy(id, "ai");
   setError(id, null);
   try {
-    const { body } = await post<{ body: string }>("/api/spar", { statement, turns: d.turns });
+    const { body } = await post<{ body: string }>("/api/spar", { statement, turns: d.turns, thoughtId: d.thoughtId });
     setBusy(id, null);
     practiceTurn(id, body);
   } catch (e) {

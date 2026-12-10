@@ -1,5 +1,6 @@
 import { GeminiError, judgeAvailable, sparTurn, validPartial } from "@/lib/judge";
 import { sideToMove } from "@/lib/debate";
+import { motionFor } from "@/lib/motions";
 
 /**
  * POST /api/spar — the AI practice opponent's next turn: { statement, turns }.
@@ -21,7 +22,7 @@ const fail = (status: number, error: string) => Response.json({ error }, { statu
 
 export async function POST(request: Request) {
   if (!judgeAvailable()) return fail(503, "The AI opponent isn't switched on yet. Add a free Gemini key as GEMINI_API_KEY in Vercel.");
-  let body: { statement?: unknown; turns?: unknown };
+  let body: { statement?: unknown; turns?: unknown; thoughtId?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -31,7 +32,9 @@ export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
   if (tooMany(ip)) return fail(429, "The AI opponent needs a rest. Try again later.");
   try {
-    const body2 = await sparTurn(body.statement as string, sideToMove(body.turns.length), body.turns);
+    const side = sideToMove(body.turns.length);
+    const motion = typeof body.thoughtId === "string" ? motionFor(body.thoughtId) : undefined;
+    const body2 = await sparTurn(motion?.motion ?? (body.statement as string), side, body.turns, motion?.[side]);
     return Response.json({ body: body2 });
   } catch (e) {
     console.error("spar", e);

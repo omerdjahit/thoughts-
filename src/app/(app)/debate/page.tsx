@@ -106,6 +106,14 @@ function Game({ d }: { d: Debate }) {
     return () => clearInterval(t);
   }, [d.id, d.practice, d.status, mySide]);
 
+  // Practice against the AI: if it's the AI's move (or the judge's) and nothing is under
+  // way, carry on. Picks the game back up after a reload or a lost request.
+  useEffect(() => {
+    if (d.practice !== "ai" || busy || error) return;
+    if (d.status === "active" && toMove !== d.aSide) void aiMove(d.id);
+    if (d.status === "judging") void judgePractice(d.id);
+  }, [d.practice, d.status, d.id, d.aSide, toMove, busy, error]);
+
   // Rated game finished its six turns: ask the judge (either player's device can).
   useEffect(() => {
     if (!d.practice && d.status === "judging" && mySide) void judgeRated(d.id);
@@ -203,6 +211,12 @@ function Game({ d }: { d: Debate }) {
                 <p className="text-[11px] font-bold tracking-[0.16em] text-lavender uppercase">{topicLabel(thought)}</p>
                 <p className="mt-1.5 text-lg leading-snug font-semibold sm:text-xl">{motionFor(d.thoughtId)?.motion ?? thought.body}</p>
                 <MotionSides thoughtId={d.thoughtId} className="mt-3 grid-cols-2" />
+                {!motionFor(d.thoughtId) && (
+                  <p className="mt-2 text-[13px] text-muted">
+                    <span className="text-agree">For</span> agrees with this statement ·{" "}
+                    <span className="text-disagree">Against</span> disagrees
+                  </p>
+                )}
               </>
             )}
           </div>
@@ -215,7 +229,7 @@ function Game({ d }: { d: Debate }) {
             {d.turns.map((t, i) => (
               <li key={i} className="relative">
                 {i % 2 === 0 && <RoundPill label={ROUNDS[i / 2]} />}
-                <Turn side={t.side} body={t.body} you={!friend && t.side === mySide} />
+                <Turn side={t.side} body={t.body} who={!friend && t.side === mySide ? "You" : d.practice === "ai" ? "AI partner" : nameFor(d, t.side)} />
               </li>
             ))}
             {d.status === "active" && d.turns.length % 2 === 0 && d.turns.length < 6 && (
@@ -225,7 +239,7 @@ function Game({ d }: { d: Debate }) {
             )}
             {busy === "ai" && (
               <li className="relative">
-                <Turn side={toMove} body="" you={false} typing />
+                <Turn side={toMove} body="" who="AI partner" typing />
               </li>
             )}
           </ol>
@@ -295,7 +309,13 @@ function Game({ d }: { d: Debate }) {
               }
             }}
             label={friend ? `${SIDE_LABEL[toMove]} · ${round}` : round}
-            hint={friend ? `Hand the device to whoever is arguing ${SIDE_LABEL[toMove].toLowerCase()}.` : undefined}
+            hint={
+              friend
+                ? `Hand the device to whoever is arguing ${SIDE_LABEL[toMove].toLowerCase()}.`
+                : motionFor(d.thoughtId)
+                  ? `You're arguing ${SIDE_LABEL[toMove].toLowerCase()}: ${motionFor(d.thoughtId)![toMove]}`
+                  : `You're arguing ${toMove === "for" ? "that this is true" : "that this is false"}.`
+            }
           />
         )}
       </div>
@@ -388,7 +408,7 @@ function RoundPill({ label }: { label: string }) {
 }
 
 /** One turn on its side of the spine, with a glowing dot on the spine. */
-function Turn({ side, body, you, typing = false }: { side: Side; body: string; you: boolean; typing?: boolean }) {
+function Turn({ side, body, who, typing = false }: { side: Side; body: string; who: string; typing?: boolean }) {
   const left = side === "for";
   return (
     <div className={`relative mb-3 flex ${left ? "justify-start" : "justify-end"}`}>
@@ -401,7 +421,10 @@ function Turn({ side, body, you, typing = false }: { side: Side; body: string; y
           left ? "border-agree/40 bg-agree/[0.07]" : "border-disagree/40 bg-disagree/[0.07]"
         }`}
       >
-        {you && <p className="mb-1 text-[10px] font-bold tracking-[0.14em] text-faint uppercase">You</p>}
+        <p className="mb-1 text-[10px] font-bold tracking-[0.14em] uppercase">
+          <span className={left ? "text-agree" : "text-disagree"}>{left ? "For" : "Against"}</span>
+          <span className="text-faint"> · {who}</span>
+        </p>
         {typing ? (
           <span className="flex items-center gap-1.5 text-muted" aria-label="The AI is writing">
             <Loader2 size={14} className="animate-spin" aria-hidden /> writing…
