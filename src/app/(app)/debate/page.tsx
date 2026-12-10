@@ -8,6 +8,7 @@ import * as backend from "@/lib/backend";
 import { checkText } from "@/lib/moderation";
 import { type Debate, type Side, ROUNDS, SIDE_LABEL, TURNS, TURN_MAX, TURN_MIN, nameFor, ratingFor, sideToMove } from "@/lib/debate";
 import { primaryTopic, rootOf } from "@/lib/content";
+import { motionFor } from "@/lib/motions";
 import type { Contribution } from "@/lib/types";
 import { useNotice } from "@/store/notice";
 import {
@@ -24,7 +25,7 @@ import {
   takeDebateId,
   useDebates,
 } from "@/store/debates";
-import { SideChip, VerdictCard, fmtClock, useMySide, useNow, useStatement } from "@/components/debates/DebateBits";
+import { MotionSides, SideChip, VerdictCard, fmtClock, useMySide, useNow, useStatement } from "@/components/debates/DebateBits";
 
 function useHashId() {
   const [id, setId] = useState<string | null>(null);
@@ -143,7 +144,7 @@ function Game({ d }: { d: Debate }) {
           <Link href="/debates" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-white">
             <ArrowLeft size={15} aria-hidden /> Debates
           </Link>
-          {thought && <p className="rounded-2xl border border-lavender/30 bg-lavender/8 px-5 py-4 text-lg font-semibold">&ldquo;{thought.body}&rdquo;</p>}
+          {thought && <p className="rounded-2xl border border-lavender/30 bg-lavender/8 px-5 py-4 text-lg font-semibold">{motionFor(d.thoughtId)?.motion ?? thought.body}</p>}
           <section className="profile-card rounded-3xl border border-ink-line p-8 text-center" aria-live="polite">
             <Loader2 className="mx-auto size-8 animate-spin text-lavender" aria-hidden />
             <h1 className="mt-4 text-2xl font-bold">Looking for an opponent…</h1>
@@ -200,7 +201,8 @@ function Game({ d }: { d: Debate }) {
             {thought && (
               <>
                 <p className="text-[11px] font-bold tracking-[0.16em] text-lavender uppercase">{topicLabel(thought)}</p>
-                <p className="mt-1.5 text-lg leading-snug font-semibold sm:text-xl">{thought.body}</p>
+                <p className="mt-1.5 text-lg leading-snug font-semibold sm:text-xl">{motionFor(d.thoughtId)?.motion ?? thought.body}</p>
+                <MotionSides thoughtId={d.thoughtId} className="mt-3 grid-cols-2" />
               </>
             )}
           </div>

@@ -6,6 +6,7 @@ import * as backend from "@/lib/backend";
 import type { DebateRating } from "@/lib/backend";
 import { type Debate, type DebateTurn, type Side, TURNS, other, sideToMove } from "@/lib/debate";
 import { SEED } from "@/lib/content";
+import { hasMotion, motionFor } from "@/lib/motions";
 import { useAccount } from "./account";
 import { useContent } from "./content";
 
@@ -53,22 +54,22 @@ const setError = (id: string, msg: string | null) =>
     return { errors };
   });
 
-/** The statement being debated. */
+/** The motion being debated (lib/motions.ts), falling back to the thought itself. */
 export function statementOf(thoughtId: string): string | undefined {
-  return useContent.getState().contributions.find((c) => c.id === thoughtId)?.body;
+  return motionFor(thoughtId)?.motion ?? useContent.getState().contributions.find((c) => c.id === thoughtId)?.body;
 }
 
-/** Perspectives and ideas (not questions, not replies) can be debated. */
+/** Only thoughts with a written motion are offered for debate, so every debate is genuinely two-sided. */
 export function debatable() {
-  return useContent.getState().contributions.filter((c) => !c.parentId && !c.deleted && c.type !== "question");
+  return SEED.contributions.filter((c) => hasMotion(c.id));
 }
 
-/** A thought for quick match: from what you follow when possible. */
+/** A motion for quick match and practice: from topics you follow when there are a few. */
 export function randomThought(): string {
   const followed = useContent.getState().followedTopics;
   const all = debatable();
   const mine = all.filter((c) => c.topicIds.some((t) => followed[t]));
-  const pool = mine.length > 10 ? mine : all.length ? all : SEED.contributions.filter((c) => !c.parentId && c.type !== "question");
+  const pool = mine.length >= 3 ? mine : all;
   return pool[Math.floor(Math.random() * pool.length)].id;
 }
 
