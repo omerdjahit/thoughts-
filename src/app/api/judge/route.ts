@@ -27,6 +27,9 @@ function tooMany(ip: string): boolean {
   return hits.length > 12;
 }
 
+// Room for a retry and the fallback model when Gemini is busy.
+export const maxDuration = 60;
+
 const fail = (status: number, error: string) => Response.json({ error }, { status });
 
 export async function POST(request: Request) {
