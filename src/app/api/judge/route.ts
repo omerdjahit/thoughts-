@@ -2,7 +2,7 @@ import { createClient } from "@supabase/supabase-js";
 import seedJson from "@/data/seed.generated.json";
 import type { SeedData } from "@/lib/types";
 import type { DebateTurn, Side } from "@/lib/debate";
-import { judgeAvailable, judgeDebate, validDebate } from "@/lib/judge";
+import { GeminiError, judgeAvailable, judgeDebate, validDebate } from "@/lib/judge";
 
 /**
  * POST /api/judge — the AI judge for 1v1 debates (see lib/judge.ts).
@@ -62,7 +62,7 @@ export async function POST(request: Request) {
       return Response.json({ verdict });
     } catch (e) {
       console.error("judge", e);
-      return fail(502, "The judge couldn't decide just now. Try again in a minute.");
+      return fail(502, e instanceof GeminiError ? e.reason : "The judge couldn't decide just now. Try again in a minute.");
     }
   }
 
@@ -73,6 +73,6 @@ export async function POST(request: Request) {
     return Response.json({ verdict: await judgeDebate(body.statement as string, body.turns) });
   } catch (e) {
     console.error("judge", e);
-    return fail(502, "The judge couldn't decide just now. Try again in a minute.");
+    return fail(502, e instanceof GeminiError ? e.reason : "The judge couldn't decide just now. Try again in a minute.");
   }
 }

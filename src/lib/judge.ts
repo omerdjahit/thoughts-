@@ -57,20 +57,69 @@ function transcript(statement: string, turns: DebateTurn[], aSide: Side): string
   return lines.join("\n");
 }
 
-async function read(statement: string, turns: DebateTurn[], aSide: Side): Promise<Reading> {
+/** Something went wrong talking to Gemini; `reason` is safe to show people. */
+export class GeminiError extends Error {
+  reason: string;
+  constructor(reason: string, detail: string) {
+    super(detail);
+    this.reason = reason;
+  }
+}
+
+/**
+ * One call to Gemini, returning the answer's text. Current Flash models "think" before
+ * answering, and that thinking counts against the output limit, so thinking is kept
+ * low and the limit roomy; otherwise the answer can come back empty. If a model
+ * rejects the thinking setting, it's retried without it.
+ */
+async function gemini(system: string, prompt: string, config: Record<string, unknown>): Promise<string> {
   const model = process.env.GEMINI_MODEL || "gemini-flash-latest";
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY! },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: SYSTEM }] },
-      contents: [{ role: "user", parts: [{ text: transcript(statement, turns, aSide) }] }],
-      generationConfig: { temperature: 0, responseMimeType: "application/json", maxOutputTokens: 2048 },
-    }),
-  });
-  if (!res.ok) throw new Error(`Judge service said ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  const call = (thinking: boolean) =>
+    fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY! },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: system }] },
+        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        generationConfig: {
+          ...config,
+          maxOutputTokens: 8192,
+          ...(thinking ? { thinkingConfig: { thinkingLevel: "low" } } : {}),
+        },
+      }),
+    });
+  let res = await call(true);
+  if (res.status === 400) {
+    const body = await res.text();
+    if (!/thinking/i.test(body)) throw new GeminiError("The AI service turned the request down.", `400 ${body.slice(0, 400)}`);
+    res = await call(false);
+  }
+  if (!res.ok) {
+    const body = (await res.text()).slice(0, 400);
+    if (res.status === 429)
+      throw new GeminiError("The AI has used up its free allowance for now. Try again later (it resets daily).", `429 ${body}`);
+    if (res.status === 401 || res.status === 403)
+      throw new GeminiError("The AI key isn't working. Check GEMINI_API_KEY in Vercel.", `${res.status} ${body}`);
+    if (res.status === 404)
+      throw new GeminiError("The AI model name isn't recognised. Check GEMINI_MODEL in Vercel.", `404 ${body}`);
+    throw new GeminiError("The AI service is busy. Try again in a moment.", `${res.status} ${body}`);
+  }
   const json = await res.json();
-  const text: string = (json.candidates?.[0]?.content?.parts ?? []).map((p: { text?: string }) => p.text ?? "").join("");
+  const parts: { text?: string; thought?: boolean }[] = json.candidates?.[0]?.content?.parts ?? [];
+  const text = parts
+    .filter((p) => !p.thought)
+    .map((p) => p.text ?? "")
+    .join("")
+    .trim();
+  if (!text) {
+    const why = json.candidates?.[0]?.finishReason ?? json.promptFeedback?.blockReason ?? "no text";
+    throw new GeminiError("The AI didn't give an answer. Try again.", `empty (${why})`);
+  }
+  return text;
+}
+
+async function read(statement: string, turns: DebateTurn[], aSide: Side): Promise<Reading> {
+  const text = await gemini(SYSTEM, transcript(statement, turns, aSide), { responseMimeType: "application/json" });
   const parsed = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
   const winner = parsed.winner === "A" || parsed.winner === "B" ? parsed.winner : "draw";
   return {
@@ -131,7 +180,6 @@ Reply with only your turn's text.`;
 
 /** The AI practice opponent's next turn (practice games only; never rated). */
 export async function sparTurn(statement: string, side: Side, turns: DebateTurn[]): Promise<string> {
-  const model = process.env.GEMINI_MODEL || "gemini-flash-latest";
   const round = ROUNDS[Math.floor(turns.length / 2)];
   const history = turns
     .map((t) => `<turn speaker="${t.side === side ? "You" : "Opponent"}">\n${t.body}\n</turn>`)
@@ -142,19 +190,7 @@ export async function sparTurn(statement: string, side: Side, turns: DebateTurn[
     history ? `The debate so far:\n${history}` : "You speak first.",
     `Now write your ${round.toLowerCase()}${round === "Closing" ? " (sum up why your side argued better)" : ""}.`,
   ].join("\n\n");
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY! },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: SPAR_SYSTEM }] },
-      contents: [{ role: "user", parts: [{ text: prompt }] }],
-      generationConfig: { temperature: 0.8, maxOutputTokens: 1024 },
-    }),
-  });
-  if (!res.ok) throw new Error(`Spar service said ${res.status}`);
-  const json = await res.json();
-  const text: string = (json.candidates?.[0]?.content?.parts ?? []).map((p: { text?: string }) => p.text ?? "").join("").trim();
-  if (!text) throw new Error("Empty turn");
+  const text = await gemini(SPAR_SYSTEM, prompt, {});
   return text.length > TURN_MAX ? `${text.slice(0, TURN_MAX - 1).replace(/\s+\S*$/, "")}…` : text;
 }
 
