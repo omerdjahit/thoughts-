@@ -1,4 +1,4 @@
-import { judgeAvailable, sparTurn, validPartial } from "@/lib/judge";
+import { GeminiError, judgeAvailable, sparTurn, validPartial } from "@/lib/judge";
 import { sideToMove } from "@/lib/debate";
 
 /**
@@ -32,6 +32,6 @@ export async function POST(request: Request) {
     return Response.json({ body: body2 });
   } catch (e) {
     console.error("spar", e);
-    return fail(502, "The AI opponent couldn't answer just now. Try again.");
+    return fail(502, e instanceof GeminiError ? e.reason : "The AI opponent couldn't answer just now. Try again.");
   }
 }
