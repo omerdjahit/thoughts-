@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { CircleDot, Search, Swords } from "lucide-react";
 import { Logo } from "./Logo";
@@ -23,6 +23,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const setSearchOpen = useUi((s) => s.setSearchOpen);
   // Clear view on the map: the top bar steps aside (it keeps its space, so the map doesn't jump).
   const clear = useUi((s) => s.clearView);
+  const look = useHeaderLook();
+  // The top bar floats over the page: pages run up behind it, so --header-h is the room it takes.
+  const shell = useRef<HTMLDivElement>(null);
+  const header = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const h = header.current;
+    if (!h || !shell.current) return;
+    const set = () => shell.current?.style.setProperty("--header-h", `${h.offsetHeight}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(h);
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => {
     useContent.persist.rehydrate();
@@ -43,7 +56,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <div className="ambient relative flex h-dvh flex-col overflow-hidden">
+    <div ref={shell} data-header-look={look} className="ambient relative flex h-dvh flex-col overflow-hidden">
       <a
         href="#main"
         className="sr-only z-50 rounded-full bg-lavender-deep px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:px-4 focus:py-2"
@@ -51,8 +64,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
       <header
+        ref={header}
         inert={clear}
-        className={`relative z-20 flex transition-[opacity,transform] duration-300 ${clear ? "-translate-y-3 opacity-0" : ""} items-center justify-between gap-4 px-5 pt-[max(0.5rem,env(safe-area-inset-top))] pb-1.5 md:px-8 md:pt-[max(0.75rem,env(safe-area-inset-top))] md:pb-3`}
+        className={`app-header relative z-20 flex transition-[opacity,transform] duration-300 ${clear ? "-translate-y-3 opacity-0" : ""} items-center justify-between gap-4 px-5 pt-[max(0.5rem,env(safe-area-inset-top))] pb-1.5 md:px-8 md:pt-[max(0.75rem,env(safe-area-inset-top))] md:pb-3`}
       >
         <Logo className="text-xl md:text-2xl" />
         <TopTabs />
@@ -83,7 +97,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </button>
         </div>
       </header>
-      <main id="main" tabIndex={-1} className="relative z-10 min-h-0 flex-1 outline-none">{children}</main>
+      <main id="main" tabIndex={-1} className="app-main relative z-10 min-h-0 flex-1 outline-none">{children}</main>
       <BottomTabs />
       <SearchOverlay />
       <AccountSheet />
@@ -94,4 +108,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <Onboarding />
     </div>
   );
+}
+
+/**
+ * How the top bar looks over the page. Preview switch: add ?header=clear, ?header=fade or
+ * ?header=frost to any page (remembered on this device). Default: fade.
+ */
+const LOOKS = ["clear", "fade", "frost"] as const;
+type HeaderLook = (typeof LOOKS)[number];
+function useHeaderLook(): HeaderLook {
+  const [look, setLook] = useState<HeaderLook>("fade");
+  useEffect(() => {
+    const asked = new URLSearchParams(window.location.search).get("header") as HeaderLook | null;
+    if (asked && LOOKS.includes(asked)) localStorage.setItem("thoughts-header-look", asked);
+    const saved = localStorage.getItem("thoughts-header-look") as HeaderLook | null;
+    if (saved && LOOKS.includes(saved)) setLook(saved); // eslint-disable-line react-hooks/set-state-in-effect
+  }, []);
+  return look;
 }

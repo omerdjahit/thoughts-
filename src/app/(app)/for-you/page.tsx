@@ -175,7 +175,7 @@ export default function ForYouPage() {
     tab === "for-you" && feed.some((i) => i.kind === "daily") && feed[feedIndex]?.kind !== "daily" && !dailyDone;
 
   return (
-    <div className="relative flex h-full flex-col overflow-hidden">
+    <div className="under-header relative flex flex-col overflow-hidden [--under-extra:0px]">
       {/* One calm backdrop for the whole feed: it stays put while the cards swipe past. */}
       <div aria-hidden className="feed-sky">
         <span className="feed-sky-glow" />
@@ -249,14 +249,14 @@ export default function ForYouPage() {
       {pull > 0 && (
         // Floats over the feed rather than pushing it down, so the feed's size never changes mid-swipe.
         <p
-          className="pointer-events-none absolute top-14 left-1/2 z-10 -translate-x-1/2 text-xs text-faint"
+          className="pointer-events-none absolute top-[calc(var(--header-h,3.25rem)+3.5rem)] left-1/2 z-10 -translate-x-1/2 text-xs text-faint"
           style={{ opacity: Math.min(1, pull / 70) }}
         >
           {pull >= 70 ? "Release to refresh" : "Pull to refresh"}
         </p>
       )}
       {spin && (
-        <p role="status" className="pointer-events-none absolute top-24 left-1/2 z-20 -translate-x-1/2 rounded-full border border-ink-line bg-[#101019]/90 px-4 py-1.5 text-sm text-white">
+        <p role="status" className="pointer-events-none absolute top-[calc(var(--header-h,3.25rem)+6rem)] left-1/2 z-20 -translate-x-1/2 rounded-full border border-ink-line bg-[#101019]/90 px-4 py-1.5 text-sm text-white">
           Fresh set of cards
         </p>
       )}
