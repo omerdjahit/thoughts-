@@ -2,7 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { ArrowRight, Compass, Heart, Layers, MessagesSquare, Play, RotateCcw, Sparkles, TrendingUp, X } from "lucide-react";
+import { ArrowRight, Compass, Heart, Layers, MessagesSquare, Play, RotateCcw, Sparkles, Swords, TrendingUp, X } from "lucide-react";
+import { DEMO_DEBATE, type Debate, type DebateTurn, type Side } from "@/lib/debate";
+import { MOTIONS } from "@/lib/motions";
+import { useDebates } from "@/store/debates";
 import { SEED, topicsById } from "@/lib/content";
 import { sound } from "@/lib/sound";
 import { canVote, type Contribution } from "@/lib/types";
@@ -35,7 +38,15 @@ interface Finger {
   n: number;
 }
 
-const STEPS = 6;
+const STEPS = 7;
+
+const DEMO_MOTION = "t873";
+const DEMO_TURNS: [Side, string][] = [
+  ["for", "We don't put off what's hard, we put off what we might do badly. A blank page can't fail yet."],
+  ["against", "Sometimes it's simpler. Scrolling is nicer than a tax form. Not every delay hides a deep fear."],
+  ["for", "Then why do we happily do hard things we're good at? It's the risk of looking bad that stops us."],
+  ["against", "Fear explains some of it, but calling it all fear lets real habits off the hook."],
+];
 class Cancelled extends Error {}
 
 /** The deepest branch under a territory, e.g. Sport › Football › Leagues › Premier League › Clubs › Arsenal. */
@@ -64,9 +75,9 @@ function pickConversation(all: Contribution[], path: string[]): Contribution | u
 }
 
 /**
- * The one-click investor demo. Drives the real app for about half a minute, in six
+ * The one-click investor demo. Drives the real app for about half a minute, in seven
  * steps: the map pulls back to the whole world, dives into a deep branch, a conversation
- * blooms, the crowd votes and the bubble grows and shrinks, then For You and your profile.
+ * blooms, the crowd votes and the bubble grows and shrinks, then For You, a 1v1 debate and your profile.
  * Next is always live: pressed mid-animation it finishes the step at once.
  * Every change is temporary and put back when the demo ends or is closed.
  */
@@ -343,10 +354,83 @@ export function DemoDirector() {
       }
       await advance();
 
-      // 6. Your Map and the private thinking profile, together on the way out.
-      await sceneChange({ title: "Made for you", icon: Heart, color: "#F472B6" }, () => go("/profile"));
+      // 6. A 1v1 debate plays out: pick a side, argue in rounds, then the AI judge decides.
+      const removeDebate = () =>
+        useDebates.setState((s) => ({ practice: s.practice.filter((d) => d.id !== DEMO_DEBATE) }));
+      const motionId = MOTIONS[DEMO_MOTION] ? DEMO_MOTION : Object.keys(MOTIONS)[0];
+      const t0 = Date.now();
+      const debate: Debate = {
+        id: DEMO_DEBATE,
+        thoughtId: motionId,
+        status: "active",
+        aId: "me",
+        aName: "You",
+        aSide: "for",
+        aRating: 1200,
+        bId: "friend",
+        bName: "Opponent",
+        bRating: null,
+        turns: [],
+        deadline: null,
+        verdict: null,
+        aDelta: null,
+        bDelta: null,
+        createdAt: new Date(t0).toISOString(),
+        practice: "friend",
+      };
+      const setDebate = (fn: (d: Debate) => Debate) =>
+        useDebates.setState((s) => ({ practice: s.practice.map((d) => (d.id === DEMO_DEBATE ? fn(d) : d)) }));
+      removeDebate();
+      useDebates.setState((s) => ({ practice: [debate, ...s.practice] }));
+      await sceneChange({ title: "1v1 debates", icon: Swords, color: "#FB923C" }, () => go(`/debate#${DEMO_DEBATE}`));
       say({
         step: 6,
+        icon: Swords,
+        title: "Argue it out, 1v1",
+        body: "Tap the swords, pick a motion and a side, then argue it live: opening, rebuttal, closing.",
+        color: "#FB923C",
+      });
+      await wait(700);
+      for (let k = 0; k < DEMO_TURNS.length; k++) {
+        const [side, body] = DEMO_TURNS[k];
+        const turn: DebateTurn = { side, body, at: new Date(t0 + k * 60_000).toISOString() };
+        setDebate((d) => ({ ...d, turns: [...d.turns, turn] }));
+        await wait(1100);
+      }
+      setDebate((d) => ({ ...d, status: "judging" }));
+      await wait(900);
+      setDebate((d) => ({
+        ...d,
+        status: "done",
+        verdict: {
+          winner: "for",
+          summary:
+            "For explained why people delay hard things they're good at, and Against never answered it. Against's point about habits was fair but came too late to turn the debate.",
+          scores: {
+            for: { reasoning: 8, rebuttal: 8, evidence: 6, civility: 9 },
+            against: { reasoning: 7, rebuttal: 6, evidence: 6, civility: 9 },
+          },
+        },
+      }));
+      say({
+        step: 6,
+        icon: Swords,
+        title: "An AI judge decides",
+        body: "It scores how well each side argued, not who's right. Win and your debate rating climbs. Practise against the AI any time.",
+        color: "#FB923C",
+      });
+      await wait(500);
+      // Show the decision from its title, above the caption.
+      document
+        .querySelector('[aria-label="The debate so far"] section')
+        ?.scrollIntoView({ behavior: hurry ? "auto" : "smooth", block: "start" });
+      await wait(600);
+      await advance();
+
+      // 7. Your Map and the private thinking profile, together on the way out.
+      await sceneChange({ title: "Made for you", icon: Heart, color: "#F472B6" }, () => go("/profile"));
+      say({
+        step: 7,
         icon: Sparkles,
         title: "Your map, your thinking profile",
         body: "Follow a whole topic or just the parts you love, and Your Map grows around them. Your thinking profile shows how you argue. Only you see it.",
@@ -355,6 +439,7 @@ export function DemoDirector() {
       await wait(500);
       document.getElementById("profile")?.scrollIntoView({ behavior: "smooth", block: "start" });
       await wait(700);
+      removeDebate();
       await advance();
 
       setCaption(null);
@@ -372,6 +457,7 @@ export function DemoDirector() {
       hurryRef.current = null;
       document.querySelectorAll(".demo-tilt").forEach((el) => el.classList.remove("demo-tilt"));
       restoreVotes();
+      useDebates.setState((d) => ({ practice: d.practice.filter((x) => x.id !== DEMO_DEBATE) }));
       const s = useUi.getState();
       s.setSelectedId(null);
       s.setListView(before.listView);

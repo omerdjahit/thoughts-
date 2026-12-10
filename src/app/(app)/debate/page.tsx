@@ -7,7 +7,7 @@ import { ArrowLeft, Bot, Gavel, Loader2, Mic, Square } from "lucide-react";
 import { useDictation } from "@/lib/use-dictation";
 import * as backend from "@/lib/backend";
 import { checkText } from "@/lib/moderation";
-import { type Debate, type Side, ROUNDS, SIDE_LABEL, TURNS, TURN_MAX, TURN_MIN, nameFor, ratingFor, sideToMove } from "@/lib/debate";
+import { type Debate, type Side, DEMO_DEBATE, ROUNDS, SIDE_LABEL, TURNS, TURN_MAX, TURN_MIN, nameFor, ratingFor, sideToMove } from "@/lib/debate";
 import { primaryTopic, rootOf } from "@/lib/content";
 import { motionFor } from "@/lib/motions";
 import type { Contribution } from "@/lib/types";
@@ -295,7 +295,7 @@ function Game({ d }: { d: Debate }) {
           )}
         </div>
 
-        {myMove && (
+        {myMove && d.id !== DEMO_DEBATE && (
           <TurnBox
             key={d.turns.length}
             d={d}
