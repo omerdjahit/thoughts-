@@ -10,7 +10,7 @@ import { bloomPositions, layoutGraph, type Point } from "./layout";
 import { clamp, easeInOutCubic, hash, lerp, rng, smoothstep } from "./rng";
 
 const easeOutCubic = (k: number) => 1 - Math.pow(1 - k, 3);
-import { BubbleTextures, HOLLOW_LOOKS, TEX_RADIUS, type BubbleStyle, type HollowLook } from "./textures";
+import { BubbleTextures, TEX_RADIUS, type BubbleStyle } from "./textures";
 
 export interface Camera {
   /** world point at the centre of the screen */
@@ -80,7 +80,7 @@ interface NodeView {
   heatTarget: number;
   /** 0 = on your current path (full glow), 1 = off it (hollow outline, still readable) */
   hollow: number;
-  /** the hollow look, made the first time this bubble leaves the path */
+  /** the hollow (dotted outline) look, made the first time this bubble leaves the path */
   shell?: Sprite;
   /** what the shell is drawn from */
   shellKey: { rim: string; topic: boolean; seed: number };
@@ -154,7 +154,6 @@ export class MapEngine {
   private focusSet: Set<string> | null = null;
   /** Which bubbles are on the path you're taking (memo, cleared when the trail or graph changes) */
   private pathMemo = new Map<string, boolean>();
-  private hollowLook: HollowLook | "off" = MapEngine.readHollowLook();
   private calm = 0;
   /** 0 = full effects; 1 and 2 trade sparkle for smoothness on slower devices */
   private quality = 0;
@@ -392,7 +391,7 @@ export class MapEngine {
   private onPath(id: string): boolean {
     const trail = this.trailId;
     const g = this.graph;
-    if (!trail || !g || this.hollowLook === "off") return true;
+    if (!trail || !g) return true;
     let hit = this.pathMemo.get(id);
     if (hit !== undefined) return hit;
     hit = false;
@@ -405,22 +404,6 @@ export class MapEngine {
     if (!hit) hit = ancestors(g, trail).includes(id);
     this.pathMemo.set(id, hit);
     return hit;
-  }
-
-  /**
-   * Which hollow look to use. Preview links can try each with ?hollow=outline|ghost|dashed|off;
-   * the choice sticks on this device.
-   */
-  private static readHollowLook(): HollowLook | "off" {
-    if (typeof window === "undefined") return "outline";
-    const ok = (v: string | null): v is HollowLook | "off" => v === "off" || HOLLOW_LOOKS.includes(v as HollowLook);
-    const q = new URLSearchParams(window.location.search).get("hollow");
-    try {
-      if (ok(q)) localStorage.setItem("thoughts:hollow", q);
-      const saved = localStorage.getItem("thoughts:hollow");
-      if (ok(saved)) return saved;
-    } catch {}
-    return ok(q) ? q : "outline";
   }
 
   /** Show only one type of thought (question, idea, perspective), or all of them (null). */
@@ -1621,9 +1604,9 @@ export class MapEngine {
       const stretch = Math.sin(t * 0.00033 * v.freq + v.phase * 2.3) * 0.025 * m;
       const base = v.r / TEX_RADIUS;
       v.bubble.scale.set(base * (1 + stretch), base * (1 - stretch));
-      if (v.hollow > 0 && !v.shell && this.hollowLook !== "off") {
+      if (v.hollow > 0 && !v.shell) {
         const k = v.shellKey;
-        v.shell = new Sprite(this.textures.hollow(this.hollowLook, k.rim, k.topic, k.seed));
+        v.shell = new Sprite(this.textures.hollow(k.rim, k.topic, k.seed));
         v.shell.anchor.set(0.5);
         v.c.addChildAt(v.shell, 1);
       }
