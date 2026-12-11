@@ -8,6 +8,8 @@ import { TYPE_TONE } from "@/lib/type-style";
 import { TYPE_LABEL, type ContributionType } from "@/lib/types";
 import { isMine, useContent } from "@/store/content";
 import { useDemo } from "@/store/demo";
+import { useOnboarding } from "@/store/onboarding";
+import { THINKERS } from "@/lib/onboarding";
 
 /**
  * Your private thinking profile (on Profile): which territories you lean into,
@@ -28,7 +30,10 @@ export function ThinkingProfile() {
   );
   const p = demo ? sampleProfile() : real;
   const empty = p.total === 0;
-  const read = describe(p);
+  const thinker = useOnboarding((s) => s.thinker);
+  const base = describe(p);
+  // How they said they argue in the taste check leads, with what their votes show after it.
+  const read = !demo && thinker ? { title: THINKERS[thinker].title, body: `${THINKERS[thinker].body} ${base.body}` } : base;
 
   return (
     <section

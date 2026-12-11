@@ -686,6 +686,53 @@ body {
     transform: none;
   }
 }
+/* Taste check: quick takes rise in, and fly off the way you voted (up when you pass). */
+.ob-take-in {
+  animation: ob-take-in 0.42s cubic-bezier(0.2, 0.9, 0.25, 1.1) both;
+}
+@keyframes ob-take-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.94);
+  }
+}
+.ob-fly-right,
+.ob-fly-left,
+.ob-fly-up {
+  animation: ob-fly 0.32s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+}
+.ob-fly-right { --fx: 120%; --fr: 14deg; --fy: 0; }
+.ob-fly-left { --fx: -120%; --fr: -14deg; --fy: 0; }
+.ob-fly-up { --fx: 0; --fr: 0deg; --fy: -40%; }
+@keyframes ob-fly {
+  to {
+    opacity: 0;
+    transform: translate(var(--fx), var(--fy)) rotate(var(--fr));
+  }
+}
+/* "Someone disagrees with you": four solid cards, the chosen one lit lavender. */
+.ob-thinker {
+  background:
+    radial-gradient(100% 70% at 15% 0%, rgb(167 139 250 / 0.16), transparent 70%),
+    linear-gradient(165deg, #1b1932, #11101e 80%);
+  box-shadow:
+    0 0 0 1px rgb(167 139 250 / 0.28),
+    0 24px 40px -26px rgb(0 0 0 / 0.8);
+  transition:
+    transform 0.22s cubic-bezier(0.2, 0.9, 0.25, 1.3),
+    box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.ob-thinker:active {
+  transform: scale(0.96);
+}
+.ob-thinker.is-on {
+  transform: scale(1.03);
+  box-shadow:
+    0 0 0 2px #a78bfa,
+    0 0 40px -8px #a78bfa,
+    0 24px 40px -26px rgb(0 0 0 / 0.8);
+}
 @media (prefers-reduced-motion: reduce) {
   .onboard-screen > div,
   .onboard-card,
@@ -697,6 +744,10 @@ body {
   .ob-toast,
   .ob-sheet,
   .ob-slide,
+  .ob-take-in,
+  .ob-fly-right,
+  .ob-fly-left,
+  .ob-fly-up,
   .ob-grow-svg {
     animation: none;
   }
