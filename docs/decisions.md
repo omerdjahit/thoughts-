@@ -118,3 +118,7 @@ Monetisation, ranking weights, character limits, links/images in posts, topic cr
   Then a "Your taste" card sums it up, and "Build my map" goes in.
 - "Skip for now" is on every screen. Profile's card now offers "Take the taste check" or "Pick topics myself" (the bubble picker, which stays for Edit topics and going deeper into subtopics).
 - The warm-up cards that taught answering are gone: the quick takes teach the For You card instead. Older journeys saved mid-way on a device land on the taste check. Code: `components/onboarding/TasteCheck.tsx`, `lib/onboarding.ts`.
+
+## Battle tab (11 Dec 2026)
+- **Omer, 11 Dec:** 1v1 debates move out of the header icon into their own tab, **Battle**. The tabs are now Explore | For You | Battle | Profile | Activity (on phones the dock, on desktop the top bar).
+- The live debate screen on phones is roomier: a slimmer scoreboard, arguments nearly full width (For on the left, Against on the right; the glowing centre spine shows from tablet size up), and the writing box starts as one slim bar that opens when tapped. While it's open the tab dock tucks away; the arrow folds it back.

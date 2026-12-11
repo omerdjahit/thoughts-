@@ -135,6 +135,11 @@ body {
   background: linear-gradient(135deg, #7c3aed, #a78bfa);
   box-shadow: 0 0 18px -4px #a78bfa;
 }
+/* Five tabs: a touch narrower on small phones (iPhone SE and mini) so the dock fits. */
+@media (max-width: 389px) {
+  .dock-tab { min-width: 2.7rem; padding: 0 0.7rem; }
+  .dock-tab.is-active { padding: 0 0.85rem 0 0.7rem; }
+}
 
 /* Explore: the map's view tools (list, reset zoom, hidden, sound) grouped in one slim pill. */
 .map-tools {
