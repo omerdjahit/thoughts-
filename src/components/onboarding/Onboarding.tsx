@@ -59,6 +59,17 @@ export function Onboarding() {
     if (!hydrated || status === "loading") return;
     if (demoActive) sawDemo.current = true;
 
+    // "Sign in" on the landing page (/explore?signin): skip the demo and open the sign-in form.
+    if (new URLSearchParams(window.location.search).has("signin")) {
+      history.replaceState(history.state, "", window.location.pathname + window.location.hash);
+      if (!profile && backendEnabled) {
+        if (useDemo.getState().active) useDemo.getState().stop();
+        setStage("signup");
+        useAccount.getState().openSheet(undefined, "sign-in");
+        return;
+      }
+    }
+
     if (stage === "new") {
       // Someone already signed in on this device has been here before.
       if (status === "signed-in") return setStage("done");
