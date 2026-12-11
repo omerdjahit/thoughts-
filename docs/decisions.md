@@ -72,7 +72,7 @@ Agreed with Omer on 8 Dec 2026. Every build thread follows these. The spec (.doc
 ## Faster demo, optional interests (10 Dec 2026, Omer)
 - The demo is six steps and about half a minute (was eight and about a minute): map, go deep, a conversation, crowd votes, For You, and your map and thinking profile together. The "something for everyone" flash and the Focus step are gone. Next works at any moment: mid-animation it finishes the step at once. A "Skip demo" button sits top right the whole time.
 - After making an account, finding your interests is optional. The picker, "Let us figure it out" and the warm-up (now three cards) all have "Skip for now", which goes straight in on the popular starter topics. For You still blends in discovery and learns from votes, replies and skips.
-- Profile then shows a "Find your interests" card (Pick my topics, Let us figure it out, or "I'm happy as I am") until they do it.
+- Profile then shows a "Find your interests" card (Pick my topics, Let us figure it out, or "I'm happy as I am") until they do it. (Superseded by the taste check, 11 Dec.)
 - The three-slide "Let's find your interests" intro before the picker is gone.
 
 ## Open access, safety and core features (8 Dec 2026, overnight list)
@@ -109,3 +109,12 @@ Monetisation, ranking weights, character limits, links/images in posts, topic cr
 
 ## Profile tab (10 Dec 2026)
 - **Omer, 10 Dec:** overrides the spec's three-tab rule. a fourth tab, Profile, joins Explore, For You and Activity, like TikTok's. It holds your own things: account, the topics you follow with an Edit topics button (the onboarding bubble picker, ticked with what you follow, save any time), debate rating, the private thinking profile, saved thoughts and links to Settings. Activity keeps notifications and conversations. The Following row on For You has an Edit chip that opens the same picker. Still no follower counts or public stats.
+
+## Taste check replaces the long interest flow (11 Dec 2026, Omer)
+- **Omer, 11 Dec:** the old "find your interests" flow (picker with every subtopic, or eleven "Let us figure it out" cards, then three warm-up cards to answer) was far too long. It is now a three-screen **taste check**, about 20 seconds of taps, styled like For You:
+  1. **What pulls you in?** Tap territory bubbles. Those become your follows.
+  2. **Quick takes.** Four short perspectives or ideas from the territories you picked, on the 3D tilt card. Swipe or tap Agree / Disagree (Good idea / Bad idea), or "Not sure, next". These are real votes, so For You and the thinking profile learn from them straight away.
+  3. **Someone disagrees with you. You…** Make my case, Ask them why, Find the middle, or Mostly listen. This sets the thinking profile's headline (The debater, The curious one, The bridge-builder, The quiet observer).
+  Then a "Your taste" card sums it up, and "Build my map" goes in.
+- "Skip for now" is on every screen. Profile's card now offers "Take the taste check" or "Pick topics myself" (the bubble picker, which stays for Edit topics and going deeper into subtopics).
+- The warm-up cards that taught answering are gone: the quick takes teach the For You card instead. Older journeys saved mid-way on a device land on the taste check. Code: `components/onboarding/TasteCheck.tsx`, `lib/onboarding.ts`.

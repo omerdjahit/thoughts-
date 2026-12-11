@@ -91,7 +91,7 @@ function Header() {
   );
 }
 
-/** Shown after "Skip for now" in onboarding: find your interests whenever you like. */
+/** Shown after "Skip for now" in onboarding: take the taste check whenever you like. */
 function FindInterests() {
   const skipped = useOnboarding((s) => s.tasteSkipped);
   // The onboarding store is loaded from the device by the app shell; until then this stays hidden.
@@ -108,27 +108,27 @@ function FindInterests() {
         </span>
         <div className="min-w-0">
           <h2 id="find-title" className="text-lg font-bold">
-            Find your interests
+            Your taste check
           </h2>
           <p className="mt-0.5 text-sm text-muted">
-            For You is showing popular topics for now and learns from what you do. Tell it what you like and it gets there faster. About a minute.
+            For You is showing popular topics for now. A few quick taps tell it what you like and start your thinking profile. About 20 seconds.
           </p>
         </div>
       </div>
       <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-        <EditTopics
-          label="Pick my topics"
-          size={15}
-          onSaved={done}
-          className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-lavender-deep px-4 py-2.5 text-sm font-semibold text-white shadow-[0_0_24px_-8px_#a78bfa]"
-        />
         <button
           type="button"
           onClick={() => useOnboarding.getState().findLater()}
-          className="flex flex-1 items-center justify-center gap-1.5 rounded-full border border-ink-line px-4 py-2.5 text-sm font-semibold hover:bg-white/5"
+          className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-lavender-deep px-4 py-2.5 text-sm font-semibold text-white shadow-[0_0_24px_-8px_#a78bfa]"
         >
-          <Wand2 size={15} aria-hidden /> Let us figure it out
+          <Wand2 size={15} aria-hidden /> Take the taste check
         </button>
+        <EditTopics
+          label="Pick topics myself"
+          size={15}
+          onSaved={done}
+          className="flex flex-1 items-center justify-center gap-1.5 rounded-full border border-ink-line px-4 py-2.5 text-sm font-semibold hover:bg-white/5"
+        />
       </div>
       <button type="button" onClick={done} className="mt-3 w-full text-center text-xs text-faint hover:text-white">
         I&rsquo;m happy as I am

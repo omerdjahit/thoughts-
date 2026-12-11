@@ -1,63 +1,77 @@
-import { SEED, rootOf, rootTopics, topicsById } from "./content";
-import { lineage, type Follows } from "./follows";
+import { SEED, rootOf, rootTopics } from "./content";
 import type { Contribution } from "./types";
-import type { Signal } from "@/store/onboarding";
-
-const byId = new Map(SEED.contributions.map((c) => [c.id, c]));
-
-/** Pick the listed thoughts that exist; fall back to a question from each territory. */
-function pick(ids: string[], fallbackPerRoot: number): Contribution[] {
-  const found = ids.map((id) => byId.get(id)).filter((c): c is Contribution => !!c && !c.parentId);
-  if (found.length >= Math.min(ids.length, 3)) return found;
-  return rootTopics.flatMap((r) =>
-    SEED.contributions.filter((c) => !c.parentId && c.type === "question" && c.topicIds.includes(r.id)).slice(0, fallbackPerRoot),
-  );
-}
-
-/** Three warm-up cards: a question, a perspective and an idea, from different territories. */
-export const warmupCards = (): Contribution[] => pick(["t1", "t1348", "t175"], 1).slice(0, 3);
-
-/** "Let us figure it out": one lively question from every territory. */
-export const figureCards = (): Contribution[] =>
-  pick(["t1140", "t1223", "t1266", "t220", "t1393", "t1437", "t396", "t1554", "t1613", "t1683", "t1708"], 1);
-
-/** Where a thought lives, as "Sport › Football › Running". */
-export function topicPath(c: Contribution): string[] {
-  return lineage(c.topicIds[0])
-    .reverse()
-    .map((id) => topicsById.get(id)?.name ?? id);
-}
-
-/** The first-level subtopic a thought belongs to (e.g. Football for a Premier League thought), or its territory. */
-function branchOf(c: Contribution): string {
-  const path = lineage(c.topicIds[0]).reverse(); // [territory, branch, …]
-  return path[1] ?? path[0];
-}
 
 /**
- * Work out what to follow from the cards: a branch for each card they answered, the whole
- * territory when they answered two or more there, nothing where they said not interested.
+ * The taste check: pick a few territories, react to four quick takes from them, and say
+ * how you argue. About 20 seconds of taps. The follows come from the territories, the
+ * takes become real votes (so the thinking profile and For You learn from them straight
+ * away), and the answer to "how do you argue" sets the thinking profile's first read.
  */
-export function inferFollows(signals: Record<string, Signal>, fallback: string[]): Follows {
-  const engagedByRoot = new Map<string, Contribution[]>();
-  const notInterested = new Set<string>();
-  const skippedRoots = new Set<string>();
-  for (const [id, s] of Object.entries(signals)) {
-    const c = byId.get(id);
-    const root = c && rootOf(c.topicIds[0])?.id;
-    if (!c || !root) continue;
-    if (s === "engaged") engagedByRoot.set(root, [...(engagedByRoot.get(root) ?? []), c]);
-    else if (s === "not-interested") notInterested.add(root);
-    else skippedRoots.add(root);
+
+/** How many quick takes the taste check deals. */
+export const TAKES = 4;
+
+/** Short perspectives and ideas from each territory, in the starter content's order. */
+const takesByRoot: Map<string, Contribution[]> = (() => {
+  const out = new Map<string, Contribution[]>();
+  for (const c of SEED.contributions) {
+    if (c.parentId || c.type === "question" || c.body.length > 95) continue;
+    const root = rootOf(c.topicIds[0])?.id;
+    if (!root) continue;
+    out.set(root, [...(out.get(root) ?? []), c]);
   }
-  const out: Follows = {};
-  for (const [root, cards] of engagedByRoot) {
-    if (cards.length >= 2) out[root] = true;
-    else out[branchOf(cards[0])] = true;
-  }
-  if (Object.keys(out).length) return out;
-  // Nothing answered: fall back to what they passed on without ruling out, then the defaults.
-  const soft = [...skippedRoots].filter((r) => !notInterested.has(r));
-  const base = soft.length ? soft : fallback.filter((r) => !notInterested.has(r));
-  return Object.fromEntries(base.map((r) => [r, true as const]));
+  return out;
+})();
+
+/**
+ * Four quick takes, dealt round-robin across the territories they picked (a perspective
+ * first, then an idea from the same territory if it comes round again). With nothing
+ * picked, one from each of the first few territories.
+ */
+export function quickTakes(roots: string[]): Contribution[] {
+  const from = roots.length ? roots : rootTopics.slice(0, TAKES).map((t) => t.id);
+  const queues = from.map((r) => {
+    const all = takesByRoot.get(r) ?? [];
+    const persp = all.filter((c) => c.type === "perspective");
+    const ideas = all.filter((c) => c.type === "idea");
+    const mixed: Contribution[] = [];
+    for (let i = 0; i < Math.max(persp.length, ideas.length); i++) {
+      if (persp[i]) mixed.push(persp[i]);
+      if (ideas[i]) mixed.push(ideas[i]);
+    }
+    return mixed;
+  });
+  const out: Contribution[] = [];
+  for (let round = 0; out.length < TAKES && queues.some((q) => q.length > round); round++)
+    for (const q of queues) if (q[round] && out.length < TAKES) out.push(q[round]);
+  return out;
 }
+
+/** "Someone disagrees with you. You…" The answer becomes the thinking profile's first read. */
+export const THINKERS = {
+  debater: {
+    pick: "Make my case",
+    sub: "Facts, logic, round two",
+    title: "The debater",
+    body: "You make your case and you enjoy the back-and-forth.",
+  },
+  curious: {
+    pick: "Ask them why",
+    sub: "Their reasons first",
+    title: "The curious one",
+    body: "You want to know why people think what they think.",
+  },
+  bridge: {
+    pick: "Find the middle",
+    sub: "Both can be a bit right",
+    title: "The bridge-builder",
+    body: "You look for the common ground in an argument.",
+  },
+  listener: {
+    pick: "Mostly listen",
+    sub: "Take it in, decide later",
+    title: "The quiet observer",
+    body: "You take it all in before you take a side.",
+  },
+} as const;
+export type Thinker = keyof typeof THINKERS;
