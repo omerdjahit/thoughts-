@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { normaliseUrl } from "@/lib/supabase";
 import seedJson from "@/data/seed.generated.json";
 import type { SeedData } from "@/lib/types";
 import type { DebateTurn, Side } from "@/lib/debate";
@@ -15,7 +16,7 @@ import { GeminiError, judgeAvailable, judgeDebate, validDebate } from "@/lib/jud
  * the verdict is only returned, and no rating changes.
  */
 const seed = seedJson as SeedData;
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const url = normaliseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL);
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
 
 // A light brake for pass-and-play so the free quota can't be drained from one place.
