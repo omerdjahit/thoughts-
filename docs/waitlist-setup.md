@@ -1,6 +1,7 @@
 # Switching on the waitlist
 
-The landing page (the home page, `/`) has a waitlist with referrals. Until these steps are done it works in
+The landing page (the home page, `/`) has a "get notified when the app launches" email box (the iPhone and
+Android apps). It saves into the `waitlist` table below, so earlier waitlist sign-ups and referral links still count. Until these steps are done it works in
 **preview mode**: sign-ups are only saved on the visitor's own device, so you can try it but nothing is collected.
 Everything here is free (Supabase free tier + Vercel Hobby). You never need to paste anything secret into chat.
 

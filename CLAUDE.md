@@ -31,8 +31,9 @@ registered at runtime via `registerTopics`), pages `/bubbles` and `/bubble#<id>`
 Notifications/suggestions: `lib/notifications.ts`. 1v1 debates (live, Elo, AI judge on Gemini's free tier): `lib/debate.ts`, `lib/elo.ts`,
 `lib/judge.ts` (server only), `store/debates.ts`, `app/api/judge`, `app/api/spar`, pages `/debates` and `/debate#<id>`, `supabase/debates.sql`, `docs/debates-setup.md`. Dynamic routes break prerendering here (cacheComponents): use hash params. Schema + RLS in `supabase/setup.sql`. Store actions update instantly and write in the background.
 
-Landing (`/`, `src/app/page.tsx` + `components/landing/`): marketing page with a waitlist and referrals
-(`lib/waitlist.ts`, `supabase/waitlist.sql`, steps in `docs/waitlist-setup.md`). Installable app: `app/manifest.ts`,
+Landing (`/`, `src/app/page.tsx` + `components/landing/`): marketing page: main call to action is Get started (`/explore`, sign-in via `/explore?signin`), plus a
+"get notified when the iPhone/Android app launches" email (`components/landing/AppNotify.tsx`, stored in the waitlist table:
+`lib/waitlist.ts`, `supabase/waitlist.sql`, steps in `docs/waitlist-setup.md`). Installable app: `app/manifest.ts`,
 icons and iPhone launch screens in `public/brand/` (from `scripts/make-brand-images.mjs`), `components/Splash.tsx`.
 Landing screenshots: `scripts/landing-screenshots.cjs`.
 
