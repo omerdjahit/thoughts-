@@ -3,20 +3,22 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Bell, Compass, Layers, UserRound } from "lucide-react";
+import { Bell, Compass, Layers, Swords, UserRound } from "lucide-react";
 import { useNotifications } from "./activity/Notifications";
 import { useUi } from "@/store/ui";
 
 export const TABS = [
   { href: "/explore", label: "Explore", Icon: Compass },
   { href: "/for-you", label: "For You", Icon: Layers },
-  { href: "/activity", label: "Activity", Icon: Bell },
+  { href: "/debates", label: "Battle", Icon: Swords },
   { href: "/profile", label: "Profile", Icon: UserRound },
+  { href: "/activity", label: "Activity", Icon: Bell },
 ] as const;
 
 function useActive() {
   const pathname = usePathname();
-  return (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  return (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`) || (href === "/debates" && pathname === "/debate");
 }
 
 /** Desktop: tabs centred in the top bar. */
@@ -65,6 +67,7 @@ export function BottomTabs() {
   const pathname = usePathname();
   const [hidden, setHidden] = useState(false);
   const clear = useUi((s) => s.clearView);
+  const away = useUi((s) => s.dockAway);
 
   useEffect(() => {
     setHidden(false); // eslint-disable-line react-hooks/set-state-in-effect
@@ -74,7 +77,7 @@ export function BottomTabs() {
     const last = new WeakMap<EventTarget, number>();
     const onScroll = (e: Event) => {
       const el = e.target;
-      if (!(el instanceof HTMLElement) || el.closest("[data-feed]")) return;
+      if (!(el instanceof HTMLElement) || el.closest("[data-feed],[data-keep-dock]")) return;
       const top = el.scrollTop;
       const prev = last.get(el) ?? 0;
       last.set(el, top);
@@ -87,7 +90,7 @@ export function BottomTabs() {
   }, []);
 
   return (
-    <nav aria-label="Primary" inert={clear} data-hidden={hidden || clear ? "" : undefined} className="dock md:hidden">
+    <nav aria-label="Primary" inert={clear || away} data-hidden={hidden || clear || away ? "" : undefined} className="dock md:hidden">
       <ul className="flex items-center gap-1">
         {TABS.map(({ href, label, Icon }) => {
           const active = isActive(href);

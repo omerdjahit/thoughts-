@@ -60,6 +60,9 @@ interface UiState {
   /** Clear view: the map's controls, header and dock step aside so only the bubbles show */
   clearView: boolean;
   setClearView: (on: boolean) => void;
+  /** Writing a debate turn on a phone: the dock tucks away so the writing box gets the room */
+  dockAway: boolean;
+  setDockAway: (on: boolean) => void;
   setMapMode: (m: MapMode) => void;
   setFeedIndex: (i: number) => void;
   setFeedTab: (t: "for-you" | "following") => void;
@@ -103,5 +106,7 @@ export const useUi = create<UiState>()((set) => ({
   setFocus: (focus) => set({ focus, selectedId: null }),
   clearView: false,
   setClearView: (clearView) => set({ clearView }),
+  dockAway: false,
+  setDockAway: (dockAway) => set({ dockAway }),
   showOnMap: (id) => set((s) => ({ goTo: { id, n: (s.goTo?.n ?? 0) + 1 }, listView: false, selectedId: null })),
 }));

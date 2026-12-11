@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { CircleDot, Search, Swords } from "lucide-react";
+import { CircleDot, Search } from "lucide-react";
 import { Logo } from "./Logo";
 import { BottomTabs, TopTabs } from "./nav";
 import { SearchOverlay } from "./SearchOverlay";
@@ -70,14 +70,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <Logo className="text-xl md:text-2xl" />
         <TopTabs />
         <div className="flex items-center gap-1">
-          <Link
-            href="/debates"
-            aria-label="1v1 debates"
-            title="1v1 debates"
-            className="rounded-full p-2 text-muted hover:bg-white/5 hover:text-white"
-          >
-            <Swords size={20} />
-          </Link>
           <Link
             href="/bubbles"
             aria-label="Community bubbles"

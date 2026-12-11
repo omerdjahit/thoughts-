@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Bot, Gavel, Loader2, Mic, Square } from "lucide-react";
+import { ArrowLeft, Bot, ChevronDown, Gavel, Loader2, Mic, PenLine, Square } from "lucide-react";
 import { useDictation } from "@/lib/use-dictation";
 import * as backend from "@/lib/backend";
 import { checkText } from "@/lib/moderation";
@@ -12,6 +12,7 @@ import { primaryTopic, rootOf } from "@/lib/content";
 import { motionFor } from "@/lib/motions";
 import type { Contribution } from "@/lib/types";
 import { useNotice } from "@/store/notice";
+import { useUi } from "@/store/ui";
 import {
   aiMove,
   findDebate,
@@ -91,6 +92,7 @@ function Game({ d }: { d: Debate }) {
   const friend = d.practice === "friend";
   const myMove = d.status === "active" && (friend || toMove === mySide) && !busy;
   const scroller = useRef<HTMLDivElement>(null);
+  const dockAway = useUi((s) => s.dockAway);
 
   // Keep the newest turn in view.
   useEffect(() => {
@@ -192,13 +194,13 @@ function Game({ d }: { d: Debate }) {
   // The arena: a scoreboard with both players and the clock, the statement, then the
   // exchange along a glowing spine (For on the left, Against on the right).
   return (
-    <div className="flex h-full flex-col pb-[var(--dock-space)]">
+    <div className={`flex h-full flex-col ${dockAway ? "" : "pb-[var(--dock-space)]"}`}>
       <div className="mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col">
-        <div className="px-3 pt-1">
+        <div className="px-2.5 pt-0.5 sm:px-3 sm:pt-1">
           <Scoreboard d={d} mySide={friend ? null : mySide} now={now} status={status} />
         </div>
 
-        <div ref={scroller} className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-3 pb-4" aria-label="The debate so far">
+        <div ref={scroller} data-keep-dock className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-2.5 pb-4 sm:px-3" aria-label="The debate so far">
           <div className="relative mt-3 mb-4 px-8 text-center">
             <Link
               href="/debates"
@@ -225,7 +227,7 @@ function Game({ d }: { d: Debate }) {
           <ol className="relative" aria-label="Turns">
             <span
               aria-hidden
-              className="absolute top-0 bottom-0 left-1/2 w-0.5 -translate-x-1/2 bg-gradient-to-b from-lavender/0 via-lavender/50 to-lavender/0"
+              className="absolute top-0 bottom-0 left-1/2 hidden w-0.5 -translate-x-1/2 bg-gradient-to-b from-lavender/0 via-lavender/50 to-lavender/0 sm:block"
             />
             {d.turns.map((t, i) => (
               <li key={i} className="relative">
@@ -336,20 +338,20 @@ function Scoreboard({ d, mySide, now, status }: { d: Debate; mySide: Side | null
   const low = left !== null && left < 20_000;
   return (
     <section
-      className="rounded-[24px] border border-ink-line bg-gradient-to-b from-[#1a1a33]/95 to-[#14142a]/95 px-3 pt-3.5 pb-3 shadow-[0_10px_40px_-20px_#7c3aed]"
+      className="rounded-[20px] border border-ink-line bg-gradient-to-b from-[#1a1a33]/95 to-[#14142a]/95 px-2.5 pt-2 pb-2 shadow-[0_10px_40px_-20px_#7c3aed] sm:rounded-[24px] sm:px-3 sm:pt-3.5 sm:pb-3"
       aria-label="Scoreboard"
     >
       <div className="flex items-center">
         <Player d={d} side="for" you={mySide === "for"} />
-        <div className="w-[92px] shrink-0 text-center" aria-live="polite">
-          <p className={`font-mono text-[22px] leading-none font-bold tabular-nums ${low ? "text-disagree" : ""}`}>
+        <div className="w-[84px] shrink-0 text-center sm:w-[92px]" aria-live="polite">
+          <p className={`font-mono text-[18px] leading-none font-bold tabular-nums sm:text-[22px] ${low ? "text-disagree" : ""}`}>
             {left !== null ? fmtClock(left) : d.status === "done" ? "—" : d.practice ? "∞" : "2:00"}
           </p>
-          <p className="mt-1.5 text-[9.5px] font-bold tracking-[0.16em] text-lavender uppercase">{status}</p>
+          <p className="mt-1 text-[9px] font-bold sm:mt-1.5 sm:text-[9.5px] tracking-[0.16em] text-lavender uppercase">{status}</p>
         </div>
         <Player d={d} side="against" you={mySide === "against"} right />
       </div>
-      <div className="mt-3 flex justify-center gap-1.5" aria-label={`${d.turns.length} of ${TURNS} turns`}>
+      <div className="mt-2 flex justify-center gap-1.5 sm:mt-3" aria-label={`${d.turns.length} of ${TURNS} turns`}>
         {Array.from({ length: TURNS }, (_, i) => {
           const side = i % 2 === 0 ? "for" : "against";
           const done = i < d.turns.length;
@@ -357,7 +359,7 @@ function Scoreboard({ d, mySide, now, status }: { d: Debate; mySide: Side | null
           return (
             <span
               key={i}
-              className={`h-1 w-6 rounded-full transition-colors ${
+              className={`h-1 w-5 rounded-full sm:w-6 transition-colors ${
                 done ? (side === "for" ? "bg-agree" : "bg-disagree") : now_ ? (side === "for" ? "animate-pulse bg-agree/70 shadow-[0_0_10px_#6ee7b7]" : "animate-pulse bg-disagree/70 shadow-[0_0_10px_#fda4af]") : "bg-white/10"
               }`}
             />
@@ -386,13 +388,13 @@ function Player({ d, side, you, right = false }: { d: Debate; side: Side; you: b
     </>
   );
   return (
-    <div className={`flex min-w-0 flex-1 items-center gap-2.5 ${right ? "flex-row-reverse text-right" : ""}`}>
-      <span className={`grid size-11 shrink-0 place-items-center rounded-full border-2 font-bold ${ring}`}>
-        {isAi ? <Bot size={19} aria-hidden /> : initials || "?"}
+    <div className={`flex min-w-0 flex-1 items-center gap-2 sm:gap-2.5 ${right ? "flex-row-reverse text-right" : ""}`}>
+      <span className={`grid size-9 shrink-0 place-items-center rounded-full border-2 text-sm font-bold sm:size-11 sm:text-base ${ring}`}>
+        {isAi ? <Bot size={17} aria-hidden /> : initials || "?"}
       </span>
       <div className="min-w-0">
-        <p className="truncate text-sm font-semibold">{name}</p>
-        <p className="truncate text-xs text-muted">{meta}</p>
+        <p className="truncate text-[13px] leading-tight font-semibold sm:text-sm">{name}</p>
+        <p className="truncate text-[11px] text-muted sm:text-xs">{meta}</p>
       </div>
     </div>
   );
@@ -415,11 +417,13 @@ function Turn({ side, body, who, typing = false }: { side: Side; body: string; w
     <div className={`relative mb-3 flex ${left ? "justify-start" : "justify-end"}`}>
       <span
         aria-hidden
-        className={`absolute top-4 left-1/2 size-2.5 -translate-x-1/2 rounded-full ${left ? "bg-agree shadow-[0_0_10px_#6ee7b7]" : "bg-disagree shadow-[0_0_10px_#fda4af]"}`}
+        className={`absolute top-4 left-1/2 hidden size-2.5 -translate-x-1/2 rounded-full sm:block ${left ? "bg-agree shadow-[0_0_10px_#6ee7b7]" : "bg-disagree shadow-[0_0_10px_#fda4af]"}`}
       />
       <div
-        className={`w-[calc(50%-14px)] rounded-2xl border px-3 py-2.5 text-[14px] leading-snug whitespace-pre-wrap ${
-          left ? "border-agree/40 bg-agree/[0.07]" : "border-disagree/40 bg-disagree/[0.07]"
+        className={`w-[88%] rounded-2xl border px-3.5 py-2.5 text-[15px] leading-snug whitespace-pre-wrap sm:w-[calc(50%-14px)] sm:px-3 sm:text-[14px] ${
+          left
+            ? "rounded-tl-md border-agree/40 bg-agree/[0.07] shadow-[-6px_0_22px_-14px_#6ee7b7] sm:rounded-tl-2xl"
+            : "rounded-tr-md border-disagree/40 bg-disagree/[0.07] shadow-[6px_0_22px_-14px_#fda4af] sm:rounded-tr-2xl"
         }`}
       >
         <p className="mb-1 text-[10px] font-bold tracking-[0.14em] uppercase">
@@ -466,6 +470,14 @@ function TurnBox({
     Closing: "Sum up: why did your side argue better?",
   };
   const mic = useDictation({ text, setText, onError: (m) => useNotice.getState().show(m) });
+  // Phones: the box starts as one slim bar so the arguments get the screen, and opens
+  // when tapped. Wider screens have the room, so it starts open there.
+  const [open, setOpen] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches);
+  const setDockAway = useUi((s) => s.setDockAway);
+  useEffect(() => {
+    setDockAway(open && window.matchMedia("(max-width: 767px)").matches);
+  }, [open, setDockAway]);
+  useEffect(() => () => setDockAway(false), [setDockAway]);
   const send = async () => {
     if (mic.listening) mic.stop();
     const problem = checkText(text, { min: TURN_MIN, max: TURN_MAX, label: "Your turn" });
@@ -474,20 +486,86 @@ function TurnBox({
     await onPost(text.trim());
     setSending(false);
   };
+  const micButton = mic.supported && (
+    <button
+      type="button"
+      onClick={() => {
+        setOpen(true);
+        mic.toggle();
+      }}
+      aria-pressed={mic.listening}
+      aria-label={mic.listening ? "Stop speaking" : "Speak your turn"}
+      title={mic.listening ? "Stop speaking" : "Speak your turn"}
+      className={`grid size-9 shrink-0 place-items-center rounded-full border transition-colors ${
+        mic.listening
+          ? "animate-pulse border-disagree bg-disagree/15 text-disagree shadow-[0_0_14px_-2px_#fda4af]"
+          : "border-ink-line text-lavender hover:border-lavender/60"
+      }`}
+    >
+      {mic.listening ? <Square size={14} fill="currentColor" /> : <Mic size={17} />}
+    </button>
+  );
+
+  if (!open)
+    return (
+      <section
+        className="mx-2.5 mb-2 flex items-center gap-2 rounded-full border border-lavender/45 bg-ink-raised py-1.5 pr-1.5 pl-1.5 shadow-[0_0_30px_-12px_#a78bfa]"
+        aria-label={label}
+      >
+        {micButton}
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="flex min-w-0 flex-1 items-center gap-2 py-1.5 text-left"
+          aria-label={`Write your ${label.toLowerCase()}`}
+        >
+          <span className="min-w-0 flex-1">
+            <span className="block text-[10px] font-bold tracking-[0.14em] uppercase">
+              <span className="text-lavender">Your move · {round}</span>{" "}
+              <span className={side === "for" ? "text-agree" : "text-disagree"}>· {SIDE_LABEL[side]}</span>
+            </span>
+            <span className={`block truncate text-[14px] ${n ? "text-white" : "text-faint"}`}>{n ? text : "Tap to write your turn…"}</span>
+          </span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="Open the writing box"
+          className="grid size-9 shrink-0 place-items-center rounded-full bg-lavender-deep text-white"
+        >
+          <PenLine size={16} aria-hidden />
+        </button>
+      </section>
+    );
+
   return (
     <section
-      className="rounded-t-[26px] border-t border-lavender/40 bg-ink-raised px-4 pt-3.5 pb-3 shadow-[0_-20px_50px_-25px_#a78bfa] md:mb-3 md:rounded-[26px] md:border"
+      className="rounded-t-[26px] border-t border-lavender/40 bg-ink-raised px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-20px_50px_-25px_#a78bfa] md:mb-3 md:rounded-[26px] md:border md:pb-3"
       aria-label={label}
     >
-      <p className="flex items-center justify-between text-sm">
+      <p className="flex items-center justify-between gap-2 text-sm">
         <span className="font-semibold">
           {label} · <SideChip side={side} />
         </span>
-        <span className={`tabular-nums ${n > TURN_MAX ? "text-disagree" : "text-faint"}`}>
-          {n}/{TURN_MAX}
+        <span className="flex items-center gap-1">
+          <span className={`tabular-nums ${n > TURN_MAX ? "text-disagree" : "text-faint"}`}>
+            {n}/{TURN_MAX}
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              if (mic.listening) mic.stop();
+              setOpen(false);
+            }}
+            aria-label="Fold the writing box away to read the debate"
+            title="Fold away"
+            className="-mr-1.5 rounded-full p-1.5 text-muted hover:bg-white/5 hover:text-white md:hidden"
+          >
+            <ChevronDown size={18} aria-hidden />
+          </button>
         </span>
       </p>
-      {hint && <p className="mt-1 text-sm text-muted">{hint}</p>}
+      {hint && <p className="mt-0.5 text-[13px] leading-snug text-muted">{hint}</p>}
       <textarea
         value={text}
         onChange={(e) => setText(e.target.value)}
@@ -496,26 +574,11 @@ function TurnBox({
         maxLength={TURN_MAX + 50}
         autoFocus
         style={{ outline: "none" }}
-        className="mt-2 w-full resize-none rounded-xl bg-transparent px-1 py-1 text-[15px] placeholder:text-faint"
+        className="mt-1.5 w-full resize-none rounded-xl bg-transparent px-1 py-1 text-[16px] placeholder:text-faint md:text-[15px]"
       />
-      <div className="mt-2 flex items-center justify-between gap-3">
+      <div className="mt-1.5 flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2.5">
-          {mic.supported && (
-            <button
-              type="button"
-              onClick={mic.toggle}
-              aria-pressed={mic.listening}
-              aria-label={mic.listening ? "Stop speaking" : "Speak your turn"}
-              title={mic.listening ? "Stop speaking" : "Speak your turn"}
-              className={`grid size-9 shrink-0 place-items-center rounded-full border transition-colors ${
-                mic.listening
-                  ? "animate-pulse border-disagree bg-disagree/15 text-disagree shadow-[0_0_14px_-2px_#fda4af]"
-                  : "border-ink-line text-lavender hover:border-lavender/60"
-              }`}
-            >
-              {mic.listening ? <Square size={14} fill="currentColor" /> : <Mic size={17} />}
-            </button>
-          )}
+          {micButton}
           <p className="text-xs text-faint">{mic.listening ? "Listening. Tap to stop." : "Argue the idea, not the person."}</p>
         </div>
         <button
